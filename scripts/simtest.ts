@@ -60,8 +60,8 @@ console.log('END 180s:', JSON.stringify({
   projectiles: sim.projectiles.length,
 }))
 // combat check: force a fight — teleport a player swordsman next to an enemy unit and attack
-const mine = player().find((e) => !e.isHero)!
-const foe = sim.entities.find((e) => e.kind === 'unit' && e.faction === 'syndicate' && !e.isHero)
+const mine = player().find((e) => !e.isHero && e.hp > 0)!
+const foe = sim.entities.find((e) => e.kind === 'unit' && e.faction === 'syndicate' && !e.isHero && e.hp > 0)
 if (foe) {
   mine.x = foe.x + 2; mine.z = foe.z
   const hpBefore = foe.hp

@@ -1,104 +1,96 @@
-import * as THREE from 'three'
-import { BIOMES, grassTexture, waterTexture, type BiomePalette } from './textures'
-import { buildCrystal, buildRock, buildTree } from './models'
+// Pixi world builder: placement + terrain tile-type map + decorations.
+// No THREE.js — the renderer paints terrain from tileTypes and draws
+// decorations / nodes / sanctums as sprites. Sim placement is unchanged
+// from the old build (trees block tiles, resource nodes near bases,
+// sanctums at fixed spots, basePositions identical).
 import { GRID, TILE, type Simulation } from './simulation'
 import type { BiomeId, FactionId } from '../types/game'
 
-export interface WorldRefs { terrain: THREE.Mesh; trees: THREE.Group; nodes: THREE.Group; water: THREE.Mesh | null; groundPlane: THREE.Mesh }
+// tile types: 0 grass, 1 grass2, 2 flower, 3 dirt, 4 cobble, 5 road,
+// 6 farm, 7 water, 8 plaza
+export interface Deco {
+  type: 'wall' | 'farm' | 'stall' | 'house' | 'tree' | 'rock'
+  tx: number; tz: number; variant: number; flip?: boolean
+}
+export interface WorldData {
+  tileTypes: Uint8Array
+  decorations: Deco[]
+  treeTiles: { tx: number; tz: number; variant: number; sakura: boolean }[]
+}
 
 function mulberry(seed: number): () => number {
-  let s = seed
+  let s = seed >>> 0
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }
 }
 
-export function buildWorld(scene: THREE.Scene, sim: Simulation, biome: BiomeId, seed = 7): WorldRefs {
-  const palette: BiomePalette = BIOMES[biome]
+export function buildWorld(sim: Simulation, biome: BiomeId, seed = 7): WorldData {
   const rand = mulberry(seed * 7919 + 13)
-  // --- terrain: subdivided plane, 1.5x the playable area so the camera never sees void
-  // (AoE2-style map border). Playable 128x128 sits in the middle; local coords are
-  // centred on the map centre, so playable corners are at (+-64, +-64).
-  const BORDER = 48
-  const TSIZE = GRID * TILE + BORDER * 2
-  const geo = new THREE.PlaneGeometry(TSIZE, TSIZE, 128, 128)
-  geo.rotateX(-Math.PI / 2)
-  const pos = geo.attributes.position as THREE.BufferAttribute
-  const colors = new Float32Array(pos.count * 3)
-  const cGrass = new THREE.Color(palette.ground)
-  const cGrass2 = new THREE.Color(palette.ground2)
-  const cDirt = new THREE.Color(0x8a6a42)
-  // dirt plazas at each base (local coords) + map centre
-  const plazas: [number, number][] = [[-52, 44], [52, -52], [52, 52], [0, 0]]
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), z = pos.getZ(i)
-    const h = (Math.sin(x * 0.08) * Math.cos(z * 0.06) + Math.sin(x * 0.21 + z * 0.13) * 0.5) * 0.55
-    pos.setY(i, h)
-    const t = (Math.sin(x * 0.35) * Math.cos(z * 0.3) + 1) / 2
-    const c = cGrass.clone().lerp(cGrass2, t * 0.7)
-    for (const [px, pz] of plazas) {
-      const d = Math.hypot(x - px, z - pz)
-      if (d < 9) c.lerp(cDirt, 0.55 * (1 - d / 12))
+  const tileTypes = new Uint8Array(GRID * GRID)
+  // base grass with seeded patchiness
+  for (let tz = 0; tz < GRID; tz++) {
+    for (let tx = 0; tx < GRID; tx++) {
+      const n = Math.sin(tx * 0.35) * Math.cos(tz * 0.3) + Math.sin(tx * 0.11 + tz * 0.17) * 0.7
+      const r = rand()
+      tileTypes[tz * GRID + tx] = n > 0.9 ? 2 : n > 0.55 ? 1 : r < 0.02 ? 2 : 0
     }
-    colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b
   }
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-  geo.computeVertexNormals()
-  const groundTex = grassTexture(palette)
-  groundTex.repeat.set(16, 16)
-  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: groundTex, vertexColors: true, roughness: 0.95 }))
-  terrain.receiveShadow = true
-  terrain.position.set(GRID * TILE / 2, 0, GRID * TILE / 2) // world is 0..128, plane is centred on origin
-  scene.add(terrain)
-
-  // water / magma channel by biome
-  let water: THREE.Mesh | null = null
+  const set = (tx: number, tz: number, t: number) => {
+    if (tx >= 0 && tz >= 0 && tx < GRID && tz < GRID) tileTypes[tz * GRID + tx] = t
+  }
+  const disc = (cx: number, cz: number, rad: number, t: number) => {
+    for (let dz = -rad; dz <= rad; dz++) for (let dx = -rad; dx <= rad; dx++) {
+      if (dx * dx + dz * dz <= rad * rad) set(cx + dx, cz + dz, t)
+    }
+  }
+  // dirt plazas at each base + map centre (cobble at centre)
+  const plazas: [number, number][] = [[8, 54], [54, 8], [54, 54], [32, 32]]
+  for (const [px, pz] of plazas) disc(px, pz, 5, 8)
+  disc(32, 32, 3, 4)
+  // roads: dirt paths connecting the three bases via the centre
+  const road = (x0: number, z0: number, x1: number, z1: number) => {
+    const steps = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)) * 2
+    for (let i = 0; i <= steps; i++) {
+      const tx = Math.round(x0 + ((x1 - x0) * i) / steps)
+      const tz = Math.round(z0 + ((z1 - z0) * i) / steps)
+      set(tx, tz, 5); set(tx + 1, tz, 5)
+    }
+  }
+  road(8, 54, 32, 32); road(54, 8, 32, 32); road(54, 54, 32, 32)
+  // farm fields near each base
+  for (const [bx, bz] of [[12, 48], [48, 12], [48, 48]] as const) {
+    for (let dz = 0; dz < 3; dz++) for (let dx = 0; dx < 4; dx++) set(bx + dx, bz + dz, 6)
+  }
+  // water / magma channel for ruins + caldera
   if (biome === 'ruins' || biome === 'caldera') {
-    const wgeo = new THREE.PlaneGeometry(GRID * TILE * 0.35, 6)
-    wgeo.rotateX(-Math.PI / 2)
-    const mat = biome === 'caldera'
-      ? new THREE.MeshStandardMaterial({ color: 0xff5a1e, emissive: 0xff4400, emissiveIntensity: 1.2, roughness: 0.3 })
-      : new THREE.MeshStandardMaterial({ map: waterTexture(), transparent: true, opacity: 0.85, roughness: 0.15, metalness: 0.4 })
-    water = new THREE.Mesh(wgeo, mat)
-    water.position.set(GRID * TILE / 2, 0.35, 18 + GRID * TILE / 2)
-    water.receiveShadow = true
-    scene.add(water)
+    for (let tx = 8; tx < GRID - 8; tx++) { set(tx, 20, 7); set(tx, 21, 7) }
   }
 
-  // --- trees / rocks: InstancedMesh where possible, groups for sakura ---
-  const trees = new THREE.Group()
-  const treePositions: [number, number, boolean][] = []
+  // --- trees / rocks (blocking tiles, same counts as before) ---
+  const treeTiles: WorldData['treeTiles'] = []
   for (let i = 0; i < 90; i++) {
     const tx = 2 + Math.floor(rand() * (GRID - 4))
     const tz = 2 + Math.floor(rand() * (GRID - 4))
-    // keep bases clear
     if ((tx < 14 && tz < 14) || (tx > GRID - 15 && tz > GRID - 15) || (tx > GRID - 15 && tz < 14) || (tx < 14 && tz > GRID - 15)) continue
     if (sim.isBlocked(tx, tz)) continue
-    treePositions.push([tx, tz, biome === 'sakura' && rand() < 0.45])
-  }
-  for (const [tx, tz, sakura] of treePositions) {
-    const t = buildTree(palette, sakura)
-    t.position.set(tx * TILE + TILE / 2, 0, tz * TILE + TILE / 2)
-    t.scale.setScalar(0.9 + rand() * 0.7)
-    t.rotation.y = rand() * Math.PI * 2
-    trees.add(t)
+    treeTiles.push({ tx, tz, variant: Math.floor(rand() * 3), sakura: biome === 'sakura' && rand() < 0.45 })
     sim.setBlocked(tx, tz, true)
   }
+  const decorations: Deco[] = []
   for (let i = 0; i < 26; i++) {
     const tx = 2 + Math.floor(rand() * (GRID - 4)); const tz = 2 + Math.floor(rand() * (GRID - 4))
     if (sim.isBlocked(tx, tz)) continue
-    const r = buildRock(); r.position.set(tx * TILE + 1, 0, tz * TILE + 1); trees.add(r); sim.setBlocked(tx, tz, true)
+    decorations.push({ type: 'rock', tx, tz, variant: Math.floor(rand() * 3) })
+    sim.setBlocked(tx, tz, true)
   }
-  // border dressing: trees + rocks outside the playable square (no sim blocking)
+  // border dressing: trees outside the playable square (no sim blocking)
   for (let i = 0; i < 70; i++) {
-    const wx = -46 + rand() * (GRID * TILE + 92), wz = -46 + rand() * (GRID * TILE + 92)
-    if (wx > 0 && wx < GRID * TILE && wz > 0 && wz < GRID * TILE) continue
-    const t = buildTree(palette, biome === 'sakura' && rand() < 0.4)
-    t.position.set(wx, 0, wz); t.scale.setScalar(0.9 + rand() * 0.8); t.rotation.y = rand() * Math.PI * 2
-    trees.add(t)
+    const tx = -6 + Math.floor(rand() * (GRID + 12))
+    const tz = -6 + Math.floor(rand() * (GRID + 12))
+    if (tx >= 0 && tx < GRID && tz >= 0 && tz < GRID) continue
+    treeTiles.push({ tx, tz, variant: Math.floor(rand() * 3), sakura: biome === 'sakura' && rand() < 0.4 })
   }
-  scene.add(trees)
 
-  // --- resource nodes ---
-  const nodes = new THREE.Group()
+  // --- resource nodes (same placement as before) ---
   const placeNodes = (type: 'crystal' | 'tree' | 'wreck', count: number, amount: number, near: [number, number][]) => {
     for (let i = 0; i < count; i++) {
       const [bx, bz] = near[i % near.length]
@@ -106,38 +98,48 @@ export function buildWorld(scene: THREE.Scene, sim: Simulation, biome: BiomeId, 
       const tz = Math.max(2, Math.min(GRID - 3, bz + Math.floor(rand() * 6 - 3)))
       if (sim.isBlocked(tx, tz)) continue
       sim.addNode(type, tx, tz, amount)
-      if (type === 'crystal') {
-        const c = buildCrystal(biome === 'wastes' ? 0xff4ad8 : 0x37e0d8)
-        c.position.set(tx * TILE + 1, 0, tz * TILE + 1); nodes.add(c)
-      } else if (type === 'tree') {
-        const t = buildTree(palette, false); t.position.set(tx * TILE + 1, 0, tz * TILE + 1); nodes.add(t)
-      } else {
-        const r = buildRock(); r.scale.setScalar(1.6); r.position.set(tx * TILE + 1, 0, tz * TILE + 1); nodes.add(r)
-      }
     }
   }
   placeNodes('crystal', 10, 800, [[20, 20], [44, 20], [20, 44], [44, 44], [32, 32]])
   placeNodes('tree', 14, 600, [[16, 30], [48, 30], [30, 16], [30, 48], [32, 32]])
   placeNodes('wreck', 8, 500, [[24, 40], [40, 24], [32, 48], [48, 40]])
-  scene.add(nodes)
 
-  // --- relic sanctums (neutral, capturable by proximity in sim) ---
+  // --- relic sanctums ---
   for (const [tx, tz] of [[32, 12], [12, 32], [52, 32]] as const) {
     sim.addSanctum(tx, tz)
   }
-  return { terrain, trees, nodes, water, groundPlane: terrain }
+
+  // --- town dressing around each base: walls, farms, stalls, houses ---
+  // (decorative only — does not block pathing, so it can never break the sim)
+  for (const [bx, bz] of [[6, 54], [54, 6], [54, 54]] as const) {
+    // stone wall runs along two sides of the base
+    for (let i = 0; i < 4; i++) {
+      decorations.push({ type: 'wall', tx: bx + 1 + i * 2, tz: bz + 8, variant: 0 })
+      decorations.push({ type: 'wall', tx: bx + 8, tz: bz - 1 - i * 2, variant: 0, flip: true })
+    }
+    // farm plots + market stall + extra house just outside the plaza
+    decorations.push({ type: 'farm', tx: bx + 9, tz: bz + 2, variant: 0 })
+    decorations.push({ type: 'stall', tx: bx + 4, tz: bz + 9, variant: 0 })
+    decorations.push({ type: 'house', tx: bx + 10, tz: bz + 6, variant: 0 })
+    decorations.push({ type: 'house', tx: bx - 2, tz: bz + 4, variant: 1 })
+    // a few extra trees framing the town
+    for (let i = 0; i < 3; i++) {
+      const tx = bx + 11 + Math.floor(rand() * 3), tz = bz - 3 + i * 3
+      if (!sim.isBlocked(tx, tz)) treeTiles.push({ tx, tz, variant: i, sakura: biome === 'sakura' && rand() < 0.5 })
+    }
+  }
+
+  return { tileTypes, decorations, treeTiles }
 }
 
 export function basePositions(mode: string, factions: FactionId[]): Record<string, [number, number]> {
   void mode
   const spots: Record<string, [number, number]> = {
-    vanguard: [6, 6], shrine: [GRID - 10, 6], syndicate: [GRID - 10, GRID - 10],
+    vanguard: [6, GRID - 10], shrine: [GRID - 10, 6], syndicate: [GRID - 10, GRID - 10],
   }
-  // player is always bottom-left (6, GRID-10) in the renderer; sim uses these spots
-  spots.vanguard = [6, GRID - 10]
-  spots.shrine = [GRID - 10, 6]
-  spots.syndicate = [GRID - 10, GRID - 10]
   const out: Record<string, [number, number]> = {}
   for (const f of factions) out[f] = spots[f]
   return out
 }
+
+export { TILE }

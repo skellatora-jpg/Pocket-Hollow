@@ -141,7 +141,7 @@ export class HUD {
         <select id="missionSel">${MISSIONS.map((m) => `<option value="${m.id}" ${m.id === this.menuMission ? 'selected' : ''}>Mission ${m.id}: ${m.name}</option>`).join('')}</select>
       </div>
       <div class="panel" id="menuPanel">Pick a faction, then choose a mode. Solar Vanguard: armoured paladins &amp; siege. Whispering Shrine: fast skirmishers &amp; spirit magic. Iron Syndicate: swarms, flamethrowers &amp; overdrive.</div>
-      <div id="stackNote">Real stack: Three.js 0.186.1 (module) · Rapier 2D-compat 0.21.0 · Howler.js 2.2.4 · Vite 7 + TypeScript.<br>Models: detailed procedural multi-part models with painted textures &amp; cel shading (external KayKit/Quaternius GLB downloads were unavailable — Poly Pizza needs an API key, Quaternius/itch offer no direct download; see CREDITS.md). Voice lines: device speech synthesis — no free recorded hero-voice pack exists.</div>
+      <div id="stackNote">Real stack: PixiJS 8.23.0 (2D isometric sprites) · Rapier 2D-compat 0.21.0 · Howler.js 2.2.4 · Vite 7 + TypeScript.<br>Buildings &amp; units: image-generated sprites (see CREDITS.md) with procedural sprites for trees, resources and siege/support units. Voice lines: device speech synthesis — no free recorded hero-voice pack exists.</div>
     `
     this.menu.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => this.onMenuMode((b as HTMLElement).dataset.mode!)))
     this.menu.querySelectorAll('[data-f]').forEach((c) => c.addEventListener('click', () => {
@@ -170,7 +170,7 @@ export class HUD {
         Music <input type="range" id="volMusic" min="0" max="1" step="0.05" value="0.5"><br>
         <label><input type="checkbox" id="chkMute"> Mute</label> ·
         <label><input type="checkbox" id="chkVoice" checked> Hero voice barks (device speech synthesis)</label>
-        <div style="margin-top:8px;font-size:12px;color:#9ec7ff">Build &amp; Stack: Three.js 0.186.1 · Rapier 2D-compat 0.21.0 · Howler 2.2.4 · Vite 7 / TypeScript. Music: two adaptive loops (calm / battle) via Howler. SFX: 14 synthesised WAVs via Howler.</div>`
+        <div style="margin-top:8px;font-size:12px;color:#9ec7ff">Build &amp; Stack: PixiJS 8.23.0 · Rapier 2D-compat 0.21.0 · Howler 2.2.4 · Vite 7 / TypeScript. Music: two adaptive loops (calm / battle) via Howler. SFX: 14 synthesised WAVs via Howler.</div>`
       const bind = (id: string, kind: string) => {
         const el = p.querySelector('#' + id) as HTMLInputElement | null
         el?.addEventListener('input', () => this.cb.onAudioChange(kind, kind === 'mute' || kind === 'voice' ? el.checked : Number(el.value)))

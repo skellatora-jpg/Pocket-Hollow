@@ -4,7 +4,7 @@ A real Vite + TypeScript project (NOT a single-file static artifact). Anime-styl
 Age of Empires II-like RTS in the browser, built on the researched stack.
 
 ## Stack (verified, pinned)
-- **Three.js 0.186.1** (ES module, `three` + `three/addons` postprocessing) — orthographic isometric camera, MeshToonMaterial cel shading, UnrealBloomPass, ACES tone mapping, soft shadows.
+- **PixiJS 8.23.0** — 2D isometric sprite renderer (one pre-rendered terrain texture, depth-sorted sprites, fog-of-war overlay, effects, particles).
 - **@dimforge/rapier2d-compat 0.21.0** — real Rapier WASM world, stepped every frame; projectiles are dynamic rigid bodies, knockback applies real impulses, debris uses Rapier bodies.
 - **Howler.js 2.2.4** — all SFX and both adaptive music loops play through real `Howl` objects.
 - **Vite 7 + TypeScript 5 (strict)** — `npm run build` runs `tsc --noEmit && vite build`.
@@ -18,6 +18,7 @@ npm run build     # type-check + production build into dist/
 npm run preview   # serve dist/ on :4173
 ```
 Open `?demo=1` to auto-start a skirmish (used by automated screenshot checks).
+`?town=1` does the same plus a dense showcase town (15+ buildings, 30+ units).
 
 ## Game
 3 asymmetric factions (Solar Vanguard, Whispering Shrine, Iron Syndicate), each with
@@ -30,19 +31,26 @@ augments every 3 waves, full HUD (top bar, minimap, selection panel, 3×4 comman
 card), post-match stats.
 
 ## Assets — honest status
-No external GLB files are bundled. Attempts to download real CC0 GLBs failed:
-- Poly Pizza API requires an API key (`{"error":"You need an API key…"}`).
-- Quaternius' site is JS-driven with no direct .zip/.glb download links found.
-- KayKit is distributed via itch.io with no direct download URL.
-- Kenney returned 403 to direct fetch.
-Models are therefore **detailed procedural multi-part models** built in
-`src/engine/models.ts`: articulated humanoids (legs, torso, belt, head, helmet/hood,
-arms, weapon, shield, cape, plume), mechs (chassis, turret, lance, 4 legs, glowing
-core), buildings (stone-textured walls, timber framing, tiled pitched roofs, towers,
-chimneys, glowing windows, doors, banners), trees, crystals and sanctums — all with
-canvas-painted textures (grass, cobble, stone, wood, roof tiles, water), cel
-shading and dark outlines. They are NOT single cubes or flat-colour blocks.
-See `CREDITS.md` for licences of the sources that were *attempted*.
+No Three.js, no GLB files. The renderer is 2D isometric sprites:
+- **Primary art: image-generated sprites** (`public/sprites-gen/`, processed
+  to transparent PNGs in `public/sprites/` by `scripts/process-sprites.py` +
+  `scripts/cleanup-sprites.py`, which chroma-key each file's own magenta
+  background). Buildings (citadel, church, barracks, farmhouse, watchtower,
+  timber house, market, wall), units (worker, archer, knight, hero, swordsman
+  — 8 frames each: idle, walk x4, attack/work x2, dead) and terrain diamonds
+  (cobble, farm, shore, grass, road, dirt). The standalone swordsman sheet
+  was blocked by the image tool and was not retried; the swordsman comes
+  from the combined spritesheet instead.
+- **Procedural filler** (`src/renderer/sprites.ts`): the per-tile terrain
+  canvas (grass variants, cobble, dirt, roads, farms, water, plazas), trees,
+  crystals, rocks, sanctums, siege engines and support units — used only
+  where no generated art exists.
+- **CC0 packs fetched but NOT used in-game** (`public/sprites-cc0/`, 9 packs,
+  manifest there): Kenney, Screaming Brain, Pixel Village, OGA packs were
+  judged unable to carry the game (top-down/flat/photorealistic/front-view,
+  clashing styles, missing walls/farms/workers/anime style). No CC-BY pack
+  is used, so no CC-BY attribution is owed.
+See `CREDITS.md` and `BUILD_STATUS.md` for the full record.
 
 ## Voice lines — honest status
 No verified free recorded hero-voice pack exists (per the research report).

@@ -1,4 +1,3 @@
-import * as THREE from 'three'
 import { AudioEngine } from './engine/audio'
 import { Renderer } from './renderer/renderer'
 import { Simulation, GRID, TILE } from './engine/simulation'
@@ -14,6 +13,7 @@ const audio = new AudioEngine()
 audio.init()
 
 let sim: Simulation | null = null
+let gameReady = false
 let renderer: Renderer | null = null
 let hud: HUD | null = null
 let ais: AIController[] = []
@@ -30,9 +30,10 @@ let lastFrame = performance.now()
 let lastHud = 0
 let fpsAcc = 0; let fpsN = 0
 
-function startGame(cfg: GameConfig): void {
+async function startGame(cfg: GameConfig): Promise<void> {
   // clean previous
-  if (renderer) { renderer.renderer.domElement.remove(); }
+  gameReady = false
+  if (renderer) { renderer.destroy(); }
   selection = []; controlGroups.clear(); buildMode = null; ais = []
   const events = {
     onAlert: (msg: string) => { hud?.alert(msg); lastAlert = null },
@@ -47,7 +48,8 @@ function startGame(cfg: GameConfig): void {
   void sim.initRapier()
   const lowFx = new URLSearchParams(location.search).get('lowfx') === '1'
   renderer = new Renderer(app, sim, cfg.biome, lowFx)
-  buildWorld(renderer.scene, sim, cfg.biome, cfg.seed ?? 7)
+  const world = buildWorld(sim, cfg.biome, cfg.seed ?? 7)
+  await renderer.initWorld(world)
   // bases
   const spots = basePositions(cfg.mode, [cfg.faction, ...sim.enemies])
   sim.spawnBase(cfg.faction, spots[cfg.faction][0], spots[cfg.faction][1])
@@ -74,6 +76,14 @@ function startGame(cfg: GameConfig): void {
     }
   }
   renderer.jumpTo(spots[cfg.faction][0] * TILE, spots[cfg.faction][1] * TILE)
+  // dense showcase town (?town=1 or ?demo=1): 15+ buildings, 30+ units
+  const params = new URLSearchParams(location.search)
+  if (params.get('town') === '1' || params.get('demo') === '1') {
+    spawnTown(sim, cfg, spots)
+    renderer.setZoom(1.3)
+    renderer.jumpTo(spots[cfg.faction][0] * TILE + 10, spots[cfg.faction][1] * TILE - 6)
+  }
+  gameReady = true
   hud?.hideMenu()
   audio.unlock()
   if (cfg.mission) {
@@ -206,10 +216,54 @@ window.addEventListener('pointerup', (ev) => {
 })
 function projectToScreen(x: number, z: number): { x: number; y: number } | null {
   if (!renderer) return null
-  const vec = new THREE.Vector3(x, 1, z)
-  vec.project(renderer.camera)
-  const rect = renderer.renderer.domElement.getBoundingClientRect()
-  return { x: (vec.x + 1) / 2 * rect.width + rect.left, y: (-vec.y + 1) / 2 * rect.height + rect.top }
+  return renderer.worldToScreen(x, z)
+}
+
+/** Dense showcase town around the player base (screenshot / demo mode). */
+function spawnTown(sim: Simulation, cfg: GameConfig, spots: Record<string, [number, number]>): void {
+  const f = factionById(cfg.faction)
+  const [bx, bz] = spots[cfg.faction]
+  sim.resources[cfg.faction].aetherium = 3000
+  sim.resources[cfg.faction].timber = 3000
+  const byKind = (kind: string): string => f.buildings.find((b) => b.kind === kind)?.id ?? 'hq'
+  const builds: [string, number, number][] = [
+    [byKind('supply'), bx + 8, bz], [byKind('supply'), bx + 8, bz + 3],
+    [byKind('supply'), bx + 5, bz + 5], [byKind('supply'), bx + 2, bz + 5],
+    [byKind('supply'), bx - 3, bz + 3], [byKind('supply'), bx - 3, bz + 6],
+    [byKind('barracks'), bx + 8, bz - 3], [byKind('barracks'), bx + 11, bz + 3],
+    [byKind('barracks'), bx + 13, bz + 8],
+    [byKind('factory'), bx + 11, bz - 3],
+    [byKind('turret'), bx + 5, bz - 3], [byKind('turret'), bx + 13, bz],
+    [byKind('turret'), bx + 2, bz - 3],
+    [byKind('upgrade'), bx + 13, bz + 5],
+  ]
+  for (const [defId, tx, tz] of builds) {
+    try {
+      const def = f.buildings.find((b) => b.id === defId)!
+      let blocked = false
+      for (let dz = 0; dz < def.footprint; dz++) for (let dx = 0; dx < def.footprint; dx++) {
+        if (sim.isBlocked(tx + dx, tz + dz)) blocked = true
+      }
+      if (!blocked) sim.addBuilding(defId, cfg.faction, tx, tz, true)
+    } catch { /* blocked / unknown def — skip, town stays dense anyway */ }
+  }
+  // 32 units in formation north of the base (clear of the wall runs at
+  // bz-1..bz-7 / bz+8 and the buildings)
+  const combat = f.units.filter((u) => u.kind !== 'worker')
+  const worker = f.units[0]
+  for (let i = 0; i < 32; i++) {
+    const def = i < 8 ? worker : combat[i % combat.length]
+    sim.addUnit(def.id, cfg.faction, bx + 1 + (i % 8), bz - 10 - Math.floor(i / 8))
+  }
+  // enemy base gets a little extra density too
+  for (const ef of sim.enemies) {
+    const [ex, ez] = spots[ef]
+    const ef2 = factionById(ef)
+    const sup = ef2.buildings.find((b) => b.kind === 'supply')?.id
+    const tur = ef2.buildings.find((b) => b.kind === 'turret')?.id
+    try { if (sup) sim.addBuilding(sup, ef, ex + 8, ez, true) } catch { /* skip */ }
+    try { if (tur) sim.addBuilding(tur, ef, ex + 5, ez - 3, true) } catch { /* skip */ }
+  }
 }
 
 window.addEventListener('contextmenu', (ev) => {
@@ -283,7 +337,7 @@ function frame(now: number): void {
   lastFrame = now
   const dt = Math.min(0.12, rawDt)
   fpsAcc += 1 / Math.max(rawDt, 0.001); fpsN++
-  if (sim && renderer && hud) {
+  if (sim && renderer && hud && gameReady) {
     // camera keys (arrows only — WASD letters are hotkeys: A attack-move, S stop, etc.)
     const panSpeed = 30 * dt * (keys.has('shift') ? 2 : 1)
     if (keys.has('arrowup')) renderer.pan(0, -panSpeed)
@@ -338,12 +392,12 @@ window.addEventListener('mousemove', (ev) => {
 ;(window as unknown as { __aetherfall: unknown }).__aetherfall = {
   get sim() { return sim }, get renderer() { return renderer },
   start: (cfg: GameConfig) => startGame(cfg),
-  version: { three: '0.186.1', rapier: '0.21.0', howler: '2.2.4' },
+  version: { pixi: '8.23.0', rapier: '0.21.0', howler: '2.2.4' },
 }
 requestAnimationFrame(frame)
-// auto-start a skirmish demo if ?demo=1 (used by automated screenshot checks)
+// auto-start a skirmish demo if ?demo=1 or ?town=1 (used by automated screenshot checks)
 const params = new URLSearchParams(location.search)
-if (params.get('demo') === '1') {
+if (params.get('demo') === '1' || params.get('town') === '1') {
   const mission = MISSIONS[0]
   startGame({ mode: 'skirmish', faction: 'vanguard', biome: 'sakura', difficulty: 'normal', skirmish: { faction: 'vanguard', enemyFaction: 'syndicate', biome: 'sakura', difficulty: 'normal', teams: '1v1', startRes: 'standard', sandbox: false } })
   void mission
