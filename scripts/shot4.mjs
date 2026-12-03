@@ -1,0 +1,27 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] })
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+const errors = []
+page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()) })
+page.on('pageerror', (e) => errors.push('PAGEERROR: ' + String(e)))
+page.on('requestfailed', (r) => errors.push('REQFAIL: ' + r.url()))
+await page.goto('http://localhost:4173/?lowfx=1', { waitUntil: 'networkidle', timeout: 60000 })
+await page.waitForTimeout(1500)
+// CAMPAIGN
+await page.evaluate(() => { [...document.querySelectorAll('#menu button.big')].find((x) => x.textContent.includes('Campaign'))?.click() })
+await page.waitForTimeout(3500)
+console.log('CAMPAIGN dialogue visible:', await page.evaluate(() => { const d = document.querySelector('#dialogue'); return d ? getComputedStyle(d).display : 'none' }))
+console.log('CAMPAIGN sim:', JSON.stringify(await page.evaluate(() => { const s = window.__aetherfall?.sim; return s ? { mode: s.cfg.mode, mission: s.cfg.mission?.id, objectives: s.objectives.map((o) => o.text), entities: s.entities.length } : null })))
+await page.screenshot({ path: 'shots/40-campaign.png' })
+// advance dialogue
+await page.evaluate(() => { document.querySelector('#dialogue button')?.click() })
+await page.waitForTimeout(800)
+// SURVIVAL (fresh page)
+await page.goto('http://localhost:4173/?lowfx=1', { waitUntil: 'networkidle', timeout: 60000 })
+await page.waitForTimeout(1500)
+await page.evaluate(() => { [...document.querySelectorAll('#menu button.big')].find((x) => x.textContent.includes('Survival'))?.click() })
+await page.waitForTimeout(3500)
+console.log('SURVIVAL sim:', JSON.stringify(await page.evaluate(() => { const s = window.__aetherfall?.sim; return s ? { mode: s.cfg.mode, wave: s.wave, objectives: s.objectives.map((o) => o.text), entities: s.entities.length } : null })))
+await page.screenshot({ path: 'shots/41-survival.png' })
+console.log('ERRORS:', errors.length ? errors.join(' | ') : 'none')
+await browser.close()

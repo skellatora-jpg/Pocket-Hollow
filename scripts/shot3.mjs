@@ -1,0 +1,25 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] })
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+const errors = []
+page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()) })
+page.on('pageerror', (e) => errors.push('PAGEERROR: ' + String(e)))
+const lowfx = process.argv[2] === 'lowfx'
+await page.goto(`http://localhost:4173/?${lowfx ? 'lowfx=1' : ''}`, { waitUntil: 'networkidle', timeout: 60000 })
+await page.waitForTimeout(1500)
+await page.screenshot({ path: `shots/30-menu-${lowfx ? 'low' : 'full'}.png` })
+await page.evaluate(() => { [...document.querySelectorAll('#menu button.big')].find((x) => x.textContent.includes('Skirmish'))?.click() })
+await page.waitForTimeout(4000)
+await page.evaluate(() => { const g = window.__aetherfall; g.renderer.setZoom(1.5); g.renderer.jumpTo(12, 108) })
+await page.waitForTimeout(1500)
+await page.screenshot({ path: `shots/31-base-${lowfx ? 'low' : 'full'}.png` })
+// select a worker: drag-box around the base
+await page.mouse.move(620, 480)
+await page.mouse.down()
+await page.mouse.move(780, 620, { steps: 8 })
+await page.mouse.up()
+await page.waitForTimeout(800)
+await page.screenshot({ path: `shots/32-selected-${lowfx ? 'low' : 'full'}.png` })
+console.log('selection:', await page.evaluate(() => document.querySelector('#selPanel')?.textContent?.slice(0, 80)))
+console.log('ERRORS:', errors.length ? errors.join(' | ') : 'none')
+await browser.close()

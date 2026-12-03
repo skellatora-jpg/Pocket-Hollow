@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  base: './',
+  build: {
+    target: 'es2022',
+    outDir: 'dist',
+    sourcemap: false,
+    chunkSizeWarningLimit: 3000,
+    rollupOptions: {
+      output: { manualChunks: undefined },
+    },
+  },
+  server: { port: 5173, host: true },
+  preview: { port: 4173, host: true },
+})
