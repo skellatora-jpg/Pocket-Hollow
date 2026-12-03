@@ -1,0 +1,246 @@
+// World: arena entities (characters, items, egg), physics-ish motion, depth-sorted drawing.
+import { clamp, lerp, damp, rand, chance, TAU, dist, uid, pick, angleLerp } from './util.js';
+import { drawCharacter, drawEgg, SPECIES, BODY_COLORS } from './character-art.js';
+
+export const ARENA_LIMIT = 0.84;
+
+export function makeCharacterData(opts = {}) {
+  const species = opts.species || pick(SPECIES);
+  return {
+    id: opts.id || uid(),
+    name: opts.name || pick(NAMES),
+    born: Date.now(),
+    look: {
+      species, color: opts.color || pick(BODY_COLORS),
+      pattern: chance(0.3) ? 'spots' : 'plain',
+      accessory: opts.accessory ?? (chance(0.35) ? pick(['bow', 'flower', 'scarf']) : null),
+      eyeSize: 0.16 + Math.random() * 0.03,
+      voice: 0.85 + Math.random() * 0.4,
+    },
+    ...opts.extra,
+  };
+}
+
+export const NAMES = ['Mochi', 'Pip', 'Bramble', 'Tofu', 'Clover', 'Puddle', 'Biscuit', 'Fennel', 'Nib', 'Dumpling', 'Wisp', 'Pebble', 'Marzi', 'Sprig', 'Toffee', 'Juniper', 'Bun', 'Mallow', 'Sorrel', 'Kip', 'Nutmeg', 'Dewdrop', 'Fig', 'Pudding'];
+
+export class Character {
+  constructor(data, world) {
+    this.data = data; this.world = world;
+    this.id = data.id;
+    this.x = data.pos?.x ?? rand(-0.3, 0.3); this.y = data.pos?.y ?? rand(-0.2, 0.3); this.z = 0;
+    this.vx = 0; this.vy = 0; this.vz = 0;
+    this.target = null; this.speed = 0.22;
+    this.facing = 1; this.faceSmooth = 1;
+    this.anim = { squash: 1, lean: 0, facing: 1, lookX: 0, lookY: 0, blink: 0, eyes: 'normal', mouth: 'smile', blush: 0.3, z: 0, walk: 0, walking: false, arm: 0, armWave: 0, earWiggle: 0, sleeping: false, breath: 0, munch: 0, scale: 1 };
+    this.sqVel = 0; this.sqTarget = 1;
+    this.blinkT = rand(1, 4);
+    this.lookAtPt = null; this.lookTimer = 0;
+    this.state = 'idle'; this.stateT = 0; this.stateDur = rand(1.5, 4);
+    this.emotion = 'content'; this.emotionT = 0;
+    this.speech = null;
+    this.hovered = false;
+    this.armTarget = 0;
+    this.time = rand(0, 10);
+    this.brain = null; // attached in phase 3
+    this.scaleIn = 1;
+  }
+  get name() { return this.data.name; }
+  get look() { return this.data.look; }
+
+  moveTo(x, y, speed = 0.22) {
+    const d = Math.hypot(x, y);
+    if (d > ARENA_LIMIT) { x *= ARENA_LIMIT / d; y *= ARENA_LIMIT / d; }
+    this.target = { x, y }; this.speed = speed;
+  }
+  stop() { this.target = null; }
+  lookAt(x, y, dur = 1.5) { this.lookAtPt = { x, y }; this.lookTimer = dur; }
+  jump(power = 0.55) { if (this.z <= 0.001) { this.vz = power; this.kick(1.22); this.world.audio?.sfx('boing', { pitch: this.look.voice }); } }
+  kick(sq) { this.anim.squash = sq; this.sqVel = 0; }
+  arrived(eps = 0.03) { return !this.target || dist(this.x, this.y, this.target.x, this.target.y) < eps; }
+
+  update(dt) {
+    this.time += dt;
+    const a = this.anim;
+    // --- movement with eased steering ---
+    let moving = false;
+    if (this.target) {
+      const dx = this.target.x - this.x, dy = this.target.y - this.y, d = Math.hypot(dx, dy);
+      if (d < 0.02) { this.target = null; }
+      else {
+        const sp = this.speed * clamp(d / 0.08, 0.35, 1);
+        this.vx = damp(this.vx, (dx / d) * sp, 6, dt); this.vy = damp(this.vy, (dy / d) * sp, 6, dt);
+        moving = true;
+      }
+    }
+    if (!moving) { this.vx = damp(this.vx, 0, 8, dt); this.vy = damp(this.vy, 0, 8, dt); }
+    this.x += this.vx * dt; this.y += this.vy * dt;
+    const r = Math.hypot(this.x, this.y);
+    if (r > ARENA_LIMIT) { this.x *= ARENA_LIMIT / r; this.y *= ARENA_LIMIT / r; }
+    const spd = Math.hypot(this.vx, this.vy);
+    if (Math.abs(this.vx) > 0.02) this.facing = Math.sign(this.vx);
+    a.walking = spd > 0.03;
+    if (a.walking) {
+      const prev = a.walk;
+      a.walk += dt * (10 + spd * 30);
+      // tiny hop per step
+      if (this.z <= 0.001 && this.vz === 0) a.hopZ = Math.abs(Math.sin(a.walk)) * 0.018 * clamp(spd / 0.2, 0.4, 1.4);
+      if (Math.floor(prev / Math.PI) !== Math.floor(a.walk / Math.PI)) { this.world.onStep?.(this); }
+    } else a.hopZ = damp(a.hopZ || 0, 0, 10, dt);
+    // --- jumping (vertical) ---
+    if (this.z > 0 || this.vz !== 0) {
+      this.vz -= 2.6 * dt; this.z += this.vz * dt;
+      if (this.z <= 0) { this.z = 0; if (this.vz < -0.3) { this.kick(0.78); this.world.particles?.burst('dust', this.x, this.y, 0.01, 5, { speed: 0.12, lift: 0.2, life: 0.5 }); } this.vz = 0; }
+    }
+    a.z = this.z + (a.hopZ || 0);
+    // --- squash & stretch spring ---
+    const breath = Math.sin(this.time * (a.sleeping ? 1.6 : 2.4)) * (a.sleeping ? 0.045 : 0.025);
+    a.breath = this.time * 2;
+    let tgt = 1 + breath;
+    if (a.walking) tgt += Math.cos(a.walk * 2) * 0.03;
+    if (a.sleeping) tgt -= 0.12;
+    if (this.vz > 0.1) tgt += 0.12; else if (this.vz < -0.1) tgt += 0.06;
+    const k = 180, damping = 12;
+    this.sqVel += ((tgt - a.squash) * k - this.sqVel * damping) * dt;
+    a.squash += this.sqVel * dt;
+    a.squash = clamp(a.squash, 0.6, 1.4);
+    a.lean = damp(a.lean, clamp(this.vx * 1.5, -0.35, 0.35) + (a.leanExtra || 0), 8, dt);
+    // --- facing ---
+    this.faceSmooth = damp(this.faceSmooth, this.facing, 10, dt);
+    a.facing = this.faceSmooth;
+    // --- looking ---
+    let lx = 0, ly = 0;
+    if (this.lookAtPt) {
+      const dx = this.lookAtPt.x - this.x, dy = this.lookAtPt.y - this.y;
+      const d = Math.hypot(dx, dy) || 1;
+      lx = clamp(dx / d * 1.2, -1, 1); ly = clamp(dy / d, -1, 1);
+      if (Math.abs(dx) > 0.03 && !a.walking) this.facing = Math.sign(dx);
+      this.lookTimer -= dt; if (this.lookTimer <= 0) this.lookAtPt = null;
+    } else if (a.walking) { lx = clamp(this.vx * 4, -1, 1); ly = clamp(this.vy * 4, -1, 1); }
+    a.lookX = damp(a.lookX, lx, 6, dt); a.lookY = damp(a.lookY, ly, 6, dt);
+    // --- blinking ---
+    this.blinkT -= dt;
+    if (this.blinkT <= 0) { this.blinking = 0.16; this.blinkT = chance(0.2) ? 0.25 : rand(2, 5); }
+    if (this.blinking > 0) { this.blinking -= dt; a.blink = Math.sin(clamp(1 - this.blinking / 0.16) * Math.PI); } else a.blink = 0;
+    // --- arms / ears ---
+    a.arm = damp(a.arm, this.armTarget, 8, dt);
+    a.armWave += dt * 10;
+    a.earWiggle += dt * (a.walking ? 7 : 1.8);
+    if (a.munch !== undefined && this.state === 'eat') a.munch += dt;
+    // --- emotion timeout ---
+    if (this.emotionT > 0) { this.emotionT -= dt; if (this.emotionT <= 0) this.setEmotion('content'); }
+    this.scaleIn = damp(this.scaleIn, 1, 6, dt);
+    a.scale = this.scaleIn;
+    // --- behaviour ---
+    if (this.brain) this.brain.update(dt); else this.simpleWander(dt);
+  }
+
+  simpleWander(dt) {
+    this.stateT += dt;
+    if (this.stateT > this.stateDur) {
+      this.stateT = 0;
+      if (this.state === 'idle') {
+        const a = rand(TAU), r = Math.sqrt(Math.random()) * ARENA_LIMIT * 0.9;
+        this.moveTo(Math.cos(a) * r, Math.sin(a) * r, rand(0.14, 0.24));
+        this.state = 'wander'; this.stateDur = rand(3, 6);
+      } else { this.state = 'idle'; this.stateDur = rand(2, 5); if (chance(0.3)) this.jump(0.45); }
+    }
+    if (this.state === 'wander' && this.arrived()) { this.state = 'idle'; this.stateT = 0; }
+  }
+
+  /** Set visible emotion: maps to eyes/mouth/blush. */
+  setEmotion(e, dur = 0) {
+    this.emotion = e; this.emotionT = dur;
+    const a = this.anim;
+    const map = EMOTION_FACE[e] || EMOTION_FACE.content;
+    a.eyes = map.eyes; a.mouth = map.mouth; a.blush = map.blush; this.armTarget = map.arm || 0;
+  }
+
+  containsScreen(px, py, renderer) {
+    const p = renderer.project(this.x, this.y, this.anim.z);
+    const S = p.s * 0.1 * (this.anim.scale || 1);
+    return Math.hypot(px - p.x, (py - (p.y - S)) * 0.9) < S * 1.35;
+  }
+
+  draw(ctx, renderer) {
+    const p = renderer.project(this.x, this.y);
+    drawCharacter(ctx, this.look, this.anim, p);
+  }
+}
+
+export const EMOTION_FACE = {
+  content: { eyes: 'normal', mouth: 'smile', blush: 0.3 },
+  happy: { eyes: 'happy', mouth: 'open', blush: 0.7, arm: 0.6 },
+  joy: { eyes: 'happy', mouth: 'laugh', blush: 0.9, arm: 1 },
+  love: { eyes: 'heart', mouth: 'w', blush: 1 },
+  shy: { eyes: 'happy', mouth: 'w', blush: 1 },
+  curious: { eyes: 'wide', mouth: 'o', blush: 0.3 },
+  surprised: { eyes: 'wide', mouth: 'o', blush: 0.4, arm: 0.8 },
+  scared: { eyes: 'wide', mouth: 'wobble', blush: 0.1, arm: 0.9 },
+  sad: { eyes: 'sad', mouth: 'frown', blush: 0.2 },
+  grumpy: { eyes: 'grumpy', mouth: 'flat', blush: 0.2 },
+  sleepy: { eyes: 'sleepy', mouth: 'flat', blush: 0.3 },
+  yawn: { eyes: 'closed', mouth: 'yawn', blush: 0.3 },
+  eat: { eyes: 'happy', mouth: 'munch', blush: 0.6 },
+  sing: { eyes: 'closed', mouth: 'open', blush: 0.6, arm: 0.5 },
+  proud: { eyes: 'happy', mouth: 'smile', blush: 0.6, arm: 1 },
+  thinking: { eyes: 'normal', mouth: 'flat', blush: 0.2 },
+  playful: { eyes: 'happy', mouth: 'w', blush: 0.6, arm: 0.7 },
+};
+
+export class World {
+  constructor({ renderer, particles, audio }) {
+    this.r = renderer; this.particles = particles; this.audio = audio;
+    this.characters = []; this.items = [];
+    this.egg = null;
+    this.time = 0;
+    this.wind = 0.2;
+    this.drawList = [];
+  }
+  addCharacter(data) { const c = new Character(data, this); this.characters.push(c); return c; }
+  removeCharacter(id) { this.characters = this.characters.filter((c) => c.id !== id); }
+  onStep(c) { if (chance(0.5)) this.audio?.sfx('step'); }
+
+  update(dt) {
+    this.time += dt;
+    for (const c of this.characters) { try { c.update(dt); } catch (e) { console.warn('char update', e); } }
+    for (const it of this.items) { try { it.update?.(dt); } catch (e) { console.warn(e); } }
+    if (this.egg) this.egg.t += dt;
+    this.separate();
+  }
+
+  separate() {
+    const cs = this.characters;
+    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+      const a = cs[i], b = cs[j];
+      const dx = b.x - a.x, dy = (b.y - a.y) * 1.4, d = Math.hypot(dx, dy);
+      if (d < 0.17 && d > 0.0001) { const push = (0.17 - d) * 0.5; a.x -= (dx / d) * push; a.y -= (dy / d) * push / 1.4; b.x += (dx / d) * push; b.y += (dy / d) * push / 1.4; }
+    }
+  }
+
+  draw(ctx) {
+    const r = this.r;
+    const list = this.drawList; list.length = 0;
+    for (const t of r.tufts) list.push(t);
+    for (const c of this.characters) list.push(c);
+    for (const it of this.items) list.push(it);
+    if (this.egg) list.push(this.egg);
+    list.sort((a, b) => a.y - b.y);
+    // shadows first (so they never overlap bodies)
+    for (const c of this.characters) r.drawShadow(c.x, c.y, 0.1 * (c.anim.scale || 1), 0.32, c.anim.z * 3);
+    for (const it of this.items) it.drawShadow?.(r);
+    if (this.egg) r.drawShadow(this.egg.x, this.egg.y, 0.06, 0.3);
+    const pushers = this.characters;
+    for (const o of list) {
+      if (o.kind === 'tuft') r.drawTuft(o, this.wind, pushers);
+      else if (o === this.egg) drawEgg(ctx, r.project(o.x, o.y), o.t, o);
+      else o.draw(ctx, r);
+    }
+    r.drawRimDecor(false);
+  }
+
+  characterAt(px, py) {
+    let best = null;
+    for (const c of this.characters) if (c.containsScreen(px, py, this.r) && (!best || c.y > best.y)) best = c;
+    return best;
+  }
+}

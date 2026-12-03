@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#2a1838" />
+  <title>Pocket Hollow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='24' fill='%239fe3c8' stroke='%232b1d33' stroke-width='4'/%3E%3Ccircle cx='24' cy='34' r='4' fill='%232b1d33'/%3E%3Ccircle cx='40' cy='34' r='4' fill='%232b1d33'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="game" aria-label="Pocket Hollow — a little garden where your pets live" role="img"></canvas>
+  <div id="ui-root"></div>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+  <div id="error-screen" hidden role="alertdialog" aria-labelledby="err-title">
+    <div class="err-card">
+      <div class="err-blob" aria-hidden="true"><span></span><span></span></div>
+      <h1 id="err-title">Oops — the hollow hiccuped</h1>
+      <p id="err-msg">Something went a little wobbly. Your friends are safe and your save is untouched.</p>
+      <div class="err-actions">
+        <button id="err-reload" class="pill pill-mint">Try again</button>
+        <button id="err-export" class="pill pill-peach">Download my save</button>
+      </div>
+      <details><summary>Details for the curious</summary><pre id="err-detail"></pre></details>
+    </div>
+  </div>
+
+  <noscript><div class="noscript">Pocket Hollow needs JavaScript to wake up. 🌙</div></noscript>
+
+  <script>
+    // Friendly error screen — installed before any module loads so we never white-screen.
+    (function () {
+      var shown = false;
+      function show(msg) {
+        if (shown) return; shown = true;
+        var el = document.getElementById('error-screen');
+        if (!el) return;
+        el.hidden = false;
+        document.getElementById('err-detail').textContent = String(msg || 'unknown');
+      }
+      window.__phShowError = show;
+      window.addEventListener('error', function (e) {
+        if (e && e.target && e.target !== window && (e.target.tagName === 'LINK' || e.target.tagName === 'SCRIPT')) return;
+        if (!window.__phBooted) show((e && (e.message || e.error)) || 'load error');
+        else if (window.__phOnRuntimeError) window.__phOnRuntimeError(e && (e.error || e.message));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        if (!window.__phBooted) show(e && e.reason);
+        else if (window.__phOnRuntimeError) window.__phOnRuntimeError(e && e.reason);
+      });
+      setTimeout(function () { if (!window.__phBooted) show('The game took too long to start (is the page served by `npm start`?).'); }, 12000);
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'err-reload') location.reload();
+        if (e.target && e.target.id === 'err-export') {
+          try {
+            var data = localStorage.getItem('pockethollow.save') || '{}';
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+            a.download = 'pocket-hollow-save.json'; a.click();
+          } catch (err) { alert('Could not export: ' + err); }
+        }
+      });
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

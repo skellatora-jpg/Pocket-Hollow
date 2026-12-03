@@ -1,0 +1,14 @@
+{
+  "name": "pocket-hollow",
+  "version": "0.1.0",
+  "description": "A cozy, cute virtual-pet game for the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check-dialogue": "node scripts/check-dialogue.mjs",
+    "playtest": "node scripts/playtest.mjs",
+    "test": "node scripts/e2e.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
