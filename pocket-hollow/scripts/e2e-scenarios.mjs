@@ -29,4 +29,23 @@ export default [
       await page.click('text=New Game'); await wait(700); await shot('newgame-confirm');
     },
   },
+  {
+    name: 'p3-brain',
+    url: '/?t=0.6&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big'); await wait(7500);
+      const pos = await page.evaluate(() => { const g = window.__ph, c = g.world.characters[0]; const p = g.renderer.project(c.x, c.y); return { x: p.x, y: p.y - p.s * 0.1 * g.renderer.charScale }; });
+      for (let i = 0; i < 4; i++) { await page.mouse.click(pos.x, pos.y); await wait(150); }
+      await wait(300); await shot('petting');
+      await page.click('.status-pill'); await wait(500); await shot('status');
+      await page.click('.status-pill');
+      const vp = page.viewportSize();
+      await page.mouse.click(vp.width * 0.3, vp.height * 0.62); await wait(2500); await shot('attention');
+      await page.evaluate(() => { const c = window.__ph.world.characters[0]; c.data.stats.energy = 10; c.brain.next(); });
+      await wait(3500); await shot('sleeping');
+      await page.evaluate(() => { const c = window.__ph.world.characters[0]; c.data.stats.energy = 80; c.anim.sleeping = false; c.brain.scare(c.x + 0.1, c.y); });
+      await wait(600); await shot('scared');
+    },
+  },
 ];

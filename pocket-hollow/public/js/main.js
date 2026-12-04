@@ -10,6 +10,7 @@ import { Transitions } from './transitions.js';
 import { Menu } from './menu.js';
 import { rand, pick, clamp, chance, ease } from './util.js';
 import { drawEgg } from './character-art.js';
+import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -60,6 +61,7 @@ class Game {
     for (const d of chars) this.world.addCharacter(d);
     this.world.egg = chars.length ? null : this.makeEgg();
   }
+  attachBrain(c) { ensureBrainData(c.data); c.brain = new Brain(c, this); }
   makeEgg() { return { kind: 'egg', x: 0, y: 0.05, t: 0, wobble: 0, glow: 0, crack: 0, awake: false }; }
   liveState() {
     return { characters: this.world.characters.map((c) => { c.data.pos = { x: +c.x.toFixed(3), y: +c.y.toFixed(3) }; return c.data; }) };
@@ -69,13 +71,34 @@ class Game {
   buildChrome() {
     this.muteBtn = el('button', { class: 'icon-btn corner-mute', 'aria-label': 'Mute', onclick: () => { this.setSetting('muted', !this.settings.muted); this.audio.sfx('tap'); } }, '🔊');
     this.hud = el('div', { id: 'hud', class: 'hidden' },
-      el('button', { class: 'icon-btn hud-menu', 'aria-label': 'Back to the menu', onclick: () => this.backToMenu() }, '☰'));
+      el('button', { class: 'icon-btn hud-menu', 'aria-label': 'Back to the menu', onclick: () => this.backToMenu() }, '☰'),
+      this.statusEl = el('button', { class: 'status-pill', 'aria-expanded': 'false', onclick: () => this.toggleStatus() }),
+      this.statusCard = el('div', { class: 'status-card hidden', role: 'region', 'aria-label': 'How your friend is doing' }));
     this.wakeEl = el('button', { id: 'wake', class: 'wake-screen hidden', 'aria-label': 'Tap to wake up the hollow', onclick: () => this.wake() },
       el('span', { class: 'wake-text' }, 'Tap to wake up the hollow'), el('span', { class: 'wake-sub' }, '🎧 cozier with sound on'));
     this.introEl = el('div', { id: 'intro', class: 'hidden' },
       el('div', { class: 'intro-title', 'aria-hidden': 'true' }, ...[...'Pocket Hollow'].map((c, i) => el('span', { style: { '--i': i } }, c === ' ' ? ' ' : c))),
       el('button', { class: 'pill pill-ghost skip', onclick: () => this.finishIntro() }, 'Skip ›'));
     this.ui.root.append(this.hud, this.wakeEl, this.introEl, this.muteBtn);
+  }
+
+  // ---------- status HUD ----------
+  focusChar() { return this.world.characters.find((c) => c.id === this.focusId) || this.world.characters[0]; }
+  toggleStatus() { const open = this.statusCard.classList.toggle('hidden') === false; this.statusEl.setAttribute('aria-expanded', String(open)); this.audio.sfx(open ? 'open' : 'close'); this.renderStatus(true); }
+  renderStatus(force) {
+    const c = this.focusChar();
+    if (!c || !c.brain) { this.statusEl.classList.add('hidden'); return; }
+    this.statusEl.classList.remove('hidden');
+    const b = c.brain, m = b.mood;
+    const txt = `${c.name} · ${moodEmoji(m)} ${m}`;
+    if (this.statusEl.textContent !== txt) this.statusEl.textContent = txt;
+    if (this.statusCard.classList.contains('hidden') && !force) return;
+    const s = c.data.stats;
+    const bar = (label, v, cls) => el('div', { class: 'bar-row' }, el('span', {}, label), el('div', { class: 'bar ' + cls, role: 'meter', 'aria-valuenow': Math.round(v), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': label }, el('i', { style: { width: Math.round(v) + '%' } })));
+    this.statusCard.replaceChildren(
+      el('div', { class: 'sc-head' }, el('b', {}, c.name), el('span', { class: 'chip' }, b.bond.label)),
+      bar('Mood', s.mood, 'mint'), bar('Energy', s.energy, 'butter'), bar('Tummy', 100 - s.hunger, 'peach'), bar('Bond', s.bond, 'rose'),
+      el('div', { class: 'chips' }, ...traitTags(c.data.traits).map((t) => el('span', { class: 'chip' }, t)), el('span', { class: 'chip' }, 'doing: ' + (c.anim.sleeping ? 'sleeping' : b.state))));
   }
 
   // ---------- settings ----------
@@ -180,6 +203,7 @@ class Game {
     this.updateAmbience();
     if (!this.world.characters.length) { this.startHatch(); return; }
     const c = this.world.characters[0];
+    c.brain?.set('idle', 6);
     c.moveTo(0, 0.32, 0.32);
     this.waitArrive(c, () => { c.facing = 1; c.lookAt(c.x, c.y + 1, 2); c.jump(0.45); this.speech.say(c, pick(GREETINGS).replace('{name}', c.name), 'happy'); });
     this.save.data.stats.sessions++;
@@ -284,12 +308,46 @@ class Game {
       }
     }
     const c = this.world.characterAt(x, y);
-    if (c) { this.petCharacter?.(c, x, y) ?? this.simplePet(c); return; }
+    if (c) { this.petCharacter(c, x, y); return; }
     if (this.scene === 'game' || this.scene === 'menu') this.tapGround?.(x, y);
   }
   onPointerMove(e) {
     const c = this.world.characterAt(e.clientX, e.clientY);
     this.canvas.style.cursor = c ? 'grab' : 'default';
+    this.pointerWorld = this.renderer.unproject(e.clientX, e.clientY);
+    if (this.down && this.down.char && c === this.down.char) {
+      this.down.stroke += Math.hypot(e.movementX || 0, e.movementY || 0);
+      if (this.down.stroke > 60) { this.down.stroke = 0; c.brain?.pet(e.clientX, e.clientY, true); }
+    }
+  }
+  onPointerUp() {
+    if (this.down && this.down.following) for (const c of this.world.characters) if (c.brain?.state === 'follow') c.brain.followT = Math.min(c.brain.followT, 1.2);
+    this.down = null;
+  }
+  petCharacter(c, x, y) {
+    this.down = { char: c, stroke: 0, t0: performance.now() };
+    this.focusId = c.id;
+    if (!c.brain) { this.simplePet(c); return 'ok'; }
+    const r = c.brain.pet(x, y);
+    this.onPetted?.(c, r);
+    return r || 'ok';
+  }
+  tapGround(x, y) {
+    const p = this.renderer.unproject(x, y);
+    if (Math.hypot(p.x, p.y) > 1) return;
+    this.pointerWorld = p;
+    this.down = { ground: p, t0: performance.now() };
+    this.particles.spawn('ripple', p.x, p.y, 0, { vx: 0, vy: 0, vz: 0, life: 0.9, size: 0.05, color: '#fff1dc' });
+    this.audio.sfx('tap');
+    for (const c of this.world.characters) c.brain?.attention(p.x, p.y);
+  }
+  checkFollow() {
+    const d = this.down;
+    if (!d || !d.ground || d.following || this.scene !== 'game') return;
+    if (performance.now() - d.t0 > 650) {
+      d.following = true;
+      for (const c of this.world.characters) { const b = c.brain; if (b && (b.s.trust > 12 || b.traits.boldness > 0.2)) { b.follow(30); c.emote('♥', '#ffb3c7'); } }
+    }
   }
   simplePet(c) {
     c.setEmotion('love', 1.4); c.kick(0.82);
@@ -329,6 +387,8 @@ class Game {
       this.particles.update(dt);
       this.speech.update(dt);
       this.menu.update(dt);
+      this.checkFollow();
+      if (this.scene === 'game' && Math.floor(this.time * 2) !== Math.floor((this.time - dt) * 2)) this.renderStatus();
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

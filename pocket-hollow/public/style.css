@@ -185,3 +185,15 @@ button { font-family: inherit; }
 @keyframes toast-out { to { opacity: 0; transform: translateY(-12px) scale(0.95); } }
 .spark { position: fixed; z-index: 60; pointer-events: none; color: var(--c); font-size: calc(18px * var(--s)); transform: translate(-50%, -50%); animation: spark 0.85s cubic-bezier(.2,.8,.3,1) forwards; text-shadow: 0 0 8px var(--c); }
 @keyframes spark { to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(140deg); opacity: 0; } }
+
+/* ---------- status pill ---------- */
+.status-pill { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); appearance: none; border: 0; cursor: pointer; padding: 0 18px; min-height: 44px; border-radius: 99px; background: var(--glass); color: var(--cream); font-weight: 500; font-size: calc(15px * var(--text-scale)); box-shadow: 0 4px 14px rgba(10,2,20,0.35), inset 0 0 0 2px rgba(255,241,220,0.12); backdrop-filter: blur(8px); white-space: nowrap; max-width: calc(100vw - 140px); overflow: hidden; text-overflow: ellipsis; transition: transform 0.2s cubic-bezier(.34,1.56,.64,1); }
+.status-pill:hover { transform: translateX(-50%) scale(1.05); }
+.status-card { position: absolute; top: calc(66px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: min(300px, calc(100vw - 32px)); padding: 14px 16px; border-radius: 22px; background: var(--glass); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(10,2,20,0.4), inset 0 0 0 2px rgba(255,241,220,0.1); font-size: calc(14px * var(--text-scale)); animation: card-in 0.35s cubic-bezier(.34,1.56,.64,1) both; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 1.1em; }
+.bar-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; margin: 6px 0; }
+.bar { height: 12px; border-radius: 99px; background: rgba(255,241,220,0.12); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; transition: width 0.6s ease; }
+.bar.mint i { background: var(--mint); } .bar.butter i { background: var(--butter); } .bar.peach i { background: var(--peach); } .bar.rose i { background: var(--rose); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { padding: 3px 10px; border-radius: 99px; background: rgba(255,241,220,0.14); font-size: 0.85em; }

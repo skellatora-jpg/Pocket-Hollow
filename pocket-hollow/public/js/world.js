@@ -50,8 +50,8 @@ export class Character {
 
   // ---- scripted actions ----
   yawn() { if (this.action || this.anim.sleeping) return; this.action = { type: 'yawn', t: 0, dur: 1.8 }; this.setEmotion('yawn', 1.8); this.stop(); this.world.audio?.sfx('yawn', { pitch: this.look.voice }); }
-  dance(dur = 5) { this.forcedSleep = false; this.anim.sleeping = false; this.action = { type: 'dance', t: 0, dur, beat: 0 }; this.setEmotion('joy', dur); this.stop(); }
-  cheer() { this.action = { type: 'cheer', t: 0, dur: 1.4 }; this.setEmotion('joy', 1.6); this.jump(0.6); }
+  dance(dur = 5) { this.forcedSleep = false; this.anim.sleeping = false; this.brain?.set('idle', 2); this.action = { type: 'dance', t: 0, dur, beat: 0 }; this.setEmotion('joy', dur); this.stop(); }
+  cheer() { this.forcedSleep = false; this.anim.sleeping = false; this.brain?.set('idle', 2); this.action = { type: 'cheer', t: 0, dur: 1.4 }; this.setEmotion('joy', 1.6); this.jump(0.6); }
   emote(sym, color = '#fff1dc') { this.world.particles?.spawn('note', this.x + 0.03, this.y, 0.32 * (this.anim.scale || 1), { text: sym, vz: 0.12, vx: 0, vy: 0, life: 1.3, color, size: 0.05 }); }
   updateAction(dt) {
     const A = this.action; A.t += dt;
@@ -220,7 +220,7 @@ export class World {
     this.wind = 0.2;
     this.drawList = [];
   }
-  addCharacter(data) { const c = new Character(data, this); this.characters.push(c); return c; }
+  addCharacter(data) { const c = new Character(data, this); this.characters.push(c); this.game?.attachBrain?.(c); return c; }
   removeCharacter(id) { this.characters = this.characters.filter((c) => c.id !== id); }
   onStep(c) { if (chance(0.5)) this.audio?.sfx('step'); }
 
