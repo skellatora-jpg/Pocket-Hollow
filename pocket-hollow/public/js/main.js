@@ -22,6 +22,8 @@ import { Hints } from './hints.js';
 import { Living } from './living.js';
 import { Interact } from './interact.js';
 import { Uses } from './uses.js';
+import { Goals } from './goals.js';
+import { PocketMenu } from './pocket-menu.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -63,6 +65,8 @@ class Game {
     try { this.living = new Living(this); } catch (e) { console.error('living', e); }
     try { this.interact = new Interact(this); } catch (e) { console.error('interact', e); }
     try { new Uses(this); } catch (e) { console.error('uses', e); }
+    try { this.goals = new Goals(this); } catch (e) { console.error('goals', e); }
+    try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
@@ -560,6 +564,8 @@ class Game {
       try { this.living?.update(dt); } catch (e) { console.warn('living', e); }
       try { this.interact?.update(dt); } catch (e) { console.warn('interact', e); }
       try { this.uses?.update(dt); } catch (e) { console.warn('uses', e); }
+      try { this.goals?.update(dt); } catch (e) { console.warn('goals', e); }
+      try { this.pocketMenu?.update(dt); } catch (e) { console.warn('menu', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

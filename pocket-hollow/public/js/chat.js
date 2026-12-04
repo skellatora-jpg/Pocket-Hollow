@@ -119,7 +119,7 @@ export class ChatSystem {
     const c = this.target();
     const handlers = {
       help: () => g.ui.modal('Things to try', el('div', { class: 'help-list' },
-        ...[['just type', 'chat with your friend — they remember things'], ['/name <name>', 'tell them your name'], ['/mood', 'how are they feeling?'], ['/memories', 'peek at what they remember'],
+        ...[['🎁 ✨ 🧪 📖 buttons', 'spawn things, do things, mix things and read the book, no typing needed'], ['just type', 'chat with your friend — they remember things'], ['/name <name>', 'tell them your name'], ['/mood', 'how are they feeling?'], ['/memories', 'peek at what they remember'],
           ['/dance', 'a little dance'], ['/sing', 'a song'], ['/hug', 'a big hug'], ['/sleep', 'tuck them in'], ['/party', 'dance party!'],
           ['/spawn <thing>', 'conjure anything: /spawn 3 red balloons'], ['/remove [thing]', 'tidy away the newest (or every apple)'], ['/clear', 'tidy everything (treasures stay)'], ['drag an item', 'pick it up and throw it'], ['/weather <kind>', 'rain, snow, petals, leaves, mist, clear or auto'],
           ['/combine a + b', 'mix two things: /combine snowball + carrot'], ['/recipes', 'your recipe book'], ['/give <thing>', 'a present (it goes in the nest)'], ['/nest', 'peek at the treasures'], ['/teach spin', 'teach a trick (spin, bow, flip, twirl, wave…), or /teach word wibble'], ['/trick [name]', 'show off a trick they know'], ['/use <thing>', 'they use it: wear the crown, sit on the chair, play the drum… (or just ask, or drop it on them)'],

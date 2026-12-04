@@ -459,4 +459,69 @@ export default [
       if (await C(() => window.__ph.items.live().some((i) => i.wornBy))) throw new Error('crown still worn after grabbing');
     },
   },
+  {
+    name: 'p11-menu',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; });
+      // toolbar is there
+      if (await page.locator('.pm-btn').count() !== 7) throw new Error('menu buttons missing');
+      // spawn panel: browse food and tap an apple
+      await page.click('.pm-btn[data-tab="spawn"]');
+      await page.waitForSelector('.pm-sheet:not(.hidden) .pm-item');
+      await page.click('.pm-chip:has-text("food")');
+      await shot('spawn');
+      await page.locator('.pm-item[title="apple"]').click();
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => i.name === 'apple'), null, { timeout: 30000 });
+      // custom text spawns too
+      if (!(await page.locator('.pm-sheet').isVisible())) await page.click('.pm-btn[data-tab="spawn"]');
+      await page.fill('.pm-sheet .pm-input', 'teddy bear');
+      await page.press('.pm-sheet .pm-input', 'Enter');
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => /teddy/.test(i.name)), null, { timeout: 30000 });
+      // do panel: dance + weather
+      if (await page.locator('.pm-sheet').isVisible()) await page.click('.pm-x');
+      await page.click('.pm-btn[data-tab="do"]');
+      await shot('do');
+      await page.click('.pm-chip:has-text("snow")');
+      await page.waitForFunction(() => window.__ph.weather === 'snow', null, { timeout: 10000 });
+      // mix panel
+      await page.click('.pm-btn[data-tab="mix"]');
+      const inputs = page.locator('.pm-sheet .pm-input');
+      await inputs.nth(0).fill('snowball'); await inputs.nth(1).fill('carrot');
+      await shot('mix');
+      await page.click('.pm-go');
+      await page.waitForFunction(() => Object.keys(window.__ph.save.data.recipes || {}).length > 0, null, { timeout: 30000 });
+      // quests: force a picnic wish and grant it
+      await wait(1500);
+      await C(() => { const g = window.__ph; g.speech.clear(); g.goals.offerQuest('picnic'); });
+      if (!(await C(() => window.__ph.save.data.quests.active?.id === 'picnic'))) throw new Error('quest not offered');
+      await page.click('.pm-btn[data-tab="book"]');
+      await page.waitForSelector('.pm-card.quest');
+      await shot('quest');
+      await C(() => { window.__ph.chat.command('/spawn 3 cookies'); });
+      await page.waitForFunction(() => !window.__ph.save.data.quests.active && window.__ph.save.data.quests.done >= 1, null, { timeout: 30000 });
+      // diary, collection, achievements
+      await page.click('.pm-btn[data-tab="book"]').catch(() => {});
+      if (!(await page.locator('.pm-sheet').isVisible())) await page.click('.pm-btn[data-tab="book"]');
+      await page.click('.pm-chip:has-text("Diary")');
+      await page.waitForSelector('.pm-diary');
+      console.log('      diary:', await page.locator('.pm-diary').first().textContent());
+      await shot('diary');
+      await page.click('.pm-chip:has-text("Collection")');
+      await page.waitForSelector('.pm-dex-i:not(.unknown)');
+      await shot('collection');
+      await page.click('.pm-chip:has-text("Awards")');
+      await page.waitForFunction(() => Object.keys(window.__ph.save.data.achievements || {}).length >= 2, null, { timeout: 15000 });
+      await shot('awards');
+      console.log('      achievements:', await C(() => Object.keys(window.__ph.save.data.achievements).join(', ')));
+      // locked tabs just toast
+      await page.click('.pm-btn[data-tab="shop"]');
+      await page.keyboard.press('Escape');
+    },
+  },
 ];
