@@ -1,60 +1,32 @@
-# Aetherfall: Shattered Meridian — Vite + TypeScript rebuild
+Pocket Hollow
 
-A real Vite + TypeScript project (NOT a single-file static artifact). Anime-styled
-Age of Empires II-like RTS in the browser, built on the researched stack.
+You run it on your own computer. You need Node.js 18 or newer (from nodejs.org) and Git.
 
-## Stack (verified, pinned)
-- **PixiJS 8.23.0** — 2D isometric sprite renderer (one pre-rendered terrain texture, depth-sorted sprites, fog-of-war overlay, effects, particles).
-- **@dimforge/rapier2d-compat 0.21.0** — real Rapier WASM world, stepped every frame; projectiles are dynamic rigid bodies, knockback applies real impulses, debris uses Rapier bodies.
-- **Howler.js 2.2.4** — all SFX and both adaptive music loops play through real `Howl` objects.
-- **Vite 7 + TypeScript 5 (strict)** — `npm run build` runs `tsc --noEmit && vite build`.
+Get the code (first time only):
 
-## Run
-```bash
-npm install
-npm run gen-sfx   # regenerates public/sfx/*.wav + public/music/*.wav (synthesised PCM, no downloads)
-npm run dev       # http://localhost:5173
-npm run build     # type-check + production build into dist/
-npm run preview   # serve dist/ on :4173
-```
-Open `?demo=1` to auto-start a skirmish (used by automated screenshot checks).
-`?town=1` does the same plus a dense showcase town (15+ buildings, 30+ units).
+Paste folliwung into GitBASH:
 
-## Game
-3 asymmetric factions (Solar Vanguard, Whispering Shrine, Iron Syndicate), each with
-a Lv1–10 hero with 3 abilities, 6 units, 6 buildings, 3 tech tiers, 6 researches —
-all with real Aetherium / Timber costs shown in the command card. Economy
-(Aetherium, Timber/Alloy, Supply), Aether Storms, Relic Sanctums, tri-state fog of
-war, A* + flow-field + boids movement, 3-difficulty AI, 5-mission campaign with
-visual-novel dialogue, skirmish (1v1 / 2v2 / FFA), endless survival with roguelike
-augments every 3 waves, full HUD (top bar, minimap, selection panel, 3×4 command
-card), post-match stats.
+"git clone https://github.com/skellatora-jpg/aetherfall-shattered-meridian.git
 
-## Assets — honest status
-No Three.js, no GLB files. The renderer is 2D isometric sprites:
-- **Primary art: image-generated sprites** (`public/sprites-gen/`, processed
-  to transparent PNGs in `public/sprites/` by `scripts/process-sprites.py` +
-  `scripts/cleanup-sprites.py`, which chroma-key each file's own magenta
-  background). Buildings (citadel, church, barracks, farmhouse, watchtower,
-  timber house, market, wall), units (worker, archer, knight, hero, swordsman
-  — 8 frames each: idle, walk x4, attack/work x2, dead) and terrain diamonds
-  (cobble, farm, shore, grass, road, dirt). The standalone swordsman sheet
-  was blocked by the image tool and was not retried; the swordsman comes
-  from the combined spritesheet instead.
-- **Procedural filler** (`src/renderer/sprites.ts`): the per-tile terrain
-  canvas (grass variants, cobble, dirt, roads, farms, water, plazas), trees,
-  crystals, rocks, sanctums, siege engines and support units — used only
-  where no generated art exists.
-- **CC0 packs fetched but NOT used in-game** (`public/sprites-cc0/`, 9 packs,
-  manifest there): Kenney, Screaming Brain, Pixel Village, OGA packs were
-  judged unable to carry the game (top-down/flat/photorealistic/front-view,
-  clashing styles, missing walls/farms/workers/anime style). No CC-BY pack
-  is used, so no CC-BY attribution is owed.
-See `CREDITS.md` and `BUILD_STATUS.md` for the full record.
+cd aetherfall-shattered-meridian
 
-## Voice lines — honest status
-No verified free recorded hero-voice pack exists (per the research report).
-Hero barks use **device speech synthesis**, throttled to one bark per ~1.2s, and
-the in-game menu labels this plainly. Real recorded voices would need a
-recording session or a paid TTS licence — that is a decision for the user, not
-something to fake.
+git checkout claude/pocket-hollow-game-eigp7a"
+
+If you've cloned it before, just type "git pull" inside GitBASH
+
+Start the game from GitBASH:
+"cd pocket-hollow
+
+npm start"
+
+Then open "http://localhost:5173" in your browser. Tap the screen to wake the hollow; this also turns on the sound. No API key is needed, since everything works offline.
+
+Optional: smarter AI chat and item tagging.
+Run npm install inside pocket-hollow. Copy .env.example to .env. Put your key in it: ANTHROPIC_API_KEY=........ Restart npm start.
+
+The key stays on your computer and is never sent to the browser.
+
+On your phone: the server accepts connections from other devices on your network.
+Put the phone on the same Wi-Fi as the computer running npm start. Find the computer's local IP address: Mac: System Settings → Wi-Fi → Details. Windows: run ipconfig and look for the IPv4 address. Open http://:5173 on the phone, for example http://192.168.1.20:5173.
+
+If the phone can't connect, your computer's firewall is probably blocking it, so allow Node through.
