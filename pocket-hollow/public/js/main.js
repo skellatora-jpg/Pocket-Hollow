@@ -569,6 +569,8 @@ class Game {
   }
 
   // ---------- ambient speech (brain hooks) ----------
+  /** One line from any pool, for tools and tests. */
+  dialogueLine(c, intent, env = null) { return lineFor(c, intent, env || { ...this.chat.env(c), noExtras: true }).text; }
   /** Sometimes a pat gets a little line back (from the shared @petted pool or her own voice). */
   petTalk(c, r) {
     try {

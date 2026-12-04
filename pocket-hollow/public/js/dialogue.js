@@ -28,7 +28,9 @@ export const SLOTS = ['playerName', 'itemName', 'favouriteItem', 'lastThingWeDid
   'memoryFact', 'playerFact', 'name', 'placeMentioned', 'nameMentioned', 'slang', 'timeOfDay', 'season', 'favColor', 'favFood', 'favThing', 'learned', 'emotionMentioned', 'spellName'];
 const SLOT_RE = /\{(\w+)\}/g;
 
-export const LIMITS = { template: 100, fragment: 15, texts: 24 };
+export const LIMITS = { template: 260, fragment: 15, texts: 24, long: 1400 };
+// a compact fingerprint of a template id, for the long "already said that" memory kept in the save
+const shortHash = (id) => hashStr(id).toString(36).slice(-6);
 
 // ------------------------------------------------------------------ parsing
 export function parseTemplate(line, intent, idx) {
@@ -126,7 +128,7 @@ export function ensureDialogueData(c) {
   const d = c.data;
   d.speech ||= {};
   const s = d.speech;
-  s.recentT ||= []; s.recentS ||= []; s.recentO ||= []; s.recentC ||= []; s.recentQ ||= []; s.recentTexts ||= []; s.recentLens ||= [];
+  s.recentT ||= []; s.recentS ||= []; s.longH ||= []; s.recentO ||= []; s.recentC ||= []; s.recentQ ||= []; s.recentTexts ||= []; s.recentLens ||= [];
   s.lexicon ||= {};              // words picked up from the player: word -> count
   s.caught ||= [];               // catchphrases picked up (from player or other characters)
   s.count ||= 0;
@@ -216,9 +218,11 @@ const hasSlots = (t, slots) => t.slots.every((k) => slots[k] != null && slots[k]
 export function rankTemplates(intent, state, { forDebug = false } = {}) {
   const list = parsed()[intent] || [];
   const { ctx, slots, speech, rng } = state;
-  const recentSet = new Set(intent.startsWith('@') || /_(catch|sound)$/.test(intent) ? speech.recentS : speech.recentT);
+  // dressing pools (catch/sound) keep their own short list; everything else (intents, @specials, voice pools) shares recentT
+  const recentSet = new Set(/_(catch|sound)$/.test(intent) ? speech.recentS : intent.startsWith('@') ? [...speech.recentT, ...speech.recentS] : speech.recentT);
   const recentTexts = speech.recentTexts.slice(-10);
   const recentShapes = new Set(speech.recentTexts.slice(-6).map(shapeOf));
+  const longSet = new Set(speech.longH || []);
   const lastLens = speech.recentLens.slice(-4);
   const out = [];
   for (const t of list) {
@@ -227,6 +231,8 @@ export function rankTemplates(intent, state, { forDebug = false } = {}) {
     if (!hasSlots(t, slots)) { if (forDebug) out.push({ t, score: -Infinity, why: ['slots'] }); continue; }
     if (recentSet.has(t.id)) { if (forDebug) out.push({ t, score: -Infinity, why: ['recent'] }); continue; }
     let s = tagScore(t); if (s) why.push(`+tags ${s.toFixed(1)}`);
+    // said it some time ago (beyond the hard window): prefer lines this character hasn't used yet
+    if (longSet.has(shortHash(t.id))) { s -= 2.2; why.push('-said'); }
     if (t.slots.length) { s += 0.35 * t.slots.length; why.push('+slots'); }
     let sim = 0; for (const r of recentTexts) sim = Math.max(sim, similarity(t.text, r));
     if (sim > 0.25) { s -= sim * 2.2; why.push(`-sim ${sim.toFixed(2)}`); }
@@ -443,7 +449,7 @@ function compose(intent, state, opts = {}) {
   if (refuse) action = null;
 
   // bookkeeping for anti-repetition
-  if (usedId) { speech.recentT.push(usedId); trim(speech.recentT, LIMITS.template); }
+  if (usedId) { speech.recentT.push(usedId); trim(speech.recentT, LIMITS.template); (speech.longH ||= []).push(shortHash(usedId)); trim(speech.longH, LIMITS.long); }
   speech.recentTexts.push(text); trim(speech.recentTexts, LIMITS.texts);
   speech.recentLens.push(lenBucket(text.length)); trim(speech.recentLens, 8);
   speech.count++;

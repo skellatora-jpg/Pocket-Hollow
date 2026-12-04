@@ -2,6 +2,7 @@
 // The noble voice: courtly, gracious, formal manners, speaks of honour and duty, a little proud, deeply loyal.
 
 ## v_noble_greeting min=60
+good day to you. the hollow is honoured by your return.
 good day to you. you honour the hollow with your presence.
 ah, welcome. i trust your journey was pleasant.
 greetings, dear friend. *a graceful curtsy*
@@ -533,6 +534,8 @@ i forgive you. but it hurt.
 (grumpy)manners, please.
 
 ## v_noble_catchall min=80
+how very intriguing. do go on.
+a fine observation, my friend.
 indeed. how interesting.
 i see. pray, continue.
 how fascinating.
@@ -1071,6 +1074,8 @@ oh. that is quite perfect.
 how very pleasant. thank you.
 
 ## v_noble_ignored min=35
+*stands with dignity, waiting to be noticed*
+a noble waits with patience. and only a little sighing.
 ahem. one is still here.
 *waits patiently with hands folded*
 (sad)i see. you are occupied.

@@ -1654,4 +1654,56 @@ export default [
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },
+  {
+    name: 'p19-dialogue',
+    url: '/?t=0.45&weather=rain&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      // the library arrives lazily, a pack at a time, after the game is already up
+      await page.waitForFunction(() => window.__ph.packLines > 15000, null, { timeout: 90000 });
+      log('pack lines loaded: ' + await C(() => window.__ph.packLines));
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(2500);
+      const say = async (t, w = 1600) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(w); };
+      // every friend speaks in one of the ten voices; the debug panel names the pack and line
+      await C(() => { if (!window.__ph.chat.debugOn) window.__ph.chat.toggleDebug(); });
+      const voices = await C(() => window.__ph.world.characters.map((c) => c.name + ':' + c.data.speech?.arch));
+      log('voices ' + voices.join(' '));
+      let fromPack = 0;
+      for (const m of ['hello!', 'how are you?', 'what is the meaning of life?', 'tell me a story', 'thank you', 'you are lovely']) {
+        await say(m);
+        const row = await C(() => [...document.querySelectorAll('.dbg-row')].find((r) => /pack · line/.test(r.textContent))?.textContent || '');
+        if (!/· core ·/.test(row)) fromPack++;
+        log(m + ' → ' + row.replace('pack · line', '').trim());
+      }
+      await shot('debug');
+      if (!fromPack) throw new Error('no reply came from the pack library');
+      await C(() => window.__ph.chat.toggleDebug());
+      await page.evaluate(() => document.activeElement.blur());
+      // ambient talk: petting, weather, self-talk and wisdom all come from the new pools
+      const amb = await C(() => { const g = window.__ph, c = g.world.characters[0], env = { ...g.chat.env(c), noExtras: true }; return ['petted', 'idle_weather', 'monologue', 'proverb', 'poem', 'fortune', 'nap', 'ignored'].map((k) => k + ': ' + g.dialogueLine(c, k, env)); });
+      for (const a of amb) log(a);
+      if (amb.some((a) => /: $|undefined/.test(a))) throw new Error('an ambient pool came back empty');
+      // a scripted conversation between two friends
+      // (a natural moment can pre-empt the forced one, so try a few times until a library exchange is under way)
+      for (let tries = 0; tries < 4; tries++) {
+        await C(() => { for (const c of window.__ph.world.characters) { c.anim.sleeping = false; c.forcedSleep = false; c.brain.set('idle', 30); } window.__ph.speech.clear(); window.__ph.social.force('script'); });
+        const ok = await page.waitForFunction(() => window.__ph.social.convo?.kind === 'script' && (window.__ph.social.convo.line || 0) >= 2, null, { timeout: 20000 }).then(() => true, () => false);
+        if (ok) break;
+      }
+      await wait(500); await shot('convo');
+      await page.waitForFunction(() => !window.__ph.social.convo, null, { timeout: 60000 });
+      const lines = await C(() => window.__ph.chat.log.slice(-4).map((l) => l.who + ': ' + l.text));
+      log('convo ' + (await C(() => window.__ph.social.lastScript)) + ' — ' + lines.join(' / '));
+      if (!(await C(() => window.__ph.social.lastScript))) throw new Error('scripted conversation did not play');
+      // pets get a line back now and then
+      await C(() => { const g = window.__ph, c = g.world.characters[0]; c._petTalkAt = 0; const orig = Math.random; Math.random = () => 0.01; try { g.petTalk(c, 'happy'); } finally { Math.random = orig; } });
+      await wait(700); await shot('pet-line');
+    },
+  },
 ];

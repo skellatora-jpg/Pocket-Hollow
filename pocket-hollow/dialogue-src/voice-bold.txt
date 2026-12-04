@@ -64,6 +64,8 @@ hey! ready when you are. which is now.
 hi! let's be loud about it. HI!
 
 ## v_bold_goodbye min=50
+off you go! i'll hold the fort till you're back!
+goodbye! go and be brave out there!
 see ya! come back soon, okay?
 bye! go be awesome out there.
 later! i'll hold the fort.
@@ -667,6 +669,7 @@ hm! i need snacks to answer that!
 let me think! *thinks very hard, face scrunched* yes!
 
 ## v_bold_oneword min=35
+onward!
 yeah!
 ha!
 oh?
@@ -699,7 +702,6 @@ huzzah!
 alright!
 got it!
 heh, yeah!
-oho!
 ha, okay!
 whaaat!
 

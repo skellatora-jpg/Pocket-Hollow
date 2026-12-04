@@ -182,7 +182,7 @@ export class Social {
     if ((ra.crush || 0) > 0) out.push('crush', 'crush');
     const playful = (a.data.traits?.playfulness || 0) > 0.15 || ['mischievous', 'goofy', 'chaotic'].includes(a.data.speech?.arch);
     if (ra.score > 0.2 && playful) out.push('tease');
-    const lv = (c) => c.data.growth?.level || 1;
+    const lv = (c) => c.data.growth?.lv || 1;
     if (lv(a) >= lv(b) + 2 || ['scholarly', 'noble'].includes(a.data.speech?.arch) || (ra.meets > 6 && chance(0.25))) out.push('mentor');
     return out;
   }

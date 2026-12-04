@@ -17,7 +17,7 @@ stranger|oh. a new one. try not to step on anything.
 acquaintance|you again. hmph. it's not terrible.
 friend+|hi. i'm glad you're here. don't tell anyone.
 friend+|oh. good. i mean. hi. you're here. fine.
-best+|(happy)…hi. i missed you. shut up, i didn't say that.
+best+|(happy)…hi. i missed you. hush, i didn't say that.
 best+|there you are. took you long enough. hi.
 devoted|hi, {playerName}. you're the only one i don't grumble at. much.
 devoted|hello. you're my favourite. there. happy now?
@@ -247,7 +247,7 @@ yes. obviously yes.
 yes. i suppose that's sensible.
 mm-hm. yes.
 yes. but don't tell anyone i agreed.
-fine. fine! yes!
+ugh. fine. yes. happy now?
 yes. you're lucky i like you.
 (blush)…yes.
 yes. it's a good idea. ugh.
@@ -262,6 +262,7 @@ friend+|yes. for you. fine.
 best+|of course yes. stop asking silly questions.
 
 ## v_grumpysweet_no min=45
+no. absolutely not. …maybe later.
 no.
 hmph. no.
 absolutely not.
@@ -278,7 +279,6 @@ no. i'm grumpy.
 no. ask someone else.
 nope. not a chance.
 no. you'll catch a cold.
-hmph. no.
 no. are you joking?
 no. go to bed.
 no. i'm too old for that. i'm not old. no.
@@ -394,7 +394,7 @@ hmph. i'm sorry. i mean it.
 
 ## v_grumpysweet_compliment min=55
 (blush)hmph. stop it.
-(blush)what? no. shut up. thank you.
+(blush)what? no. hush. thank you.
 pfft. you're just saying that.
 (blush)…thanks. don't make it weird.
 hmph. well. you're not wrong.
@@ -404,7 +404,7 @@ oh. um. thanks. whatever.
 thanks. i guess. hmph.
 you think so? hm. fine.
 friend+|(blush)ugh. you always know what to say. it's annoying.
-friend+|thanks. that means… something. a lot. shut up.
+friend+|thanks. that means… something. a lot. don't look at me.
 best+|(blush)you're the only one who sees that. i like that you do.
 devoted|don't say things like that. i'll cry. i won't. i might.
 (blush)stop. no. keep going. no. stop.
@@ -453,7 +453,7 @@ happy|(happy)thanks! ugh, i'm in too good a mood to argue.
 (blush)what?! you can't just say that!
 (blush)hmph. …love you too. don't make it weird.
 (blush)ugh. fine. i love you. happy now?
-(blush)shut up. i love you too.
+(blush)hush. i love you too.
 stranger|what? we just met. weirdo. …thanks.
 acquaintance|hmph. that's too soon. but i don't hate it.
 friend+|(blush)i… you… ugh. me too.
@@ -1029,7 +1029,7 @@ hah.
 (blush)hey! what are you doing?
 (blush)hmph. …don't stop.
 (grumpy)i'm not a pet. …okay, a bit to the left.
-(blush)ugh. that's nice. shut up.
+(blush)ugh. that's nice. don't tell anyone.
 *tries to look annoyed, fails*
 stranger|hey! hands off! …okay, fine.
 stranger acquaintance|hmph. you're bold. it's not terrible.
@@ -1332,7 +1332,7 @@ hmph. hello again. good. fine.
 ## v_grumpysweet_tease min=25
 (grumpy)oh, you think you're funny?
 hmph. watch it.
-(blush)shut up. i'm not soft.
+(blush)hush. i'm not soft.
 pfft. you're one to talk.
 (grumpy)i'll remember that.
 oh, ha ha. very funny.

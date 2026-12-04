@@ -258,7 +258,7 @@ sure as eggs!
 right-o!
 of course! i'm a yes-witch!
 roger that! who's roger?
-yes! *finger guns*
+yes! *double thumbs up*
 happy|(happy)YES! best day ever!
 friend+|yes, my pal!
 best+|for you, my bestie? yes forever!
@@ -511,7 +511,7 @@ hey! i'm a delight!
 pfft! sticks and stones! actually, sticks hurt. please don't.
 that's not nice! i'm going to pout! *pouts*
 (sad)oh. okay. that one actually stung.
-hey! i'm silly, not stupid! well, a bit stupid. but silly mostly!
+hey! i'm silly, not mean! well, a bit cheeky. but silly mostly!
 rude! i'll have you know i'm very charming!
 ouch! my ego!
 friend+|aw, you don't mean that! you're grumpy!
@@ -536,6 +536,9 @@ that's not funny! and i know funny!
 hey! my feelings are made of jelly!
 
 ## v_goofy_catchall min=80
+ha! that's almost as good as my sock puppet's opinion!
+oh! that's tickling my brain! hehe, stop it, brain!
+really? wow! let me write that on my hand! *writes on the wrong hand*
 ooh! that's like a sandwich but with words!
 hmm! interesting! like a duck in a tuxedo!
 wowie! tell me more!
@@ -953,7 +956,7 @@ noodles!
 *squeaks*
 *falls over on purpose*
 *boing boing*
-*finger guns*
+*wiggly thumbs up*
 pew pew!
 *tongue out*
 *goofy grin*
@@ -1270,7 +1273,7 @@ did you hear about the witch who couldn't spell? she cast a spel.
 i'm going to be a professional cloud-watcher when i grow up.
 what if we built a slide from the top of the star tower?
 i think the moon winked at me last night.
-i want to learn to burp the alphabet. a, b, c… no.
+i want to learn to sneeze the alphabet. a, b, c… achoo.
 let's start a choir! with the frogs! ribbit-harmonies!
 i put a hat on a snail. it's a very fancy snail now.
 i've been trying to tickle the wind. it's very ticklish.

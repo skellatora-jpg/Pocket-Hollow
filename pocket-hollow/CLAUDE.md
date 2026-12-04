@@ -389,3 +389,14 @@ Decision: built as world phase W5 "Visitors" right after W1–W4 (it shares the 
   - **Scripts:** `npm run sim-battles` (headless model of battle.js; used to soften Normal/Spicy and boss hp) and `npm run check-content`.
   - **Fixes:** phone top bar is compact; level-up toasts are coalesced.
   - **e2e:** `p18-growth`.
+- Phase 19 ✅ dialogue library (`dialogue-src/*.txt` → `npm run build-dialogue` → `public/dialogue-packs/*.json`, lazy-loaded by `dialogue-packs.js`):
+  - **Voices:** ten voice packs of 1,500+ lines each; each friend gets an archetype (`archetypeOf`).
+  - **Ambient:** 3,870 ambient lines. Petting, being ignored, self-talk, wandering, weather, items, sleep-talk and moments are wired into `main.js` (`petTalk`, `idleIntent`, `onDream`).
+  - **Wisdom:** 2,002 lines (proverbs, fortunes, musings, poems, cheer, sayings) with `theme` and `season` tags.
+  - **Conversations:** 504 two-friend exchanges played by `social.js` (`script` kind, picked by relationship state).
+  - **Stories:** 307, plus 681 riddles and jokes.
+  - **Total:** about 31,000 lines across core and packs.
+  - **Checks:** `check-dialogue` also checks the packs (targets, duplicates and near-duplicates, slots, long lines, word filter).
+  - **Repetition:** `sim-repetition` reports about 4% repeats over 2,000 lines per voice. Fixed a bug where `@` pools never counted as recently used. The window is now 260 templates, plus a 1,400-entry hashed long memory with a soft penalty.
+  - **Debug panel:** shows the voice, pack and line.
+  - **e2e:** `p19-dialogue`.

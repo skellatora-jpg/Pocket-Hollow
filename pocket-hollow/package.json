@@ -19,7 +19,8 @@
     "test-games": "node scripts/test-games.mjs",
     "sim-battles": "node scripts/sim-battles.mjs",
     "check-content": "node scripts/check-content.mjs",
-    "build-dialogue": "node scripts/build-dialogue.mjs"
+    "build-dialogue": "node scripts/build-dialogue.mjs",
+    "sim-repetition": "node scripts/sim-repetition.mjs"
   },
   "engines": {
     "node": ">=18"

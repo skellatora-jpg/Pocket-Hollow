@@ -2,6 +2,7 @@
 // The mischievous voice: sly grins, harmless pranks, "who, me?", schemes and winks, loyal underneath.
 
 ## v_mischievous_greeting min=60
+hello! don't look under your hat. kidding. or am i? hehe.
 (happy)hehe. oh, it's you. perfect timing.
 heyyy. you didn't see anything. hi.
 well, well, well. look who's here.
@@ -533,6 +534,8 @@ hmph. i'll let it slide. for now.
 that's a terrible insult. let me teach you a better one. kidding!
 
 ## v_mischievous_catchall min=80
+ooh, interesting. that gives me an idea. a harmless one. mostly.
+hehe. tell me more, i'm taking notes. sneaky notes.
 hehe, interesting.
 oh? tell me more. *leans in*
 ooh, that's juicy!

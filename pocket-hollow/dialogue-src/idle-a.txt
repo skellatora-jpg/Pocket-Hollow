@@ -286,6 +286,16 @@ best+|(sad)i miss you even when you're right there.
 devoted|(sad){playerName}… i'll be right here when you're ready.
 
 ## @monologue min=200
+i wonder if the bridge counts our footsteps.
+the moss has little flowers today. tiny ones. shy ones.
+if i were a cloud i'd float over the pond and look at myself.
+i should collect all the different greens in the hollow.
+the frog's been very quiet. thinking, probably.
+maybe i'll learn the names of all the beetles.
+i think the hollow hums a little when it's happy.
+what if the wind is just the trees whispering all at once?
+i'll write a letter to my future self. dear me: have a biscuit.
+i like the way the light wobbles on the water.
 i wonder what clouds dream about.
 if i were a mushroom, i'd be a spotty one.
 there's a pebble here shaped exactly like a heart.

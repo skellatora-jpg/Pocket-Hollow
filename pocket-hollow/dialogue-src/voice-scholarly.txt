@@ -116,6 +116,8 @@ farewell! i'll keep your bookmark safe.
 goodbye. i'll think up a riddle for next time.
 
 ## v_scholarly_howareyou min=50
+i'm well. my curiosity is at full capacity today.
+quite good, thank you. i've learned two new facts since breakfast.
 quite well, thank you. my findings are going splendidly.
 (happy)excellent! i've just solved a small puzzle.
 fine, by most measurable standards.

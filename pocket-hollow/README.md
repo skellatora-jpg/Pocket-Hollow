@@ -37,6 +37,21 @@ Dialogue lives in `public/js/dialogue-data/*.js`, one group per intent. Each lin
 - text can use slots like `{playerName}`, `{itemName}`, `{memoryFact}`; start with `(emotion)`, end with `[act:dance]`.
 Run `npm run check-dialogue` (counts, duplicates, slot checks) and `npm run playtest` (300 simulated messages).
 
+### The dialogue library (packs)
+On top of the core pools there's a library of about 19,000 more lines in `dialogue-src/*.txt`, so the whole thing is now about 31,000 lines:
+- **Ten voice packs** (`voice-<archetype>.txt`, 1,500+ lines each): shy, bold, goofy, scholarly, grumpy-sweet, dreamy, mischievous, noble, sleepy, chaotic. Every friend gets one voice, picked from their personality and species and kept in `data.speech.arch`. Voice lines are preferred about half the time, a bit more once you're close. Their catchphrases and signature sounds dress other lines now and then.
+- **Ambient talk:** `idle-a/b.txt` covers being petted, being ignored, self-talk, wandering, weather, nearby things, sleep-talk and little time-of-day moments.
+- **Wisdom:** `wisdom-*.txt` holds 2,000 original proverbs, fortunes, musings, poems, cheer and folk sayings, tagged by theme (`friendship`, `rest`, `stars`…) and mood. They're said unprompted and answer deep questions.
+- **Conversations:** `convos-*.txt` has 500+ two-friend exchanges (2–6 lines) for friends, rivals, crushes, teasers, mentors or anyone. Slots: `{A}`, `{B}`, `{playerName}`, `{itemName}`, `{weather}`, `{timeOfDay}`, `{season}`.
+- **Stories:** `stories-*.txt` holds 245 more tiny stories, 307 in total.
+
+Format: `## <group> min=N` starts a group (an intent like `story`, an `@special` pool, or a voice pool `v_<arch>_<intent>`). Lines are `tags|text` (tags as in the core data, plus `season` and `theme`; `w3` sets a weight). Conversations use `## convo <relationship>` with `A:` / `B:` lines, with a blank line between exchanges.
+
+- `npm run build-dialogue` turns every source file into `public/dialogue-packs/<pack>.json` plus a manifest. The game fetches them a pack at a time once it's running, so startup isn't slowed and nothing waits on them.
+- `npm run check-dialogue` covers the packs as well. It checks counts against every group minimum, duplicates and near-duplicates, slots, overly long lines and a wholesome word filter. It also checks the targets: 1,500 per voice, 2,000 wisdom lines, 3,000 ambient lines, 500 conversations, 300 stories, 500 riddles and jokes, and 20,000 lines overall.
+- `npm run sim-repetition` plays 2,000 mixed messages and ambient lines to one friend of each voice. It reports the exact-repeat rate (about 4%), the longest run without a repeat, and how much came from the packs. A compact "already said that" memory is kept per friend in the save, so a friend keeps finding lines they haven't used yet.
+- The debug panel (`` ` ``) shows the voice, pool, pack and line id for every reply, the last ambient pick, and which packs have loaded.
+
 ## Characters
 Characters are built from primitives in `public/js/character-art.js`. Each witch role is one entry in `ROLE_BUILDERS` (body, outfit, hair style, head accessory) with palettes in `ROLE_LOOKS`. Open `/lineup.html` to see the whole cast side by side.
 

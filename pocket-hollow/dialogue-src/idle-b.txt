@@ -2,6 +2,21 @@
 // Shared ambient talk: weather-watching, looking at items, napping and sleep-talk, little time-of-day moments.
 
 ## @idle_weather min=200
+rain|the rain's tapping out a little tune on the leaves.
+rain|everything smells green and new.
+snow|my scarf's got snowflakes all over it.
+snow|the snow's so bright it makes me squint.
+petals|a petal just landed on my nose.
+mist|the mist is hiding the far islands like a secret.
+clear|the sky's so clear you can see the moon in the daytime.
+clear|it's a perfect day for drying socks.
+leaves|a leaf just spun all the way down like a little dancer.
+leaves|the trees are wearing their autumn coats.
+night clear|the moon's so bright i can see my shadow.
+evening rain|the evening rain is so soft and grey.
+morning clear|the morning sky is the colour of milk and honey.
+the clouds are piling up like pillows.
+the air feels like a change is coming.
 rain|the rain sounds like tiny feet on the roof.
 rain|everything's so shiny in the rain.
 rain|i love the smell of wet moss.
@@ -189,6 +204,12 @@ witch|*holds hat on in the breeze*
 witch|my hat's catching all the weather.
 
 ## @idle_item min=150
+*leaves a tiny flower beside the {itemName}*
+the {itemName} looks like it's having a think.
+*gives the {itemName} a careful little dust-off*
+i wonder if the {itemName} dreams.
+*tells the {itemName} a secret*
+*takes a long, admiring look at the {itemName}*
 ooh, the {itemName}.
 *looks at the {itemName} thoughtfully*
 i like that {itemName}.
@@ -309,7 +330,6 @@ grumpy|(grumpy)don't touch my {itemName}.
 excited|(excited)the {itemName}! the {itemName}!
 anxious|the {itemName}'s still safe. good.
 night|the {itemName} looks different in the moonlight.
-night|*says goodnight to the {itemName}*
 morning|good morning, {itemName}.
 rain|the {itemName}'s getting wet. should i move it?
 rain|*shields the {itemName} from the rain*
@@ -337,6 +357,23 @@ the {itemName} is having a nice day, i think.
 if the {itemName} had a hat, i'd tip it.
 
 ## @nap min=150
+(sleepy)…no more homework… zzz…
+(sleepy)*sighs and snuggles deeper*
+(sleepy)…the stars are holding hands…
+(sleepy)*dreams of floating*
+(sleepy)…pass the jam…
+(sleepy)*a little hiccup in sleep*
+(sleepy)…tickle the moon…
+(sleepy)*curls a hand under a cheek*
+(sleepy)…ribbit… ribbit…
+(sleepy)*smiles, then frowns, then smiles again*
+(sleepy)…found the treasure… it's a biscuit…
+(sleepy)*sleepily pats the moss*
+(sleepy)…not the goose… anything but the goose…
+(sleepy)*breathes in time with the crickets*
+(sleepy)…we're flying… wheee… zzz…
+(sleepy)*snoozes peacefully*
+(sleepy)…cocoa… warm… mm…
 (sleepy)zzz…
 (sleepy)mm… five more minutes…
 (sleepy)*snores softly*
@@ -436,7 +473,6 @@ if the {itemName} had a hat, i'd tip it.
 (sleepy)…carrots… so many carrots…
 (sleepy)*holds a pebble tight while sleeping*
 (sleepy)…found my sock…
-(sleepy)zzz… zzz…
 (sleepy)*sleeps soundly*
 (sleepy)…goodnight, everyone…
 (sleepy)*curls around the warm spot*

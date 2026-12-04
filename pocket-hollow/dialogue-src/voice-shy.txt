@@ -70,6 +70,8 @@ hello. thank you for coming to see me.
 (blush)h-hello.
 
 ## v_shy_goodbye min=50
+bye… um… come back soon? if you want…
+goodbye… i'll keep your seat warm… quietly.
 oh… bye. come back soon?
 bye… i'll keep your spot warm.
 (sad)okay… see you. i'll be here.
@@ -220,6 +222,7 @@ you're welcome. i'll keep being useful.
 mhm! *nods too many times*
 
 ## v_shy_yes min=45
+…yes. yes, please.
 y-yes.
 yes… okay.
 mhm.
@@ -263,7 +266,7 @@ yes… let's.
 yes, i trust you.
 yes. *holds hat brim, smiling*
 right, yes.
-of course. yes.
+yes… i think so. yes.
 yes… that's my answer.
 
 ## v_shy_no min=45
@@ -1011,6 +1014,7 @@ um, if that's okay.
 …oh dear.
 
 ## v_shy_sound min=40
+*soft little "eep"*
 eep.
 oh…
 um…
@@ -1034,7 +1038,6 @@ oh dear…
 hmm…
 uwah…
 *small sniff*
-ah…
 fwee…
 hmph… (quietly)
 oh my…

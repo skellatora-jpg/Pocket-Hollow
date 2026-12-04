@@ -1,6 +1,6 @@
 {
  "v": 1,
- "built": "2026-12-04T19:50:11.512Z",
+ "built": "2026-12-04T19:52:03.247Z",
  "packs": [
   {
    "id": "convos-any",
@@ -47,14 +47,14 @@
   {
    "id": "idle-a",
    "file": "idle-a.json",
-   "count": 631,
-   "bytes": 55296
+   "count": 641,
+   "bytes": 56231
   },
   {
    "id": "idle-b",
    "file": "idle-b.json",
-   "count": 593,
-   "bytes": 60949
+   "count": 629,
+   "bytes": 64640
   },
   {
    "id": "stories-a",
@@ -71,62 +71,62 @@
   {
    "id": "voice-bold",
    "file": "voice-bold.json",
-   "count": 1505,
-   "bytes": 132223
+   "count": 1507,
+   "bytes": 132409
   },
   {
    "id": "voice-chaotic",
    "file": "voice-chaotic.json",
-   "count": 1504,
-   "bytes": 155255
+   "count": 1506,
+   "bytes": 155467
   },
   {
    "id": "voice-dreamy",
    "file": "voice-dreamy.json",
-   "count": 1504,
-   "bytes": 147679
+   "count": 1506,
+   "bytes": 147908
   },
   {
    "id": "voice-goofy",
    "file": "voice-goofy.json",
-   "count": 1515,
-   "bytes": 144511
+   "count": 1518,
+   "bytes": 144857
   },
   {
    "id": "voice-grumpysweet",
    "file": "voice-grumpysweet.json",
    "count": 1505,
-   "bytes": 158257
+   "bytes": 158300
   },
   {
    "id": "voice-mischievous",
    "file": "voice-mischievous.json",
-   "count": 1502,
-   "bytes": 159990
+   "count": 1505,
+   "bytes": 160357
   },
   {
    "id": "voice-noble",
    "file": "voice-noble.json",
-   "count": 1502,
-   "bytes": 136221
+   "count": 1507,
+   "bytes": 136698
   },
   {
    "id": "voice-scholarly",
    "file": "voice-scholarly.json",
-   "count": 1504,
-   "bytes": 158644
+   "count": 1506,
+   "bytes": 158883
   },
   {
    "id": "voice-shy",
    "file": "voice-shy.json",
-   "count": 1515,
-   "bytes": 132828
+   "count": 1518,
+   "bytes": 133102
   },
   {
    "id": "voice-sleepy",
    "file": "voice-sleepy.json",
    "count": 1505,
-   "bytes": 138560
+   "bytes": 138587
   },
   {
    "id": "wisdom-cheer",
@@ -165,5 +165,5 @@
    "bytes": 32087
   }
  ],
- "total": 19036
+ "total": 19104
 }
