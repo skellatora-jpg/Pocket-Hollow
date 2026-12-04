@@ -410,7 +410,7 @@ export class Depth {
       g.after(2.8, () => {
         try {
           const before = g.world.characters.length;
-          g.onAdopt?.(e.species);
+          g.onAdopt?.(e.species, { force: true });
           const c = g.world.characters[g.world.characters.length - 1];
           if (g.world.characters.length > before && c) { c.x = e.x; c.y = e.y + 0.02; remember(c, { what: 'hatched from the mystery egg', clause: 'i hatched from the mystery egg everyone kept warm', kind: 'care', valence: 0.9 }); }
         } catch (err) { console.warn(err); }

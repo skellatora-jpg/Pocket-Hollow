@@ -22,10 +22,11 @@ Every push builds the .exe on GitHub Actions (Actions tab → latest run → Art
 `.github/workflows/pocket-hollow-web.yml` publishes `public/` as a static site on every push that touches it. One-time setup: repository **Settings → Pages → Source: GitHub Actions**. The workflow adds `<meta name="ph-static">` to the page, so the game skips the optional AI server and runs fully on its offline engines. Saves live in the player's browser (localStorage, with persistent storage requested so the browser doesn't clear them). GitHub Pages needs a public repository on a free GitHub plan. Any other static host (Netlify, Cloudflare Pages, itch.io as an HTML game) works the same way: upload the contents of `public/`.
 
 ## Controls
-- The button row above the chat does everything without typing: 🎁 **Spawn** (browse every item by category, search, pick how many and a colour, or type anything and tap *Make it*), ✨ **Do** (hug, dance, nap, party, tricks and teaching, use or give a thing, weather, invite friends), 🧪 **Mix** (combine two things, with ideas to try), 📖 **Book** (wishes, diary, collection, awards). 🎨 **Style** (restyle each friend, change the hollow, photo mode). 🎮 Games and 🛍️ Shop light up as those updates land.
-- Type to chat; `/help` lists commands. `/adopt hedgewitch` (or `alchemist`, `starseer`) invites a friend.
+- The button row above the chat does everything without typing: 🎁 **Spawn** (browse every item by category, search, pick how many and a colour, or type anything and tap *Make it*), ✨ **Do** (hug, dance, nap, party, tricks and teaching, use or give a thing, weather, invite friends), 🧪 **Mix** (combine two things, with ideas to try), 📖 **Book** (wishes, diary, collection, awards). 🎨 **Style** (restyle each friend, change the hollow, photo mode). 🎮 **Games**, 🪄 **Magic** (spells, mana, spellbook) and 🛍️ **Shop**.
+- Type to chat; `/help` lists commands. `/friends` (or ✨ Do → 👭) shows who might come to live in the hollow.
 - Tap a witch to pet her, tap the moss to get her attention, hold to have her follow you.
-- Drag the moss or sky to rotate the camera, scroll or pinch to zoom, Q/E or arrow keys to rotate and tilt, R or double-click to reset.
+- Drag the moss or sky to rotate the camera, scroll or pinch to zoom, Q/E or arrow keys to rotate and tilt, **WASD to slide the camera around**, R or double-click to reset.
+- The 🔊 button (top right) opens a **volume** popover: music and sound sliders plus mute.
 
 ## Optional AI chat
 Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY=...`. The key is read only by the Node server (`ai-proxy.js`) and never sent to the browser. Turn it on in **Settings → Chat brain**. If the key is missing or a request fails, the offline dialogue engine answers instead.
@@ -73,7 +74,11 @@ Weather follows the season and changes every few minutes; `/weather rain` (or sn
 - **Walk-in cottage:** friends go in and out through the door and potter around inside. **🛋️ Peek inside** lifts the roof and front wall off. Furniture goes indoors (beds, bunk beds, sofa, armchair, tea table, chairs, beanbag, bookshelf, fireplace, cauldron, potion shelf, piano, dresser, toy chest, desk, floor lamp, grandfather clock, fish tank, cushions). Wall pieces snap against the nearest wall. Friends sit on seats by themselves, go to bed at night, and you can tap a seat to send someone to it.
 - **Garden:** 24 outdoor things (plots that really grow and can be harvested, fountain, pond, swing, hammock, trees, lamps, windmill, wishing well…). Some things go indoors or out.
 - **🏡 Cottage tab:** paint the outside walls, roof, door, inside walls and floor (a new colour costs 3 ✦ once), and add extras: window boxes, porch lanterns, awning, ivy, fairy lights, weathervane, stepping stones, a star chandelier and starry wallpaper.
-- `/home`, `/inside`, `/shop`.
+- **Moving things between islands:** Shop → 🎒 Your things → ✋ *move furniture & decor*: tap a piece to pick it up, then use 🌿 *the hollow* / 🏡 *home island* / 🛋️ *inside view* on the banner and tap where it should go. Garden things can live on either island. Spawned things can be dragged across the bridge, or sent over with 🧺 *send things home* / *bring things back* (`/sendhome [thing]`, `/bringback [thing]`). Anything you buy or spawn while visiting home appears there.
+- `/home`, `/inside`, `/shop`, `/movedecor`.
+
+## Friends you unlock
+Only the first little witch is there at the start. Open `/friends` (✨ Do → 👭 *who might come?*) to see everyone else: each friend has her own arrival screen with a turning 3D preview, lore, how she arrives, and two ways in: a milestone you reach just by playing (become proper friends with someone → Hedge witch, discover 3 recipes → Alchemist, earn 8 mastery stars → Star seer, pats / spawns / chats / days / spells / game wins → the six familiars) or star shards (25–120 ✦). Unlocked friends can be welcomed any time (up to 4 live in the hollow). Friends from older saves stay unlocked.
 
 ## Friendships, rare events and minigames
 - **Friends, rivals and crushes:** pairs of friends grow closer, hold friendly contests (rivals keep a score), have small squabbles that always end in a make-up, and sometimes get an innocent crush (blushing, compliments, shy glances). See them in 📖 Book → 💞 Friends.
@@ -89,6 +94,14 @@ Open 🎮 Games in the menu or type `/games`. Pick who plays, pick a mode (**Pla
 - Friends' AI is minimax tuned by personality and mood: bold ones take risks, sleepy ones slip, best friends sometimes let you win. Skill grows with practice. Records (wins/losses/draws, favourite game, nemesis) show on the shelf.
 - Bored friends invite you to a game. On some evenings they hold a **Game Night** (or `/gamenight`): a round-robin with a leaderboard; watch any match with commentary.
 - Every game pays a few star shards, winning a little more. Shortcuts: `/play <game> [play|watch|teach]`.
+
+## Magic and the spellbook
+- Every witch has **mana** (refills faster when she's happy and rested), focus, and an affinity for six schools: ✨ Sparkle, 🎭 Mischief, 🌿 Nature, ⚙️ Tinker, 🌙 Dream and 🌟 Star (Star opens after 15 mastery stars).
+- **156 spells** built from effect + modifier + element (`public/js/magic/spells.js`): weather, flowers, fireflies, rainbows, aurora, levitating and juggling things, shrinking/enlarging, transforming, picnics, blanket forts, bridges, a short trip to dawn or dusk, plus harmless pranks (tiny hats, colour swaps, hiccups, floating upside down, confetti sneezes…). Casting shows runes, a per-witch incantation and a burst. Spells can fizzle, backfire (the hat becomes a duck) or crit, and mastery grows with practice.
+- Friends cast by themselves based on personality and mood, prank each other (the victim laughs, sulks, tells you or pranks back; repeated pranks start a little prank war that ends in a make-up), and teach each other spells.
+- Ask in plain chat ("can you make it snow?") or type `/cast <anything>`. Unknown spells are built from keywords (and tagged by the AI once if it's on). Inappropriate ones get a gentle refusal.
+- 🪄 **Magic** tab: mana, affinities, quick spells. `/spellbook` opens the book: a page per school, locked silhouettes with how to unlock, lore, mastery stars, a recently-used tab, treasures (112 wands, hats, charms, familiars, cauldrons, crystal balls, brooms, potions and tomes) with equip slots per witch (hat, wand, charm, familiar) that show on her.
+- Commands: `/cast`, `/spellbook`, `/magic`, `/prank`, `/equip`, `/potion`, `/spellteach`.
 
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.

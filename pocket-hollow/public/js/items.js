@@ -4,6 +4,7 @@ import { W } from './render.js';
 import { buildItemModel } from './spawn-art.js';
 import { SIZE_UNITS } from './catalogue.js';
 import { clamp, rand, uid, dist, TAU, chance } from './util.js';
+import { WALK, walkRegion, clampWalk, inHouse } from './world.js';
 
 const ARENA = 0.84;
 const GRAV = 3.2;           // world units / s²
@@ -65,8 +66,12 @@ export class Item {
       this.vx *= f; this.vy *= f;
     }
     // arena edge: a soft bounce back in
-    const d = Math.hypot(this.x, this.y * 1.15);
-    if (d > ARENA) { const nx = this.x / d, ny = (this.y * 1.15) / d; this.x = nx * ARENA; this.y = (ny * ARENA) / 1.15; const vn = this.vx * nx + this.vy * ny; if (vn > 0) { this.vx -= 1.6 * vn * nx; this.vy -= 1.6 * vn * ny; } }
+    // edges: the main island, the bridge and the home island (once it's built) all hold things
+    if (walkRegion(this.x, this.y) === 'out') {
+      const q = clampWalk(this.x, this.y), nx0 = this.x - q.x, ny0 = this.y - q.y, nd = Math.hypot(nx0, ny0) || 1, nx = nx0 / nd, ny = ny0 / nd;
+      this.x = q.x - nx * 0.004; this.y = q.y - ny * 0.004;
+      const vn = this.vx * nx + this.vy * ny; if (vn > 0) { this.vx -= 1.6 * vn * nx; this.vy -= 1.6 * vn * ny; }
+    }
     // characters gently nudge small things they walk into
     if (this.z < 0.05 && this.unit <= 0.75) for (const c of this.sys.game.world.characters) {
       if (c === this.carriedBy || c.using?.it === this) continue;
@@ -82,7 +87,7 @@ export class Item {
     m.rotation.y = this.spin * (m.userData.sprite ? 0 : 1);
     const rm = this.sys.game.settings?.reducedMotion;
     if (rm) this.squash = 0;
-    const k = this.unit * (rm ? Math.min(1, Math.max(0, this.pop)) : easeBack(this.pop)) * Math.max(0.02, this.shrinkK) * Math.max(0, this.fade) * (this.held ? 1.08 : 1);
+    const k = this.unit * (rm ? Math.min(1, Math.max(0, this.pop)) : easeBack(this.pop)) * Math.max(0.02, this.shrinkK) * (this.magicK ?? 1) * Math.max(0, this.fade) * (this.held ? 1.08 : 1);
     m.scale.set(k * (1 + this.squash * 0.5), k * (1 - this.squash), k * (1 + this.squash * 0.5));
     if (m.userData.sprite) { m.userData.sprite.material.opacity = Math.max(0, this.fade); }
     m.visible = k > 0.001;
@@ -122,12 +127,20 @@ export class ItemSystem {
     this.enforceCap();
     return out;
   }
+  /** Where new things appear: the island you're looking at (the home island, or inside the cottage when you peek in). */
+  spawnArea() {
+    const h = this.game.home, H = WALK.home;
+    if (h?.visiting && H && !h.lookMain) {
+      if (h.inside && WALK.house) { const r = WALK.house; return () => ({ x: rand(r.x0 + 0.08, r.x1 - 0.08), y: rand(r.y0 + 0.08, r.y1 - 0.1) }); }
+      return () => { for (let i = 0; i < 20; i++) { const a = rand(TAU), r = Math.sqrt(Math.random()) * H.r * 0.7; const p = { x: H.x + Math.cos(a) * r, y: H.y + Math.sin(a) * r * 0.85 }; if (!inHouse(p.x, p.y) && !(WALK.house && p.x > WALK.house.x0 - 0.06 && p.x < WALK.house.x1 + 0.06 && p.y > WALK.house.y0 - 0.06 && p.y < WALK.house.y1 + 0.06)) return p; } return { x: H.x, y: H.y + H.r * 0.55 }; };
+    }
+    return () => { const a = rand(TAU), r = Math.sqrt(Math.random()) * 0.5; return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.8 }; };
+  }
   freeSpot(spec) {
-    const chars = this.world.characters;
+    const chars = this.world.characters, area = this.spawnArea();
     let best = null, bestS = -1;
     for (let k = 0; k < 12; k++) {
-      const a = rand(TAU), r = Math.sqrt(Math.random()) * 0.5;
-      const p = { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.8 };
+      const p = area();
       let s = 1;
       for (const c of chars) s = Math.min(s, dist(p.x, p.y, c.x, c.y));
       for (const it of this.live()) s = Math.min(s, dist(p.x, p.y, it.x, it.y) * 1.5);
@@ -171,7 +184,7 @@ export class ItemSystem {
     const p = this.game.renderer.unproject(px, py);
     if (Math.abs(p.x) > 50) return;
     const it = d.it;
-    const L = Math.hypot(p.x, p.y * 1.15); if (L > ARENA) { p.x *= ARENA / L; p.y *= ARENA / L; }
+    if (walkRegion(p.x, p.y) === 'out') { const q = clampWalk(p.x, p.y); p.x = q.x; p.y = q.y; }
     it.x = p.x; it.y = p.y; it.z = 0.1 + Math.sin(performance.now() / 160) * 0.01;
     d.moved += Math.hypot(px - d.sx, py - d.sy); d.sx = px; d.sy = py;
     d.hist.push({ x: it.x, y: it.y, t: performance.now() }); if (d.hist.length > 6) d.hist.shift();

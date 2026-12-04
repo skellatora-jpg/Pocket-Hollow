@@ -83,7 +83,7 @@ export class Renderer {
     this.focus = { x: 0, y: 0, k: 0, target: 0 };
     this.view = { x: 0, y: 0, k: 0, target: 0 };   // camera visiting another spot (the home island)
     // player-controlled orbit (game scene only): yaw/pitch in degrees, zoom multiplies distance
-    this.orbit = { yaw: 0, pitch: 0, zoom: 1, ty: 0, tp: 0, tz: 1, on: false };
+    this.orbit = { yaw: 0, pitch: 0, zoom: 1, ty: 0, tp: 0, tz: 1, on: false, px: 0, py: 0, tpx: 0, tpy: 0 };
     this.skin = 'moss';
     try {
       this.gl = new THREE.WebGLRenderer({ canvas: this.canvas3d, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -236,7 +236,7 @@ export class Renderer {
     lg.computeVertexNormals();
     g.add(new THREE.Mesh(lg, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonGradient() })));
     // glowing rim
-    this.rimMat = new THREE.MeshBasicMaterial({ color: '#d8fff0', fog: false });
+    this.rimMat = new THREE.MeshBasicMaterial({ color: '#8fcbb3', fog: false });
     const rim = new THREE.Mesh(new THREE.TorusGeometry(W, 0.09, 8, 160), this.rimMat); rim.rotation.x = Math.PI / 2; rim.position.y = 0.06; g.add(rim);
     this.rimGlowMat = new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
     const glow = new THREE.Mesh(new THREE.TorusGeometry(W, 0.55, 10, 160), this.rimGlowMat); glow.rotation.x = Math.PI / 2; glow.position.y = 0.1; g.add(glow);
@@ -441,7 +441,14 @@ export class Renderer {
   /** Orbit controls: rotate around the island, tilt, zoom. Targets are smoothed in updateCamera. */
   orbitBy(dYaw, dPitch = 0) { const o = this.orbit; o.ty += dYaw; o.tp = clamp(o.tp + dPitch, -22, 30); }
   zoomBy(f) { const o = this.orbit; o.tz = clamp(o.tz * f, 0.55, 1.45); }
-  resetOrbit() { const o = this.orbit; o.ty = Math.round(o.yaw / 360) * 360; o.tp = 0; o.tz = 1; }
+  resetOrbit() { const o = this.orbit; o.ty = Math.round(o.yaw / 360) * 360; o.tp = 0; o.tz = 1; o.tpx = 0; o.tpy = 0; }
+  /** WASD: slide the camera across the hollow (forward/right relative to where it looks), kept near the islands. */
+  panBy(fwd, right) {
+    const o = this.orbit, yw = ((this.cam.yaw + o.yaw) * Math.PI) / 180;
+    const fx = -Math.sin(yw), fz = -Math.cos(yw), rx = Math.cos(yw), rz = -Math.sin(yw);
+    o.tpx += fx * fwd + rx * right; o.tpy += fz * fwd + rz * right;
+    const d = Math.hypot(o.tpx, o.tpy), max = 2.2; if (d > max) { o.tpx *= max / d; o.tpy *= max / d; }
+  }
   setOrbitEnabled(on) { this.orbit.on = on; if (!on) this.resetOrbit(); }
   /** Gently push the camera in on a speaking character. */
   setView(x, y, on, zoom = 0.9) { if (on) { this.view.x = x; this.view.y = y; this.view.zoom = zoom; } this.view.target = on ? 1 : 0; }
@@ -455,7 +462,7 @@ export class Renderer {
     }
     this.focus.k = damp(this.focus.k, this.focus.target, 2.2, dt);
     this.view.k = damp(this.view.k, this.view.target, 1.6, dt);
-    { const o = this.orbit; o.yaw = damp(o.yaw, o.ty, 9, dt); o.pitch = damp(o.pitch, o.tp, 9, dt); o.zoom = damp(o.zoom, o.tz, 8, dt); }
+    { const o = this.orbit; o.yaw = damp(o.yaw, o.ty, 9, dt); o.pitch = damp(o.pitch, o.tp, 9, dt); o.zoom = damp(o.zoom, o.tz, 8, dt); o.px = damp(o.px, o.tpx, 7, dt); o.py = damp(o.py, o.tpy, 7, dt); }
     this.shake = damp(this.shake, 0, 6, dt);
     this.applyCamera();
   }
@@ -473,7 +480,7 @@ export class Renderer {
     dist *= 1 - fk * 0.42;
     dist *= 1 - vk * (1 - (this.view.zoom ?? 0.9));
     const bx = lerp(0, this.view.x * W, vk), bz = lerp(c.tz || 0, this.view.y * W + (c.tz || 0) * 0.5, vk);
-    const tx = lerp(bx, this.focus.x * W, fk * 0.75), tz = lerp(bz, this.focus.y * W, fk * 0.75), ty = lerp(c.ty, 1.5, fk);
+    const tx = lerp(bx, this.focus.x * W, fk * 0.75) + (o.px || 0) * W, tz = lerp(bz, this.focus.y * W, fk * 0.75) + (o.py || 0) * W, ty = lerp(c.ty, 1.5, fk);
     const basePitch = clamp(c.pitch + o.pitch, 6, 72);
     const pitchDeg = lerp(basePitch, Math.max(14, basePitch - 14), fk);
     const p = (pitchDeg * Math.PI) / 180, yw = ((c.yaw + o.yaw) * Math.PI) / 180;
@@ -533,8 +540,8 @@ export class Renderer {
     if (this.orbIsSun !== sunUp) { this.orbIsSun = sunUp; this.orbMat.map.dispose(); this.orbMat.map = canvasTex(this.orbCanvas(sunUp)); this.orbMat.needsUpdate = true; }
     this.orbMat.opacity = 1 - cloudy * 1.5; this.orbGlowMat.opacity = (sunUp ? 0.45 : 0.3) * (1 - cloudy);
     this.sun.position.copy(dir).multiplyScalar(30); this.sun.position.y = Math.max(8, this.sun.position.y);
-    this.rimGlowMat.opacity = 0.16 + night * 0.22; this.rimGlow2.material.opacity = 0.05 + night * 0.08;
-    this.rimMat.color.set(mixHex('#c8f5e4', '#e9fff6', night));
+    this.rimGlowMat.opacity = 0.06 + night * 0.08; this.rimGlow2.material.opacity = 0.015 + night * 0.025;
+    this.rimMat.color.set(mixHex('#7fbfa6', '#a8d8c4', night));
   }
   drawArena(dayT, skin = 'moss') { this.setSkin(skin); }
 

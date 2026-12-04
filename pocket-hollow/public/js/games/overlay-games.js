@@ -212,7 +212,8 @@ function twentyq(shelf, def, mode, players) {
   // you guess a friend's thing
   const youGuess = (holder) => {
     const fav = Object.keys(holder.c.data.itemOpinions || {}).filter((k) => pool.some((p) => p.name === k));
-    const secret = pool.find((p) => p.name === (fav.length && chance(0.5) ? pick(fav) : pick(pool).name));
+    const want = fav.length && chance(0.5) ? pick(fav) : pick(pool).name;
+    const secret = pool.find((p) => p.name === want) || pool[0];
     let st = TwentyQ.setup(2, { pool }); status(st);
     add(holder.name, 'okay, i\'m thinking of something in the hollow. ask away!');
     const qs = el('div', { class: 'pm-chips gm-qs' }, ...QUESTIONS.map((Q) => el('button', { class: 'pm-chip', onclick: (e) => { if (A.over) return; e.currentTarget.disabled = true; add('you', Q.q); const yes = Q.test(secret.tags); add(holder.name, yes ? 'yes!' : 'no.', yes ? 'yes' : 'no'); st = TwentyQ.answer(st, pool, Q.id, yes ? 'yes' : 'no'); status(st); check(); } }, Q.q)));

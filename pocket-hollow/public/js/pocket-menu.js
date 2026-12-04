@@ -18,6 +18,7 @@ const TABS = [
   { id: 'mix', icon: '🧪', label: 'Mix' },
   { id: 'book', icon: '📖', label: 'Book' },
   { id: 'games', icon: '🎮', label: 'Games', soon: 'The Games Shelf is on its way' },
+  { id: 'magic', icon: '🪄', label: 'Magic', soon: 'Magic is stirring' },
   { id: 'style', icon: '🎨', label: 'Style', soon: 'Dress-up is waking up' },
   { id: 'shop', icon: '🛍️', label: 'Shop', soon: 'The star-shard market is opening' },
 ];
@@ -158,7 +159,7 @@ export class PocketMenu {
         this.btn('↩️ tidy it', () => thing && this.cmd(`/remove ${thing}`, { keep: true })))
         : sec('With a thing', el('span', { class: 'pm-hint' }, 'spawn something first, then they can wear it, sit on it, play it…'), this.btn('🎁 spawn', () => this.show('spawn'), 'mint')),
       sec('Sky', ...[...WEATHERS, 'auto'].map((w) => this.btn(`${WX_ICON[w]} ${w}`, () => this.cmd(`/weather ${w}`), this.g.weather === w ? 'on' : ''))),
-      sec('Friends', ...[...FRIEND_SPECIES, 'familiar'].map((s) => this.btn(SPECIES_LABEL[s] || s, () => this.cmd(`/adopt ${s}`), have.has(s) ? 'dim' : ''))),
+      sec('Friends', this.btn('👭 who might come?', () => this.g.friends ? this.g.friends.open() : this.cmd('/adopt'), 'mint'), ...[...FRIEND_SPECIES, 'familiar'].map((s) => this.btn((this.g.friends && s !== 'familiar' && !this.g.friends.isUnlocked(s) ? '🔒 ' : '') + (SPECIES_LABEL[s] || s), () => this.cmd(`/adopt ${s}`), have.has(s) ? 'dim' : ''))),
     );
   }
 

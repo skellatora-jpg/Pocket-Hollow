@@ -315,3 +315,59 @@ Decision: build this next as "Home island" (before phase 13): star-shard wallet 
 - Website ✅: `.github/workflows/pocket-hollow-web.yml` deploys `public/` to GitHub Pages (static build flagged with `<meta name="ph-static">`, which skips the AI proxy). Saves are per browser/device in localStorage (persistent storage requested); export/import moves them between devices.
 - Phase 13 ✅ depth (`depth.js`, `minigames.js`, pools in `dialogue-data/depth-lines.js`): relationships hook into social.js (friendly contests with win tallies → rivals, squabbles → sulk → make-up, innocent crushes with blushes and glances), 💞 Friends page in the Book; rare events (travelling witch with a gift, meteor shower at night with extra shards, mystery egg that hatches after 3 real days via `onAdopt`), `/event`; 🎮 Games tab: Star Catch (canvas, AI basket tuned by traits/energy, moon crosses the sky instead of a countdown), Memory Cards (spawned/remembered emoji, friend remembers seen cards), Hide & Seek in the hollow (friends hide behind items/popped bushes, giggle hints, no time limit, give-up button); shards for playing, +3 for winning; calm mode = slower walking, rarer events, no squabbles, co-op games. 7 more awards. e2e `p13-depth`.
 - Phase 14 ✅ games (`games/rules.js` pure rules + `npm run test-games` 63 tests, `games/ai.js` minimax/alpha-beta tuned by personality, mood, practice and mercy, `games/boards.js` canvas tabletops, `games/shelf.js` Games Shelf + table + records + invites + Game Night, `games/overlay-games.js`, `games/world-games.js`, `games/riddles.js` 345 riddles, pools in `dialogue-data/games-lines.js`): 16 games + 4×4 variant, Play/Watch/Teach modes, drag a box into the arena, undo/hints/tutorial cards/draws, W/L/D records with favourite and nemesis, Game Night round-robin with leaderboard and spectating. The phase-13 minigames moved onto the shelf. e2e `p14-games`.
+
+## User request during phase 15 (saved verbatim)
+"I also want these implemented:
+
+New areas
+Each could be a new island you reach by building another bridge, like the cottage one.
+
+* Mushroom grove. A dim, glowy island where mushrooms light up when a witch walks past. Sleepy friends nap there in the daytime. At night, friends could forage there for ingredients for 🧪 Mix.
+* Starwatch tower. A small observatory. On clear nights friends name constellations, and you could let them name new ones that go into the Book. It's the natural home for the Starseer and for meteor nights.
+* Lily pond and dock. Fishing (catch-and-release, with each fish added to the Collection), paper boats, skipping stones and frog chorus nights. Rain makes the pond rise.
+* Cloud island. It only drifts in sometimes, so you can't always visit. It could have bouncy clouds, a rainbow slide and a weather machine.
+* Secret area. A tiny door in a tree that only opens after a riddle, or a hidden cave behind a waterfall that the Starseer finds.
+
+Objects that create behaviour:
+
+* Easel and paints. Friends make procedural paintings, which you already have the art system for. The paintings can be hung on cottage walls.
+* Kite. Only works when there's wind, so it ties into your weather.
+* Telescope, journal desk, typewriter. Friends write tiny poems and stories that show up in the Diary.
+* Sewing table. Friends make accessories for each other, which links into the Style cosmetics.
+* Baking oven. Real recipes with a timer, so things come out burnt, perfect or "creative" depending on the baker's personality.
+* Music corner. Instruments friends practise and get better at over days. Later they could give a concert for you.
+* Pet beds and bird feeder. These attract critters that move in for good, e.g. a resident frog or a sleepy owl.
+* Snow globe, music box, lava lamp. Things for friends to stare at, which fills idle time with something cute.
+
+Idle behaviours:
+These would make the world feel alive when you're not interacting:
+
+* Hobbies that level up. Each friend picks one or two (gardening, painting, cooking, music, stargazing, knitting) and visibly improves. Early cakes look lopsided, and after a week they're beautiful.
+* Chores they choose. The tidy friend sweeps and the messy friend leaves socks around. Someone waters the garden without being asked. Someone tidies spawned items into a pile.
+* Little routines. Morning stretches, a tea break in the afternoon, a group story by the fireplace at night, and checking the mailbox.
+* Mailbox. Friends write letters to you and to each other. Postcards arrive from the travelling witch.
+* Daydream bubbles. A small thought bubble showing an item they want, which nudges into wishes.
+* Collecting habits. One friend hoards shiny things and another collects pressed leaves in a scrapbook you can look at.
+* Group activities that start by themselves. Picnics, a campfire with marshmallows, a conga line, a nap pile under a tree on a rainy day.
+
+Progression
+These give the unlockables a reason to exist:
+
+* Island level or "hollow cosiness" score. It rises as you place objects and friends are happy, and unlocks areas at set levels so not everything costs shards.
+* Friend-specific unlocks. Each witch has her own small storyline that unlocks her personal room or area (the Alchemist's lab, the Hedgewitch's greenhouse).
+* Seasonal unlocks. Some objects and areas only appear in certain seasons and stay in the Collection.
+* Hidden achievements in the Book. Shown as silhouettes with a hint, like your item Collection."
+
+Decision: finish phase 15 first, then build this as four "World" phases before phase 16 — W1 new islands (mushroom grove, starwatch tower, lily pond + dock, drifting cloud island, secret tree door/waterfall cave), W2 behaviour objects, W3 idle life (hobbies, chores, routines, mailbox, daydreams, collecting, group activities), W4 progression (cosiness level unlocking areas, friend storylines + personal rooms, seasonal unlocks, hidden achievements). Then phases 16–18, then 19–20.
+
+## User request (verbatim): "upload each stage of the repo, but dont ask to continue on from there, i want you to keep making the game until finished.. also add a volume slider."
+Decision: commit + push after every phase and carry straight on to the next one without stopping. Volume slider: a quick in-game volume popover beside the corner mute button (music + sound), synced with Settings.
+- User (verbatim): "and WASD movement to manually move the camera" → WASD pans the camera focus (alongside Q/E/arrows), added in phase 15.
+- User (verbatim): "new islands are unlockable too, not available straight off the bat" → every W1 island starts locked (cosiness level and/or shards, cloud island also needs it to drift in).
+- User (verbatim): "ontop of other changes, the bright white halo around the islands needs to be toned down, also furniture is only spawning on the main island not on house island, make it so i can move furniture and objects between islands easily." → fixed in phase 15: softer rim glow, placed decor/furniture lands on the home island when you're there, and things can be carried between islands (drag across the bridge, or a "send to the other island" button).
+
+## User request during phase 15 (verbatim)
+"also make a pool of visitors that can visit the island via a portal or airship or variety of other ways of "appearing" or travelling to the island. make about 10 different characters of varying types, each with their own lines and reasons to visit, maybe one is a trader of special items you cant get in the normal shop, one lets you play special minigames, one sells special magic spells and so forth. be creative. for some, lets say player can buy or unlock a airship dock or working portal, then visitors can come every now and then after that. or when certain conditions are met in the game."
+Decision: built as world phase W5 "Visitors" right after W1–W4 (it shares the island/unlock systems): ~10 visitor characters with their own arrival style (airship, portal, balloon, boat, burrow, falling star…), lines, wares/minigames/spells; an airship dock and a working portal are unlockable structures that let certain visitors come every now and then, others arrive when conditions are met.
+- User (verbatim): "and other witch characters should have their own spawn screen but need to be unlocked or bought. not all instantly accessible straight away for free" → `friends.js` roster in phase 15: each friend (3 witches + 6 familiars) has an arrival screen (live 3D preview on a pedestal, silhouette when locked, lore, arrival style) and unlocks by a play milestone or shards; `/adopt` of a locked friend opens her screen; old saves keep anyone already living there.
+- Phase 15 ✅ magic (`magic/spells.js` 156 spells + 112 objects, `magic/effects.js`, `magic/magic.js`, `magic/spellbook.js`, pools in `dialogue-data/magic-lines.js`): mana/focus/6 school affinities, animated casting with runes + per-witch incantations, fizzle/backfire/crit, mastery stars, auto-casting by personality, pranks with reactions + prank wars + make-ups, spell lessons between friends, chat/`/cast` requests (keyword composer, optional AI `/api/spell` cached), spellbook with page turns, locked silhouettes, recent tab, treasures + equip slots shown on the model. Also: volume popover, WASD camera pan, softer island rim glow, decor placeable on either island + move mode that picks things up and re-places them, `/sendhome` `/bringback`, friend roster. e2e `p15-magic`, `p15b-roster`.

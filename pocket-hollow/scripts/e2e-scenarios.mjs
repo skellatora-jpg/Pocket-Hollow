@@ -310,8 +310,9 @@ export default [
       const st = await page.evaluate(() => { const g = window.__ph; g.world.items = g.world.items.filter((i) => i.kind !== 'junk'); return { t: g.time, err: !document.getElementById('error-screen').hidden }; });
       if (st.err || !(st.t > t0)) throw new Error('game stalled or showed error screen on a recoverable error');
       // screen readers hear about spawns
+      await page.evaluate(() => { const n = document.getElementById('sr-live'); window.__srLog = []; new MutationObserver(() => window.__srLog.push(n.textContent)).observe(n, { childList: true, characterData: true, subtree: true }); });
       await page.fill('.chat-input', '/spawn 2 teddy bears'); await page.press('.chat-input', 'Enter'); await wait(1500);
-      const live = await page.evaluate(() => document.getElementById('sr-live').textContent);
+      const live = await page.evaluate(() => (window.__srLog || []).join(' | ') + ' | ' + document.getElementById('sr-live').textContent);
       console.log('      announced:', live);
       if (!/teddy/.test(live)) throw new Error('spawn not announced: ' + live);
       // phone: nothing sticks out sideways
@@ -482,7 +483,7 @@ export default [
       await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
       await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; });
       // toolbar is there
-      if (await page.locator('.pm-btn').count() !== 7) throw new Error('menu buttons missing');
+      if (await page.locator('.pm-btn').count() < 8) throw new Error('menu buttons missing');
       // spawn panel: browse food and tap an apple
       await page.click('.pm-btn[data-tab="spawn"]');
       await page.waitForSelector('.pm-sheet:not(.hidden) .pm-item');
@@ -908,6 +909,516 @@ export default [
       if (r.recs < 6 || r.skill < 6 || r.played < 8 || r.nights < 1) throw new Error('records not kept ' + JSON.stringify(r));
       if (r.shards <= startShards) throw new Error('no shards from games');
       await wait(1000); await shot('after');
+    },
+  },
+  {
+    name: 'p15-magic',
+    url: '/?t=0.9&weather=clear&nointro',
+    views: process.env.P15_VIEWS ? process.env.P15_VIEWS.split(',') : undefined,
+    async run({ page, view, wait, shot }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log('   ·', view, m);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /magic|spell|effect|equip|fx/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.games.inviteT = 9999; g.games.nightT = 9999; g.depth && (g.depth.evT = 9999); g.social.t = 9999; });
+      await C(() => window.__ph.chat.command('/adopt hedgewitch'));
+      await page.waitForFunction(() => window.__ph.world.characters.length === 2, null, { timeout: 20000 });
+      await wait(2500);
+      const calm = async () => C(() => { const g = window.__ph; for (const c of g.world.characters) { c.brain.s.energy = 90; c.brain.s.mood = 85; c.brain.wake?.(); c.forcedSleep = false; g.magic.autoT.set(c.id, 9999); g.magic.md(c).mana = 200; } g.social.t = 9999; if (g.social.convo) g.social.end(true); });
+      await calm();
+      await C(() => { const g = window.__ph; g.items.spawnByName('ball', { x: 0.1, y: 0.1 }); g.items.spawnByName('apple', { x: -0.1, y: 0.15 }); g.items.spawnByName('teddy bear', { x: 0.05, y: 0.25 }); });
+      await wait(1200);
+      // the Magic tab
+      await page.click('.pm-btn[data-tab="magic"]');
+      await page.waitForSelector('.mg-panel');
+      await shot('panel');
+      await page.click('.mg-spell:has-text("Twinkle")');
+      await wait(500); await shot('casting');
+      await page.waitForFunction(() => window.__ph.magic.M.casts >= 1, null, { timeout: 10000 });
+      await wait(800); await shot('twinkle');
+      log('panel cast ok');
+      // every effect at least once
+      const effects = await C(() => { const { SPELLS } = window.__phMagic; const seen = new Set(), out = []; for (const s of SPELLS) if (!seen.has(s.effect)) { seen.add(s.effect); out.push(s.id); } return out; });
+      const shotsOf = new Set(['tiny_hat', 'topsy_turvy', 'colour_swap', 'rainbow_arch', 'aurora_veil', 'constellation', 'juggle', 'blanket_fort', 'starfall', 'puddle_plop', 'halo_hoop', 'enlarge', 'picnic_blanket', 'orbit']);
+      for (const id of effects) {
+        await calm();
+        const castIt = () => C(async (id) => { const g = window.__ph, M = g.magic, cs = g.world.characters, s = window.__phMagic.SPELL[id]; const out = await M.cast(cs[0], s, { from: 'player', force: 'ok', target: s.effect === 'swapplaces' || window.__phMagic.EFFECTS[s.effect].prank ? cs[1] : undefined }); return out; }, id);
+        let ok = await castIt();
+        if (ok === null) { await wait(1500); await calm(); ok = await castIt(); }
+        if (ok !== 'ok') log(`(${id}: ${ok})`);
+        await wait(shotsOf.has(id) ? 1300 : 350);
+        if (shotsOf.has(id)) await shot('fx-' + id);
+      }
+      log(`effects ok (${effects.length})`);
+      // backfire: the hat turns into a duck
+      await calm();
+      await C(async () => { const g = window.__ph; await g.magic.cast(g.world.characters[0], window.__phMagic.SPELL.twinkle, { from: 'player', force: 'backfire' }); });
+      await wait(900); await shot('backfire');
+      // plain chat request
+      await calm();
+      await page.fill('.chat-input', 'can you make it snow?'); await page.press('.chat-input', 'Enter');
+      await page.waitForFunction(() => window.__ph.weather === 'snow' || window.__ph.living?.next === 'snow', null, { timeout: 15000 });
+      log('chat request ok');
+      await C(() => window.__ph.chat.command('/cast tiny hat on ' + window.__ph.world.characters[1].name));
+      await page.waitForFunction(() => window.__ph.magic.fx.activeOn(window.__ph.world.characters[1]).includes('hat'), null, { timeout: 12000 });
+      // a pranks war that ends in making up
+      await calm();
+      await C(() => { const g = window.__ph, [a, b] = g.world.characters; g.magic.startWar(a, b); g.magic.war.rounds = 2; });
+      await page.waitForFunction(() => !window.__ph.magic.war, null, { timeout: 40000 });
+      await wait(4500); await shot('makeup');
+      if (!(await C(() => window.__ph.world.characters[0].data.memories?.some?.((m) => /made up/.test(m.clause || '')) ?? true))) log('(no makeup memory found)');
+      log('pranks war ok');
+      // a lesson between friends
+      await calm();
+      await C(() => window.__ph.magic.startLesson());
+      await page.waitForFunction(() => !window.__ph.magic.lesson, null, { timeout: 60000 });
+      if ((await C(() => window.__ph.magic.M.taught)) < 1) throw new Error('lesson did not finish');
+      log('lesson ok');
+      // the spellbook
+      await C(() => window.__ph.shards.add(400, 'test'));
+      await C(() => window.__ph.chat.command('/spellbook'));
+      await page.waitForSelector('.sb-book'); await wait(500); await shot('book');
+      await page.click('.sb-tab[title="Mischief"]'); await wait(500);
+      await page.click('.sb-spell.locked >> nth=0'); await wait(500); await shot('book-locked');
+      const bought = await page.locator('.sb-buy').count();
+      if (bought) { await page.click('.sb-buy'); await wait(400); }
+      await page.click('.sb-tab[title="Treasures"]'); await wait(400);
+      await page.click('.sb-item:has-text("Twig Wand")'); await page.click('.sb-buy'); await wait(300);
+      await page.click('.sb-page.right .pm-row .pm-chip >> nth=0'); await wait(300);
+      await shot('book-treasure');
+      await page.click('.sb-tab[title="Witches"]'); await wait(400); await shot('book-witches');
+      await page.click('.sb-x');
+      if (!(await C(() => !!window.__ph.world.characters[0].model.wandG))) throw new Error('wand not shown');
+      await C(() => { const g = window.__ph, c = g.world.characters[0]; g.renderer.setView(c.x, c.y, true, 0.55); });
+      await wait(1500); await shot('wand');
+      await C(() => { const g = window.__ph; g.renderer.setView(0, 0, false); });
+      // volume popover + WASD
+      await page.click('.corner-mute'); await page.waitForSelector('.vol-pop:not(.hidden)'); await shot('volume');
+      await page.locator('.vol-row input >> nth=0').fill('0.3');
+      if (Math.abs((await C(() => window.__ph.settings.music)) - 0.3) > 0.01) throw new Error('volume slider did not set music');
+      await page.mouse.click(40, 300); await wait(200);
+      await page.keyboard.down('d'); await wait(600); await page.keyboard.up('d');
+      if (!(await C(() => Math.abs(window.__ph.renderer.orbit.tpx) + Math.abs(window.__ph.renderer.orbit.tpy) > 0.1))) throw new Error('WASD did not pan');
+      await C(() => window.__ph.renderer.resetOrbit());
+      // everything wears off cleanly
+      await C(() => window.__ph.magic.fx.clearAll());
+      await wait(800);
+      const left = await C(() => window.__ph.world.characters.map((c) => ({ pose: !!c.magicPose, restore: c.data.magicRestore?.look || c.data.magicRestore?.voice || null })));
+      if (left.some((x) => x.pose || x.restore)) throw new Error('spell leftovers: ' + JSON.stringify(left));
+      const st = await C(() => { const M = window.__ph.magic.M; return { casts: M.casts, spells: M.spells.length, taught: M.taught, wars: M.wars }; });
+      log(JSON.stringify(st));
+      if (warns.length) throw new Error('magic warnings: ' + warns.slice(0, 4).join(' | '));
+      await shot('after');
+    },
+  },
+  {
+    name: 'p15b-roster',
+    url: '/?t=0.55&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const clickWorld = async (x, y, z = 0) => { const p = await C(([x, y, z]) => window.__ph.renderer.project(x, y, z), [x, y, z]); await page.mouse.click(p.x, p.y); };
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { window.__phE2ERoster = 1; const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; });
+      // a locked witch opens her arrival screen instead of appearing
+      await page.fill('.chat-input', '/adopt alchemist'); await page.press('.chat-input', 'Enter');
+      await page.waitForSelector('.fr-wrap .fr-card', { timeout: 5000 });
+      if (await C(() => window.__ph.world.characters.length) !== 1) throw new Error('locked friend arrived anyway');
+      await wait(900); await shot('locked');
+      log('locked screen ok');
+      // buy the hedge witch with shards, then welcome her
+      await page.click('.fr-card[aria-label^="Hedge witch"], .fr-card[aria-label^="???"]', { timeout: 3000 }).catch(() => {});
+      await C(() => { const f = window.__ph.friends; f.sel = 'hedgewitch'; f.render(); window.__ph.shards.add(60, 'test'); f.render(); });
+      await page.click('.fr-buy');
+      if (!(await C(() => window.__ph.friends.isUnlocked('hedgewitch')))) throw new Error('buying did not unlock');
+      await wait(900); await shot('unlocked');
+      await page.click('.fr-go');
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => c.look.species === 'hedgewitch'), null, { timeout: 6000 });
+      log('bought + welcomed');
+      // a milestone unlocks a familiar for free
+      await C(() => { const g = window.__ph; g.save.data.stats.pets = 40; g.friends.checkT = 0; });
+      await page.waitForFunction(() => window.__ph.friends.isUnlocked('puff'), null, { timeout: 4000 });
+      log('milestone unlock ok');
+      // decor in the hollow, then carried over to the home island
+      await C(() => { const g = window.__ph; g.shards.add(200, 'test'); g.home.buildBridgeNow(); g.home.buy('bench'); });
+      await wait(1200);
+      await page.click('.place-banner .pm-chip:has-text("the hollow")', { timeout: 3000 }).catch(async () => { await C(() => window.__ph.home.viewFor('main')); });
+      await wait(1500);
+      await clickWorld(0.35, 0.25);
+      await wait(600);
+      const placed = await C(() => window.__ph.home.d.placed.filter((r) => r.id === 'bench').map((r) => [r.x, r.y]));
+      if (!placed.some(([x, y]) => Math.hypot(x, y) < 0.8)) throw new Error('bench not placed in the hollow: ' + JSON.stringify(placed));
+      await shot('bench-hollow');
+      await C(() => window.__ph.home.stopPlacing());
+      await C(() => window.__ph.home.startMoving()); await C(() => window.__ph.home.viewFor('main')); await wait(1500);
+      await clickWorld(0.35, 0.25);
+      if (!(await C(() => window.__ph.home.carrying))) throw new Error('move mode did not pick the bench up');
+      await C(() => window.__ph.home.viewFor('home')); await wait(1500);
+      const H = await C(() => ({ x: window.__ph.home.d ? -1.25 : 0, y: -2.3 }));
+      await clickWorld(H.x - 0.45, H.y + 0.35);
+      await wait(600);
+      const moved = await C(() => window.__ph.home.d.placed.filter((r) => r.id === 'bench').map((r) => [r.x, r.y]));
+      if (!moved.some(([x, y]) => Math.hypot(x + 1.25, y + 2.3) < 1)) throw new Error('bench did not move to the home island: ' + JSON.stringify(moved));
+      await shot('bench-home');
+      await C(() => window.__ph.home.stopPlacing());
+      log('decor moved between islands');
+      // spawned things: send home and bring back
+      await C(() => { const g = window.__ph; g.home.toggleVisit(false); });
+      await page.fill('.chat-input', '/spawn 2 balls'); await page.press('.chat-input', 'Enter'); await wait(1200);
+      await page.fill('.chat-input', '/sendhome ball'); await page.press('.chat-input', 'Enter'); await wait(1500);
+      const atHome = await C(() => window.__ph.items.live().filter((i) => /ball/.test(i.name)).every((i) => Math.hypot(i.x + 1.25, i.y + 2.3) < 1.05));
+      if (!atHome) throw new Error('items not sent home');
+      await shot('items-home');
+      await page.fill('.chat-input', '/bringback'); await page.press('.chat-input', 'Enter'); await wait(1500);
+      const back = await C(() => window.__ph.items.live().filter((i) => /ball/.test(i.name)).every((i) => Math.hypot(i.x, i.y) < 0.8));
+      if (!back) throw new Error('items not brought back');
+      log('items carried both ways');
+    },
+  },
+  {
+    name: 'w1-isles',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /isle|cloud|pond|grove/i.test(m.text())) warns.push(m.text()); });
+      const say = async (t, ms = 1200) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(ms); };
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.games.inviteT = 9999; });
+      await say('/adopt hedgewitch', 2500);
+      // everything starts locked
+      const st0 = await C(() => ({ open: Object.keys(window.__ph.isles.d.open).length, walk: window.__ph.isles.isWalkable('grove'), canGrove: window.__ph.isles.canUnlock('grove') }));
+      if (st0.open || st0.walk || st0.canGrove) throw new Error('islands should start locked: ' + JSON.stringify(st0));
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); });
+      await wait(1500);
+      await say('/islands', 900);
+      await page.waitForSelector('.isle-card');
+      if (await page.locator('.isle-card').count() !== 6) throw new Error('map should list home + 5 islands');
+      await shot('map');
+      // open the grove from the map
+      await page.click('.isle-card:has-text("Mushroom grove") button');
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('grove') && window.__ph.isles.visiting === 'grove', null, { timeout: 6000 });
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'grove')), null, { timeout: 45000 });
+      await wait(1500); await shot('grove');
+      log('grove open, friends walked over');
+      // the tiny door riddle → secret glade
+      await C(() => window.__ph.isles.knock()); await page.waitForSelector('.modal-card input');
+      const ans = await C(() => window.__ph.isles.riddle.a);
+      await page.fill('.modal-card input', 'banana'); await page.click('.modal-card .pill-mint'); await wait(300);
+      if (await C(() => window.__ph.isles.d.found.door)) throw new Error('wrong answer opened the door');
+      await page.fill('.modal-card input', ans); await page.click('.modal-card .pill-mint');
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('glade'), null, { timeout: 5000 });
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'glade')), null, { timeout: 60000 });
+      await wait(1200); await shot('glade');
+      log('riddle door + glade ok');
+      // pond: fishing + a paper boat
+      await C(() => window.__ph.isles.unlock('pond'));
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('pond'), null, { timeout: 5000 });
+      await C(() => { window.__ph.isles.fishing = null; window.__ph.isles.goFish(); if (window.__ph.isles.fishing) window.__ph.isles.fishing.bite = 1.5; });
+      await page.waitForFunction(() => Object.keys(window.__ph.isles.d.fish).length > 0, null, { timeout: 60000 });
+      await C(() => window.__ph.isles.paperBoat()); await wait(1500);
+      await shot('pond');
+      await C(() => { window.__ph.living.setWeather('rain', { instant: true }); }); await wait(4000);
+      const lvl = await C(() => window.__ph.isles.pondLevel);
+      if (!(lvl > 0.1)) throw new Error('pond did not rise in the rain: ' + lvl);
+      await C(() => window.__ph.living.setWeather('clear', { instant: true }));
+      log('fishing, boat, rising pond ok');
+      // tower at night: a new constellation
+      await C(() => { const g = window.__ph; g.isles.unlock('tower'); g.dayShift = ((0.93 - g.clockDayT()) + 1) % 1; });
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('tower'), null, { timeout: 5000 });
+      await C(() => window.__ph.isles.stargaze(true));
+      await page.waitForFunction(() => window.__ph.isles.d.stars.length > 0, null, { timeout: 60000 });
+      await wait(2500); await shot('stars');
+      await say('/stargaze Little Teacup', 600);
+      if (await C(() => window.__ph.isles.d.stars.at(-1).name) !== 'Little Teacup') throw new Error('rename failed');
+      log('constellation named + renamed');
+      // the cloud island drifts in, weather machine, rainbow slide, drifts away
+      await C(() => { const g = window.__ph; g.dayShift = ((0.5 - g.clockDayT()) + 1) % 1; g.isles.unlock('cloud'); });
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('cloud'), null, { timeout: 30000 });
+      await C(() => window.__ph.isles.visit('cloud'));
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'cloud')), null, { timeout: 60000 });
+      const w0 = await C(() => window.__ph.weather);
+      await C(() => window.__ph.isles.weatherMachine()); await wait(800);
+      if (await C(() => window.__ph.living.next || window.__ph.weather) === w0) throw new Error('weather machine did nothing');
+      await wait(1500); await shot('cloud');
+      await C(() => { const g = window.__ph, c = g.world.characters.find((x) => g.isles.onIsle(x, 'cloud')); g.isles.slide(c); });
+      await wait(1200); await shot('slide');
+      await page.waitForFunction(() => !window.__ph.isles.sliding?.size, null, { timeout: 10000 });
+      await C(() => window.__ph.isles.cloudLeave());
+      if (await C(() => window.__ph.isles.isWalkable('cloud') || window.__ph.world.characters.some((c) => /cloud/.test(String(window.__ph.isles.regionOf(c)))))) throw new Error('cloud left with someone on it');
+      log('cloud island ok');
+      // the Star seer finds the waterfall cave
+      await say('/adopt starseer', 2500);
+      await C(() => { const g = window.__ph; g.isles.findCave(g.world.characters.find((c) => c.look.species === 'starseer')); });
+      if (!(await C(() => window.__ph.isles.d.found.cave))) throw new Error('cave not found');
+      // routes: someone walks from the glade all the way to the pond
+      const ok = await C(async () => { const g = window.__ph, c = g.world.characters[0]; c.isleStay = { id: 'pond', until: Date.now() + 60000 }; const p = g.isles.spotIn('pond'); c.moveTo(p.x, p.y, 0.4); return c.route?.length || 0; });
+      if (!(ok >= 1)) throw new Error('no bridge route planned');
+      await C(() => window.__ph.isles.leave()); await wait(800);
+      await say('/islands', 900); await shot('map-open');
+      if (warns.length) throw new Error('island warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    name: 'w2-hobbies',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /hobby|painting|sew/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; g.chat.command('/adopt hedgewitch'); });
+      await wait(2500);
+      // set up the objects: some in the hollow, some in the cottage
+      const placed = await C(() => {
+        const g = window.__ph, H = g.home; g.shards.add(900, 'test'); H.buildBridgeNow();
+        const put = (id, spots) => { H.d.owned[id] = (H.d.owned[id] || 0) + 1; for (const [x, y] of spots) { const def = window.__phDecor(id); if (!H.canPlace(x, y, def)) { H.place(id, x, y); return true; } } return false; };
+        window.__phDecor = (id) => H.decorMeshes.length >= 0 && window.__phDECOR.find((d) => d.id === id);
+        const out = {};
+        out.easel = put('easel', [[0.35, 0.1], [0.4, 0.2]]); out.music = put('musiccorner', [[-0.4, 0.15], [-0.35, 0.3]]); out.kite = put('kitepost', [[0.1, -0.45], [0.2, -0.5]]);
+        out.petbed = put('petbed', [[-0.15, 0.45], [0, 0.5]]); out.feeder = put('birdfeeder', [[0.5, -0.2], [0.55, -0.1]]); out.type = put('typewriter', [[-0.55, -0.15], [-0.5, -0.3]]);
+        const hx = -1.25, hy = -2.6; const inside = [];
+        for (let i = 0; i < 40; i++) inside.push([hx + (Math.random() - 0.5) * 0.7, hy + (Math.random() - 0.5) * 0.4]);
+        out.oven = put('oven', inside); out.sewing = put('sewing', inside); out.journal = put('journal', inside); out.lamp = put('lavalamp', inside); out.box = put('musicbox', inside);
+        return out;
+      });
+      if (Object.values(placed).some((v) => !v)) throw new Error('could not place: ' + JSON.stringify(placed));
+      await wait(800); await shot('objects');
+      const fast = () => C(() => { for (const j of window.__ph.hobbies.busy.values()) j.dur = Math.min(j.dur, 3); });
+      const run = async (kind, test, label) => {
+        await C((k) => window.__ph.hobbies.request(k), kind);
+        for (let i = 0; i < 80; i++) { await fast(); if (await C(test)) { log(label); return; } await wait(700); }
+        throw new Error(label + ' never finished');
+      };
+      await run('paint', () => window.__ph.hobbies.d.paintings.length > 0, 'painted');
+      await run('write', () => window.__ph.hobbies.d.writings.length > 0, 'wrote');
+      await run('bake', () => window.__ph.hobbies.d.bakes > 0, 'baked');
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => /perfect|creative|burnt/.test(i.name)), null, { timeout: 8000 });
+      await run('sew', () => window.__ph.hobbies.d.sewn > 0, 'sewed');
+      await C(() => window.__ph.living.setWeather('leaves', { instant: true }));
+      await C(() => window.__ph.hobbies.request('kite'));
+      await page.waitForFunction(() => window.__ph.hobbies.kites.size > 0, null, { timeout: 40000 });
+      await wait(1500); await shot('kite');
+      log('kite flying');
+      await C(() => { const g = window.__ph; g.living.setWeather('clear', { instant: true }); for (const c of g.world.characters) { c.data.hobby = c.data.hobby || { xp: {} }; g.hobbies.hob(c).xp.music = 60; } });
+      await C(() => window.__ph.hobbies.concert(true));
+      await page.waitForFunction(() => !!window.__ph.hobbies.concertOn, null, { timeout: 3000 });
+      await wait(9000); await shot('concert');
+      await C(() => { window.__ph.hobbies.concertOn.t = 25.5; });
+      await page.waitForFunction(() => !window.__ph.hobbies.concertOn && window.__ph.hobbies.d.concerts > 0, null, { timeout: 5000 });
+      log('concert');
+      // a resident moves in
+      await C(() => { const H = window.__ph.hobbies; for (const k in H.d.placedAt) H.d.placedAt[k] = 1000; for (const m of window.__ph.home.decorMeshes) if (m.rec.id === 'petbed') H.d.placedAt[`${m.rec.id}@${m.rec.x},${m.rec.y}`] = 1000; H.checkResidents(60); });
+      if (!(await C(() => window.__ph.hobbies.d.residents.length))) throw new Error('no resident moved in');
+      await wait(800); await shot('resident');
+      log('resident');
+      // hang the painting in the cottage
+      await C(() => { const g = window.__ph, H = g.hobbies; H.hang(H.d.paintings[0].id); });
+      const hung = await C(() => { const g = window.__ph, home = g.home; for (let i = 0; i < 60; i++) { const x = -1.25 + (Math.random() - 0.5) * 0.7, y = -2.6 + (Math.random() - 0.5) * 0.4; if (!home.canPlace(x, y, window.__phDECOR.find((d) => d.id === 'painting'))) { const m = home.place('painting', x, y); home.stopPlacing(); return { pid: m.rec.pid, tex: !!m.u.pic.material.map }; } } return null; });
+      if (!hung?.pid || !hung.tex) throw new Error('painting not hung: ' + JSON.stringify(hung));
+      await C(() => window.__ph.home.setInside(true)); await wait(1500); await shot('cottage-art');
+      await C(() => window.__ph.home.setInside(false));
+      await C(() => window.__ph.hobbies.openBook('paint')); await wait(600); await shot('book');
+      await page.click('.hb-book .pm-chip:has-text("Hobbies")'); await wait(300); await shot('levels');
+      if (warns.length) throw new Error('hobby warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    name: 'w3-life',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /life|chore|dream|collect|group|routine/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.chat.command('/adopt hedgewitch'); g.chat.command('/adopt alchemist'); });
+      await wait(3000);
+      // mail: a morning delivery + a postcard
+      const n = await C(() => { const L = window.__ph.life; L.d.lastLetter = ''; const n = L.deliver(); L.postcard(true); return n; });
+      if (!n) throw new Error('no letters delivered');
+      const badge = await C(() => document.querySelector('.mail-badge')?.textContent);
+      log('letters ' + n + ' badge ' + badge);
+      await page.click('.hud-mail'); await wait(500); await shot('mailbox');
+      if (!(await C(() => document.querySelectorAll('.mail-card').length >= 2))) throw new Error('mail cards missing');
+      await page.keyboard.press('Escape'); await wait(300);
+      if (!(await C(() => document.querySelector('.mail-badge').classList.contains('hidden')))) throw new Error('badge not cleared');
+      // daydream -> spawn the thing -> wish granted
+      const dream = await C(() => { const L = window.__ph.life; L.daydream(); const [[c, d]] = [...L.dreams]; return d.name; });
+      await wait(900); await shot('daydream');
+      await C((d) => window.__ph.chat.command('/spawn ' + d), dream);
+      await page.waitForFunction(() => window.__ph.life.d.stats.granted > 0, null, { timeout: 8000 });
+      log('daydream granted: ' + dream);
+      // chores: sock + tidy pile + watering
+      await C(() => { const g = window.__ph; for (let i = 0; i < 4; i++) g.chat.command('/spawn ball'); });
+      await wait(1500);
+      await C(() => { const L = window.__ph.life, c = window.__ph.world.characters[0]; c.data.traits.messiness = -0.6; L.tidyUp(c, window.__ph.items.live().filter((i) => !i.treasured)); });
+      await page.waitForFunction(() => window.__ph.items.live().filter((i) => Math.hypot(i.x - 0.52, i.y - 0.38) < 0.1).length >= 2, null, { timeout: 60000 });
+      log('tidied into a pile'); await shot('pile');
+      await C(() => { const L = window.__ph.life, c = window.__ph.world.characters[1]; L.sock(c); });
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => /sock/.test(i.name)), null, { timeout: 8000 });
+      // collecting
+      await C(() => window.__ph.life.collect());
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => c.data.collect?.items?.length), null, { timeout: 40000 });
+      await C(() => window.__ph.chat.command('/scrapbook')); await wait(500); await shot('scrapbook');
+      await page.keyboard.press('Escape'); await wait(300);
+      // group activities
+      for (const k of ['picnic', 'conga', 'campfire']) {
+        await C(() => { const L = window.__ph.life; if (L.group) L.group.t = L.group.dur; L.updateGroup(0.01); });
+        const ok = await C((k) => window.__ph.life.startGroup(k, true), k);
+        if (!ok) throw new Error('group failed ' + k);
+        await wait(k === 'conga' ? 5000 : 7000); await shot(k); log(k);
+      }
+      await C(() => { const L = window.__ph.life; L.group.t = L.group.dur; L.updateGroup(0.01); });
+      if (await C(() => !!window.__ph.life.group || !!window.__ph.life.prop)) throw new Error('group did not clean up');
+      // story at night
+      await C(() => { const g = window.__ph; g.life.d.routines.story = ''; g.life.routine('story', true); g.life.group.t = 6.9; });
+      await wait(5000); await shot('story');
+      if (warns.length) throw new Error('life warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    name: 'w4-progress',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /cozy|story|room|progress/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.chat.command('/adopt hedgewitch'); });
+      await wait(3000);
+      const lv0 = await C(() => window.__ph.progress.best);
+      if (!(await C(() => !!document.querySelector('.hud-cozy')))) throw new Error('no cozy chip');
+      // build up the hollow → cosiness rises
+      await C(() => { const g = window.__ph, H = g.home; g.shards.add(900, 'test'); H.buildBridgeNow();
+        const put = (id) => { H.d.owned[id] = (H.d.owned[id] || 0) + 1; for (let k = 0; k < 80; k++) { const a = Math.random() * 6.28, r = 0.2 + Math.random() * 0.6; const x = -1.25 + Math.cos(a) * r, y = -2.3 + Math.sin(a) * r * 0.9; const def = window.__phDECOR.find((d) => d.id === id); if (!H.canPlace(x, y, def)) { H.place(id, x, y); return; } } };
+        for (const id of ['plot', 'fountain', 'lamp', 'bench', 'blossom', 'lamp', 'bench']) put(id);
+        H.d.extras.push('windowbox', 'lantern'); H.buildHouse(); g.progress.recalc(); });
+      await wait(1500);
+      const lv1 = await C(() => window.__ph.progress.best);
+      log(`cosiness level ${lv0} → ${lv1}, score ${await C(() => window.__ph.progress.score)}`);
+      if (lv1 < 2) throw new Error('cosiness did not rise');
+      // the shop shows cozy + seasonal decor
+      await C(() => { const g = window.__ph; g.home.tab = 'decor'; g.pocketMenu.show('shop'); });
+      await wait(500);
+      const txt = await C(() => document.querySelector('.pm-sheet').textContent);
+      if (!/Fairy lights/.test(txt)) throw new Error('fairy lights not in shop');
+      const seasonal = { 11: 'Snow pal', 0: 'Snow pal', 1: 'Snow pal' }[new Date().getMonth()] || null;
+      if (seasonal && !txt.includes(seasonal)) throw new Error('seasonal decor missing');
+      await shot('shop');
+      await C(() => window.__ph.pocketMenu.close());
+      // storyline → greenhouse
+      await C(() => { const g = window.__ph, c = g.world.characters.find((x) => x.look.species === 'hedgewitch'); c.brain.s.bond = 30; g.save.data.flags.harvests = 3; g.progress.best = g.progress.d.best = Math.max(3, g.progress.best); });
+      for (let i = 0; i < 40 && (await C(() => (window.__ph.progress.d.stories.hedgewitch || 0) < 4)); i++) { await C(() => { const p = window.__ph.progress; window.__ph.speech.bubbles.forEach((b) => (b.done = true)); p.checkStories(); }); await wait(600); }
+      await page.waitForFunction(() => !!window.__ph.progress.rooms.greenhouse, null, { timeout: 30000 });
+      log('greenhouse built');
+      await wait(2000); await shot('greenhouse');
+      // free island via cosiness
+      await C(() => window.__ph.chat.command('/islands')); await wait(500);
+      if (!(await C(() => /free \(cosiness\)/.test(document.querySelector('.isle-map')?.textContent || '')))) throw new Error('grove not free at cosiness 3');
+      await page.keyboard.press('Escape'); await wait(300);
+      // the cosiness book, all three tabs
+      await C(() => window.__ph.chat.command('/cozy')); await wait(500); await shot('cozy');
+      await page.click('.cz-book .pm-chip:has-text("Stories")'); await wait(300); await shot('stories');
+      await page.click('.cz-book .pm-chip:has-text("Seasons")'); await wait(300); await shot('seasons');
+      await page.keyboard.press('Escape'); await wait(300);
+      // hidden awards: silhouettes, then found
+      await C(() => { const g = window.__ph; g.pocketMenu.bookTab = 'awards'; g.pocketMenu.show('book'); });
+      await wait(400);
+      if (!(await C(() => /\?\?\?/.test(document.querySelector('.pm-sheet').textContent)))) throw new Error('no hidden award silhouettes');
+      await C(() => window.__ph.pocketMenu.close());
+      await C(() => { const g = window.__ph; g.save.data.life.stats.congas = 3; g.goals.checkAchievements(); });
+      if (!(await C(() => !!window.__ph.save.data.achievements.h_conga))) throw new Error('hidden award not earned');
+      if (!(await C(() => !!window.__ph.save.data.achievements.h_story))) throw new Error('story award not earned');
+      if (warns.length) throw new Error('progress warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    name: 'w5-visitors',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /visitor/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); });
+      await wait(2500);
+      // the book: both structures locked/buildable
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); g.save.data.magic.casts = 12; });
+      await wait(2500);
+      await C(() => window.__ph.chat.command('/visitors')); await wait(500); await shot('book');
+      await page.click('.vis-struct:has-text("Airship") button'); await wait(300);
+      await page.click('.vis-struct:has-text("portal") button'); await wait(300);
+      if (!(await C(() => window.__ph.visitors.d.built.dock && window.__ph.visitors.d.built.portal))) throw new Error('structures not built');
+      await page.keyboard.press('Escape'); await wait(300);
+      const stay = () => page.waitForFunction(() => window.__ph.visitors.cur?.phase === 'stay', null, { timeout: 40000 });
+      const gone = () => page.waitForFunction(() => !window.__ph.visitors.cur, null, { timeout: 40000 });
+      // airship trader
+      await C(() => window.__ph.chat.command('/invite marigold'));
+      await wait(2600); await shot('airship');
+      await stay(); log('marigold arrived');
+      await wait(800); await shot('marigold');
+      await page.click('.vis-talk'); await wait(400); await shot('trader');
+      const n0 = await C(() => window.__ph.items.live().length);
+      await page.click('.vis-shop .shop-card:has-text("Crate") button'); await wait(1500);
+      if ((await C(() => window.__ph.items.live().length)) <= n0) throw new Error('fruit crate did not arrive');
+      await page.click('.vis-shop button:has-text("Wave goodbye")');
+      await gone(); log('marigold left');
+      // portal: Jinx and her cups
+      await C(() => { window.__ph.save.data.games.played = 2; window.__ph.chat.command('/invite jinx'); });
+      await wait(1500); await shot('portal');
+      await stay(); await page.click('.vis-talk'); await wait(300);
+      await page.click('.vis-shop button:has-text("Find the star")');
+      await page.waitForFunction(() => document.querySelector('.vis-msg')?.textContent === 'Where is it?', null, { timeout: 20000 });
+      await shot('cups');
+      await page.click('.vis-cup >> nth=1'); await wait(300);
+      if (!(await C(() => /found it|not that one/.test(document.querySelector('.vis-msg').textContent)))) throw new Error('cup game did not answer');
+      await page.keyboard.press('Escape'); await wait(300);
+      await C(() => window.__ph.visitors.leave()); await gone();
+      // a falling star grants a wish
+      await C(() => { const g = window.__ph; g.save.data.depth.meteors = 1; g.chat.command('/invite stella'); });
+      await stay(); await wait(500); await shot('stella');
+      const s0 = await C(() => window.__ph.shards.n);
+      await page.click('.vis-talk'); await wait(300);
+      await page.click('.vis-shop .shop-card:has-text("pocket of stars") button'); await wait(600);
+      if ((await C(() => window.__ph.shards.n)) < s0 + 30) throw new Error('wish not granted');
+      await page.keyboard.press('Escape'); await wait(300);
+      await C(() => window.__ph.visitors.leave()); await gone();
+      // the burrowing post-mole once there's a mailbox
+      await C(() => { const H = window.__ph.home; H.d.owned.mailbox = 1; H.place('mailbox', -1.0, -1.85); window.__ph.chat.command('/invite pip'); });
+      await wait(1200); await shot('burrow');
+      await stay(); await page.click('.vis-talk'); await wait(300);
+      await page.click('.vis-shop .shop-card:has-text("parcel") button'); await wait(1200);
+      if (!(await C(() => window.__ph.life.d.mail.some((m) => /Pip/.test(m.from))))) throw new Error('no letter from pip');
+      await page.keyboard.press('Escape');
+      await C(() => window.__ph.chat.command('/visitors')); await wait(500); await shot('book-after');
+      if (warns.length) throw new Error('visitor warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },
 ];

@@ -38,6 +38,7 @@ export class Particles {
       p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
       p.vz -= p.g * dt;
       if (p.type === 'heart' || p.type === 'zzz' || p.type === 'note') { p.vx *= 0.97; p.x += Math.sin((p.life + p.rot) * 4) * 0.02 * dt; }
+      if (p.type === 'bubble') { p.vx *= 0.97; p.x += Math.sin((p.life + p.rot) * 3) * 0.015 * dt; }
       if (p.type === 'sparkle' || p.type === 'pop' || p.type === 'confetti') { p.vx *= 0.94; p.vy *= 0.94; p.vz *= 0.94; }
       if (p.g && p.z < 0) { p.z = 0; p.vz *= -0.35; p.vx *= 0.6; p.vy *= 0.6; }
       p.rot += p.spin * dt;
@@ -65,6 +66,9 @@ export class Particles {
         case 'petal': ctx.save(); ctx.translate(pr.x, pr.y); ctx.rotate(p.rot); ctx.fillStyle = p.color; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.6, s * 0.3, 0, 0, TAU); ctx.fill(); ctx.restore(); break;
         case 'ripple': ctx.strokeStyle = rgba(p.color, 1 - t); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(pr.x, pr.y, s * (0.5 + t * 3), s * (0.5 + t * 3) * this.r.cam.tilt, 0, 0, TAU); ctx.stroke(); break;
         case 'anger': drawPuff(ctx, pr.x, pr.y, s, '#ff9aa8'); break;
+        case 'bubble': { const R = s * 0.7 * (1 + t * 0.3); ctx.strokeStyle = rgba(p.color, 0.85); ctx.lineWidth = Math.max(1, s * 0.08); ctx.beginPath(); ctx.arc(pr.x, pr.y, R, 0, TAU); ctx.stroke(); ctx.fillStyle = rgba(p.color, 0.18); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(pr.x - R * 0.35, pr.y - R * 0.35, R * 0.18, 0, TAU); ctx.fill(); break; }
+        case 'star': drawStar(ctx, pr.x, pr.y, s * 0.8, p.color, p.rot); break;
+        case 'rune': ctx.fillStyle = p.color; ctx.font = `700 ${Math.max(9, s * 1.7)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText(p.text || '✦', pr.x, pr.y); ctx.textAlign = 'start'; break;
       }
     }
     ctx.globalAlpha = 1;
@@ -98,4 +102,9 @@ export function drawSparkle(ctx, x, y, s, color, rot = 0) {
 function drawPuff(ctx, x, y, s, c) {
   ctx.strokeStyle = c; ctx.lineWidth = Math.max(1.5, s * 0.2); ctx.lineCap = 'round';
   for (let i = 0; i < 4; i++) { const a = (i / 4) * TAU + 0.4; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * s * 0.2, y + Math.sin(a) * s * 0.2); ctx.lineTo(x + Math.cos(a) * s * 0.6, y + Math.sin(a) * s * 0.6); ctx.stroke(); }
+}
+function drawStar(ctx, x, y, r, color, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot * 0.3); ctx.fillStyle = color; ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.45 : r, a = (i / 10) * TAU - Math.PI / 2; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill(); ctx.restore();
 }

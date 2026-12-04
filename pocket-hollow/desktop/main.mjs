@@ -34,7 +34,7 @@ async function handle(req) {
     if (req.method !== 'POST') return json(405, { error: 'POST only' });
     if (!mod || !mod.hasKey()) return json(503, { error: 'no-key' });
     let body = {}; try { const t = await req.text(); if (t.length > 65536) return json(413, { error: 'too big' }); body = t ? JSON.parse(t) : {}; } catch { return json(400, { error: 'bad json' }); }
-    const fn = { '/api/chat': mod.chat, '/api/tag': mod.tag, '/api/combine': mod.combine }[url.pathname];
+    const fn = { '/api/chat': mod.chat, '/api/tag': mod.tag, '/api/combine': mod.combine, '/api/spell': mod.spell }[url.pathname];
     return fn ? json(200, await fn(body)) : json(404, { error: 'unknown endpoint' });
   }
   let p = decodeURIComponent(url.pathname); if (p === '/' || !p) p = '/index.html';

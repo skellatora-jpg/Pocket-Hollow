@@ -483,8 +483,52 @@ function buildAccessory(id, look) {
       const stalk = mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.16, 8), '#fff1dc', ol); stalk.position.y = -0.06; cap.add(stalk);
       cap.position.set(-0.85, 1.0, 0.2); cap.rotation.z = 0.5; cap.scale.setScalar(1.5); g.add(cap); break;
     }
+    // ---- temporary spell effects (phase 15)
+    case 'fx_halo': {
+      const ring = mesh(new THREE.TorusGeometry(0.55, 0.06, 8, 32), look.fxCol || '#fff6c8', 0, { emissive: look.fxCol || '#fff6c8', emissiveIntensity: 0.7 });
+      ring.rotation.x = Math.PI / 2; ring.position.y = 1.75; g.add(ring); g.userData.spin = ring; break;
+    }
+    case 'fx_tinyhat': {
+      const col = look.fxCol || '#ffb3c7';
+      const brim = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 18), col, ol); brim.position.y = 1.08; g.add(brim);
+      const top = mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.32, 16), col, ol); top.position.y = 1.26; g.add(top);
+      const band = mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.07, 16, 1, true), '#fff1dc', 0); band.position.y = 1.14; g.add(band);
+      g.position.set(0.25, 0.35, 0.1); g.rotation.z = -0.25; g.userData.wiggle = true; break;
+    }
+    case 'fx_daisy': {
+      const stem = mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.4, 6), '#7fbf9a', 0.015); stem.position.y = 1.2; g.add(stem);
+      const f = flower('#fff6ea', 0.2); f.position.y = 1.42; f.rotation.x = 0.3; g.add(f);
+      const l = leaf('#a9d98a', 1.2); l.position.set(0.08, 1.15, 0); l.rotation.z = -0.8; g.add(l);
+      g.userData.wiggle = true; break;
+    }
+    case 'fx_duck': {
+      const col = '#ffe39b';
+      const body = mesh(new THREE.SphereGeometry(0.42, 14, 10), col, ol); body.scale.set(1.15, 0.8, 1); body.position.y = 1.15; g.add(body);
+      const head = mesh(new THREE.SphereGeometry(0.26, 12, 10), col, ol); head.position.set(0, 1.55, 0.25); g.add(head);
+      const beak = mesh(new THREE.ConeGeometry(0.09, 0.22, 8), '#ffb36b', 0.012); beak.rotation.x = Math.PI / 2; beak.position.set(0, 1.52, 0.55); g.add(beak);
+      for (const sx of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.04, 6, 5), INK, 0); e.position.set(sx * 0.11, 1.62, 0.46); g.add(e); }
+      const tail = mesh(new THREE.ConeGeometry(0.12, 0.25, 8), col, ol); tail.rotation.x = -1.1; tail.position.set(0, 1.25, -0.45); g.add(tail);
+      g.userData.hidesHat = true; g.userData.wiggle = true; break;
+    }
     default: return null;
   }
+  return g;
+}
+
+/** Equipment pieces (phase 15): a wand in the hand, a charm on the chest, a hat tint + ornament. */
+function buildWand(col) {
+  const g = new THREE.Group();
+  const stick = mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.36, 6), '#8a5f4e', 0.008); stick.position.y = 0.12; g.add(stick);
+  const grip = mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.08, 6), col, 0.006); grip.position.y = -0.03; g.add(grip);
+  const tip = mesh(new THREE.OctahedronGeometry(0.04, 0), col, 0.008, { emissive: col, emissiveIntensity: 0.6 }); tip.position.y = 0.32; g.add(tip);
+  g.userData.tip = tip;
+  return g;
+}
+function buildCharm(col) {
+  const g = new THREE.Group();
+  const cord = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.008, 4, 20, Math.PI), toon('#fff1dc')); cord.rotation.z = Math.PI; cord.position.y = 0.06; g.add(cord);
+  const gem = mesh(new THREE.OctahedronGeometry(0.045, 0), col, 0.008, { emissive: col, emissiveIntensity: 0.5 }); gem.scale.y = 1.3; g.add(gem);
+  g.userData.gem = gem;
   return g;
 }
 
@@ -514,6 +558,37 @@ export class CharacterModel {
     if (this.humanoid) { holder.position.y = 0.52; holder.scale.setScalar(0.62); }
     else { holder.position.y = -0.4; holder.scale.setScalar(0.52); } this.parts.head.add(holder); this.accGroup = holder;
     holder.traverse((o) => { o.userData.charModel = this; });
+  }
+  /** Short-lived spell effects that sit on the head (halo, tiny hat, daisy, the backfire duck). */
+  setFx(id, col) {
+    if (this.fxGroup) { this.fxGroup.parent?.remove(this.fxGroup); this.fxGroup = null; }
+    if (this.parts.hat) this.parts.hat.visible = true;
+    if (!id || !this.parts.head) return;
+    let g; try { g = buildAccessory(id, { ...this.look, fxCol: col }); } catch (e) { console.warn('fx', e); return; }
+    if (!g) return;
+    const holder = new THREE.Group(); holder.add(g);
+    if (this.humanoid) { holder.position.y = 0.52; holder.scale.setScalar(0.62); } else { holder.position.y = -0.4; holder.scale.setScalar(0.52); }
+    if (g.userData.hidesHat && this.parts.hat) this.parts.hat.visible = false;
+    this.parts.head.add(holder); this.fxGroup = holder; this.fxInner = g;
+  }
+  /** Equipment: { wand: colour, charm: colour, hat: colour } (any can be null). */
+  setEquip(eq = {}) {
+    const P = this.parts;
+    for (const k of ['wandG', 'charmG', 'hatOrn']) if (this[k]) { this[k].parent?.remove(this[k]); this[k] = null; }
+    // hat tint: recolour the meshes that carry the hat colour (materials are cloned so nobody else changes)
+    if (P.hat) {
+      if (!this.hatMats) { this.hatMats = []; const want = new THREE.Color(this.look.hat || '#5b3a7a'); P.hat.traverse((o) => { if (o.isMesh && o.material?.color && o.material.side !== THREE.BackSide && o.material.color.equals(want)) { o.material = o.material.clone(); this.hatMats.push(o.material); } }); }
+      const c = new THREE.Color(eq.hat || this.look.hat || '#5b3a7a'); for (const m of this.hatMats) m.color.copy(c);
+    } else if (eq.hat && P.head) {
+      const h = new THREE.Group();
+      const brim = mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.05, 24), eq.hat, 0.02); h.add(brim);
+      const cone = mesh(new THREE.ConeGeometry(0.4, 0.8, 20), eq.hat, 0.02); cone.position.y = 0.42; cone.rotation.z = -0.15; h.add(cone);
+      h.position.y = this.humanoid ? 1.05 : 0.45; h.scale.setScalar(this.humanoid ? 0.75 : 0.6); h.rotation.z = 0.12;
+      P.head.add(h); this.hatOrn = h;
+    }
+    if (eq.wand && P.elbows?.[1]) { const w = buildWand(eq.wand); w.position.set(0, -0.31, 0.03); w.rotation.x = 1.1; P.elbows[1].add(w); this.wandG = w; }
+    if (eq.charm) { const ch = buildCharm(eq.charm); if (this.humanoid) { ch.position.set(0, 1.5, 0.2); this.body.add(ch); } else { ch.position.set(0, 0.25, 0.48); this.body.add(ch); } this.charmG = ch; }
+    for (const k of ['wandG', 'charmG', 'hatOrn']) this[k]?.traverse((o) => { o.userData.charModel = this; });
   }
   get height() { return (this.root.userData.height || 2) * this.scale * (1 - this.sitK * 0.14) / W; } // in world units
 
@@ -588,6 +663,17 @@ export class CharacterModel {
       P.charm.rotation.z = 0.8 + Math.sin(this.t * 2.2) * 0.25 + vxl * 1.2;
       P.star.rotation.y = this.t * 1.2;
     }
+    // spell poses (phase 15): upside-down floats, shrink/grow, wobbles, spins
+    const mp = c.magicPose;
+    if (mp) {
+      const k = mp.scale || 1; this.root.scale.setScalar(k);
+      this.root.rotation.z = (mp.flip || 0) * Math.PI + (mp.wob || 0);
+      if (mp.flip) this.root.position.y += mp.flip * this.height * W * 1.05;
+      if (mp.spin) this.root.rotation.y += mp.spin;
+    } else if (this.root.scale.x !== 1 || this.root.rotation.z) { this.root.scale.setScalar(1); this.root.rotation.z = 0; }
+    if (this.fxInner?.userData.spin) this.fxInner.userData.spin.rotation.z += dt * 1.5;
+    if (this.fxInner?.userData.wiggle) this.fxInner.rotation.z = Math.sin(this.t * 6) * 0.12;
+    if (this.wandG) this.wandG.userData.tip.rotation.y += dt * 3;
     // face
     const tex = faceTexture(this.look, a, this.humanoid ? 'witch' : 'critter');
     if (P.face.material.map !== tex) { P.face.material.map = tex; P.face.material.needsUpdate = !P.face.material._hadMap; P.face.material._hadMap = true; }

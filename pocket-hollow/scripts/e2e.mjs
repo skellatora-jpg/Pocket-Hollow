@@ -33,9 +33,10 @@ for (const sc of list) {
     const ctxOpts = view === 'phone' ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 };
     const context = await browser.newContext(ctxOpts);
     const page = await context.newPage();
+    await page.addInitScript(() => { window.__phE2E = 1; });
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+    page.on('pageerror', (e) => errors.push('pageerror: ' + e.message + ' @ ' + String(e.stack || '').split('\n').slice(1, 3).join(' | ').replace(/http:\/\/[^/]+/g, '')));
     try {
       await page.goto(BASE + (sc.url || '/'), { waitUntil: 'load' });
       await wait(400);

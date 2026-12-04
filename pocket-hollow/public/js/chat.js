@@ -123,8 +123,11 @@ export class ChatSystem {
           ['/dance', 'a little dance'], ['/sing', 'a song'], ['/hug', 'a big hug'], ['/sleep', 'tuck them in'], ['/party', 'dance party!'],
           ['/spawn <thing>', 'conjure anything: /spawn 3 red balloons'], ['/remove [thing]', 'tidy away the newest (or every apple)'], ['/clear', 'tidy everything (treasures stay)'], ['drag an item', 'pick it up and throw it'], ['/weather <kind>', 'rain, snow, petals, leaves, mist, clear or auto'],
           ['/combine a + b', 'mix two things: /combine snowball + carrot'], ['/recipes', 'your recipe book'], ['/give <thing>', 'a present (it goes in the nest)'], ['/nest', 'peek at the treasures'], ['/teach spin', 'teach a trick (spin, bow, flip, twirl, wave…), or /teach word wibble'], ['/trick [name]', 'show off a trick they know'], ['/use <thing>', 'they use it: wear the crown, sit on the chair, play the drum… (or just ask, or drop it on them)'],
-          ['/adopt [hedgewitch | alchemist | starseer]', 'a new friend joins the hollow'],
-          ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'],
+          ['/adopt [hedgewitch | alchemist | starseer]', 'welcome a friend you have unlocked'],
+          ['/friends', 'who might come to the hollow, and how to unlock them'],
+          ['/sendhome [thing] · /bringback [thing]', 'carry spawned things between the islands'],
+          ['/movedecor', 'pick up furniture or decor and put it down anywhere, on either island'],
+          ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'], ['W A S D', 'slide the camera around'], ['/cast <anything>', 'ask for a spell: /cast make it snow, /cast tiny hat on Pip'], ['/spellbook', 'the spellbook: spells, treasures, wands and hats'], ['🔊 corner button', 'music and sound volume'],
           ['`', 'toggle the dialogue debug panel']].map(([a, b]) => el('div', { class: 'help-row' }, el('code', {}, a), el('span', {}, b)))), { icon: '💬' }),
       memories: () => {
         if (!c) return;

@@ -30,6 +30,8 @@ import { Home } from './home.js';
 import { Depth } from './depth.js';
 import { Minigames } from './minigames.js';
 import { GameShelf } from './games/shelf.js';
+import { Friends } from './friends.js';
+import { Magic } from './magic/magic.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -78,6 +80,8 @@ class Game {
     try { new Depth(this); } catch (e) { console.error('depth', e); }
     try { new Minigames(this); } catch (e) { console.error('minigames', e); }
     try { new GameShelf(this); } catch (e) { console.error('games', e); }
+    try { new Magic(this); } catch (e) { console.error('magic', e); }
+    try { new Friends(this); } catch (e) { console.error('friends', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
@@ -130,7 +134,20 @@ class Game {
 
   // ---------- chrome (persistent bits) ----------
   buildChrome() {
-    this.muteBtn = el('button', { class: 'icon-btn corner-mute', 'aria-label': 'Mute', onclick: () => { this.setSetting('muted', !this.settings.muted); this.audio.sfx('tap'); } }, '🔊');
+    // the corner speaker opens a little volume popover (music, sounds, mute); it stays in sync with Settings
+    const vol = (label, key) => {
+      const out = el('span', { class: 'vol-val' });
+      const inp = el('input', { type: 'range', min: '0', max: '1', step: '0.05', 'aria-label': label, oninput: () => { this.setSetting(key, Number(inp.value)); if (this.settings.muted && Number(inp.value) > 0) this.setSetting('muted', false); out.textContent = Math.round(inp.value * 100) + '%'; }, onchange: () => this.audio.sfx('tap') });
+      return { row: el('label', { class: 'vol-row' }, el('span', {}, label), inp, out), sync: () => { inp.value = this.settings[key]; out.textContent = Math.round(this.settings[key] * 100) + '%'; } };
+    };
+    const vm = vol('🎵 Music', 'music'), vs = vol('🔔 Sounds', 'sfx');
+    this.volMute = el('button', { class: 'pm-chip', onclick: () => { this.setSetting('muted', !this.settings.muted); this.audio.sfx('tap'); } });
+    this.volPop = el('div', { class: 'vol-pop hidden', role: 'dialog', 'aria-label': 'Volume' }, vm.row, vs.row, this.volMute);
+    this.volSync = () => { vm.sync(); vs.sync(); this.volMute.textContent = this.settings.muted ? '🔇 Unmute' : '🔊 Mute everything'; };
+    for (const ev of ['pointerdown', 'wheel', 'touchstart']) this.volPop.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+    this.muteBtn = el('button', { class: 'icon-btn corner-mute', 'aria-label': 'Volume', 'aria-haspopup': 'dialog', onclick: () => { const open = this.volPop.classList.toggle('hidden') === false; this.muteBtn.setAttribute('aria-expanded', String(open)); if (open) this.volSync(); this.audio.sfx('tap'); } }, '🔊');
+    document.addEventListener('pointerdown', (e) => { if (!this.volPop.classList.contains('hidden') && !this.volPop.contains(e.target) && e.target !== this.muteBtn) this.volPop.classList.add('hidden'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.volPop.classList.add('hidden'); });
     this.hud = el('div', { id: 'hud', class: 'hidden' },
       el('button', { class: 'icon-btn hud-menu', 'aria-label': 'Back to the menu', onclick: () => this.backToMenu() }, '☰'),
       el('button', { class: 'icon-btn hud-photo', 'aria-label': 'Photo mode', onclick: () => this.styleSys?.openPhoto() }, '📷'),
@@ -141,7 +158,7 @@ class Game {
     this.introEl = el('div', { id: 'intro', class: 'hidden' },
       el('div', { class: 'intro-title', 'aria-hidden': 'true' }, ...[...'Pocket Hollow'].map((c, i) => el('span', { style: { '--i': i } }, c === ' ' ? ' ' : c))),
       el('button', { class: 'pill pill-ghost skip', onclick: () => this.finishIntro() }, 'Skip ›'));
-    this.ui.root.append(this.hud, this.wakeEl, this.introEl, this.muteBtn);
+    this.ui.root.append(this.hud, this.wakeEl, this.introEl, this.muteBtn, this.volPop);
   }
 
   // ---------- status HUD ----------
@@ -178,7 +195,8 @@ class Game {
     if (this.items) this.items.cap = s.lowFx || this.fpsLow ? 24 : 40;
     this.particles.reduced = !!s.reducedMotion;
     this.muteBtn.textContent = s.muted ? '🔇' : '🔊';
-    this.muteBtn.setAttribute('aria-label', s.muted ? 'Unmute' : 'Mute');
+    this.muteBtn.setAttribute('aria-label', s.muted ? 'Volume (muted)' : 'Volume');
+    if (this.volPop && !this.volPop.classList.contains('hidden')) this.volSync?.();
     this.muteBtn.setAttribute('aria-pressed', String(!!s.muted));
   }
 
@@ -411,7 +429,11 @@ class Game {
       else if (k === '+' || k === '=') this.renderer.zoomBy(1 / 1.1);
       else if (k === '-') this.renderer.zoomBy(1.1);
       else if (k === 'r') this.renderer.resetOrbit();
+      if ('wasd'.includes(k) && k.length === 1 && !e.altKey) { this.panKeys.add(k); e.preventDefault(); }
     });
+    this.panKeys = new Set();
+    document.addEventListener('keyup', (e) => { this.panKeys.delete(e.key.toLowerCase()); });
+    addEventListener('blur', () => this.panKeys.clear());
     cv.addEventListener('pointermove', (e) => { try { this.onPointerMove(e); } catch (err) { console.error(err); } });
     addEventListener('pointerup', (e) => { try { this.onPointerUp?.(e); } catch (err) { console.error(err); } });
     addEventListener('resize', () => this.renderer.resize());
@@ -562,12 +584,17 @@ class Game {
       this.ui.pollGamepad();
       this.runTimers(dt);
       if (this.scene === 'menu') { this.menuDayT = (this.menuDayT + dt / 480) % 1; this.dayT = this.menuDayT; }
-      else if (this.scene === 'game') this.dayT = this.clockDayT();
+      else if (this.scene === 'game') this.dayT = (this.clockDayT() + (this.dayShift || 0) + 1) % 1;
       if (Math.floor(this.time / 5) !== Math.floor((this.time - dt) / 5)) this.updateAmbience();
       const r = this.renderer;
       r.time += dt; r.updateCamera(dt); r.updateFireflies(dt);
       if (this.world.egg) this.world.egg.wobble = Math.max(0, this.world.egg.wobble - dt * 1.2);
       this.updateHatch(dt);
+      if (this.panKeys?.size && this.scene === 'game') {
+        if (/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) this.panKeys.clear();
+        const K = this.panKeys, sp = 0.9 * dt;
+        this.renderer.panBy(((K.has('w') ? 1 : 0) - (K.has('s') ? 1 : 0)) * sp, ((K.has('d') ? 1 : 0) - (K.has('a') ? 1 : 0)) * sp);
+      }
       this.world.update(dt);
       this.particles.update(dt);
       this.speech.update(dt);
@@ -588,6 +615,7 @@ class Game {
       try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
+      try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

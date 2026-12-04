@@ -431,6 +431,9 @@ export class Home {
       if (cmd === 'home') { this.d.bridge ? this.toggleVisit(true) : game.pocketMenu?.show('shop'); return true; }
       if (cmd === 'inside' || cmd === 'house') { if (this.d.bridge) { if (!this.visiting) this.toggleVisit(true); this.setInside(true); } else game.pocketMenu?.show('shop'); return true; }
       if (cmd === 'shop') { game.pocketMenu?.show('shop'); return true; }
+      if (cmd === 'sendhome' || cmd === 'tohome') { this.carryItems('home', arg); return true; }
+      if (cmd === 'bringback' || cmd === 'tohollow') { this.carryItems('main', arg); return true; }
+      if (cmd === 'movedecor' || cmd === 'rearrange') { this.startMoving(); return true; }
       return prev ? prev(cmd, arg, ...a) : false;
     };
   }
@@ -456,7 +459,7 @@ export class Home {
     const top = new THREE.Mesh(new THREE.CircleGeometry(R, 72), this.topMat); top.rotation.x = -Math.PI / 2; top.position.y = 0.01; g.add(top);
     const prof = [[R + 0.05, 0], [R + 0.1, -0.3], [R * 0.9, -1.2], [R * 0.65, -2.6], [R * 0.35, -4.0], [0.01, -4.8]].reverse().map(([x, y]) => new THREE.Vector2(x, y));
     g.add(M(new THREE.LatheGeometry(prof, 48), '#6f4a6e', 0.04));
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.07, 6, 96), new THREE.MeshBasicMaterial({ color: '#d8fff0', fog: false })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.05; g.add(rim);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.07, 6, 96), new THREE.MeshBasicMaterial({ color: '#8fcbb3', fog: false })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.05; g.add(rim);
     this.rimGlow = new THREE.Mesh(new THREE.TorusGeometry(R, 0.4, 8, 96), new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); this.rimGlow.rotation.x = Math.PI / 2; this.rimGlow.position.y = 0.08; g.add(this.rimGlow);
     for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU + rand(-0.04, 0.04); const s = rand(0.25, 0.45); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025, { flatShading: true }); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(3), rand(3), rand(3)); g.add(st); }
     // wild flowers around the edge (kept clear of where the cottage stands)
@@ -587,6 +590,7 @@ export class Home {
   frame() {
     const g = this.g, narrow = g.renderer.w / g.renderer.h < 0.9;
     if (!this.visiting) return g.renderer.setView(0, 0, false);
+    if (this.lookMain && (this.placing || this.moving)) return g.renderer.setView(0, 0.05, true, narrow ? 1.2 : 1.35);
     if (this.inside) g.renderer.setView(HOUSE.cx, HOUSE.cy + 0.06, true, narrow ? 0.62 : 0.68);
     else g.renderer.setView(HOME.x, HOME.y + 0.12, true, narrow ? 1.0 : 1.18);
   }
@@ -627,6 +631,12 @@ export class Home {
     return { x: o.x, y: o.y, rot: o.rot };
   }
   canPlace(x, y, def, ignore = null) {
+    if (walkRegion(x, y) === 'main' && Math.hypot(x, y / 0.9) < 0.8) {
+      // garden things can live in the hollow too
+      if (!fitsOut(def)) return 'indoor';
+      if (!def.flat) for (const m of this.decorMeshes) if (m.rec !== ignore && !m.def.flat && !m.indoor && Math.hypot(m.rec.x - x, m.rec.y - y) < (m.def.r + def.r) * 0.85) return 'crowded';
+      return null;
+    }
     if (Math.hypot(x - HOME.x, y - HOME.y) > HOME.r - 0.08) return 'edge';
     const inR = insideRect(x, y);
     if (inR) {
@@ -674,19 +684,67 @@ export class Home {
     this.placing = id; this.moving = false;
     this.g.pocketMenu?.close();
     if (!this.visiting) this.toggleVisit(true);
-    this.setInside(def.where === 'in' || (def.where === 'both' && this.inside));
-    const where = def.where === 'in' ? 'inside the cottage' : def.where === 'out' ? 'in the garden' : 'indoors or in the garden';
-    this.banner.replaceChildren(el('span', {}, `${def.icon} Tap a spot ${where} for the ${def.name.toLowerCase()}`),
-      fitsIn(def) && fitsOut(def) ? el('button', { class: 'pm-chip', onclick: () => this.setInside(!this.inside) }, this.inside ? '🌳 garden view' : '🛋️ inside view') : null,
+    if (def.where === 'in') this.lookMain = false;
+    this.setInside(!this.lookMain && (def.where === 'in' || (def.where === 'both' && this.inside)));
+    this.placeBanner();
+  }
+  /** The placing banner: what you're placing, plus buttons to look at either island (or inside). */
+  placeBanner() {
+    const def = defOf(this.placing); if (!def) return;
+    const where = def.where === 'in' ? 'inside the cottage' : def.where === 'out' ? 'in a garden, on either island' : 'indoors, or outside on either island';
+    const views = [];
+    if (fitsOut(def)) views.push(el('button', { class: 'pm-chip', onclick: () => this.viewFor(!this.lookMain ? 'main' : 'home') }, this.lookMain ? '🏡 home island' : '🌿 the hollow'));
+    if (fitsIn(def) && fitsOut(def) && !this.lookMain) views.push(el('button', { class: 'pm-chip', onclick: () => this.viewFor(this.inside ? 'home' : 'inside') }, this.inside ? '🌳 garden view' : '🛋️ inside view'));
+    this.banner.replaceChildren(el('span', {}, `${def.icon} ${this.carrying ? 'Carrying' : 'Tap a spot'} ${where} for the ${def.name.toLowerCase()}`), ...views,
+      el('button', { class: 'pm-chip', onclick: () => this.stopPlacing() }, this.carrying ? '🎒 into the bag' : 'Done'));
+    this.banner.classList.remove('hidden');
+  }
+  viewFor(which) {
+    this.lookMain = which === 'main';
+    if (which === 'inside') this.setInside(true);
+    else { if (this.inside) { this.inside = false; this.applyInside(); this.insideBtn.textContent = '🛋️'; } this.frame(); }
+    if (this.placing) this.placeBanner(); else if (this.moving) this.moveBanner();
+  }
+  /** Move mode: tap a placed thing to pick it up, then tap anywhere (either island, or indoors) to put it down. */
+  startMoving() {
+    this.moving = true; this.placing = null; this.carrying = false; this.g.pocketMenu?.close(); if (!this.visiting) this.toggleVisit(true);
+    this.moveBanner();
+  }
+  moveBanner() {
+    this.banner.replaceChildren(el('span', {}, '✋ Tap a piece of furniture or decor to pick it up'),
+      el('button', { class: 'pm-chip', onclick: () => this.viewFor(this.lookMain ? 'home' : 'main') }, this.lookMain ? '🏡 home island' : '🌿 the hollow'),
+      this.lookMain ? null : el('button', { class: 'pm-chip', onclick: () => this.viewFor(this.inside ? 'home' : 'inside') }, this.inside ? '🌳 garden view' : '🛋️ inside view'),
       el('button', { class: 'pm-chip', onclick: () => this.stopPlacing() }, 'Done'));
     this.banner.classList.remove('hidden');
   }
-  startMoving() {
-    this.moving = true; this.placing = null; this.g.pocketMenu?.close(); if (!this.visiting) this.toggleVisit(true);
-    this.banner.replaceChildren(el('span', {}, '✋ Tap something to put it back in your bag'), el('button', { class: 'pm-chip', onclick: () => this.setInside(!this.inside) }, '🛋️ / 🌳 switch view'), el('button', { class: 'pm-chip', onclick: () => this.stopPlacing() }, 'Done'));
-    this.banner.classList.remove('hidden');
+  stopPlacing() {
+    const was = this.lookMain;
+    this.placing = null; this.moving = false; this.carrying = false; this.lookMain = false; this.banner.classList.add('hidden');
+    if (was) this.frame();
   }
-  stopPlacing() { this.placing = null; this.moving = false; this.banner.classList.add('hidden'); }
+  /** Send spawned things to the other island (or bring them back) with a little poof. */
+  carryItems(to, what = '') {
+    const g = this.g;
+    if (!this.d.bridge || !WALK.home) { g.ui.toast('Build the bridge to the home island first 🌉', { icon: '🏡' }); return 0; }
+    const q = String(what || '').toLowerCase().trim();
+    const list = (g.items?.live() || []).filter((it) => !it.held && !it.carriedBy && !it.wornBy && (to === 'home' ? walkRegion(it.x, it.y) !== 'home' : walkRegion(it.x, it.y) === 'home') && (!q || q === 'all' || it.name.toLowerCase().includes(q)));
+    if (!list.length) { g.ui.toast(to === 'home' ? 'Nothing here to send over 🌿' : 'Nothing on the home island to bring back 🏡', { icon: '🧺' }); return 0; }
+    const H = WALK.home;
+    list.forEach((it, i) => g.after(i * 0.08, () => {
+      if (it.dead) return;
+      g.particles.burst('sparkle', it.x, it.y, 0.1, 8, { color: '#ffe39b' });
+      let p;
+      if (to === 'home') { for (let k = 0; k < 20; k++) { const a = rand(0, TAU), r = Math.sqrt(Math.random()) * H.r * 0.7; p = { x: H.x + Math.cos(a) * r, y: H.y + Math.sin(a) * r * 0.85 }; if (!inHouse(p.x, p.y) && !nearRect(p.x, p.y, 0.06)) break; } }
+      else { const a = rand(0, TAU), r = Math.sqrt(Math.random()) * 0.5; p = { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.8 }; }
+      it.x = p.x; it.y = p.y; it.z = 0.45; it.vx = it.vy = 0; it.vz = 0; it.pop = 0.2;
+      g.particles.burst('sparkle', it.x, it.y, 0.2, 6, { color: '#fff1dc' });
+    }));
+    g.audio.sfx('poof');
+    g.ui.toast(to === 'home' ? `🧺 Sent ${list.length} thing${list.length > 1 ? 's' : ''} to the home island` : `🧺 Brought ${list.length} thing${list.length > 1 ? 's' : ''} back to the hollow`, { icon: '✨' });
+    if (to === 'home' && !this.visiting) this.toggleVisit(true);
+    else if (to === 'main' && this.visiting) this.toggleVisit(false);
+    return list.length;
+  }
   decorAt(x, y) {
     let best = null, bd = 50;
     for (const m of this.decorMeshes) {
@@ -701,22 +759,28 @@ export class Home {
       const p = g.renderer.unproject(sx, sy), def = defOf(this.placing);
       const why = this.canPlace(p.x, p.y, def);
       if (why) {
-        g.ui.toast({ edge: 'Tap on the home island, a little away from the edge 🌿', house: 'That spot is the cottage! Try the garden around it.', outdoor: 'That one belongs in the garden 🌳', indoor: 'That one goes inside the cottage 🛋️', wall: 'A little further from the wall?', door: 'Keep the doorway clear so friends can get in 🚪', bridge: 'Keep the bridge path clear 🌉', crowded: 'A bit crowded there. Try a different spot?' }[why], { icon: '📍' });
+        g.ui.toast({ edge: 'Tap on an island, a little away from the edge 🌿', house: 'That spot is the cottage! Try the garden around it.', outdoor: 'That one belongs in the garden 🌳', indoor: 'That one goes inside the cottage 🛋️', wall: 'A little further from the wall?', door: 'Keep the doorway clear so friends can get in 🚪', bridge: 'Keep the bridge path clear 🌉', crowded: 'A bit crowded there. Try a different spot?' }[why], { icon: '📍' });
         if (why === 'indoor' && !this.inside) this.setInside(true);
         return true;
       }
       const id = this.placing;
       this.place(id, p.x, p.y);
-      if (this.owned(id).free <= 0) this.stopPlacing();
+      if (this.carrying) { this.carrying = false; this.placing = null; this.moving = true; this.moveBanner(); }
+      else if (this.owned(id).free <= 0) this.stopPlacing();
       return true;
     }
     if (this.moving) {
       const m = this.decorAt(sx, sy);
-      if (m) this.removeDecor(m);
+      if (m) { const id = m.rec.id; this.removeDecor(m); this.placing = id; this.moving = false; this.carrying = true; this.placeBanner(); g.audio.sfx('pop', { pitch: 1.3 }); }
       return true;
     }
-    if (!this.visiting) return false;
     const m = this.decorAt(sx, sy);
+    if (!this.visiting) {
+      // decor living in the hollow still works: seats and harvests
+      if (m && walkRegion(m.rec.x, m.rec.y) === 'main' && m.rec.id === 'plot' && this.stage(m.rec) >= 3) { this.harvest(m); return true; }
+      if (m && walkRegion(m.rec.x, m.rec.y) === 'main' && m.def.seats) { const c = this.nearestFree(m.rec.x, m.rec.y); if (c) { this.goUse(c, m, true); return true; } }
+      return false;
+    }
     // harvest a ripe plot
     if (m && m.rec.id === 'plot' && this.stage(m.rec) >= 3) { this.harvest(m); return true; }
     // tap a seat or a bed: the nearest free friend goes and uses it
@@ -949,7 +1013,7 @@ export class Home {
       const indoor = this.d.placed.filter((r) => insideRect(r.x, r.y)).length;
       body = el('div', { class: 'pm-col' },
         bag.length ? el('div', { class: 'pm-chips' }, ...bag.map((d) => el('button', { class: 'pm-chip mint', onclick: () => this.startPlacing(d.id) }, `${d.icon} place ${d.name.toLowerCase()} (${this.owned(d.id).free})`))) : el('p', { class: 'pm-hint' }, 'Everything you own is out on the island.'),
-        el('div', { class: 'pm-row' }, menu.btn('✋ move things back to the bag', () => this.startMoving()), menu.btn(this.visiting ? '🌿 back to the hollow' : '🏡 visit home', () => { this.toggleVisit(); menu.render(); }), menu.btn(this.inside ? '🌳 look outside' : '🛋️ peek inside', () => { this.setInside(!this.inside); menu.close(); })),
+        el('div', { class: 'pm-row' }, menu.btn('✋ move furniture & decor', () => this.startMoving()), menu.btn('🧺 send things home', () => { this.carryItems('home'); menu.close(); }), menu.btn('🧺 bring things back', () => { this.carryItems('main'); menu.close(); }), menu.btn(this.visiting ? '🌿 back to the hollow' : '🏡 visit home', () => { this.toggleVisit(); menu.render(); }), menu.btn(this.inside ? '🌳 look outside' : '🛋️ peek inside', () => { this.setInside(!this.inside); menu.close(); })),
         el('p', { class: 'pm-hint' }, `${indoor} things in the cottage · ${this.d.placed.length - indoor} in the garden · ${this.d.placed.filter((r) => r.id === 'plot').length} garden plots growing`));
     }
     return el('div', { class: 'pm-col' }, head, chips, body, earn);
@@ -973,7 +1037,7 @@ export class Home {
     const glowK = 0.15 + night * 0.9;
     for (const m of this.houseU?.glow || []) if (m.material.emissiveIntensity !== undefined) m.material.emissiveIntensity = glowK;
     for (const v of this.houseU?.spin || []) v.rotation.y += dt * 0.6;
-    this.rimGlow.material.opacity = 0.14 + night * 0.18;
+    this.rimGlow.material.opacity = 0.05 + night * 0.07;
     // decor life
     this.fxT -= dt; const fx = this.fxT <= 0 && !g.renderer.lowFx; if (fx) this.fxT = 0.12;
     for (const m of this.decorMeshes) {

@@ -142,3 +142,36 @@ export async function combine(body = {}) {
     return { error: String(e?.message || e).slice(0, 80) };
   }
 }
+
+// Phase 15: tag a spell the player made up ("/cast make the moon wink") into the game's effect vocabulary.
+const SPELL_EFFECTS = ['shower', 'hearts', 'glow', 'trail', 'twirl', 'halo', 'bubbles', 'tinyhat', 'giggle', 'hiccups', 'wobble', 'sneeze', 'float', 'tickle', 'colorswap', 'squeak', 'bounce', 'bloomhead', 'cloudlet', 'shrinkme', 'grow', 'swapplaces', 'sleepy', 'hover', 'dreambubble',
+  'levitate', 'juggle', 'shrink', 'enlarge', 'transform', 'recolor', 'spin', 'dance', 'bloom', 'gather', 'scatter', 'stack', 'orbit', 'boing', 'copy', 'illusion',
+  'fireflies', 'rainbow', 'dawn', 'dusk', 'rain', 'clearsky', 'snow', 'petals', 'leaves', 'mist', 'flowers', 'mushrooms', 'conjure', 'picnic', 'fort', 'bridge', 'breeze', 'ripples', 'lullaby', 'yawn', 'starfall', 'aurora', 'constellation'];
+const SPELL_SCHEMA = {
+  type: 'object',
+  properties: {
+    allowed: { type: 'boolean' },
+    name: { type: 'string' },
+    effect: { type: 'string', enum: SPELL_EFFECTS },
+    param: { type: 'string' },
+    modifier: { type: 'string', enum: ['none', 'glitter', 'rainbow', 'gentle', 'bouncy', 'wave', 'spiral', 'tiny', 'giant', 'echo', 'swift', 'sleepy', 'giggly'] },
+    element: { type: 'string', enum: ['light', 'candy', 'wind', 'water', 'leaf', 'frost', 'gear', 'moon', 'star'] },
+    school: { type: 'string', enum: ['sparkle', 'mischief', 'nature', 'tinker', 'dream', 'star'] },
+    cost: { type: 'integer' },
+  },
+  required: ['allowed', 'name', 'effect', 'param', 'modifier', 'element', 'school', 'cost'],
+  additionalProperties: false,
+};
+export async function spell(body = {}) {
+  try {
+    const out = await ask({
+      system: 'You map a spell request from a cozy, wholesome witch pet game onto the game\'s effect list. Pick the closest effect, a modifier, an element and a school. name: a cute 1-3 word spell name. param: for "conjure" or "transform", the object to make (one or two words), otherwise "". cost: 3-24 mana (bigger effects cost more). Set allowed=false for anything harmful, scary, rude or unkind (pranks must stay harmless and silly).',
+      user: `spell request: "${clip(body.text, 80)}"`,
+      schema: SPELL_SCHEMA,
+      maxTokens: 600,
+    });
+    return { spell: out };
+  } catch (e) {
+    return { error: String(e?.message || e).slice(0, 80) };
+  }
+}

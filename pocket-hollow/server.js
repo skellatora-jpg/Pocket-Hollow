@@ -63,6 +63,7 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === '/api/chat') return send(res, 200, await mod.chat(body));
       if (url.pathname === '/api/tag') return send(res, 200, await mod.tag(body));
       if (url.pathname === '/api/combine') return send(res, 200, await mod.combine(body));
+      if (url.pathname === '/api/spell') return send(res, 200, await mod.spell(body));
       return send(res, 404, { error: 'unknown endpoint' });
     }
     let p = decodeURIComponent(url.pathname);

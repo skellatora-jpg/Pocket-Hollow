@@ -215,6 +215,16 @@ export class AudioEngine {
       case 'heart': this.bell(MIDI(84), 0, 0.05, 0.8); this.bell(MIDI(91), 0.08, 0.04, 0.8); break;
       case 'error': this.tone({ f: 330, f2: 260, dur: 0.2, vol: 0.08, type: 'triangle' }); break;
       case 'hatch': [0, 2, 4, 7, 9, 12].forEach((n, i) => this.bell(MIDI(76 + n), i * 0.07, 0.08, 1.2)); break;
+      // magic (phase 15)
+      case 'cast': [0, 2, 4, 7, 9].forEach((n, i) => this.bell(MIDI(76 + n + (opt.note || 0)), i * 0.05, 0.045, 0.9)); this.noise({ dur: 0.35, vol: 0.035, freq: 2200, f2: 5200, q: 1.2 }); break;
+      case 'charge': this.tone({ f: 260 * p, f2: 780 * p, dur: opt.dur || 0.9, vol: 0.05, type: 'sine', attack: 0.2, rev: 0.35 }); break;
+      case 'fizzle': this.noise({ dur: 0.45, vol: 0.07, freq: 1600, f2: 300, q: 1 }); this.tone({ f: 500 * p, f2: 180 * p, dur: 0.4, vol: 0.06, type: 'triangle' }); break;
+      case 'crit': [0, 4, 7, 12, 16, 19].forEach((n, i) => this.bell(MIDI(79 + n + (opt.note || 0)), i * 0.06, 0.07, 1.6)); break;
+      case 'poof': this.noise({ dur: 0.25, vol: 0.09, freq: 900, f2: 300, q: 0.8 }); this.tone({ f: 340 * p, f2: 160 * p, dur: 0.18, vol: 0.07 }); break;
+      case 'quack': this.tone({ f: 520, f2: 380, dur: 0.12, vol: 0.12, type: 'sawtooth' }); this.tone({ f: 500, f2: 360, dur: 0.12, vol: 0.1, when: 0.16, type: 'sawtooth' }); break;
+      case 'hic': this.tone({ f: 700 * p, f2: 1200 * p, dur: 0.07, vol: 0.08, type: 'triangle' }); break;
+      case 'page': this.noise({ dur: 0.28, vol: 0.06, freq: 3200, f2: 1400, q: 0.7, type: 'highpass' }); break;
+      case 'sneeze': this.noise({ dur: 0.08, vol: 0.06, freq: 2600, when: 0 }); this.tone({ f: 880 * p, f2: 300 * p, dur: 0.16, vol: 0.08, when: 0.08, type: 'triangle' }); break;
       case 'wake': this.tone({ f: 300, f2: 700, dur: 0.35, vol: 0.1, type: 'triangle', rev: 0.3 }); this.bell(MIDI(84), 0.3, 0.07, 1.4); break;
     }
   }
