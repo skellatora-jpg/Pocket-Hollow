@@ -4,7 +4,8 @@ A cozy 3D virtual-pet game for the browser: a little witch lives on a floating m
 
 ## Play
 - **Windows:** download `PocketHollow.exe` from the [Releases page](../../releases/latest) and double-click it. No install needed; your hollow is saved between launches.
-- **In a browser:** `npm install` then `npm start`, and open http://localhost:5173. No build step. Everything works offline without an API key.
+- **On the web (no download):** the game is published to GitHub Pages at `https://<owner>.github.io/<repo>/`. Progress saves automatically in that browser on that device, so coming back on the same phone or computer picks up where you left off. To move to another device, use *Settings → Export save*, then *Import save* there.
+- **From the source:** `npm install` then `npm start`, and open http://localhost:5173. No build step. Everything works offline without an API key.
 
 ## Desktop app (.exe)
 The desktop app is the same game wrapped in Electron (`desktop/main.mjs`). It serves the game from a private `app://` address, so saves persist.
@@ -16,6 +17,9 @@ npm run dist:mac     # .dmg (on a Mac)
 npm run dist:linux   # .AppImage
 ```
 Every push builds the .exe on GitHub Actions (Actions tab → latest run → Artifacts), and pushing a tag like `v0.2.0` attaches it to a release (`.github/workflows/pocket-hollow-desktop.yml`). Optional AI chat in the desktop app: put a `.env` file containing `ANTHROPIC_API_KEY=...` next to the .exe.
+
+## Website (GitHub Pages)
+`.github/workflows/pocket-hollow-web.yml` publishes `public/` as a static site on every push that touches it. One-time setup: repository **Settings → Pages → Source: GitHub Actions**. The workflow adds `<meta name="ph-static">` to the page, so the game skips the optional AI server and runs fully on its offline engines. Saves live in the player's browser (localStorage, with persistent storage requested so the browser doesn't clear them). GitHub Pages needs a public repository on a free GitHub plan. Any other static host (Netlify, Cloudflare Pages, itch.io as an HTML game) works the same way: upload the contents of `public/`.
 
 ## Controls
 - The button row above the chat does everything without typing: 🎁 **Spawn** (browse every item by category, search, pick how many and a colour, or type anything and tap *Make it*), ✨ **Do** (hug, dance, nap, party, tricks and teaching, use or give a thing, weather, invite friends), 🧪 **Mix** (combine two things, with ideas to try), 📖 **Book** (wishes, diary, collection, awards). 🎨 **Style** (restyle each friend, change the hollow, photo mode). 🎮 Games and 🛍️ Shop light up as those updates land.
@@ -62,6 +66,14 @@ Weather follows the season and changes every few minutes; `/weather rain` (or sn
 - **Hollow styles:** Mossy hollow, plus Mossy garden, Snowy hill, Candy meadow and Moonlit pond as you earn them. Each one recolours the ground, grass and rim glow and adds its own little decorations.
 - **📷 Photo mode** (camera button at the top left, or `/photo`): the menus hide, friends pose, and you choose a frame (polaroid, storybook, starry, plain), a filter (warm, dreamy, night glow, soft mono) and a caption. The shutter saves a full-size PNG and keeps a thumbnail in the main menu's Photo Gallery (last 12).
 - **Music** follows the hollow: it gets livelier when your friends are happy, slower and softer when they're sleepy or sad, adds soft raindrop plucks in rain and high sparkles in snow and petals, and switches to the night tune after dark.
+
+## Star shards and the home island
+- **✦ Star shards** (counter at the top right) are earned only by playing: +5 for visiting each day, +1 every couple of minutes of play, +1 for each snack you feed (up to 20 a day), +3 per granted wish, +5 per award, +2 per garden harvest, and shards that sometimes fall from the sky (tap them: +1, pink +3, gold +5). A friend may fetch one for you.
+- **🛍️ Shop → build the bridge (30 ✦)** to a big second island with a cottage. The 🏡 button visits it, and your friends cross the bridge with you.
+- **Walk-in cottage:** friends go in and out through the door and potter around inside. **🛋️ Peek inside** lifts the roof and front wall off. Furniture goes indoors (beds, bunk beds, sofa, armchair, tea table, chairs, beanbag, bookshelf, fireplace, cauldron, potion shelf, piano, dresser, toy chest, desk, floor lamp, grandfather clock, fish tank, cushions). Wall pieces snap against the nearest wall. Friends sit on seats by themselves, go to bed at night, and you can tap a seat to send someone to it.
+- **Garden:** 24 outdoor things (plots that really grow and can be harvested, fountain, pond, swing, hammock, trees, lamps, windmill, wishing well…). Some things go indoors or out.
+- **🏡 Cottage tab:** paint the outside walls, roof, door, inside walls and floor (a new colour costs 3 ✦ once), and add extras: window boxes, porch lanterns, awning, ivy, fairy lights, weathervane, stepping stones, a star chandelier and starry wallpaper.
+- `/home`, `/inside`, `/shop`.
 
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.

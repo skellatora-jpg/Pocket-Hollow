@@ -3,6 +3,32 @@ import { clamp, lerp, damp, rand, chance, TAU, dist, uid, pick, angleLerp } from
 import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultLook, isHumanoid } from './character-art.js';
 
 export const ARENA_LIMIT = 0.84;
+// Walkable ground: the main island, plus (once the bridge is built) a bridge and the home island.
+export const WALK = { home: null, house: null };   // house: { x0, x1, y0, y1, door: { x, w } } (door on the front edge y1)
+export const inHouse = (x, y) => { const h = WALK.house; return !!h && x > h.x0 && x < h.x1 && y > h.y0 && y < h.y1; };
+const doorPts = () => { const h = WALK.house; return { out: { x: h.door.x, y: h.y1 + 0.07 }, in: { x: h.door.x, y: h.y1 - 0.08 } }; };   // home: { x, y, r, a: {x,y} bridge start, b: {x,y} bridge end, w: half width }
+const segDist = (px, py, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, L = vx * vx + vy * vy || 1; const t = Math.max(0, Math.min(1, ((px - a.x) * vx + (py - a.y) * vy) / L)); const qx = a.x + vx * t, qy = a.y + vy * t; return { d: Math.hypot(px - qx, py - qy), qx, qy }; };
+export function walkRegion(x, y) {
+  const h = WALK.home;
+  if (Math.hypot(x, y) <= ARENA_LIMIT + 0.001) return 'main';
+  if (!h) return 'out';
+  if (Math.hypot(x - h.x, y - h.y) <= h.r + 0.001) return 'home';
+  if (segDist(x, y, h.a, h.b).d <= h.w + 0.001) return 'bridge';
+  return 'out';
+}
+export function clampWalk(x, y) {
+  if (walkRegion(x, y) !== 'out') return { x, y };
+  const r = Math.hypot(x, y) || 1;
+  let best = { x: (x / r) * ARENA_LIMIT, y: (y / r) * ARENA_LIMIT }, bd = Math.abs(r - ARENA_LIMIT);
+  const h = WALK.home;
+  if (h) {
+    const dh = Math.hypot(x - h.x, y - h.y) || 1;
+    if (dh - h.r < bd) { bd = dh - h.r; best = { x: h.x + ((x - h.x) / dh) * h.r, y: h.y + ((y - h.y) / dh) * h.r }; }
+    const sd = segDist(x, y, h.a, h.b);
+    if (sd.d - h.w < bd) { const k = h.w / (sd.d || 1); best = { x: sd.qx + (x - sd.qx) * k, y: sd.qy + (y - sd.qy) * k }; }
+  }
+  return best;
+}
 
 export function makeCharacterData(opts = {}) {
   const species = opts.species || 'witch';
@@ -72,15 +98,30 @@ export class Character {
   get look() { return this.data.look; }
 
   moveTo(x, y, speed = 0.22) {
-    const d = Math.hypot(x, y);
-    if (d > ARENA_LIMIT) { x *= ARENA_LIMIT / d; y *= ARENA_LIMIT / d; }
-    this.target = { x, y }; this.speed = speed;
+    ({ x, y } = clampWalk(x, y));
+    this.speed = speed; this.route = null;
+    const h = WALK.home, pts = [];
+    let cx = this.x, cy = this.y;
+    // leave the house by the door
+    if (WALK.house && inHouse(cx, cy) && !inHouse(x, y)) { const d = doorPts(); pts.push(d.in, d.out); cx = d.out.x; cy = d.out.y; }
+    const from = walkRegion(cx, cy), to = walkRegion(x, y);
+    if (h && from !== to && from !== 'out') {
+      // cross the bridge instead of cutting through the air
+      const toHome = to === 'home' || (to === 'bridge' && from === 'main');
+      const bp = toHome ? [h.a, h.b] : [h.b, h.a];
+      if (from === 'bridge') bp.shift();
+      pts.push(...bp);
+    }
+    // come in by the door
+    if (WALK.house && inHouse(x, y) && !inHouse(this.x, this.y)) { const d = doorPts(); pts.push(d.out, d.in); }
+    if (pts.length) { this.route = [...pts.map((p) => ({ x: p.x, y: p.y })), { x, y }]; this.target = this.route.shift(); return; }
+    this.target = { x, y };
   }
-  stop() { this.target = null; }
+  stop() { this.target = null; this.route = null; }
   lookAt(x, y, dur = 1.5) { this.lookAtPt = { x, y }; this.lookTimer = dur; }
   jump(power = 0.55) { if (this.z <= (this.ground || 0) + 0.001) { this.vz = power; this.kick(1.22); this.world.audio?.sfx('boing', { pitch: this.look.voice }); } }
   kick(sq) { this.anim.squash = sq; this.sqVel = 0; }
-  arrived(eps = 0.03) { return !this.target || dist(this.x, this.y, this.target.x, this.target.y) < eps; }
+  arrived(eps = 0.03) { if (this.route?.length) return false; return !this.target || dist(this.x, this.y, this.target.x, this.target.y) < eps; }
 
   update(dt) {
     this.time += dt;
@@ -89,7 +130,7 @@ export class Character {
     let moving = false;
     if (this.target) {
       const dx = this.target.x - this.x, dy = this.target.y - this.y, d = Math.hypot(dx, dy);
-      if (d < 0.02) { this.target = null; }
+      if (d < 0.02) { this.target = this.route?.length ? this.route.shift() : null; }
       else {
         const sp = this.speed * clamp(d / 0.08, 0.35, 1);
         this.vx = damp(this.vx, (dx / d) * sp, 6, dt); this.vy = damp(this.vy, (dy / d) * sp, 6, dt);
@@ -97,9 +138,11 @@ export class Character {
       }
     }
     if (!moving) { this.vx = damp(this.vx, 0, 8, dt); this.vy = damp(this.vy, 0, 8, dt); }
+    const px = this.x, py = this.y;
     this.x += this.vx * dt; this.y += this.vy * dt;
-    const r = Math.hypot(this.x, this.y);
-    if (r > ARENA_LIMIT) { this.x *= ARENA_LIMIT / r; this.y *= ARENA_LIMIT / r; }
+    // house walls: you can only go in or out through the door
+    if (WALK.house) { const H = WALK.house, a = inHouse(px, py), b = inHouse(this.x, this.y); if (a !== b && !(Math.abs(this.x - H.door.x) < H.door.w && Math.abs(this.y - H.y1) < 0.06)) { this.x = px; this.y = py; this.vx *= 0.2; this.vy *= 0.2; } }
+    if (walkRegion(this.x, this.y) === 'out') { const q = clampWalk(this.x, this.y); this.x = q.x; this.y = q.y; }
     const spd = Math.hypot(this.vx, this.vy);
     if (Math.abs(this.vx) > 0.02) this.facing = Math.sign(this.vx);
     a.walking = spd > 0.03;

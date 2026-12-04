@@ -19,7 +19,7 @@ const TABS = [
   { id: 'book', icon: '📖', label: 'Book' },
   { id: 'games', icon: '🎮', label: 'Games', soon: 'The Games Shelf is on its way' },
   { id: 'style', icon: '🎨', label: 'Style', soon: 'Dress-up is waking up' },
-  { id: 'shop', icon: '🛍️', label: 'Shop', soon: 'The star-shard market is on its way' },
+  { id: 'shop', icon: '🛍️', label: 'Shop', soon: 'The star-shard market is opening' },
 ];
 
 export class PocketMenu {

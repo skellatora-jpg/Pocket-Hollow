@@ -115,6 +115,10 @@ export const ACHIEVEMENTS = [
   { id: 'diary', icon: '📔', name: 'Dear diary', desc: 'Read a diary entry', test: (g) => !!S(g).flags.readDiary },
   { id: 'stylist', icon: '🎨', name: 'Little stylist', desc: 'Give a friend a new look', test: (g) => (S(g).flags.restyled || 0) >= 1, unlock: 'acc_flowercrown' },
   { id: 'photo', icon: '📷', name: 'Say cheese', desc: 'Take a photo in photo mode', test: (g) => (S(g).flags.photos || 0) >= 1, unlock: 'acc_heartglasses' },
+  { id: 'bridge', icon: '🌉', name: 'Over the water', desc: 'Build the bridge to the home island', test: (g) => !!S(g).home?.bridge, unlock: 'acc_bell' },
+  { id: 'decorator', icon: '🪴', name: 'Home sweet home', desc: 'Put 5 things in the garden', test: (g) => (S(g).home?.placed || []).length >= 5, unlock: 'skin_garden' },
+  { id: 'gardener', icon: '🥕', name: 'Green thumbs', desc: 'Harvest the garden 3 times', test: (g) => (S(g).flags.harvests || 0) >= 3, unlock: 'acc_mushroomcap' },
+  { id: 'stargazer', icon: '🌠', name: 'Star catcher', desc: 'Catch 10 falling star shards', test: (g) => (S(g).flags.shardsCaught || 0) >= 10, unlock: 'acc_starclip' },
   { id: 'album', icon: '🖼️', name: 'Photo album', desc: 'Take 10 photos', test: (g) => (S(g).flags.photos || 0) >= 10, unlock: 'skin_pond' },
 ];
 
@@ -214,6 +218,7 @@ export class Goals {
       let extra = '';
       if (a.unlock && !S(g).unlocks.includes(a.unlock)) { S(g).unlocks.push(a.unlock); const cos = COSMETICS[a.unlock]; if (cos) extra = ` · unlocked ${cos.icon} ${cos.name}`; }
       g.ui.toast(`${a.icon} ${a.name}${extra}`, { icon: '🏆', ms: 3600 });
+      g.after(0.6, () => g.shards?.add?.(5, 'award'));
       g.audio.sfx('chime', { pitch: 1.25 });
       g.particles.burst('confetti', 0, 0.1, 0.3, 18);
       g.save.markDirty?.();

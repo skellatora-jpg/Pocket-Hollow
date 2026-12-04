@@ -81,6 +81,7 @@ export class Renderer {
     this.cam = { ...CAMERAS.game };
     this.camFrom = null; this.camTo = null; this.camT = 0; this.camDur = 1;
     this.focus = { x: 0, y: 0, k: 0, target: 0 };
+    this.view = { x: 0, y: 0, k: 0, target: 0 };   // camera visiting another spot (the home island)
     // player-controlled orbit (game scene only): yaw/pitch in degrees, zoom multiplies distance
     this.orbit = { yaw: 0, pitch: 0, zoom: 1, ty: 0, tp: 0, tz: 1, on: false };
     this.skin = 'moss';
@@ -443,6 +444,7 @@ export class Renderer {
   resetOrbit() { const o = this.orbit; o.ty = Math.round(o.yaw / 360) * 360; o.tp = 0; o.tz = 1; }
   setOrbitEnabled(on) { this.orbit.on = on; if (!on) this.resetOrbit(); }
   /** Gently push the camera in on a speaking character. */
+  setView(x, y, on, zoom = 0.9) { if (on) { this.view.x = x; this.view.y = y; this.view.zoom = zoom; } this.view.target = on ? 1 : 0; }
   setFocus(x, y, on) { if (on) { this.focus.x = x; this.focus.y = y; } this.focus.target = on ? 1 : 0; }
   updateCamera(dt) {
     if (this.camTo) {
@@ -452,6 +454,7 @@ export class Renderer {
       if (this.camT >= 1) this.camTo = null;
     }
     this.focus.k = damp(this.focus.k, this.focus.target, 2.2, dt);
+    this.view.k = damp(this.view.k, this.view.target, 1.6, dt);
     { const o = this.orbit; o.yaw = damp(o.yaw, o.ty, 9, dt); o.pitch = damp(o.pitch, o.tp, 9, dt); o.zoom = damp(o.zoom, o.tz, 8, dt); }
     this.shake = damp(this.shake, 0, 6, dt);
     this.applyCamera();
@@ -465,9 +468,12 @@ export class Renderer {
     if (c.fit) dist = Math.max(dist, (c.fit * (W + 1)) / Math.tan(hf / 2));
     const o = this.orbit;
     dist *= o.zoom;
-    const fk = ease.inOutCubic(clamp(this.focus.k));
+    const vk = ease.inOutCubic(clamp(this.view.k));
+    const fk = ease.inOutCubic(clamp(this.focus.k)) * (1 - vk * 0.85);   // while viewing another spot, barely push in on whoever talks
     dist *= 1 - fk * 0.42;
-    const tx = lerp(0, this.focus.x * W, fk * 0.75), tz = lerp(c.tz || 0, this.focus.y * W, fk * 0.75), ty = lerp(c.ty, 1.5, fk);
+    dist *= 1 - vk * (1 - (this.view.zoom ?? 0.9));
+    const bx = lerp(0, this.view.x * W, vk), bz = lerp(c.tz || 0, this.view.y * W + (c.tz || 0) * 0.5, vk);
+    const tx = lerp(bx, this.focus.x * W, fk * 0.75), tz = lerp(bz, this.focus.y * W, fk * 0.75), ty = lerp(c.ty, 1.5, fk);
     const basePitch = clamp(c.pitch + o.pitch, 6, 72);
     const pitchDeg = lerp(basePitch, Math.max(14, basePitch - 14), fk);
     const p = (pitchDeg * Math.PI) / 180, yw = ((c.yaw + o.yaw) * Math.PI) / 180;

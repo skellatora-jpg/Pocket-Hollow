@@ -25,6 +25,8 @@ import { Uses } from './uses.js';
 import { Goals } from './goals.js';
 import { PocketMenu } from './pocket-menu.js';
 import { Style } from './style.js';
+import { Shards } from './shards.js';
+import { Home } from './home.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -68,13 +70,18 @@ class Game {
     try { new Uses(this); } catch (e) { console.error('uses', e); }
     try { this.goals = new Goals(this); } catch (e) { console.error('goals', e); }
     try { new Style(this); } catch (e) { console.error('style', e); }
+    try { new Shards(this); } catch (e) { console.error('shards', e); }
+    try { new Home(this); } catch (e) { console.error('home', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
     this.last = performance.now();
     requestAnimationFrame((t) => this.frame(t));
-    fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});
+    // the hosted web version is static (no AI proxy): skip the check so nothing 404s; saves stay in this browser
+    this.staticHost = !!document.querySelector('meta[name="ph-static"]');
+    if (!this.staticHost) fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});
+    try { navigator.storage?.persist?.().catch(() => {}); } catch { /* ask the browser not to clear saves when space is low */ }
     this.enterWake();
     if (params.get('scene') === 'game') this.debugEnterGame();
     window.__phBooted = true;
@@ -570,6 +577,8 @@ class Game {
       try { this.goals?.update(dt); } catch (e) { console.warn('goals', e); }
       try { this.pocketMenu?.update(dt); } catch (e) { console.warn('menu', e); }
       try { this.styleSys?.update(dt); } catch (e) { console.warn('style', e); }
+      try { this.shards?.update(dt); } catch (e) { console.warn('shards', e); }
+      try { this.home?.update(dt); } catch (e) { console.warn('home', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

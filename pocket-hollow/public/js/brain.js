@@ -1,7 +1,7 @@
 // Character brain: stats that drift, personality traits, and a utility-driven state machine
 // (idle, wander, investigate, play, eat, sleep, flee, follow). Reacts to tags, never per-item code.
 import { clamp, rand, chance, pick, dist, TAU, damp } from './util.js';
-import { ARENA_LIMIT } from './world.js';
+import { ARENA_LIMIT, WALK, walkRegion } from './world.js';
 import { nightness } from './render.js';
 
 export const MOODS = ['happy', 'excited', 'calm', 'sleepy', 'sad', 'grumpy', 'anxious', 'curious'];
@@ -199,6 +199,14 @@ export class Brain {
     }
   }
   pickSpot() {
+    // visiting the home island: potter about there for a while before wandering back
+    const h = WALK.home, c = this.c;
+    if (h && walkRegion(c.x, c.y) === 'home' && (c.stayHomeUntil || 0) > Date.now()) {
+      const H = WALK.house;
+      if (H && Math.random() < 0.4) return { x: H.x0 + 0.05 + Math.random() * (H.x1 - H.x0 - 0.1), y: H.y0 + 0.05 + Math.random() * (H.y1 - H.y0 - 0.12) };   // pop indoors
+      for (let i = 0; i < 6; i++) { const a = rand(TAU), r = Math.sqrt(Math.random()) * h.r * 0.85, p = { x: h.x + Math.cos(a) * r, y: h.y + Math.sin(a) * r }; if (!H || p.x < H.x0 - 0.04 || p.x > H.x1 + 0.04 || p.y < H.y0 - 0.04 || p.y > H.y1 + 0.04) return p; }
+      return { x: h.x, y: h.y + h.r * 0.5 };
+    }
     const fav = this.c.data.favSpot;
     if (fav && chance(0.25)) return { x: fav.x + rand(-0.08, 0.08), y: fav.y + rand(-0.05, 0.05) };
     const a = rand(TAU), r = Math.sqrt(Math.random()) * ARENA_LIMIT * 0.92;

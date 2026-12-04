@@ -1,0 +1,41 @@
+# Publishes Pocket Hollow as a website on GitHub Pages, so people can play in the browser without downloading anything.
+# The game is static (no build step). Progress is saved in each player's own browser (localStorage), per device.
+# One-time setup: repository Settings → Pages → Source: "GitHub Actions".
+name: Pocket Hollow website
+on:
+  push:
+    branches: ['claude/pocket-hollow-game-eigp7a', 'main']
+    paths: ['pocket-hollow/public/**', '.github/workflows/pocket-hollow-web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -r pocket-hollow/public/. _site/
+          # mark the static build: the game then skips the optional AI server entirely
+          sed -i 's#<head>#<head>\n  <meta name="ph-static" content="1">#' _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

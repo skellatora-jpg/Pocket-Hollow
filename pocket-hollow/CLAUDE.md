@@ -298,3 +298,18 @@ QUALITY RULES FOR THIS ADD-ON
 - A downloadable .exe so people can play without hassle.
 - Remove every mention of "Aetherfall"; the game is called "Pocket Hollow".
 - Order: finish phase 10 + these extras → phases 11–13 → 14–18 → 19–20.
+
+## User request after phase 12 (saved verbatim)
+"now i also want you to add on maybe a small cute bridge to another circle nearby (this can be unlocked) where a house will be. furniture and garden plots and fountains and other stuff to customize house can be unlocked with star shards.
+
+regarding gaining star shards, player can also earn them by just playing and feeding the characters, playing minigames (winning earns a bit more) and clicking on randomly falling star shards that fall from the sky sometimes onto the ground."
+
+Decision: build this next as "Home island" (before phase 13): star-shard wallet + earning (play, feeding, quests, awards, daily visit, falling shards you tap), an unlockable bridge to a second small island with a house, and a decor catalogue bought with shards (furniture, garden plots that grow, fountains, lamps, fences…), placed by tapping a spot. Minigame payouts plug in when phase 13/14 games land; the full shop of phase 17 builds on this same wallet.
+
+## User follow-ups on the home island (saved verbatim)
+- "house and area where house is on needs to be alot bigger. like a house they can walk in and out of, furniture and stuff can be place in and around it etc. on the right track, but implement this"
+- "house needs to be a bit bigger still, and doorway looks too small/skinny compared to characters"
+- "also, i want this also not only to be a exe for ease of use when people download it for their PC's (as majority of people dont know how to use github or anything related), but I want it also hosted on a website for people that dont want to put it on their pc. is this possible? if so, make it happen. obviously needs to be able to save progress each time the unique user open the webpage from their device."
+
+- Home island ✅ (`shards.js`, `home.js`): star-shard wallet + earning (daily, play time, feeding, wishes, awards, harvests, tappable falling shards a friend may fetch). Bridge (30 ✦) to a big second island (r 1.0) with a walk-in cottage: real walls with a wide doorway (`WALK.house` in world.js: door routing + wall collision), cutaway "peek inside" view (roof + front wall hidden, camera moves in), 20 indoor furniture pieces (wall pieces snap to walls) + 24 garden things, friends sit on seats and sleep in beds on their own (`sitters`/`heading`), paint 5 parts, 10 cottage extras. Camera `setView(x, y, on, zoom)`; speaker push-in is damped while viewing home. Old saves from the small island are migrated (`home.v = 2`). Pools `house_inside`, `furniture_sit`, `bed_sleep`. e2e `p12b-home`.
+- Website ✅: `.github/workflows/pocket-hollow-web.yml` deploys `public/` to GitHub Pages (static build flagged with `<meta name="ph-static">`, which skips the AI proxy). Saves are per browser/device in localStorage (persistent storage requested); export/import moves them between devices.

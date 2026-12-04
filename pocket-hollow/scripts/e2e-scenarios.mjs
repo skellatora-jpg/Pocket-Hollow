@@ -585,4 +585,102 @@ export default [
       await page.waitForFunction(() => window.__ph.save.data.achievements.photo && window.__ph.save.data.achievements.stylist, null, { timeout: 10000 });
     },
   },
+  {
+    name: 'p12b-home',
+    url: '/?t=0.62&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const clickWorld = async (x, y, z = 0) => { const p = await C(([x, y, z]) => window.__ph.renderer.project(x, y, z), [x, y, z]); await page.mouse.click(p.x, p.y); };
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.styleSys.noDownload = true; });
+      await page.waitForSelector('.shard-pill');
+      // the shop starts with the bridge
+      await C(() => window.__ph.shards.add(200, 'test'));
+      await page.click('.pm-btn[data-tab="shop"]');
+      await page.waitForSelector('.shop-bridge');
+      await shot('shop-bridge');
+      await page.click('.shop-bridge .pill');
+      await page.waitForFunction(() => window.__ph.save.data.home.bridge && window.__ph.home.visiting, null, { timeout: 15000 });
+      // friends cross the bridge
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => Math.hypot(c.x + 1.25, c.y + 2.3) < 0.95), null, { timeout: 60000 });
+      await wait(2500);
+      await shot('home');
+      const H = -1.25, V = -2.3;   // island centre; cottage room x -1.69..-0.81, y -2.92..-2.28, door at x -1.25
+      const buyAt = async (name, x, y) => {
+        const n = await C(() => window.__ph.save.data.home.placed.length);
+        await page.click('.pm-btn[data-tab="shop"]');
+        const tab = await C((nm) => window.__ph.home.constructor && (window.__ph.home.d && ['Cozy bed', 'Squishy sofa', 'Bookshelf', 'Fireplace', 'Armchair'].includes(nm)), name);
+        await page.click(tab ? '.pm-chip:has-text("Furniture")' : '.pm-chip:has-text("Garden")');
+        await page.click(`.shop-card:has-text("${name}") .pm-chip`);
+        await page.waitForSelector('.place-banner:not(.hidden)');
+        await wait(2200);    // let the camera settle
+        await clickWorld(x, y);
+        const ok = await page.waitForFunction((n) => window.__ph.save.data.home.placed.length === n + 1, n, { timeout: 5000 }).then(() => true, () => false);
+        if (!ok) {
+          console.log('      retry', name, await C(([x, y]) => { const g = window.__ph, h = g.home, p = g.renderer.project(x, y, 0), u = g.renderer.unproject(p.x, p.y); const m = h.decorMeshes; return JSON.stringify({ u, why: h.canPlace(u.x, u.y, { r: 0.085, where: 'in', wall: true }), near: m.map((q) => [q.rec.id, q.rec.x, q.rec.y, +q.def.r.toFixed(3)]), placing: h.placing }); }, [x, y]));
+          await wait(1500); await clickWorld(x, y);
+          await page.waitForFunction((n) => window.__ph.save.data.home.placed.length === n + 1, n, { timeout: 8000 });
+        }
+      };
+      await buyAt('Fountain', H - 0.4, V + 0.55);
+      await buyAt('Garden plot', H - 0.7, V + 0.1);
+      await buyAt('Lamp post', H + 0.3, V + 0.38);
+      await buyAt('Garden bench', H + 0.68, V + 0.1);
+      await buyAt('Blossom tree', H + 0.62, V - 0.5);
+      // paint + extras
+      await page.click('.pm-btn[data-tab="shop"]');
+      await page.click('.pm-chip:has-text("Cottage")');
+      await page.locator('.pm-sec:has-text("Outside walls") .st-sw').nth(4).click();
+      await page.click('.pm-chip:has-text("Window boxes")');
+      await page.click('.pm-chip:has-text("Fairy lights")');
+      if (await page.locator('.pm-sheet').isVisible()) await page.click('.pm-x');
+      await C(() => window.__ph.home.setInside(false));
+      await wait(2500);
+      await shot('decorated');
+      // furniture inside the cottage (the roof lifts off)
+      await buyAt('Cozy bed', H - 0.3, V - 0.5);
+      await buyAt('Squishy sofa', H + 0.15, V - 0.35);
+      await buyAt('Bookshelf', H + 0.3, V - 0.55);
+      await buyAt('Armchair', H - 0.3, V - 0.2);
+      const inside = await C(() => window.__ph.save.data.home.placed.slice(-4).map((r) => window.__ph.home.decorMeshes.find((m) => m.rec === r)?.indoor));
+      if (inside.some((x) => !x)) throw new Error('furniture not indoors: ' + inside);
+      // friends walk in through the door and use the furniture
+      await C(() => { const h = window.__ph.home; for (const c of window.__ph.world.characters) { const m = h.decorMeshes.find((m) => m.rec.id === 'sofa'); h.goUse(c, m, true); } });
+      const sat = await page.waitForFunction(() => [...window.__ph.home.sitters.keys()].length >= 1, null, { timeout: 40000 }).then(() => true, () => false);
+      if (!sat) { console.log('      stuck:', await C(() => JSON.stringify(window.__ph.world.characters.map((c) => ({ x: +c.x.toFixed(3), y: +c.y.toFixed(3), st: c.brain?.state, route: c.route, target: c.target, head: window.__ph.home.heading.get(c) ? { t: window.__ph.home.heading.get(c).t, id: window.__ph.home.heading.get(c).m.rec.id } : null, using: !!c.using, sleeping: c.anim.sleeping }))))); throw new Error('nobody sat down'); }
+      await wait(1500);
+      await shot('inside');
+      console.log('      sitting:', await C(() => [...window.__ph.home.sitters.values()].map((s) => s.m.rec.id).join(',')));
+      if (await page.locator('.pm-sheet').isVisible()) await page.click('.pm-x');
+      await page.click('.hud-inside');
+      await wait(1500);
+      // ripen and harvest the plot
+      await C(() => { const r = window.__ph.save.data.home.placed.find((p) => p.id === 'plot'); r.plant.t0 = Date.now() - 13 * 60 * 1000; });
+      await wait(1500);
+      const plot = await C(() => window.__ph.save.data.home.placed.find((p) => p.id === 'plot'));
+      await clickWorld(plot.x, plot.y, 0.04);
+      await page.waitForFunction(() => (window.__ph.save.data.flags.harvests || 0) >= 1, null, { timeout: 8000 });
+      // back to the hollow; a falling star to catch
+      await page.click('.hud-home');
+      await page.waitForFunction(() => !window.__ph.home.visiting);
+      await page.waitForFunction(() => window.__ph.world.characters.every((c) => Math.hypot(c.x, c.y) < 0.9), null, { timeout: 40000 }).catch(() => {});
+      await wait(2500);
+      const n0 = await C(() => window.__ph.shards.n);
+      await C(() => window.__ph.shards.spawnFalling({ at: { x: 0.25, y: 0.35 }, instant: true, kind: 'rose' }));
+      await wait(500);
+      await shot('falling');
+      await clickWorld(0.25, 0.35, 0.08);
+      await page.waitForFunction((n0) => window.__ph.shards.n >= n0 + 3, n0, { timeout: 8000 });
+      console.log('      shards:', await C(() => JSON.stringify(window.__ph.save.data.shards)), 'placed:', await C(() => window.__ph.save.data.home.placed.map((p) => p.id).join(',')));
+      // the save survives a reload
+      await C(() => window.__ph.save.write(true));
+      await page.reload(); await wait(1500);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.scene === 'game' && window.__ph.home && window.__ph.home.decorMeshes.length === 9, null, { timeout: 60000 });
+    },
+  },
 ];
