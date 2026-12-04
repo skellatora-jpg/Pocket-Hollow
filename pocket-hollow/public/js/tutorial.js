@@ -176,6 +176,11 @@ export class Tutorial {
     const pad = 10;
     Object.assign(this.ring.style, { left: `${T.x - T.w / 2 - pad}px`, top: `${T.y - T.h / 2 - pad}px`, width: `${T.w + pad * 2}px`, height: `${T.h + pad * 2}px` });
     this.ring.classList.remove('hidden'); this.ring.classList.toggle('round', !!T.pt);
+    // never sit on top of the thing we're pointing at: hop to the top of the screen (or back) if we would
+    const br = this.box.getBoundingClientRect(), m = 16;
+    const hits = (r) => T.x + T.w / 2 + m > r.left && T.x - T.w / 2 - m < r.right && T.y + T.h / 2 + m > r.top && T.y - T.h / 2 - m < r.bottom;
+    const C = this.cur;
+    if (C && hits(br) && (C.hops || 0) < 2) { C.hops = (C.hops || 0) + 1; this.box.classList.toggle('top'); }
     // aim the arm from her shoulder at the target
     const lr = this.lumi.getBoundingClientRect();
     const sx = lr.left + lr.width * (94 / 140), sy = lr.top + lr.height * (104 / 170);

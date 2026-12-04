@@ -1164,3 +1164,6 @@ body.photo-mode #hud, body.photo-mode .chat-wrap, body.photo-mode .pm-sheet, bod
   .tut-bubble { margin-bottom: 36px; padding: 12px 12px 8px; }
   .tut-text { font-size: calc(14px * var(--text-scale)); }
 }
+/* the tour hops to the top when it would cover what it's pointing at */
+.tut.top { top: calc(116px + env(safe-area-inset-top, 0px)); bottom: auto; align-items: flex-start; }
+.tut.top .tut-bubble { margin-bottom: 0; margin-top: 30px; }
