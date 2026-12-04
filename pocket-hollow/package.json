@@ -10,5 +10,10 @@
     "playtest": "node scripts/playtest.mjs",
     "test": "node scripts/e2e.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
 }

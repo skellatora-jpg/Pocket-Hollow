@@ -414,10 +414,11 @@ export class Renderer {
     const hf = 2 * Math.atan(Math.tan(vf / 2) * aspect);
     let dist = c.dist;
     if (c.fit) dist = Math.max(dist, (c.fit * (W + 1)) / Math.tan(hf / 2));
-    const fk = this.focus.k * 0.6;
-    dist *= 1 - fk * 0.3;
-    const tx = lerp(0, this.focus.x * W, fk * 0.6), tz = lerp(c.tz || 0, this.focus.y * W, fk * 0.6), ty = lerp(c.ty, 1.4, fk);
-    const p = (c.pitch * Math.PI) / 180, yw = (c.yaw * Math.PI) / 180;
+    const fk = ease.inOutCubic(clamp(this.focus.k));
+    dist *= 1 - fk * 0.42;
+    const tx = lerp(0, this.focus.x * W, fk * 0.75), tz = lerp(c.tz || 0, this.focus.y * W, fk * 0.75), ty = lerp(c.ty, 1.5, fk);
+    const pitchDeg = lerp(c.pitch, Math.max(16, c.pitch - 14), fk);
+    const p = (pitchDeg * Math.PI) / 180, yw = (c.yaw * Math.PI) / 180;
     const sh = this.shake ? Math.sin(this.time * 70) * this.shake * 0.02 : 0;
     cam.position.set(tx + Math.sin(yw) * Math.cos(p) * dist + sh, ty + Math.sin(p) * dist, tz + Math.cos(yw) * Math.cos(p) * dist);
     cam.lookAt(tx, ty, tz);

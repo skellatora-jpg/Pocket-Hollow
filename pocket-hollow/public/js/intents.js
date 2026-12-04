@@ -33,7 +33,7 @@ const SYN = {
   stupid: 'dumb', idiot: 'dumb', idiotic: 'dumb', moron: 'dumb', silly_: 'dumb', ugly: 'ugly', hideous: 'ugly', gross: 'gross', yucky: 'gross', disgusting: 'gross',
   hate: 'hate', despise: 'hate', loathe: 'hate', annoying: 'annoying', irritating: 'annoying',
   happy: 'happy', glad: 'happy', joyful: 'happy', cheerful: 'happy', great_: 'happy', delighted: 'happy', thrilled: 'excited', pumped: 'excited', hyped: 'excited', stoked: 'excited',
-  sad: 'sad', unhappy: 'sad', depressed: 'sad', down: 'sad', blue: 'sad', miserable: 'sad', upset: 'sad', heartbroken: 'sad', crying: 'cry', cried: 'cry', tears: 'cry',
+  sad: 'sad', unhappy: 'sad', depressed: 'sad', down: 'sad', miserable: 'sad', upset: 'sad', heartbroken: 'sad', crying: 'cry', cried: 'cry', tears: 'cry',
   angry: 'angry', mad: 'angry', furious: 'angry', annoyed: 'angry', frustrated: 'angry', grumpy: 'angry', pissed: 'angry', irritated: 'angry', livid: 'angry',
   anxious: 'anxious', nervous: 'anxious', worried: 'anxious', scared: 'anxious', afraid: 'anxious', stressed: 'anxious', panicking: 'anxious', panic: 'anxious', overwhelmed: 'anxious', uneasy: 'anxious', terrified: 'anxious',
   tired: 'tired', sleepy: 'tired', exhausted: 'tired', drained: 'tired', knackered: 'tired', worn: 'tired', fatigued: 'tired',
@@ -101,12 +101,12 @@ export function levenshtein(a, b, max = 3) {
 export const INTENTS = {
   greeting: { kw: { hello: 2.2, greet: 1.5, morning_: 0 }, ph: { 'good day': 1.5, 'nice to meet': 1.8, 'hello there': 1, 'what is up': 1.2 } },
   goodbye: { kw: { goodbye: 2.4, leave: 1, leaving: 1.2, go_: 0 }, ph: { 'see you': 2, 'got to go': 2.2, 'have to go': 2.2, 'i am off': 1.5, 'talk later': 2, 'catch you later': 2, 'be right back': 2, 'i am going now': 2, 'later alligator': 2.5, 'take care': 1.6, 'until next time': 2 } },
-  howareyou: { kw: {}, ph: { 'how are you': 3, 'how are things': 2.4, 'how is it going': 2.6, 'how do you feel': 2.6, 'how you doing': 2.6, 'are you okay': 2.2, 'are you alright': 2.2, 'how have you been': 2.6, 'how about you': 1.6, 'what about you': 1.4, 'you good': 1.6, 'how is your day': 2.4, 'how was your day': 2.4, 'how are you feeling': 3 } },
+  howareyou: { kw: {}, ph: { 'how are you': 3, 'how are things': 2.4, 'how is it going': 2.6, 'how do you feel': 2.6, 'how you doing': 2.6, 'you okay': 2.4, 'u okay': 2.4, 'are you okay': 2.2, 'are you alright': 2.2, 'how have you been': 2.6, 'how about you': 1.6, 'what about you': 1.4, 'you good': 1.6, 'how is your day': 2.4, 'how was your day': 2.4, 'how are you feeling': 3 } },
   compliment: { kw: { cute: 2.2, pretty: 2.1, smart: 2, nice: 0.8, kind: 1.2, sweet: 1.4, awesome: 1.5, amazing: 1.5, wonderful: 1.4, cool: 1.2, best: 1.2, perfect: 1.4, talented: 1.6, funny: 0.6, fluffy: 1.2, magical: 1.3, charming: 1.6, lovely_: 0, proud: 0.5, good: 0.4, great: 0.6, gentle: 1.2, brave: 1.4, fantastic: 1.4 }, ph: { 'you are so': 1.2, 'you are the best': 2.6, 'good girl': 2, 'good job': 2, 'well done': 2, 'i like your': 2, 'love your hat': 2.6, 'nice hat': 2.4, 'your hat': 1, 'you look': 1.3, 'you are cute': 3, 'so cute': 2.4, 'you are pretty': 3, 'you are smart': 3, 'great job': 2 }, needYou: true },
   insult: { kw: { dumb: 2.4, ugly: 2.6, hate: 1.4, annoying: 2, gross: 1.6, useless: 2.4, boring_: 0, weird: 0.9, smell: 1.2, stinky: 1.8, loser: 2.6, lame: 1.6, worst: 1.8, bad: 0.7, shut: 1.2, mean: 0.8, horrible: 1.8, awful: 1.6, terrible: 1.4, fat: 1.6, dork: 1.4, nerd: 0.8 }, ph: { 'shut up': 2.8, 'go away': 2.4, 'i hate you': 3.4, 'you suck': 3, 'you are dumb': 3, 'you are ugly': 3, 'you are annoying': 3, 'you are boring': 2.6, 'you are useless': 3, 'leave me alone': 2, 'you are weird': 1.6, 'no one likes you': 3, 'nobody likes you': 3 }, needYou: true },
   thanks: { kw: { thank: 3 }, ph: { 'thank you': 3, 'thanks a lot': 3, 'you are a lifesaver': 2.4, 'that helped': 1.6, 'much appreciated': 2.6, 'means a lot': 2 } },
   apology: { kw: { sorry: 2.8, forgive: 2.2, apologize: 2 }, ph: { 'my bad': 2.4, 'my fault': 2.2, 'i did not mean': 2.2, 'forgive me': 2.6, 'i messed up': 2, 'i am sorry': 3 } },
-  love: { kw: { love: 1.2, adore: 2.2 }, ph: { 'i love you': 3.4, 'love you': 3, 'i adore you': 3.2, 'you are my favourite': 2.6, 'i like you': 2.4, 'you mean everything': 2.8, 'my best friend': 2, 'i care about you': 2.8, 'i missed you': 2.6, 'miss you': 2.2, 'hug': 1.6, 'hugs': 1.6, 'kiss': 1.2, 'cuddle': 1.4, 'snuggle': 1.4, 'marry me': 2, 'you are mine': 1.2, 'my favourite person': 2.6, 'love you so much': 3.4 } },
+  love: { kw: { love: 1.2, adore: 2.2 }, ph: { 'i love you': 3.4, 'love you': 3, 'i adore you': 3.2, 'you are my favourite': 2.6, 'i like you': 2.4, 'you mean everything': 2.8, 'my best friend': 2, 'i care about you': 2.8, 'i missed you': 2.6, 'miss you': 2.2, 'hug': 1.6, 'hugs': 1.6, 'kiss': 1.2, 'cuddle': 1.4, 'snuggle': 1.4, 'marry me': 2, 'you are mine': 1.2, 'my favourite person': 2.6, 'love you so much': 3.4 }, needYou: true },
   ask_name: { kw: {}, ph: { 'what is your name': 3.4, 'your name': 2.4, 'who are you': 2.8, 'what are you called': 3, 'what should i call you': 3, 'do you have a name': 3, 'what do i call you': 3, 'introduce yourself': 2.6, 'whats your name': 3.4, 'name please': 1.6 } },
   tell_name: { kw: {}, ph: { 'my name is': 3.4, 'call me': 2.6, 'i am called': 3, 'name is': 1.6, 'you can call me': 3.2, 'my names': 3, 'it is me': 1.2, 'this is': 0.4, 'i go by': 2.6 } },
   about_self: { kw: { yourself: 1.6, species: 1.6, born: 1.2, age: 1.6, old: 0.8, witch: 1.2, magic: 1, spell: 1, hatch: 1.2, family: 0.4, home: 0.6 }, ph: { 'tell me about yourself': 3.2, 'about you': 2.2, 'what are you': 2.6, 'how old are you': 3, 'where are you from': 3, 'where do you come from': 3, 'are you a witch': 2.8, 'can you do magic': 2.8, 'do you have family': 2.4, 'what do you like': 1.2, 'are you real': 2.4, 'are you alive': 2.8, 'are you an ai': 2.8, 'are you a robot': 2.8, 'what is your hat': 2, 'where do you live': 2.6, 'when is your birthday': 2.6 } },
@@ -134,7 +134,7 @@ export const INTENTS = {
   music: { kw: { music: 2.6, song: 1.4, band: 1.6, piano: 2, guitar: 2, violin: 2, concert: 2, playlist: 2.2, album: 2, listen: 1.2, rhythm: 1.6, lullaby: 1.8 }, ph: { 'do you like music': 3.4, 'what music': 3, 'listening to': 2.6, 'favourite song': 3, 'i play the': 2.4 } },
   dreams: { kw: { dream: 2.8, wish: 1.4, nightmare: 2.4, imagine: 1.2, sleepwalk: 1.6 }, ph: { 'do you dream': 3.6, 'what did you dream': 3.6, 'i had a dream': 3.4, 'i dreamed': 3.2, 'bad dream': 3.4, 'your dreams': 3, 'what do you wish for': 3, 'make a wish': 2.6 } },
   friends: { kw: { friend: 2.2, family: 1.4, pet: 1.2, dog: 1, cat: 1, sibling: 1.4, classmate: 1.2, neighbour: 1.2, roommate: 1.4 }, ph: { 'do you have friends': 3.4, 'my friend': 2.6, 'my best friend': 3, 'are we friends': 3.4, 'be my friend': 3.4, 'my family': 2.6, 'my dog': 2.4, 'my cat': 2.4, 'who is your friend': 3, 'other friends': 2.4 } },
-  question: { kw: { why: 1, how: 0.6, where: 0.8, what: 0.4, who: 0.6, which: 0.6, when: 0.6, explain: 1.6, mean: 0.6, sky: 1.4, star: 1.2, moon: 1.4, sun_: 0, ocean: 1.4, sea: 1.2, planet: 1.6, space: 1.4, world: 1.2, earth: 1.4, bird: 1, fish: 1, tree: 1, flower: 1, animal: 1.2, science: 1.6, history: 1.4, math: 1.6, number: 1.2, color: 1.2 }, ph: { 'why is the sky': 3.4, 'how do': 1.4, 'how does': 1.6, 'what is a': 1.6, 'what are': 1, 'do you know': 1.8, 'can you tell me': 1.8, 'have you ever': 2, 'where do': 1.4, 'what happens': 2.2, 'is it true': 2.2, 'how many': 2, 'how far': 2, 'how big': 2, 'what if': 1.4 }, q: 1.2 },
+  question: { kw: { why: 1, how: 0.6, where: 0.8, what: 0.4, who: 0.6, which: 0.6, when: 0.6, explain: 1.6, mean: 0.6, sky: 1.4, star: 1.2, moon: 1.4, sun_: 0, ocean: 1.4, sea: 1.2, planet: 1.6, space: 1.4, world: 1.2, earth: 1.4, bird: 1, fish: 1, tree: 1, flower: 1, animal: 1.2, science: 1.6, history: 1.4, math: 1.6, number: 1.2, color: 1.2 }, ph: { 'why is the sky': 3.4, 'how do': 1.4, 'how does': 1.6, 'what is a': 1.6, 'what are': 1, 'do you know': 1.8, 'can you tell me': 1.8, 'have you ever': 2, 'where do': 1.4, 'what happens': 2.2, 'is it true': 2.2, 'how many': 2, 'how far': 2, 'how big': 2, 'what if': 1.4 }, q: 1.2, qOnly: true },
   philosophy: { kw: { meaning: 2, life: 1, purpose: 2.2, universe: 2.2, exist: 2.2, existence: 2.4, soul: 2, death: 1.6, die: 1, forever: 1.6, infinity: 2.4, consciousness: 2.8, reality: 2.2, truth: 1.6, happiness: 1.6, free: 0.8, time_: 0, think: 0.6, feelings: 1.2, god: 1.6, heaven: 1.8, afterlife: 2.6, fate: 2.2, destiny: 2.2 }, ph: { 'meaning of life': 3.8, 'what is love': 3.2, 'why do we exist': 3.8, 'what happens when we die': 3.8, 'are you real': 1.4, 'what is happiness': 3.4, 'do you have feelings': 3, 'do you have a soul': 3.4, 'what is the point': 3, 'is anything real': 3.4, 'what is time': 3.2, 'do you think': 1.4, 'free will': 3.4 }, q: 0.6 },
   item_praise: { kw: { item_: 0 }, ph: { 'do you like it': 3, 'do you like the': 2.6, 'i made this': 2.4, 'i got you': 2.6, 'for you': 1.6, 'a present': 2.6, 'a gift': 2.6, 'look at this': 2.4, 'look at that': 2, 'check this out': 2.6, 'isnt it nice': 2.2, 'is it not cute': 2.4, 'what do you think of': 2.6, 'how do you like': 2.8, 'that is cute': 2, 'that is pretty': 2, 'that is cool': 2, 'nice toy': 2.6 }, item: true },
   item_complaint: { kw: {}, ph: { 'i do not like this': 3, 'i do not like that': 3, 'that is ugly': 3, 'that is gross': 3, 'this is ugly': 3, 'this is gross': 3, 'get rid of': 2.6, 'throw it away': 3, 'that is weird': 2.4, 'that is boring': 2.6, 'i hate this': 3, 'i hate that': 3, 'it is ugly': 2.8, 'it is gross': 2.8, 'stinks': 2.2, 'that smells': 2.4, 'too many': 1.6, 'what a mess': 2.4 }, item: true },
@@ -153,6 +153,7 @@ export const INTENTS = {
   yes: { kw: { yes: 2.6, sure: 2, absolutely: 2.4, definitely: 2.4, certainly: 2, ofc: 2.4, aye: 2, yay_: 0, correct: 1.8, right: 1, true: 1.2, indeed: 2, okay: 1.6, alright: 1.6 }, ph: { 'of course': 2.8, 'i think so': 2, 'why not': 2, 'sounds good': 2.6, 'i guess so': 1.8, 'that is right': 2.2, 'you bet': 2.6 } },
   no: { kw: { no: 2.6, nah_: 0, never: 1.4, negative: 1.8, wrong: 1.2, nope_: 0 }, ph: { 'no thanks': 3, 'no thank you': 3, 'not really': 2.6, 'i do not think so': 2.8, 'not now': 2.4, 'absolutely not': 3, 'no way': 2.8, 'i would rather not': 2.8 } },
   maybe: { kw: { maybe: 2.8, perhaps: 2.6, possibly: 2.4, dunno: 2.2, unsure: 2.2, probably: 1.8 }, ph: { 'i do not know': 2.8, 'not sure': 2.8, 'we will see': 2.6, 'kind of': 1.6, 'sort of': 1.6, 'it depends': 2.6, 'who knows': 2.6, 'i guess': 1.6 } },
+  share_fact: { kw: {}, ph: {} },
   catchall: { kw: {}, ph: {} },
 };
 
@@ -185,15 +186,15 @@ export function extractEntities(raw, norm, extraItems = []) {
   }
   // foods & items
   const words = ' ' + lower + ' ';
-  for (const f of FOODS) if (words.includes(' ' + f + ' ') || words.includes(' ' + f + 's ') || words.includes(' ' + f + 'es ')) ent.foods.push(f);
+  for (const f of FOODS) if (words.includes(' ' + f + ' ') || words.includes(' ' + f + 's ') || words.includes(' ' + f + 'es ') || (f.endsWith('y') && words.includes(' ' + f.slice(0, -1) + 'ies '))) ent.foods.push(f);
   for (const it of extraItems) if (it && it.length > 2 && words.includes(' ' + it.toLowerCase() + ' ')) ent.items.push(it.toLowerCase());
   for (const p of PLACES) if (words.includes(' ' + p + ' ')) ent.places.push(p);
   for (const [w, e] of Object.entries(EMOTION_WORDS)) if (words.includes(' ' + w + ' ')) ent.emotions.push(e);
   // facts the player shares about themselves
   const factRes = [
-    [/i (?:really )?(?:like|love|adore|enjoy) (?!you\b)([a-z ]{3,30})/, 'likes'],
+    [/i (?:really )?(?:like|love|adore|enjoy) (?!you\b|your\b|it\b|that\b|this\b|being\b|when\b)([a-z ]{3,30})/, 'likes'],
     [/my favou?rite ([a-z]+) is ([a-z ]{2,30})/, 'favourite'],
-    [/i (?:hate|dislike|do not like|can not stand) (?!you\b)([a-z ]{3,30})/, 'dislikes'],
+    [/i (?:hate|dislike|do not like|can not stand) (?!you\b|your\b|it\b|that\b|this\b)([a-z ]{3,30})/, 'dislikes'],
     [/i have (?:a|an|two|three|some) ([a-z ]{3,30}?)(?: named| called) ([a-z]+)/, 'has-named'],
     [/i have (?:a|an) (dog|cat|bunny|rabbit|hamster|fish|bird|parrot|turtle|snake|horse|guinea pig|ferret|lizard|sister|brother|garden|piano|guitar|bike)/, 'has'],
     [/i live in ([a-z ]{3,30})/, 'lives'],
@@ -219,6 +220,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ gibberish
 const COMMON = new Set('i you me my we it is am are was be do did a an the to of in on at for and or but so if not no yes ok okay what why how who when where which this that these those there here have has had can could would should will just like really very too much more most some any all one two three good bad nice fun cool love hate want need feel think know see look go come get make say tell give take play eat sleep happy sad hi hello hey bye thanks please sorry yeah wow oh um hmm haha lol cute little big small new old day night time today tomorrow yesterday now then again still back home friend friends thing things stuff something anything nothing everything people person name hat witch magic star moon sun rain snow tree flower grass garden food tea cake cookie apple ball toy game song dance music dream story joke secret because about with from up down out off over under into your yours mine his her their our them him she he they us also only even ever never always maybe sure fine well great awesome amazing pretty silly weird funny lovely sweet soft warm cold hot'.split(' '));
+export function isCommonWord(w) { return COMMON.has(w) || REAL.has(w) || REAL.has(stem(w)); }
 export function looksGibberish(norm, tokens) {
   const letters = norm.replace(/[^a-z]/g, '');
   if (!letters.length) return /[?!]/.test(norm) ? false : true;
@@ -231,6 +233,28 @@ export function looksGibberish(norm, tokens) {
   }
   return bad > 0 && bad >= Math.ceil(tokens.filter((t) => t.length >= 3).length * 0.5);
 }
+
+const REAL = new Set(('made make makes mode more most mine mind made mean meant mood moon moss much must many maybe matter means '
+  + 'about above after again against along already also always among another anyone anything around asked away awful '
+  + 'baby back badly based became because become before began begin behind being below best better between beyond birds black blame blank blind blood board boat body bones book books bored born borrow both bottle bought brain bread break breath bring broke brother brown build built bunch '
+  + 'cabin calls calm came camping candle carry catch cause chair chance change cheap check child chill choose chose class clean clear climb close clothes cloud coffee comes cookie could count couple course cousin cover crazy cream cried cross crowd cute '
+  + 'daily dance dark dated dears death deep didnt doing done door doubt dozen drawn dream dress drink drive drove during '
+  + 'each early earth easily eaten eight either else empty ended enjoy enough entire even evening event every exact extra '
+  + 'faced fact fair fairy fall false family fancy farm fast father fault feels fella felt fence fever field fight fills final finally find fine first five flat floor flower flowers fluffy folks food foot force forest forget forgot form found four fresh friday front fruit full fully funny '
+  + 'games garden gather gave giant gift girls given gives glad glass going gone gonna grade grand grass great green grew ground group grown guess guest guitar '
+  + 'habit hair half hand hands happen happened hard having head heard heart heavy held hello help here hers hiding high hill himself hold holds holiday home honest hope horse hours house huge human hundred hurry '
+  + 'ideas inside instead into island itself '
+  + 'joined joke judge juice jumped just keeps kept kids kind kinda kinds kitchen knew knows '
+  + 'lady laid land large later laugh laughing learn least leave left legs lemon less letter level life light liked likes line lines lion list listen little lived lives living local lonely long longer looked looks loose lose lost lots loud loved lovely lower lucky lunch '
+  + 'maam magic mail main major maker march marry match maths meal meant meet melody memory messy metal middle might miles milk minute miss model money month months morning mother mouse mouth move movie moving music myself '
+  + 'named names nature near nearly need needs never news next nice night noise none normal north nose note notes nothing noticed novel number '
+  + 'ocean offer office often older once only open order other others ours outside over owner '
+  + 'paint paper parent park part party pass past paths pause peace people perfect perhaps person phone photo piano picked piece pizza place plain plane plans plant plate played player please plenty point pond pool poor popular power pretty price print prize problem proud pulled puppy purple pushed '
+  + 'queen quick quiet quite '
+  + 'rabbit race rainy raise ranch rather reach read ready real reason reds remember rest rich ride right river road rock rolled roof room rough round rule ruler '
+  + 'sadly safe said same sand saved scared school score screen seat second seems seen send sense sent seven several shall shape share sharp sheep shelf shiny shirt shoes shop short should shout show shower shut sides sight sign silly simple since sister sitting size sleep slept slow small smell smile snack soft some song soon sorry sort sound south space speak special spend spent spoke spot spring stand star start state stay steps stick still stone stood stop store story straight strange street strong student study stuff such sugar summer super sure surprise sweet swim '
+  + 'table taken takes talk talked tall taste taught teach teacher team tell tells test text than thank that their them then there these they thing things think third those though thought three threw through throw ticket tiger till time tiny today told tomorrow tonight took total touch town toys track train trees tried trip truck true trust truth trying turn twice '
+  + 'uncle under until upon upset used useful using usual very visit voice wait waited wake walk walked wall want wanted warm wash watch water waves weird well went were west what whats wheel when where which while white whole whom whose wide wife wild will wind window winter wish with woke woman women wonder wood word words wore work worked world worry would write wrong wrote yard yeah year years yellow yesterday young your yours yourself').split(' '));
 
 // ------------------------------------------------------------------ main entry
 let VOCAB = null;
@@ -252,8 +276,10 @@ export function detect(text, { items = [] } = {}) {
   let tokens = norm.replace(/[?!]/g, ' ').split(' ').filter(Boolean);
   // typo correction against the known vocabulary
   const V = vocab(); const fixes = [];
+  const normBeforeFix = tokens.join(' ');
+  const capitalised = new Set((raw.match(/\b[A-Z][a-z]+/g) || []).map((w) => w.toLowerCase()));
   tokens = tokens.map((t) => {
-    if (t.length < 4 || V.has(t) || V.has(stem(t))) return t;
+    if (t.length < 5 || V.has(t) || V.has(stem(t)) || REAL.has(t) || REAL.has(stem(t)) || capitalised.has(t)) return t;
     let best = null, bestD = 9;
     const maxD = t.length >= 7 ? 2 : 1;
     for (const v of V) { if (Math.abs(v.length - t.length) > maxD) continue; const d = levenshtein(t, v, maxD); if (d < bestD) { bestD = d; best = v; if (d === 1 && maxD === 1) break; } }
@@ -294,17 +320,23 @@ export function detect(text, { items = [] } = {}) {
     if (s > 0 && def.needYou && !hasYou && tokens.length > 2) s *= 0.55;
     if (s > 0 && def.mine && !hasI && tokens.length > 2) s *= 0.7;
     if (s > 0 && def.q && isQuestion) s += def.q;
+    if (s > 0 && def.qOnly && !isQuestion) s *= 0.4;
     if (s !== 0) add(name, s);
   }
   // special detectors
   if (tokens.length && looksGibberish(norm, tokens) && Object.values(scores).every((v) => v < 1.5)) add('gibberish', 3);
-  if (tokens.length === 1 && Object.values(scores).every((v) => v < 2)) add('oneword', 2.2);
+  if (tokens.length === 1 && Object.values(scores).every((v) => v < 1.5)) add('oneword', 2.2);
   if (isQuestion && Object.values(scores).every((v) => v < 1.6)) add('question', 1.6);
   // pick
   const ranked = Object.entries(scores).filter(([, v]) => v > 0.9).map(([k, v]) => ({ intent: k, score: +v.toFixed(2), weighted: +(v * (PRIORITY[k] || 1)).toFixed(2) })).sort((a, b) => b.weighted - a.weighted);
   if (!ranked.length) ranked.push({ intent: 'catchall', score: 1, weighted: 1 });
-  const entities = extractEntities(raw, norm, items);
+  const entities = extractEntities(raw, normBeforeFix, items);
+  const petFact = entities.facts.some((f) => f.type === 'has-named' || f.type === 'has');
+  if (petFact) { const f = ranked.find((r) => r.intent === 'friends'); if (f) f.weighted += 1.5; else ranked.push({ intent: 'friends', score: 2, weighted: 2 }); ranked.sort((a, b) => b.weighted - a.weighted); }
+  if (entities.foods.length && !petFact) { const f = ranked.find((r) => r.intent === 'food'); if (f) { f.weighted += 1.2; } else if (!ranked.some((r) => r.weighted > 2.6)) ranked.push({ intent: 'food', score: 1.8, weighted: 1.8 }); ranked.sort((a, b) => b.weighted - a.weighted); }
   if (entities.names.length && !ranked.find((r) => r.intent === 'tell_name')) ranked.unshift({ intent: 'tell_name', score: 3, weighted: 3.6 });
+  // the player told us something about themselves and nothing stronger fired
+  if (entities.facts.length && !petFact && ranked[0].weighted < 2.8 && !entities.names.length) ranked.unshift({ intent: 'share_fact', score: 2.8, weighted: 2.9 });
   const primary = ranked[0].intent;
   const secondary = ranked.find((r) => r.intent !== primary && r.weighted > 1.6 && !(FEELINGS.includes(r.intent) && FEELINGS.includes(primary)))?.intent || null;
   return { raw, norm, tokens, isQuestion, primary, secondary, ranked: ranked.slice(0, 6), entities, fixes, negations: negNotes };

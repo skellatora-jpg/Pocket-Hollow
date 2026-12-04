@@ -11,6 +11,10 @@ import { Menu } from './menu.js';
 import { rand, pick, clamp, chance, ease } from './util.js';
 import { drawEgg } from './art2d.js';
 import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
+import { ChatSystem } from './chat.js';
+import { lineFor, ensureDialogueData } from './dialogue.js';
+import { ensureMemory, remember } from './memory.js';
+import { timeAgoText } from './util.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -39,10 +43,12 @@ class Game {
     this.dayT = this.menuDayT;
 
     this.save.load();
+    this.awaySince = this.save.data.lastSeen || 0;   // captured before this session writes anything
     this.save.getLiveState = () => this.liveState();
     this.populateWorld();
     this.menu = new Menu(this);
     this.buildChrome();
+    this.chat = new ChatSystem(this);
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
@@ -63,6 +69,7 @@ class Game {
     this.scene = 'game'; this.dayT = this.clockDayT();
     this.renderer.setCamera(params.get('cam') || 'game');
     this.hud.classList.remove('hidden');
+    this.chat.show(true);
   }
 
   // ---------- world population ----------
@@ -72,7 +79,7 @@ class Game {
     for (const d of chars) this.world.addCharacter(d);
     this.world.egg = chars.length ? null : this.makeEgg();
   }
-  attachBrain(c) { ensureBrainData(c.data); c.brain = new Brain(c, this); }
+  attachBrain(c) { ensureBrainData(c.data); ensureDialogueData(c); ensureMemory(c.data); c.brain = new Brain(c, this); }
   makeEgg() { return { kind: 'egg', x: 0, y: 0.05, t: 0, wobble: 0, glow: 0, crack: 0, awake: false }; }
   liveState() {
     return { characters: this.world.characters.map((c) => { c.data.pos = { x: +c.x.toFixed(3), y: +c.y.toFixed(3) }; return c.data; }) };
@@ -188,6 +195,8 @@ class Game {
     this.dayT = this.menuDayT;
     this.renderer.setCamera('menu');
     this.hud.classList.add('hidden');
+    this.chat.show(false);
+    this.renderer.setFocus(0, 0, false);
     this.speech.clear();
     for (const c of this.world.characters) { c.forcedSleep = false; c.anim.sleeping = false; }
     this.menu.show();
@@ -212,11 +221,20 @@ class Game {
     this.busy = false;
     this.hud.classList.remove('hidden');
     this.updateAmbience();
+    this.chat.show(true);
     if (!this.world.characters.length) { this.startHatch(); return; }
     const c = this.world.characters[0];
     c.brain?.set('idle', 6);
     c.moveTo(0, 0.32, 0.32);
-    this.waitArrive(c, () => { c.facing = 1; c.lookAt(c.x, c.y + 1, 2); c.jump(0.45); this.speech.say(c, pick(GREETINGS).replace('{name}', c.name), 'happy'); });
+    this.chat.show(true);
+    this.waitArrive(c, () => {
+      c.facing = 1; c.lookAt(...this.chat.cameraSpot(c), 2); c.jump(0.45);
+      const away = this.awaySince ? Date.now() - this.awaySince : 0;
+      const env = this.chat.env(c, { timeAgo: away > 30 * 60 * 1000 ? timeAgoText(away) : null });
+      const r = lineFor(c, env.timeAgo && !this.greetedThisSession ? 'welcome_back' : 'greeting', { ...env, noExtras: true });
+      this.chat.say(c, r.text, 'happy');
+      this.greetedThisSession = true;
+    });
     this.save.data.stats.sessions++;
   }
   waitArrive(c, fn, max = 4) {
@@ -277,7 +295,7 @@ class Game {
       this.save.data.created = Date.now();
       this.save.write(true);
       this.after(1.3, () => this.speech.say(c, '…!', 'surprised', { hold: 0.8 }));
-      this.after(2.8, () => { c.setEmotion('happy', 2); this.speech.say(c, `Oh! Hello. I'm ${c.name}. Is this… home?`, 'happy'); this.onHatched?.(c); });
+      this.after(2.8, () => { c.setEmotion('happy', 2); this.chat.say(c, `oh! hello. i'm ${c.name}. is this… home?`, 'happy'); remember(c, { what: 'hatched', clause: 'i hatched and you were the first thing i saw', kind: 'care', valence: 0.9 }); this.onHatched?.(c); });
       this.after(5, () => { this.hatch = null; });
     }
   }
@@ -366,6 +384,19 @@ class Game {
     for (let i = 0; i < 3; i++) this.particles.spawn('heart', c.x + rand(-0.04, 0.04), c.y, c.headHeight * 0.85, { vz: 0.25, life: 1.4, size: 0.03 });
   }
 
+  // ---------- ambient speech (brain hooks) ----------
+  onIdleChatter(c) {
+    if (this.scene !== 'game' || this.speech.sayingFor(c) || this.chatFocusedRecently()) return;
+    const r = lineFor(c, Math.random() < 0.25 ? 'unprompted' : 'idle', { ...this.chat.env(c), noExtras: true });
+    this.speech.say(c, r.text, 'content', { thought: r.text.startsWith('*') || r.text.length < 14, hold: 2.2 });
+  }
+  onDream(c) {
+    if (this.scene !== 'game' || this.speech.sayingFor(c)) return;
+    const r = lineFor(c, 'dream', { ...this.chat.env(c), noExtras: true });
+    this.speech.say(c, r.text, 'sleepy', { thought: true, hold: 2.5, speed: 20 });
+  }
+  chatFocusedRecently() { return this.chatFocused || (this.chat.lastMsgAt && Date.now() - this.chat.lastMsgAt < 12000); }
+
   // ---------- time / ambience ----------
   clockDayT() {
     if (params.has('t')) return Number(params.get('t'));
@@ -400,6 +431,7 @@ class Game {
       this.menu.update(dt);
       this.checkFollow();
       if (this.scene === 'game' && Math.floor(this.time * 2) !== Math.floor((this.time - dt) * 2)) this.renderStatus();
+      if (this.scene === 'game') this.chat.update(dt);
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

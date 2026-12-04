@@ -37,7 +37,7 @@ export class Bubble {
 
   draw(ctx, r, textScale = 1) {
     const c = this.char;
-    const p = r.project(c.x, c.y, c.headHeight);
+    const p = r.project(c.x, c.y, c.bubbleHeight ?? c.headHeight);
     const headY = p.y;
     const fs = Math.round(clamp(r.R * 0.04, 14, 19) * textScale);
     ctx.font = `600 ${fs}px Fredoka, Nunito, ui-rounded, system-ui, sans-serif`;

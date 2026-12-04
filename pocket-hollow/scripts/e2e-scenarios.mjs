@@ -51,4 +51,34 @@ export default [
       await wait(600); await shot('scared');
     },
   },
+  {
+    name: 'p4-chat',
+    url: '/?t=0.55&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await wait(3500);
+      const say = async (t, w = 2600) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(w); };
+      await say('hi! my name is Rosa');
+      await shot('chat-name');
+      const r1 = await page.evaluate(() => ({ name: window.__ph.save.data.player.name, bubbles: window.__ph.speech.bubbles.map((b) => b.text) }));
+      if (r1.name !== 'Rosa') throw new Error('name not remembered: ' + JSON.stringify(r1));
+      await say('you are so cute');
+      await say('i love strawberries');
+      await say('can you dance?', 1800); await shot('chat-dance');
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('`'); await wait(300);
+      await say('tell me a joke', 2200); await shot('chat-debug');
+      const dbg = await page.evaluate(() => document.querySelector('.dlg-debug').innerText);
+      if (!/joke/.test(dbg)) throw new Error('debug panel missing intent');
+      await page.keyboard.press('Escape'); await page.keyboard.press('`');
+      await say('/help', 900); await shot('chat-help'); await page.keyboard.press('Escape'); await wait(400);
+      await say('asdfgh qwerty'); await say('i am so tired today');
+      const log = await page.evaluate(() => window.__ph.chat.log.map((l) => l.who + ': ' + l.text));
+      console.log('      chat log:', JSON.stringify(log));
+      await shot('chat-end');
+    },
+  },
 ];

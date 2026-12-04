@@ -171,6 +171,8 @@ export class Character {
     a.eyes = map.eyes; a.mouth = map.mouth; a.blush = map.blush; this.armTarget = map.arm || 0;
   }
 
+  /** Where speech bubbles sit: above the hat tip for witches. */
+  get bubbleHeight() { return this.headHeight + (this.data.species === 'witch' ? 0.15 : 0.04); }
   get headHeight() { return this.anim.z + (this.model ? this.model.height : 0.2) * (this.anim.scale || 1); }
   containsScreen(px, py, renderer) {
     const H = this.model ? this.model.height : 0.2;
