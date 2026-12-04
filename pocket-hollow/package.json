@@ -15,7 +15,8 @@
     "dist:linux": "electron-builder --linux AppImage",
     "icon": "node scripts/make-icon.mjs",
     "check-recipes": "node scripts/check-recipes.mjs",
-    "check-qa": "node scripts/check-qa.mjs"
+    "check-qa": "node scripts/check-qa.mjs",
+    "test-games": "node scripts/test-games.mjs"
   },
   "engines": {
     "node": ">=18"
