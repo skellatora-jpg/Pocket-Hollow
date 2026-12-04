@@ -1,0 +1,35 @@
+# Builds the Pocket Hollow Windows .exe.
+# - Every push: PocketHollow.exe is uploaded as a workflow artifact (Actions tab → the run → Artifacts).
+# - Pushing a tag like v0.2.0: a GitHub Release is created with PocketHollow.exe attached, for players to download.
+name: Pocket Hollow desktop build
+on:
+  push:
+    branches: ['claude/pocket-hollow-game-eigp7a', 'main']
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+defaults:
+  run:
+    working-directory: pocket-hollow
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pocket-hollow/package-lock.json
+      - run: npm ci
+      - run: npm run check-dialogue
+      - run: npx electron-builder --win portable --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketHollow-windows
+          path: pocket-hollow/dist/PocketHollow.exe
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: pocket-hollow/dist/PocketHollow.exe

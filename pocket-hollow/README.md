@@ -15,7 +15,7 @@ npm run dist:win     # build dist/PocketHollow.exe (portable, single file)
 npm run dist:mac     # .dmg (on a Mac)
 npm run dist:linux   # .AppImage
 ```
-Pushing a tag like `v0.2.0` builds the .exe on GitHub Actions and attaches it to a release (`.github/workflows/desktop.yml`). Optional AI chat in the desktop app: put a `.env` file containing `ANTHROPIC_API_KEY=...` next to the .exe.
+Every push builds the .exe on GitHub Actions (Actions tab → latest run → Artifacts), and pushing a tag like `v0.2.0` attaches it to a release (`.github/workflows/pocket-hollow-desktop.yml`). Optional AI chat in the desktop app: put a `.env` file containing `ANTHROPIC_API_KEY=...` next to the .exe.
 
 ## Controls
 - Type to chat; `/help` lists commands. `/adopt hedgewitch` (or `alchemist`, `starseer`) invites a friend.
