@@ -81,4 +81,34 @@ export default [
       await shot('chat-end');
     },
   },
+  {
+    name: 'p4b-cast',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, vp }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await wait(3000);
+      const say = async (t, w = 1800) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(w); };
+      await say('/adopt hedgewitch'); await say('/adopt alchemist'); await say('/adopt starseer', 3500);
+      const n = await page.evaluate(() => window.__ph.world.characters.map((c) => c.look.species));
+      if (n.length !== 4) throw new Error('adopt failed: ' + n);
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('cast');
+      // drag the sky to orbit the camera
+      const W = page.viewportSize().width, H = page.viewportSize().height;
+      const y0 = Math.round(H * 0.12);
+      await page.mouse.move(W * 0.7, y0); await page.mouse.down();
+      for (let i = 1; i <= 12; i++) { await page.mouse.move(W * 0.7 - i * 30, y0 + i * 2); await wait(16); }
+      await page.mouse.up(); await wait(900);
+      const yaw = await page.evaluate(() => window.__ph.renderer.orbit.yaw);
+      if (Math.abs(yaw) < 40) throw new Error('orbit drag did not rotate: ' + yaw);
+      await shot('orbit');
+      await page.keyboard.press('e'); await page.keyboard.press('e'); await page.keyboard.press('e'); await wait(1200);
+      await page.mouse.move(W / 2, H / 2); await page.mouse.wheel(0, -500); await wait(1000);
+      await shot('orbit-back');
+      await page.keyboard.press('r'); await wait(1200);
+    },
+  },
 ];

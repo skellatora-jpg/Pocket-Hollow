@@ -1,14 +1,17 @@
 // 3D procedural character models (Three.js primitives + canvas-drawn anime faces).
-//  - Witch: the main character — an original chibi witch (bent hat + star charm, rosy-brown bob
-//    with side braids, lilac capelet, plum dress, striped stockings).
-//  - Familiar: round squishy critters (puff, bun, mochi, drop, moth, bear) for later friends.
+//  - Humanoids (anime proportions, jointed limbs): the main witch (bent hat + star charm, rosy bob
+//    with side braids, lilac capelet, plum dress, striped stockings) and her witchy friends:
+//    hedge-witch (flower crown, leaf shawl), alchemist (goggles, apron, glowing flask) and
+//    star-seer (midnight hooded cloak, crescent clasp).
+//  - Familiars: round squishy critters (puff, bun, mochi, drop, moth, bear).
 //  - Egg: the sleepy mystery egg.
 import * as THREE from 'three';
 import { toon, outline, canvasTex, W } from './render.js';
-import { clamp, damp, angleLerp, TAU, pick, lighten, darken, rgba } from './util.js';
+import { clamp, damp, angleLerp, TAU, pick, lighten, darken, rgba, lerp } from './util.js';
 
-export const SPECIES = ['witch', 'puff', 'bun', 'mochi', 'drop', 'moth', 'bear'];
 export const FAMILIAR_SPECIES = ['puff', 'bun', 'mochi', 'drop', 'moth', 'bear'];
+export const FRIEND_SPECIES = ['hedgewitch', 'alchemist', 'starseer'];
+export const SPECIES = ['witch', ...FRIEND_SPECIES, ...FAMILIAR_SPECIES];
 export const BODY_COLORS = ['#9fe3c8', '#ffc3a0', '#c9b0f0', '#ffe39b', '#ffb3c7', '#b8e0f0', '#f6d6ff', '#d7f0a8'];
 export const WITCH_LOOKS = {
   hair: ['#c97b84', '#8a5a7a', '#f2c4a8', '#5e4a7a', '#e7a5b8', '#a86f5c'],
@@ -17,9 +20,27 @@ export const WITCH_LOOKS = {
   dress: ['#7b4f9e', '#5d6aa8', '#9a5a7e', '#4f7c86'],
   eyes: ['#e0913a', '#5fae90', '#9b6bd6', '#d4607e', '#4e8fc4'],
 };
-export function defaultWitchLook() {
-  return { species: 'witch', hair: '#c97b84', hat: '#5b3a7a', cloak: '#c9b0f0', dress: '#7b4f9e', eyeColor: '#e0913a', skin: '#ffe4d6', accessory: 'star', voice: 1.12 };
+// Default looks for the cast; each friend has a couple of palettes so two of a kind still differ.
+const ROLE_LOOKS = {
+  witch: [{ hair: '#c97b84', hat: '#5b3a7a', cloak: '#c9b0f0', dress: '#7b4f9e', eyeColor: '#e0913a', skin: '#ffe4d6', ribbon: '#9fe3c8', voice: 1.12 }],
+  hedgewitch: [
+    { hair: '#e8b07a', cloak: '#7fbf9a', dress: '#a9c98a', eyeColor: '#5fae90', skin: '#ffe0cc', voice: 1.05 },
+    { hair: '#8a5a46', cloak: '#6fa88e', dress: '#d6b98a', eyeColor: '#7a9a4a', skin: '#f6d2b8', voice: 1.0 },
+  ],
+  alchemist: [
+    { hair: '#e7a5b8', cloak: '#ffc3a0', dress: '#b5674e', eyeColor: '#4e8fc4', skin: '#ffe4d6', potion: '#9fe3c8', voice: 1.18 },
+    { hair: '#3f3a6e', cloak: '#ffe39b', dress: '#7a4a5e', eyeColor: '#d4607e', skin: '#f3cfb6', potion: '#ffb3c7', voice: 1.1 },
+  ],
+  starseer: [
+    { hair: '#e6e8ff', cloak: '#3b3a78', dress: '#7a86c8', eyeColor: '#9b6bd6', skin: '#fde6dc', voice: 0.95 },
+    { hair: '#b8e0f0', cloak: '#2f3f6e', dress: '#c9b0f0', eyeColor: '#e0913a', skin: '#ffe4d6', voice: 0.98 },
+  ],
+};
+export function defaultLook(species = 'witch') {
+  return { species, accessory: species === 'witch' ? 'star' : null, ...pick(ROLE_LOOKS[species] || ROLE_LOOKS.witch) };
 }
+export function defaultWitchLook() { return defaultLook('witch'); }
+export const isHumanoid = (species) => species === 'witch' || FRIEND_SPECIES.includes(species);
 const INK = '#2b1d33';
 const OL = 0.022; // outline thickness
 
@@ -158,80 +179,138 @@ function starShape(r1, r2, n = 5) {
   return s;
 }
 
-// ---------------------------------------------------------------- witch
-function buildWitch(look) {
-  const root = new THREE.Group();
-  const body = new THREE.Group(); root.add(body);
+// ---------------------------------------------------------------- humanoids
+// Chibi witches (about 2 heads tall) with jointed limbs: hips -> knees, shoulders -> elbows.
+// The body is modelled at "body scale" and then squashed into a small, stubby `lower` group
+// (BODY_Y tall, BODY_XZ wide); the head is built at "head scale" (skull radius 0.6) and scaled by HEAD_S.
+const HIP = 0.92, THIGH = 0.4, SHIN = 0.38, NECK_TOP = 1.72;
+const BODY_Y = 0.6, BODY_XZ = 0.82, HEAD_S = 0.8;
+
+function lathe(points, color, ol = OL, opts, phi0 = 0, phiLen = TAU) {
+  return mesh(new THREE.LatheGeometry(points.map(([x, y]) => new THREE.Vector2(x, y)), 28, phi0, phiLen), color, ol, opts);
+}
+function leaf(color, s = 1) { const m = mesh(new THREE.SphereGeometry(0.08 * s, 8, 6), color, 0.01); m.scale.set(1, 0.45, 1.9); return m; }
+function flower(color, r = 0.06) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; const p = mesh(new THREE.SphereGeometry(r, 8, 6), color, 0.008); p.scale.set(1, 0.5, 1); p.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.add(p); }
+  const mid = mesh(new THREE.SphereGeometry(r * 0.6, 8, 6), '#ffe39b', 0.006); mid.position.y = r * 0.25; g.add(mid);
+  return g;
+}
+
+function buildLegs(body, parts, look) {
+  const legMat = look.stockings === 'stripes'
+    ? new THREE.MeshToonMaterial({ map: stripeTex(look.stockA || '#9fe3c8', look.stockB || '#fff1dc'), gradientMap: toon('#fff').gradientMap })
+    : toon(look.tights || '#4a3a5e');
+  parts.legs = []; parts.knees = [];
+  for (const s of [-1, 1]) {
+    const leg = new THREE.Group(); leg.position.set(s * 0.1, HIP, 0);
+    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.068, THIGH, 12), legMat); thigh.position.y = -THIGH / 2; outline(thigh, OL); leg.add(thigh);
+    const knee = new THREE.Group(); knee.position.y = -THIGH; leg.add(knee);
+    const kneeBall = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), legMat); knee.add(kneeBall);
+    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.05, SHIN, 12), legMat); shin.position.y = -SHIN / 2; outline(shin, OL); knee.add(shin);
+    const bootCol = look.boots || '#6b4a5e';
+    const cuff = mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.14, 12), bootCol, 0.016); cuff.position.y = -SHIN + 0.06; knee.add(cuff);
+    const boot = mesh(new THREE.SphereGeometry(0.085, 12, 8), bootCol, 0.016); boot.scale.set(1, 0.75, 1.55); boot.position.set(0, -SHIN - 0.02, 0.045); knee.add(boot);
+    body.add(leg); parts.legs.push(leg); parts.knees.push(knee);
+  }
+}
+
+function buildArms(body, parts, look, sleeveCol, opts = {}) {
   const skin = look.skin || '#ffe4d6';
-  const parts = {};
-  // legs + boots
-  const stock = new THREE.MeshToonMaterial({ map: stripeTex('#9fe3c8', '#fff1dc'), gradientMap: toon('#fff').gradientMap });
-  parts.legs = [];
+  parts.arms = []; parts.elbows = [];
   for (const s of [-1, 1]) {
-    const leg = new THREE.Group(); leg.position.set(s * 0.14, 0, 0);
-    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.34, 10), stock); shin.position.y = 0.2; outline(shin, OL);
-    const boot = mesh(new THREE.SphereGeometry(0.12, 12, 8), '#6b4a5e'); boot.scale.set(1, 0.72, 1.35); boot.position.set(0, 0.07, 0.04);
-    leg.add(shin, boot); body.add(leg); parts.legs.push(leg);
+    const arm = new THREE.Group(); arm.position.set(s * 0.21, 1.57, 0);
+    const puff = mesh(new THREE.SphereGeometry(opts.puff ?? 0.085, 12, 8), sleeveCol, 0.016); puff.position.y = -0.03; arm.add(puff);
+    const upper = mesh(new THREE.CylinderGeometry(0.058, 0.05, 0.28, 10), opts.long ? sleeveCol : skin, 0.016); upper.position.y = -0.15; arm.add(upper);
+    const elbow = new THREE.Group(); elbow.position.y = -0.29; arm.add(elbow);
+    const fore = mesh(new THREE.CylinderGeometry(opts.long ? 0.08 : 0.05, opts.long ? 0.06 : 0.044, 0.25, 10), opts.long ? sleeveCol : skin, 0.016); fore.position.y = -0.12; elbow.add(fore);
+    if (opts.cuff) { const c = mesh(new THREE.TorusGeometry(0.07, 0.022, 6, 14), opts.cuff, 0.008); c.rotation.x = Math.PI / 2; c.position.y = -0.23; elbow.add(c); }
+    const hand = mesh(new THREE.SphereGeometry(0.052, 10, 8), skin, 0.014); hand.scale.set(0.9, 1.15, 0.8); hand.position.y = -0.29; elbow.add(hand);
+    arm.rotation.z = s * 0.14;
+    body.add(arm); parts.arms.push(arm); parts.elbows.push(elbow);
   }
-  // dress (bell)
-  const dressProf = [[0.001, 1.12], [0.3, 1.1], [0.37, 0.96], [0.45, 0.66], [0.6, 0.36], [0.7, 0.24], [0.68, 0.2], [0.001, 0.2]].reverse().map(([x, y]) => new THREE.Vector2(x, y));
-  const dress = mesh(new THREE.LatheGeometry(dressProf, 28), look.dress || '#7b4f9e'); body.add(dress); parts.dress = dress;
-  const hem = mesh(new THREE.TorusGeometry(0.69, 0.045, 8, 36), '#fff1dc', 0.015); hem.rotation.x = Math.PI / 2; hem.position.y = 0.22; body.add(hem);
-  // capelet
-  const capeProf = [[0.001, 1.3], [0.3, 1.25], [0.5, 1.04], [0.62, 0.84], [0.6, 0.8], [0.001, 0.82]].reverse().map(([x, y]) => new THREE.Vector2(x, y));
-  const cape = mesh(new THREE.LatheGeometry(capeProf, 28), look.cloak || '#c9b0f0'); body.add(cape); parts.cape = cape;
-  // scalloped collar + bow
-  const collar = mesh(new THREE.TorusGeometry(0.29, 0.065, 8, 24), '#fff1dc', 0.015); collar.rotation.x = Math.PI / 2; collar.position.y = 1.25; body.add(collar);
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; const sc = mesh(new THREE.SphereGeometry(0.075, 8, 6), '#fff1dc', 0.012); sc.position.set(Math.sin(a) * 0.36, 1.18, Math.cos(a) * 0.36); sc.scale.y = 0.7; body.add(sc); }
-  const bow = new THREE.Group(); bow.position.set(0, 1.12, 0.42); body.add(bow);
-  for (const s of [-1, 1]) { const l = mesh(new THREE.SphereGeometry(0.1, 10, 8), '#ffb08a', 0.015); l.scale.set(1.2, 0.75, 0.5); l.position.x = s * 0.11; l.rotation.z = s * 0.3; bow.add(l); const tail = mesh(new THREE.BoxGeometry(0.06, 0.18, 0.03), '#ffb08a', 0.012); tail.position.set(s * 0.05, -0.12, 0); tail.rotation.z = s * 0.25; bow.add(tail); }
-  bow.add(mesh(new THREE.SphereGeometry(0.05, 8, 6), '#ff9a72', 0.012));
-  // arms
-  parts.arms = [];
-  for (const s of [-1, 1]) {
-    const arm = new THREE.Group(); arm.position.set(s * 0.4, 1.1, 0.02);
-    const sleeve = mesh(new THREE.CylinderGeometry(0.085, 0.13, 0.38, 10), look.cloak || '#c9b0f0'); sleeve.position.y = -0.18; arm.add(sleeve);
-    const cuff = mesh(new THREE.TorusGeometry(0.12, 0.035, 6, 14), '#fff1dc', 0.01); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.36; arm.add(cuff);
-    const hand = mesh(new THREE.SphereGeometry(0.085, 10, 8), skin); hand.position.y = -0.43; arm.add(hand);
-    arm.rotation.z = s * 0.18;
-    body.add(arm); parts.arms.push(arm);
-  }
-  // head
-  const head = new THREE.Group(); head.position.y = 1.3; body.add(head); parts.head = head;
-  const skull = mesh(new THREE.SphereGeometry(0.6, 32, 24), skin); skull.position.y = 0.52; skull.scale.set(1.04, 0.96, 1); head.add(skull);
+}
+
+function buildTorso(body, parts, look, top, skirt, skirtLen = 0.5) {
+  const torso = lathe([[0.001, 1.18], [0.165, 1.18], [0.155, 1.3], [0.175, 1.42], [0.19, 1.52], [0.17, 1.6], [0.09, 1.66], [0.001, 1.67]], top); body.add(torso);
+  const hemY = 1.24 - skirtLen;
+  const sk = lathe([[0.001, hemY], [0.43, hemY], [0.425, hemY + 0.05], [0.3, hemY + skirtLen * 0.55], [0.19, 1.2], [0.17, 1.26], [0.001, 1.26]], skirt); body.add(sk);
+  parts.skirt = sk;
+  const neck = mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.14, 10), look.skin || '#ffe4d6', 0.012); neck.position.y = 1.67; body.add(neck);
+  return { hemY };
+}
+
+/** Head contents at head scale. Hair style: 'bob-braids' | 'long-wavy' | 'short-messy' | 'hime'. */
+function buildHead(body, parts, look, style) {
+  const skin = look.skin || '#ffe4d6';
+  const head = new THREE.Group(); head.position.y = NECK_TOP * BODY_Y - 0.03; head.scale.setScalar(HEAD_S); (body.parent || body).add(head); parts.head = head;
+  const skull = mesh(new THREE.SphereGeometry(0.6, 32, 24), skin); skull.position.y = 0.52; skull.scale.set(1.02, 0.97, 1); head.add(skull);
+  // tiny ears peeking from the hair
+  for (const s of [-1, 1]) { const ear = mesh(new THREE.SphereGeometry(0.09, 8, 6), skin, 0.02); ear.scale.set(0.6, 1, 0.8); ear.position.set(s * 0.6, 0.45, 0.02); head.add(ear); }
   const face = faceDecal(0.6, 'witch'); face.position.copy(skull.position); face.scale.copy(skull.scale); head.add(face); parts.face = face;
-  // hair
   const hairCol = look.hair || '#c97b84';
   const hairMat = toon(hairCol, { side: THREE.DoubleSide });
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 16, 0, TAU, 0, 1.12), hairMat); cap.position.y = 0.53; outline(cap, OL); head.add(cap);
   const back = new THREE.Mesh(new THREE.SphereGeometry(0.665, 32, 16, Math.PI / 2 + 1.0, TAU - 2.0, 0.9, 1.35), hairMat); back.position.y = 0.53; outline(back, OL); head.add(back);
-  for (let i = 0; i < 6; i++) {
-    const t = i / 5 - 0.5;
-    const bang = mesh(new THREE.SphereGeometry(0.15, 12, 8), hairCol); bang.scale.set(1, 1.55, 0.55);
+  // bangs
+  const nB = style === 'short-messy' ? 5 : 6;
+  for (let i = 0; i < nB; i++) {
+    const t = i / (nB - 1) - 0.5;
+    const bang = mesh(new THREE.SphereGeometry(0.15, 12, 8), hairCol); bang.scale.set(1, style === 'hime' ? 1.35 : 1.55, 0.55);
     bang.position.set(t * 0.78, 0.86 - Math.abs(t) * 0.12, 0.5 - Math.abs(t) * 0.16); bang.rotation.set(-0.35, t * 0.6, -t * 0.5);
     head.add(bang);
   }
+  // an ahoge (the single springy strand), because anime
+  const ahoge = new THREE.Group(); ahoge.position.set(0.05, 1.15, 0.1); head.add(ahoge); parts.ahoge = ahoge;
+  const strand = mesh(new THREE.TorusGeometry(0.12, 0.028, 6, 12, Math.PI * 1.2), hairCol, 0.012); strand.rotation.set(0, Math.PI / 2, 0.4); strand.position.y = 0.1; ahoge.add(strand);
   parts.braids = [];
-  for (const s of [-1, 1]) {
-    const lock = mesh(new THREE.SphereGeometry(0.2, 12, 10), hairCol); lock.scale.set(1, 2.0, 1.3); lock.position.set(s * 0.56, 0.42, 0.12); lock.rotation.z = s * 0.12; head.add(lock);
-    // braid chain (each link nested so it can sway like a pendulum)
-    let parent = new THREE.Group(); parent.position.set(s * 0.58, 0.08, 0.05); head.add(parent); parts.braids.push(parent);
-    for (let k = 0; k < 4; k++) {
-      const r = 0.1 - k * 0.012;
-      const link = mesh(new THREE.SphereGeometry(r, 10, 8), hairCol, 0.015); link.scale.y = 1.25; parent.add(link);
-      const next = new THREE.Group(); next.position.y = -r * 2.1; parent.add(next); parent = next;
+  const chain = (s, x, y, z, links, r0, tieCol, tip = true) => {
+    let parent = new THREE.Group(); parent.position.set(x, y, z); head.add(parent); parts.braids.push(parent);
+    for (let k = 0; k < links; k++) {
+      const r = r0 - k * (r0 * 0.1);
+      const link = mesh(new THREE.SphereGeometry(r, 10, 8), hairCol, 0.015); link.scale.set(1, 1.3, 1); parent.add(link);
+      const next = new THREE.Group(); next.position.y = -r * 2.15; parent.add(next); parent = next;
     }
-    const tie = mesh(new THREE.SphereGeometry(0.06, 8, 6), '#9fe3c8', 0.012); parent.add(tie);
-    const tuft = mesh(new THREE.ConeGeometry(0.07, 0.16, 8), hairCol, 0.012); tuft.position.y = -0.1; tuft.rotation.x = Math.PI; parent.add(tuft);
+    if (tieCol) { const tie = mesh(new THREE.SphereGeometry(0.06, 8, 6), tieCol, 0.012); parent.add(tie); }
+    if (tip) { const tuft = mesh(new THREE.ConeGeometry(0.075, 0.18, 8), hairCol, 0.012); tuft.position.y = -0.1; tuft.rotation.x = Math.PI; parent.add(tuft); }
+  };
+  if (style === 'bob-braids') {
+    for (const s of [-1, 1]) {
+      const lock = mesh(new THREE.SphereGeometry(0.2, 12, 10), hairCol); lock.scale.set(1, 2.0, 1.3); lock.position.set(s * 0.56, 0.42, 0.12); lock.rotation.z = s * 0.12; head.add(lock);
+      chain(s, s * 0.58, 0.08, 0.05, 5, 0.1, look.ribbon || '#9fe3c8');
+    }
+  } else if (style === 'long-wavy') {
+    // a curtain of soft waves down the back, plus face-framing locks
+    for (let i = 0; i < 7; i++) {
+      const a = Math.PI + (i / 6 - 0.5) * 2.2;
+      chain(0, Math.sin(a) * 0.5, 0.25, Math.cos(a) * 0.5 - 0.05, 6, 0.15, null);
+    }
+    for (const s of [-1, 1]) chain(s, s * 0.6, 0.25, 0.22, 4, 0.11, null);
+  } else if (style === 'short-messy') {
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * TAU, el = 0.6 + (i % 3) * 0.25;
+      const tuft = mesh(new THREE.ConeGeometry(0.13, 0.32, 8), hairCol, 0.015);
+      tuft.position.set(Math.sin(a) * 0.6 * Math.sin(el), 0.53 + Math.cos(el) * 0.62, Math.cos(a) * 0.6 * Math.sin(el) - 0.04);
+      tuft.lookAt(tuft.position.x * 3, tuft.position.y * 1.6 - 0.5, tuft.position.z * 3); tuft.rotateX(Math.PI / 2);
+      if (Math.cos(a) < 0.5) head.add(tuft);
+    }
+    for (const s of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.16, 10, 8), hairCol); lock.scale.set(0.9, 1.6, 1.1); lock.position.set(s * 0.58, 0.36, 0.14); head.add(lock); }
+  } else if (style === 'hime') {
+    // straight long hair with blunt side locks (hime cut)
+    const curtain = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.7, 1.5, 24, 1, true, 0.8, TAU - 1.6), hairMat); curtain.position.y = -0.1; outline(curtain, OL); head.add(curtain);
+    for (const s of [-1, 1]) { const lock = mesh(new THREE.BoxGeometry(0.16, 0.95, 0.2), hairCol, 0.018); lock.position.set(s * 0.6, 0.12, 0.3); head.add(lock); }
   }
-  // hat
+  return head;
+}
+
+function buildWitchHat(head, parts, look) {
   const hat = new THREE.Group(); hat.position.set(0, 0.98, -0.02); hat.rotation.set(-0.1, 0, 0.14); head.add(hat); parts.hat = hat;
   const hatCol = look.hat || '#5b3a7a';
   const brimProf = [[0.001, 0.07], [0.8, 0.06], [0.92, 0.1], [0.91, 0.05], [0.78, -0.02], [0.001, 0.0]].map(([x, y]) => new THREE.Vector2(x, y));
   hat.add(mesh(new THREE.LatheGeometry(brimProf, 40), hatCol, 0.025));
   const seg1 = new THREE.Group(); seg1.position.y = 0.05; hat.add(seg1);
   const c1 = mesh(new THREE.CylinderGeometry(0.34, 0.5, 0.6, 24), hatCol, 0.025); c1.position.y = 0.3; seg1.add(c1);
-  const band = mesh(new THREE.CylinderGeometry(0.47, 0.505, 0.13, 24, 1, true), '#9fe3c8', 0.012); band.position.y = 0.08; seg1.add(band);
+  const band = mesh(new THREE.CylinderGeometry(0.47, 0.505, 0.13, 24, 1, true), look.ribbon || '#9fe3c8', 0.012); band.position.y = 0.08; seg1.add(band);
   const buckle = mesh(new THREE.ExtrudeGeometry(starShape(0.1, 0.045), { depth: 0.03, bevelEnabled: false }), '#ffe39b', 0.01); buckle.position.set(0, 0.09, 0.49); seg1.add(buckle);
   const seg2 = new THREE.Group(); seg2.position.y = 0.6; seg2.rotation.z = -0.32; seg1.add(seg2);
   const c2 = mesh(new THREE.CylinderGeometry(0.19, 0.34, 0.5, 20), hatCol, 0.022); c2.position.y = 0.25; seg2.add(c2);
@@ -242,7 +321,86 @@ function buildWitch(look) {
   const star = mesh(new THREE.ExtrudeGeometry(starShape(0.15, 0.065), { depth: 0.05, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2 }), '#ffe39b', 0.015, { emissive: '#7a5a10', emissiveIntensity: 0.25 });
   star.position.set(0, -0.34, -0.025); charm.add(star);
   parts.seg2 = seg2; parts.seg3 = seg3; parts.charm = charm; parts.star = star;
-  root.userData.height = 2.55;
+}
+
+// --- the cast. Each is original to Pocket Hollow.
+const ROLE_BUILDERS = {
+  // Main character: the little hollow witch.
+  witch(body, parts, look) {
+    buildLegs(body, parts, { ...look, stockings: 'stripes' });
+    buildTorso(body, parts, look, look.dress, look.dress, 0.48);
+    const hem = mesh(new THREE.TorusGeometry(0.43, 0.025, 8, 36), '#fff1dc', 0.01); hem.rotation.x = Math.PI / 2; hem.position.y = 0.78; body.add(hem);
+    // lilac capelet with a scalloped cream collar and a peach bow
+    body.add(lathe([[0.001, 1.71], [0.12, 1.7], [0.24, 1.6], [0.33, 1.42], [0.34, 1.37], [0.001, 1.4]], look.cloak));
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; const sc = mesh(new THREE.SphereGeometry(0.048, 8, 6), '#fff1dc', 0.01); sc.position.set(Math.sin(a) * 0.15, 1.64, Math.cos(a) * 0.15); sc.scale.y = 0.6; body.add(sc); }
+    const bow = new THREE.Group(); bow.position.set(0, 1.6, 0.17); body.add(bow);
+    for (const s of [-1, 1]) { const l = mesh(new THREE.SphereGeometry(0.06, 10, 8), '#ffb08a', 0.01); l.scale.set(1.25, 0.75, 0.5); l.position.x = s * 0.065; l.rotation.z = s * 0.3; bow.add(l); const tail = mesh(new THREE.BoxGeometry(0.035, 0.11, 0.02), '#ffb08a', 0.008); tail.position.set(s * 0.03, -0.075, 0); tail.rotation.z = s * 0.25; bow.add(tail); }
+    buildArms(body, parts, look, look.cloak, { cuff: '#fff1dc' });
+    const head = buildHead(body, parts, look, 'bob-braids');
+    buildWitchHat(head, parts, look);
+    return 3.25;
+  },
+  // Hedge-witch: a mossy herbalist with a flower crown and a leafy shawl.
+  hedgewitch(body, parts, look) {
+    buildLegs(body, parts, { ...look, tights: '#fff1dc', boots: '#7a5a46' });
+    buildTorso(body, parts, look, look.dress, look.dress, 0.55);
+    for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; const l = leaf(i % 2 ? '#8fd6a8' : '#6fb592', 1.1); l.position.set(Math.sin(a) * 0.29, 1.47, Math.cos(a) * 0.29); l.rotation.y = a; l.rotation.x = 0.9; body.add(l); }
+    body.add(lathe([[0.001, 1.71], [0.13, 1.69], [0.25, 1.57], [0.3, 1.47], [0.001, 1.5]], look.cloak));
+    const pouch = mesh(new THREE.SphereGeometry(0.08, 10, 8), '#a8805e', 0.012); pouch.scale.set(1, 0.8, 0.6); pouch.position.set(0.2, 1.1, 0.12); body.add(pouch);
+    buildArms(body, parts, look, look.cloak, { long: true, puff: 0.08 });
+    const head = buildHead(body, parts, look, 'long-wavy');
+    const crown = new THREE.Group(); crown.position.set(0, 1.02, 0); crown.rotation.x = -0.15; head.add(crown); parts.crown = crown;
+    const ring = mesh(new THREE.TorusGeometry(0.6, 0.04, 6, 30), '#6fb592', 0.012); ring.rotation.x = Math.PI / 2; crown.add(ring);
+    const cols = ['#ffb3c7', '#fff1dc', '#ffe39b', '#c9b0f0'];
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; const f = flower(cols[i % 4], 0.085); f.position.set(Math.sin(a) * 0.6, 0.04, Math.cos(a) * 0.6); f.rotation.set(Math.cos(a) * 0.5, 0, -Math.sin(a) * 0.5); crown.add(f); }
+    return 2.55;
+  },
+  // Alchemist: an apprentice potion-brewer with goggles, an apron and a glowing flask.
+  alchemist(body, parts, look) {
+    buildLegs(body, parts, { ...look, tights: '#3e3450', boots: '#5a3d4c' });
+    buildTorso(body, parts, look, '#fff1dc', look.dress, 0.4);
+    const apron = mesh(new THREE.BoxGeometry(0.3, 0.62, 0.03), '#f6e3c4', 0.012); apron.position.set(0, 1.12, 0.2); apron.rotation.x = 0.17; body.add(apron);
+    const pocket = mesh(new THREE.BoxGeometry(0.16, 0.08, 0.02), '#e8c99c', 0.008); pocket.position.set(0, 1.0, 0.235); pocket.rotation.x = 0.17; body.add(pocket);
+    const strap = mesh(new THREE.TorusGeometry(0.24, 0.02, 6, 24), '#7a5a46', 0.008); strap.position.set(0, 1.4, 0); strap.rotation.set(Math.PI / 2, 0.75, 0); strap.scale.set(1, 1.2, 1); body.add(strap);
+    const flaskG = new THREE.Group(); flaskG.position.set(-0.24, 1.0, 0.06); body.add(flaskG); parts.flask = flaskG;
+    const flask = mesh(new THREE.SphereGeometry(0.075, 12, 10), look.potion || '#9fe3c8', 0.01, { emissive: look.potion || '#9fe3c8', emissiveIntensity: 0.45 }); flaskG.add(flask);
+    const fneck = mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.07, 8), '#e6f6ff', 0.008); fneck.position.y = 0.09; flaskG.add(fneck);
+    const cork = mesh(new THREE.CylinderGeometry(0.028, 0.025, 0.035, 8), '#a8805e', 0.006); cork.position.y = 0.14; flaskG.add(cork);
+    buildArms(body, parts, look, look.cloak, { puff: 0.09, cuff: '#fff1dc' });
+    const head = buildHead(body, parts, look, 'short-messy');
+    const gog = new THREE.Group(); gog.position.set(0, 0.88, 0.05); gog.rotation.x = -0.35; head.add(gog);
+    const gband = mesh(new THREE.TorusGeometry(0.63, 0.045, 6, 30), '#5a3d4c', 0.01); gband.rotation.x = Math.PI / 2; gog.add(gband);
+    for (const s of [-1, 1]) { const rim = mesh(new THREE.TorusGeometry(0.13, 0.045, 8, 16), '#d9a35e', 0.01); rim.position.set(s * 0.17, 0, 0.6); gog.add(rim); const lens = new THREE.Mesh(new THREE.CircleGeometry(0.12, 16), toon('#b8e0f0', { emissive: '#5f8fb0', emissiveIntensity: 0.2 })); lens.position.set(s * 0.17, 0, 0.61); gog.add(lens); }
+    return 2.5;
+  },
+  // Star-seer: a quiet astronomer in a midnight hooded cloak with a crescent clasp.
+  starseer(body, parts, look) {
+    buildLegs(body, parts, { ...look, tights: '#2f2a4e', boots: '#3a3058' });
+    buildTorso(body, parts, look, look.dress, look.dress, 0.5);
+    // the cloak is open at the front so the dress shows
+    const cloak = lathe([[0.001, 0.42], [0.47, 0.42], [0.46, 0.47], [0.36, 0.9], [0.27, 1.35], [0.22, 1.62], [0.12, 1.71], [0.001, 1.72]], look.cloak, OL, { side: THREE.DoubleSide }, 0.55, TAU - 1.1);
+    body.add(cloak); parts.cloak = cloak;
+    for (let i = 0; i < 16; i++) { const a = 0.75 + (i / 15) * (TAU - 1.5), y = 0.5 + (i * 7 % 5) * 0.2; const r = 0.47 - (y - 0.42) * 0.2 + 0.005; const st = mesh(new THREE.SphereGeometry(0.018, 6, 4), '#ffe39b', 0, { emissive: '#ffe39b', emissiveIntensity: 0.6 }); st.position.set(Math.sin(a) * r, y, Math.cos(a) * r); body.add(st); }
+    const clasp = mesh(new THREE.TorusGeometry(0.05, 0.018, 6, 16, Math.PI * 1.3), '#ffe39b', 0.006, { emissive: '#7a5a10', emissiveIntensity: 0.3 }); clasp.position.set(0, 1.62, 0.15); clasp.rotation.z = 0.6; body.add(clasp);
+    buildArms(body, parts, look, look.cloak, { long: true, puff: 0.09 });
+    const head = buildHead(body, parts, look, 'hime');
+    // hood resting back on the head with a soft point
+    const hood = new THREE.Mesh(new THREE.SphereGeometry(0.74, 28, 16, Math.PI / 2 + 0.95, TAU - 1.9, 0.15, 1.85), toon(look.cloak, { side: THREE.DoubleSide })); hood.position.y = 0.5; outline(hood, OL); head.add(hood);
+    const point = mesh(new THREE.ConeGeometry(0.22, 0.5, 14), look.cloak, 0.02); point.position.set(0, 0.95, -0.55); point.rotation.x = -1.1; head.add(point); parts.hoodTip = point;
+    const moon = mesh(new THREE.TorusGeometry(0.1, 0.035, 6, 16, Math.PI * 1.3), '#ffe39b', 0.008, { emissive: '#ffe39b', emissiveIntensity: 0.4 }); moon.position.set(0, 1.06, -0.72); moon.rotation.x = -1.1; head.add(moon);
+    return 2.6;
+  },
+};
+export const HUMANOIDS = Object.keys(ROLE_BUILDERS);
+
+function buildHumanoid(look) {
+  const root = new THREE.Group();
+  const body = new THREE.Group(); root.add(body);
+  const parts = {};
+  const lower = new THREE.Group(); lower.scale.set(BODY_XZ, BODY_Y, BODY_XZ); body.add(lower);
+  const role = ROLE_BUILDERS[look.species] ? look.species : 'witch';
+  const h = ROLE_BUILDERS[role](lower, parts, look); // h = top of the model at the old head scale
+  root.userData.height = NECK_TOP * BODY_Y + ((h - NECK_TOP + 0.02) / 0.6) * HEAD_S;
   return { root, body, parts };
 }
 
@@ -273,24 +431,25 @@ function buildFamiliar(look) {
 export class CharacterModel {
   constructor(look, scene) {
     this.look = look;
-    this.isWitch = look.species === 'witch';
-    const built = this.isWitch ? buildWitch(look) : buildFamiliar(look);
+    this.humanoid = isHumanoid(look.species || 'witch');
+    this.isWitch = this.humanoid; // anime face style + bubble placement
+    const built = this.humanoid ? buildHumanoid(look) : buildFamiliar(look);
     Object.assign(this, built);
     this.shadow = shadowMesh();
-    this.scale = this.isWitch ? 1.2 : 1.0;
-    this.shadow.scale.setScalar(this.isWitch ? 1.9 : 1.4);
+    this.scale = this.humanoid ? 1.25 : 1.0;
+    this.shadowSize = this.humanoid ? 1.6 : 1.4;
     scene.add(this.root); scene.add(this.shadow);
-    this.yaw = 0; this.t = Math.random() * 10;
+    this.yaw = 0; this.t = Math.random() * 10; this.sitK = 0;
     this.root.traverse((o) => { o.userData.charModel = this; });
   }
-  get height() { return (this.root.userData.height || 2) * this.scale / W; } // in world units
+  get height() { return (this.root.userData.height || 2) * this.scale * (1 - this.sitK * 0.14) / W; } // in world units
 
   update(c, dt, camera) {
     const a = c.anim; this.t += dt;
     const X = c.x * W, Z = c.y * W, Y = a.z * W;
     this.root.position.set(X, Y, Z);
     this.shadow.position.set(X, 0.03, Z);
-    const sh = (this.isWitch ? 1.9 : 1.4) * (1 - clamp(a.z * 3) * 0.4);
+    const sh = this.shadowSize * (1 - clamp(a.z * 3) * 0.4);
     this.shadow.scale.set(sh, sh, 1); this.shadow.material.opacity = 1 - clamp(a.z * 3) * 0.5;
     // yaw: walk direction, else look target, else toward the camera
     let want;
@@ -301,12 +460,19 @@ export class CharacterModel {
     if (c.action && c.action.type === 'dance') want = this.yaw + (a.facing > 0 ? 0.08 : -0.08) * 60 * dt;
     this.yaw = angleLerp(this.yaw, want, 1 - Math.exp(-7 * dt));
     this.root.rotation.y = this.yaw;
-    // squash & stretch + lean
-    const sq = a.squash, inv = 1 / Math.sqrt(sq), s = this.scale * (a.scale || 1);
-    this.body.scale.set(inv * s, sq * s * (a.sleeping ? 0.9 : 1), inv * s);
-    this.body.rotation.z = -(a.lean || 0) * 0.35;
-    this.body.rotation.x = (a.walking ? 0.1 : 0) + (a.sleeping ? 0.08 : 0);
+    // squash & stretch + lean (gentler on the tall humanoids)
+    const sqAmt = this.humanoid ? 0.45 : 1;
+    const sq = 1 + (a.squash - 1) * sqAmt, inv = 1 / Math.sqrt(sq), s = this.scale * (a.scale || 1);
+    const sitting = this.humanoid && (a.sleeping || a.sitting);
+    this.sitK = damp(this.sitK, sitting ? 1 : 0, 5, dt);
+    const sk = ease(this.sitK);
+    this.body.scale.set(inv * s, sq * s, inv * s);
+    this.body.position.y = -sk * (HIP - SHIN - 0.1) * BODY_Y * s;
+    this.body.rotation.z = -(a.lean || 0) * (this.humanoid ? 0.2 : 0.35);
+    this.body.rotation.x = (a.walking ? (this.humanoid ? 0.06 : 0.1) : 0) + (a.sleeping && !this.humanoid ? 0.08 : 0);
     const P = this.parts;
+    // breathing
+    if (this.humanoid) { const br = Math.sin(this.t * (a.sleeping ? 1.4 : 2.2)) * 0.012; this.body.scale.x *= 1 + br; this.body.scale.z *= 1 + br; }
     // head
     if (P.head) {
       P.head.rotation.y = damp(P.head.rotation.y, clamp((a.lookX || 0) * 0.35, -0.5, 0.5) * (spd > 0.03 ? 0.3 : 1), 6, dt);
@@ -314,19 +480,35 @@ export class CharacterModel {
       P.head.rotation.z = a.sleeping ? 0.18 : Math.sin(this.t * 0.9) * 0.03 + (c.emotion === 'curious' ? 0.15 : 0);
     }
     // arms
-    const walkSwing = a.walking ? Math.sin(a.walk) * 0.55 : 0;
+    const ph = a.walk;
+    const walkSwing = a.walking ? Math.sin(ph) * (this.humanoid ? 0.5 : 0.55) : 0;
     P.arms.forEach((arm, i) => {
       const side = i === 0 ? -1 : 1;
       const raise = a.arm || 0;
       const wave = raise > 0.5 ? Math.sin(a.armWave + i) * 0.35 : 0;
-      arm.rotation.z = side * (0.18 + raise * 2.1 + wave);
-      arm.rotation.x = walkSwing * side;
+      arm.rotation.z = side * ((this.humanoid ? 0.1 : 0.18) + raise * 2.1 + wave + sk * 0.25);
+      arm.rotation.x = walkSwing * side - sk * 0.5;
+      if (P.elbows) P.elbows[i].rotation.x = -(0.18 + (a.walking ? 0.25 + Math.max(0, Math.sin(ph * side)) * 0.3 : 0) + raise * 0.4 + sk * 0.7);
     });
     // legs
-    P.legs.forEach((leg, i) => { const ph = a.walk + (i ? Math.PI : 0); leg.position.y = a.walking ? Math.max(0, Math.sin(ph)) * (this.isWitch ? 0.09 : 0.05) : 0; });
-    // secondary motion: braids, hat tip, star charm
+    if (this.humanoid) {
+      P.legs.forEach((leg, i) => {
+        const p = ph + (i ? Math.PI : 0);
+        const swing = a.walking ? -Math.sin(p) * 0.55 : 0;
+        leg.rotation.x = lerp(swing, -1.5, sk);
+        leg.rotation.z = (i ? 1 : -1) * sk * 0.12;
+        P.knees[i].rotation.x = lerp(a.walking ? Math.max(0, Math.sin(p - 0.6)) * 0.95 + 0.05 : 0, 1.5, sk);
+      });
+    } else {
+      P.legs.forEach((leg, i) => { const p = a.walk + (i ? Math.PI : 0); leg.position.y = a.walking ? Math.max(0, Math.sin(p)) * 0.05 : 0; });
+    }
+    if (P.skirt) { P.skirt.rotation.x = a.walking ? Math.sin(ph * 2) * 0.03 : 0; P.skirt.scale.set(1 + sk * 0.25, 1 - sk * 0.25, 1 + sk * 0.25); }
+    // secondary motion: braids/hair, hat tip, star charm, ahoge, flask
     const vxl = c.vx * Math.cos(this.yaw) - c.vy * Math.sin(this.yaw);
-    if (P.braids) P.braids.forEach((b, i) => { let n = b, k = 0; while (n) { n.rotation.z = Math.sin(this.t * 2 + i + k) * 0.06 - vxl * 0.8 + (i ? -0.05 : 0.05); n.rotation.x = -spd * 1.2 * (a.walking ? 1 : 0) + Math.sin(this.t * 1.5 + k) * 0.03; n = n.children.find((ch) => ch.isGroup); k++; } });
+    if (P.braids) P.braids.forEach((b, i) => { let n = b, k = 0; while (n) { n.rotation.z = Math.sin(this.t * 2 + i + k) * 0.05 - vxl * 0.8 + (b.position.x < 0 ? 0.04 : -0.04); n.rotation.x = -spd * 1.2 * (a.walking ? 1 : 0) + Math.sin(this.t * 1.5 + k + i) * 0.03 + (b.position.z < -0.1 ? 0.06 : 0); n = n.children.find((ch) => ch.isGroup); k++; } });
+    if (P.ahoge) { P.ahoge.rotation.z = Math.sin(this.t * 3.1) * 0.12 - vxl * 0.6; P.ahoge.rotation.x = Math.sin(this.t * 2.3) * 0.08 + (a.walking ? Math.abs(Math.sin(ph)) * 0.2 : 0); }
+    if (P.flask) P.flask.rotation.z = Math.sin(ph) * (a.walking ? 0.3 : 0.04) + Math.sin(this.t * 1.7) * 0.05;
+    if (P.hoodTip) P.hoodTip.rotation.z = Math.sin(this.t * 1.4) * 0.08 - vxl * 0.5;
     if (P.seg2) {
       P.seg2.rotation.z = -0.32 + Math.sin(this.t * 1.3) * 0.05 - vxl * 0.3;
       P.seg3.rotation.z = -0.5 + Math.sin(this.t * 1.3 - 0.6) * 0.08 - vxl * 0.4;
@@ -334,11 +516,12 @@ export class CharacterModel {
       P.star.rotation.y = this.t * 1.2;
     }
     // face
-    const tex = faceTexture(this.look, a, this.isWitch ? 'witch' : 'critter');
+    const tex = faceTexture(this.look, a, this.humanoid ? 'witch' : 'critter');
     if (P.face.material.map !== tex) { P.face.material.map = tex; P.face.material.needsUpdate = !P.face.material._hadMap; P.face.material._hadMap = true; }
   }
   dispose(scene) { scene.remove(this.root); scene.remove(this.shadow); }
 }
+const ease = (t) => t * t * (3 - 2 * t);
 
 // ---------------------------------------------------------------- egg
 export class EggModel {

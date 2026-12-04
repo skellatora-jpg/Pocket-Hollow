@@ -113,7 +113,7 @@ export function buildContext(c, env = {}) {
     time: env.time || 'day',
     weather: env.weather || 'clear',
     energy: (env.energyValue ?? 70) < 35 ? 'tired' : (env.energyValue ?? 70) > 70 ? 'energetic' : null,
-    species: d.species === 'witch' ? 'witch' : 'critter',
+    species: ['witch', 'hedgewitch', 'alchemist', 'starseer'].includes(d.look?.species || d.species || 'witch') ? 'witch' : 'critter',
   };
   const mem = env.memories || [];
   const slots = {

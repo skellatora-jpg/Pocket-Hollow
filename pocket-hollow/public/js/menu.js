@@ -11,6 +11,8 @@ export const TIPS = [
   'Psst… type /spawn and anything you like. A teapot? A cloud?',
   'I love head pats. Just tap me!',
   'Tap the grass and I\'ll come see what you found.',
+  'Drag the sky to turn the whole hollow around. Pinch or scroll to zoom!',
+  'I have friends, you know. Try /adopt.',
   'You can drag things around. I might have opinions.',
   'Tell me your name and I\'ll remember it. Promise.',
   'Try /spawn 5 strawberries. Just saying.',

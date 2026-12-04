@@ -3,6 +3,7 @@ import { Renderer, nightness } from './render.js';
 import { Particles } from './particles.js';
 import { AudioEngine } from './audio.js';
 import { World, makeCharacterData } from './world.js';
+import { FRIEND_SPECIES, FAMILIAR_SPECIES } from './character-art.js';
 import { SpeechSystem } from './speech.js';
 import { UI, el } from './ui.js';
 import { SaveManager, loadSettings, saveSettings } from './save.js';
@@ -194,6 +195,7 @@ class Game {
     this.scene = 'menu';
     this.dayT = this.menuDayT;
     this.renderer.setCamera('menu');
+    this.renderer.resetOrbit();
     this.hud.classList.add('hidden');
     this.chat.show(false);
     this.renderer.setFocus(0, 0, false);
@@ -300,6 +302,30 @@ class Game {
     }
   }
 
+  // ---------- friends ----------
+  /** /adopt [hedgewitch|alchemist|starseer|familiar|<critter>] — a new friend arrives in a sparkle. */
+  onAdopt(arg = '') {
+    if (this.scene !== 'game' || !this.world.characters.length) return;
+    if (this.world.characters.length >= 4) { this.ui.toast('The hollow is cozy and full right now 🌿'); return; }
+    const a = arg.toLowerCase().replace(/[^a-z]/g, '');
+    const aliases = { hedge: 'hedgewitch', herbalist: 'hedgewitch', flower: 'hedgewitch', potion: 'alchemist', alchemy: 'alchemist', star: 'starseer', stars: 'starseer', moon: 'starseer', seer: 'starseer' };
+    const have = new Set(this.world.characters.map((c) => c.look.species));
+    let species = FRIEND_SPECIES.includes(a) || FAMILIAR_SPECIES.includes(a) ? a : aliases[a] || (/familiar|pet|critter/.test(a) ? pick(FAMILIAR_SPECIES) : null);
+    if (!species) species = pick(FRIEND_SPECIES.filter((s) => !have.has(s))) || pick(FAMILIAR_SPECIES);
+    const taken = new Set(this.world.characters.map((c) => c.name));
+    const data = makeCharacterData({ species, extra: this.newCharacterExtras?.() });
+    for (let i = 0; i < 8 && taken.has(data.name); i++) data.name = makeCharacterData({ species }).name;
+    data.pos = { x: rand(-0.4, 0.4), y: rand(-0.3, 0.3) };
+    const c = this.world.addCharacter(data);
+    this.save.data.stats.adopted = (this.save.data.stats.adopted || 0) + 1;
+    this.particles.burst('sparkle', c.x, c.y, 0.2, 18, { color: '#ffe39b' });
+    this.audio.sfx('hatch'); c.jump(0.6); c.setEmotion('happy', 2);
+    const what = { hedgewitch: 'a hedge-witch', alchemist: 'a little alchemist', starseer: 'a star-seer' }[species] || 'a familiar';
+    this.ui.toast(`${c.name}, ${what}, joined the hollow ✨`);
+    this.after(1.2, () => this.chat.say(c, pick(["hello! is there room for one more?", "oh. it's lovely here.", "hi! i followed the fireflies.", "…hello. i'm " + c.name + "."]), 'happy'));
+    this.save.write(true);
+  }
+
   // ---------- easter eggs ----------
   danceParty(dur = 6) { for (const c of this.world.characters) c.dance(dur); this.audio.sfx('giggle'); if (this.world.egg) this.world.egg.wobble = 1.2; }
   secretSurprise() {
@@ -313,7 +339,22 @@ class Game {
   // ---------- input ----------
   bindInput() {
     const cv = this.canvas;
+    this.pointers = new Map();
     cv.addEventListener('pointerdown', (e) => { try { this.onPointerDown(e); } catch (err) { console.error(err); } });
+    cv.addEventListener('wheel', (e) => { if (this.scene !== 'game') return; e.preventDefault(); this.renderer.zoomBy(e.deltaY > 0 ? 1.08 : 1 / 1.08); }, { passive: false });
+    cv.addEventListener('dblclick', (e) => { if (this.scene === 'game' && !this.world.characterAt(e.clientX, e.clientY)) this.renderer.resetOrbit(); });
+    addEventListener('pointercancel', (e) => { this.pointers.delete(e.pointerId); });
+    document.addEventListener('keydown', (e) => {
+      if (this.scene !== 'game' || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '') || e.ctrlKey || e.metaKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'q' || e.key === 'ArrowLeft') { this.renderer.orbitBy(-30); e.preventDefault(); }
+      else if (k === 'e' || e.key === 'ArrowRight') { this.renderer.orbitBy(30); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { this.renderer.orbitBy(0, 6); e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { this.renderer.orbitBy(0, -6); e.preventDefault(); }
+      else if (k === '+' || k === '=') this.renderer.zoomBy(1 / 1.1);
+      else if (k === '-') this.renderer.zoomBy(1.1);
+      else if (k === 'r') this.renderer.resetOrbit();
+    });
     cv.addEventListener('pointermove', (e) => { try { this.onPointerMove(e); } catch (err) { console.error(err); } });
     addEventListener('pointerup', (e) => { try { this.onPointerUp?.(e); } catch (err) { console.error(err); } });
     addEventListener('resize', () => this.renderer.resize());
@@ -338,9 +379,33 @@ class Game {
     }
     const c = this.world.characterAt(x, y);
     if (c) { this.petCharacter(c, x, y); return; }
-    if (this.scene === 'game' || this.scene === 'menu') this.tapGround?.(x, y);
+    if (this.scene === 'game') {
+      this.pointers.set(e.pointerId, { x, y });
+      try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
+      if (this.pointers.size === 2) { const [a, b] = [...this.pointers.values()]; this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; if (this.down) this.down.drag = true; return; }
+      const p = this.renderer.unproject(x, y);
+      this.down = { ground: Math.hypot(p.x, p.y) <= 1 ? p : null, x0: x, y0: y, lx: x, ly: y, t0: performance.now(), drag: false, pending: true };
+      return;
+    }
+    if (this.scene === 'menu') this.tapGround?.(x, y);
   }
   onPointerMove(e) {
+    if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pinch && this.pointers.size >= 2) {
+      const [a, b] = [...this.pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > 10 && this.pinch.d > 10) this.renderer.zoomBy(this.pinch.d / d);
+      this.pinch.d = d; return;
+    }
+    const d0 = this.down;
+    if (d0 && d0.pending && this.scene === 'game') {
+      if (!d0.drag && Math.hypot(e.clientX - d0.x0, e.clientY - d0.y0) > 9 && !d0.following) d0.drag = true;
+      if (d0.drag) {
+        this.renderer.orbitBy(-(e.clientX - d0.lx) * 0.35, (e.clientY - d0.ly) * 0.18);
+        this.canvas.style.cursor = 'grabbing';
+      }
+      d0.lx = e.clientX; d0.ly = e.clientY;
+      if (d0.drag) return;
+    }
     const c = this.world.characterAt(e.clientX, e.clientY);
     this.canvas.style.cursor = c ? 'grab' : 'default';
     this.pointerWorld = this.renderer.unproject(e.clientX, e.clientY);
@@ -349,7 +414,12 @@ class Game {
       if (this.down.stroke > 60) { this.down.stroke = 0; c.brain?.pet(e.clientX, e.clientY, true); }
     }
   }
-  onPointerUp() {
+  onPointerUp(e) {
+    if (e) this.pointers.delete(e.pointerId);
+    if (this.pointers.size < 2) this.pinch = null;
+    const d0 = this.down;
+    if (d0 && d0.pending && !d0.drag && !d0.following && d0.ground) this.groundTap(d0.ground);
+    if (this.pointers.size) return;
     if (this.down && this.down.following) for (const c of this.world.characters) if (c.brain?.state === 'follow') c.brain.followT = Math.min(c.brain.followT, 1.2);
     this.down = null;
   }
@@ -364,17 +434,22 @@ class Game {
   tapGround(x, y) {
     const p = this.renderer.unproject(x, y);
     if (Math.hypot(p.x, p.y) > 1) return;
-    this.pointerWorld = p;
     this.down = { ground: p, t0: performance.now() };
+    this.groundTap(p);
+  }
+  /** A tap on the moss: a ripple, and everyone looks over. */
+  groundTap(p) {
+    this.pointerWorld = p;
     this.particles.spawn('ripple', p.x, p.y, 0, { vx: 0, vy: 0, vz: 0, life: 0.9, size: 0.05, color: '#fff1dc' });
     this.audio.sfx('tap');
     for (const c of this.world.characters) c.brain?.attention(p.x, p.y);
   }
   checkFollow() {
     const d = this.down;
-    if (!d || !d.ground || d.following || this.scene !== 'game') return;
+    if (!d || !d.ground || d.following || d.drag || this.scene !== 'game') return;
     if (performance.now() - d.t0 > 650) {
       d.following = true;
+      if (d.pending) this.groundTap(d.ground);
       for (const c of this.world.characters) { const b = c.brain; if (b && (b.s.trust > 12 || b.traits.boldness > 0.2)) { b.follow(30); c.emote('♥', '#ffb3c7'); } }
     }
   }

@@ -1,15 +1,15 @@
 // World: arena entities (characters, items, egg), physics-ish motion, depth-sorted drawing.
 import { clamp, lerp, damp, rand, chance, TAU, dist, uid, pick, angleLerp } from './util.js';
-import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultWitchLook } from './character-art.js';
+import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultLook, isHumanoid } from './character-art.js';
 
 export const ARENA_LIMIT = 0.84;
 
 export function makeCharacterData(opts = {}) {
   const species = opts.species || 'witch';
-  const look = species === 'witch'
-    ? { ...defaultWitchLook(), ...(opts.look || {}) }
+  const look = isHumanoid(species)
+    ? { ...defaultLook(species), ...(opts.look || {}) }
     : { species, color: opts.color || pick(BODY_COLORS), accessory: null, voice: 0.85 + Math.random() * 0.4, eyeColor: '#2b1d33', skin: '#ffffff', ...(opts.look || {}) };
-  return { id: opts.id || uid(), name: opts.name || pick(species === 'witch' ? WITCH_NAMES : NAMES), born: Date.now(), look, ...opts.extra };
+  return { id: opts.id || uid(), name: opts.name || pick(isHumanoid(species) ? WITCH_NAMES : NAMES), born: Date.now(), look, ...opts.extra };
 }
 export const WITCH_NAMES = ['Wren', 'Tansy', 'Juniper', 'Marigold', 'Hazel', 'Posy', 'Willa', 'Bramble', 'Clementine', 'Elowen', 'Fern', 'Isla', 'Luna', 'Nell', 'Pip', 'Sorrel'];
 
@@ -23,7 +23,7 @@ export class Character {
     this.vx = 0; this.vy = 0; this.vz = 0;
     this.target = null; this.speed = 0.22;
     this.facing = 1; this.faceSmooth = 1;
-    this.anim = { squash: 1, lean: 0, facing: 1, lookX: 0, lookY: 0, blink: 0, eyes: 'normal', mouth: 'smile', blush: 0.3, z: 0, walk: 0, walking: false, arm: 0, armWave: 0, earWiggle: 0, sleeping: false, breath: 0, munch: 0, scale: 1 };
+    this.anim = { squash: 1, lean: 0, facing: 1, lookX: 0, lookY: 0, blink: 0, eyes: 'normal', mouth: 'smile', blush: 0.3, z: 0, walk: 0, walking: false, arm: 0, armWave: 0, earWiggle: 0, sleeping: false, sitting: false, breath: 0, munch: 0, scale: 1 };
     this.sqVel = 0; this.sqTarget = 1;
     this.blinkT = rand(1, 4);
     this.lookAtPt = null; this.lookTimer = 0;
@@ -171,8 +171,8 @@ export class Character {
     a.eyes = map.eyes; a.mouth = map.mouth; a.blush = map.blush; this.armTarget = map.arm || 0;
   }
 
-  /** Where speech bubbles sit: above the hat tip for witches. */
-  get bubbleHeight() { return this.headHeight + (this.data.species === 'witch' ? 0.15 : 0.04); }
+  /** Where speech bubbles sit: just above the top of the model (hat tip, crown or hood). */
+  get bubbleHeight() { return this.headHeight + 0.03; }
   get headHeight() { return this.anim.z + (this.model ? this.model.height : 0.2) * (this.anim.scale || 1); }
   containsScreen(px, py, renderer) {
     const H = this.model ? this.model.height : 0.2;

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Cast lineup</title>
+<style>html,body{margin:0;background:#4a3568;overflow:hidden}</style></head><body>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { CharacterModel, defaultLook } from './js/character-art.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); document.body.appendChild(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#5b4580');
+scene.add(new THREE.HemisphereLight('#fff1f0', '#6a4a8a', 1.6)); const d = new THREE.DirectionalLight('#fff', 1.6); d.position.set(3, 6, 5); scene.add(d);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshToonMaterial({ color: '#8fc9a4' })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
+const q = new URLSearchParams(location.search); const yaw = +(q.get('yaw') || 0); const pose = q.get('pose') || 'idle';
+cam.position.set(Math.sin(yaw) * 13, 3.2, Math.cos(yaw) * 13); cam.lookAt(0, 1.3, 0);
+const list = ['witch', 'hedgewitch', 'alchemist', 'starseer', 'puff'];
+const models = list.map((sp, i) => { const look = sp === 'puff' ? { species: 'puff', color: '#ffc3a0', eyeColor: '#2b1d33', skin: '#fff' } : defaultLook(sp); const m = new CharacterModel(look, scene); return { m, c: { x: (i - 2) * 0.27, y: 0, vx: pose === 'walk' ? 0.0001 : 0, vy: pose === 'walk' ? 0.05 : 0, emotion: 'happy', action: null, lookAtPt: null,
+  anim: { squash: 1, lean: 0, facing: 1, lookX: 0, lookY: 0, blink: 0, eyes: 'normal', mouth: 'smile', blush: 0.4, z: 0, walk: 0.9 + i, walking: pose === 'walk', arm: pose === 'wave' ? 1 : 0, armWave: 0, sleeping: pose === 'sleep', sitting: pose === 'sit', scale: 1 } } }; });
+for (let k = 0; k < 120; k++) for (const { m, c } of models) m.update(c, 1 / 60, cam);
+r.render(scene, cam); window.done = true;
+</script></body></html>

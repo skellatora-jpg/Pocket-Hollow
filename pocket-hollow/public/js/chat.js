@@ -116,6 +116,8 @@ export class ChatSystem {
         ...[['just type', 'chat with your friend — they remember things'], ['/name <name>', 'tell them your name'], ['/mood', 'how are they feeling?'],
           ['/dance', 'a little dance'], ['/sing', 'a song'], ['/hug', 'a big hug'], ['/sleep', 'tuck them in'], ['/party', 'dance party!'],
           ['/spawn <thing>', 'conjure something into the hollow'], ['/remove', 'remove the newest thing'], ['/clear', 'tidy everything away'],
+          ['/adopt [hedgewitch | alchemist | starseer]', 'a new friend joins the hollow'],
+          ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'],
           ['`', 'toggle the dialogue debug panel']].map(([a, b]) => el('div', { class: 'help-row' }, el('code', {}, a), el('span', {}, b)))), { icon: '💬' }),
       name: () => { if (!arg) { g.ui.toast('Try /name Rosa'); return; } this.talk(`my name is ${arg.split(' ')[0]}`); },
       mood: () => { if (!c) return; const b = c.brain; g.ui.toast(`${c.name} feels ${b.mood} · ${b.bond.label}`); this.say(c, lineFor(c, 'howareyou', this.env(c))); },
@@ -256,7 +258,7 @@ export class ChatSystem {
       case 'follow': c.brain?.follow(15); c.emote('♥', '#ffb3c7'); break;
       case 'spin': c.action = { type: 'dance', t: 0, dur: 1.2, beat: 0 }; c.jump(0.4); break;
       case 'magic': P.burst('sparkle', c.x, c.y, c.headHeight + 0.06, 14, { color: '#ffe9a8' }); g.audio.sfx('sparkle'); c.setEmotion('proud', 2); break;
-      case 'sit': c.stop(); c.brain?.set('idle', 8); break;
+      case 'sit': c.stop(); c.brain?.set('idle', 8); c.anim.sitting = true; g.after?.(8, () => { c.anim.sitting = false; }); break;
       case 'bow': c.kick(0.75); c.setEmotion('proud', 1.5); break;
       case 'look': c.lookAt(...this.cameraSpot(c), 4); break;
       default: break;

@@ -81,6 +81,8 @@ export class Renderer {
     this.cam = { ...CAMERAS.game };
     this.camFrom = null; this.camTo = null; this.camT = 0; this.camDur = 1;
     this.focus = { x: 0, y: 0, k: 0, target: 0 };
+    // player-controlled orbit (game scene only): yaw/pitch in degrees, zoom multiplies distance
+    this.orbit = { yaw: 0, pitch: 0, zoom: 1, ty: 0, tp: 0, tz: 1, on: false };
     this.skin = 'moss';
     try {
       this.gl = new THREE.WebGLRenderer({ canvas: this.canvas3d, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -394,6 +396,11 @@ export class Renderer {
     if (!dur) { this.cam = { ...target }; this.camTo = null; this.applyCamera(); return; }
     this.camFrom = { ...this.cam }; this.camTo = { ...target }; this.camT = 0; this.camDur = dur;
   }
+  /** Orbit controls: rotate around the island, tilt, zoom. Targets are smoothed in updateCamera. */
+  orbitBy(dYaw, dPitch = 0) { const o = this.orbit; o.ty += dYaw; o.tp = clamp(o.tp + dPitch, -22, 30); }
+  zoomBy(f) { const o = this.orbit; o.tz = clamp(o.tz * f, 0.55, 1.45); }
+  resetOrbit() { const o = this.orbit; o.ty = Math.round(o.yaw / 360) * 360; o.tp = 0; o.tz = 1; }
+  setOrbitEnabled(on) { this.orbit.on = on; if (!on) this.resetOrbit(); }
   /** Gently push the camera in on a speaking character. */
   setFocus(x, y, on) { if (on) { this.focus.x = x; this.focus.y = y; } this.focus.target = on ? 1 : 0; }
   updateCamera(dt) {
@@ -404,6 +411,7 @@ export class Renderer {
       if (this.camT >= 1) this.camTo = null;
     }
     this.focus.k = damp(this.focus.k, this.focus.target, 2.2, dt);
+    { const o = this.orbit; o.yaw = damp(o.yaw, o.ty, 9, dt); o.pitch = damp(o.pitch, o.tp, 9, dt); o.zoom = damp(o.zoom, o.tz, 8, dt); }
     this.shake = damp(this.shake, 0, 6, dt);
     this.applyCamera();
   }
@@ -414,11 +422,14 @@ export class Renderer {
     const hf = 2 * Math.atan(Math.tan(vf / 2) * aspect);
     let dist = c.dist;
     if (c.fit) dist = Math.max(dist, (c.fit * (W + 1)) / Math.tan(hf / 2));
+    const o = this.orbit;
+    dist *= o.zoom;
     const fk = ease.inOutCubic(clamp(this.focus.k));
     dist *= 1 - fk * 0.42;
     const tx = lerp(0, this.focus.x * W, fk * 0.75), tz = lerp(c.tz || 0, this.focus.y * W, fk * 0.75), ty = lerp(c.ty, 1.5, fk);
-    const pitchDeg = lerp(c.pitch, Math.max(16, c.pitch - 14), fk);
-    const p = (pitchDeg * Math.PI) / 180, yw = (c.yaw * Math.PI) / 180;
+    const basePitch = clamp(c.pitch + o.pitch, 6, 72);
+    const pitchDeg = lerp(basePitch, Math.max(14, basePitch - 14), fk);
+    const p = (pitchDeg * Math.PI) / 180, yw = ((c.yaw + o.yaw) * Math.PI) / 180;
     const sh = this.shake ? Math.sin(this.time * 70) * this.shake * 0.02 : 0;
     cam.position.set(tx + Math.sin(yw) * Math.cos(p) * dist + sh, ty + Math.sin(p) * dist, tz + Math.cos(yw) * Math.cos(p) * dist);
     cam.lookAt(tx, ty, tz);
