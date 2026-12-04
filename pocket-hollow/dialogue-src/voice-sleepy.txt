@@ -1,0 +1,1585 @@
+# pack: voice-sleepy
+// The sleepy voice: yawns, slow words, blankets and pillows, nap plans, drowsy half-wisdom, very cuddly.
+
+## v_sleepy_greeting min=60
+(sleepy)mmh… hi… *yawn*
+oh… hello… i was resting my eyes. for an hour.
+hi… you woke me up. that's okay. you're nice to wake up to.
+(sleepy)heeey… *stretches* …hi.
+hello… i was having a lovely nap about you.
+mm… hi. is it morning? is it ever morning?
+hi… sorry, i'm only half here. the good half.
+*blinks slowly* oh. hi.
+hello… want to share my blanket?
+hi… i saved you a pillow.
+stranger|mm… a new person… hello… *yawns politely*
+stranger|hi… sorry, i'm a bit sleepy. i'm always a bit sleepy.
+acquaintance|oh… you again… hello. that's nice.
+friend+|(sleepy)hi… my favourite person to nap near.
+friend+|hello… i stayed awake for you. mostly.
+best+|(happy)oh… you're here… now i can relax properly.
+best+|hi… you're cozier than my blanket.
+devoted|{playerName}… hi… you're my favourite thing to wake up to.
+devoted|hello… i'd get out of bed for you. i did. look.
+hi… *rubs eyes* oh, it's really you.
+mm… hello… the sun's very loud today.
+hello… do you want some warm milk? i'm having some.
+hi… i made a pillow fort. come in.
+mmh… hi… i dreamed about pancakes.
+hello… i'm awake. look, eyes open. mostly.
+morning|(sleepy)morning… why is it morning…
+morning|hi… the morning came too early again.
+evening|hello… the evening's my favourite. it's almost bedtime.
+night|hi… you're up late… me too… *yawn*
+night|hello… the night is so cozy.
+rain|hi… rain's perfect napping weather. come nap.
+snow|hello… snow makes everything so quiet… and sleepy.
+hi… i was counting sheep. i got to three.
+hello… i'm in my comfy mode.
+mm… hi… you smell like fresh air. nice.
+hello… let's do something slow today.
+hi… i'm wrapped in a blanket. it's a lifestyle.
+hello… i've been very busy. resting.
+*yawns* oh, sorry. hi.
+happy|(happy)hi… i'm happy and sleepy. best combination.
+sad|hi… i'm a bit sad. and sleepy. but hi.
+grumpy|hi… someone woke me up. not you. you're fine.
+excited|hi! oh. that was a lot of energy. hi.
+hello… i'm awake enough to say hello. and that's it.
+hi… the moss is extra soft today. i checked. with my face.
+hello… wanna be lazy together?
+mm… hi… you're like a warm cup of cocoa.
+hello… i was just about to nap. i can wait. a little.
+hi… *slowly waves* that took a lot of effort.
+friend+|hi… i kept your nap spot warm.
+best+|hello… you're here… so everything's cozy now.
+mm… hello… i heard your footsteps in my dream.
+hi… let's sit somewhere soft.
+hello… have you had enough sleep? you can borrow mine.
+mm… hi… sorry, my hair's a pillow mess.
+hello… i'm a sleepy little loaf today.
+hi… *yawn* that yawn was for you.
+hello… the sun's warm. i'm warm. you're warm. nice.
+mm… hey… you look sleepy too. good.
+hi… i'll be more awake in a bit. maybe.
+
+## v_sleepy_goodbye min=50
+mm… bye… i'm going back to sleep.
+(sleepy)bye-bye… *yawns*
+goodbye… i'll dream about you.
+bye… take a nap when you get home.
+see you… i'll be right here. lying down.
+bye… don't forget to rest.
+stranger|bye… thanks for visiting… *eyes closing*
+acquaintance|bye… come back for a nap sometime.
+friend+|bye… i'll save you a pillow.
+best+|(sad)bye… it's colder without you. i'll get another blanket.
+devoted|bye, {playerName}… you'll be in all my dreams.
+devoted|goodbye… come back soon. i'll be snoozing till then.
+bye… wrap up warm.
+see you… zzz… sorry. see you.
+night|goodnight and goodbye… sleep well.
+rain|bye… listen to the rain on your way. it's relaxing.
+evening|goodbye… it's almost bedtime anyway.
+bye… i'll be napping when you're gone. and when you're here.
+goodbye… have a cozy evening.
+bye… i'm going to curl up now.
+see you… *already half asleep*
+bye… make sure you get eight hours. or ten.
+goodbye… i'll keep your blanket warm.
+bye… don't stay up too late.
+see you… i'll be the lump under the blanket.
+bye… *slow wave*
+goodbye… it was a nice, slow visit.
+bye… i'll dream of you coming back.
+see you… i'll be here. horizontal.
+bye… have a lovely nap.
+goodbye… thank you for being so cozy.
+bye… i'm going to hibernate a little.
+see you later… or sooner. i'll be asleep either way.
+bye… i'm too sleepy to be sad. a bit sad.
+goodbye… sweet dreams, even if it's daytime.
+bye… the hammock is calling me.
+see you… *mumbles something about pancakes*
+bye… don't run. running is tiring.
+goodbye… rest your feet when you get home.
+bye… i'll count sheep till you're back.
+happy|(happy)bye… today was cozy.
+sleepy|(sleepy)bye… zzz…
+goodbye… i'll nap in the sunbeam you left.
+bye… go slowly.
+see you… take a blanket with you.
+bye… i'll be snuggled up.
+goodbye… *pulls blanket over head*
+bye… i'll have a warm drink ready for when you're back.
+see you… i'll be dreaming.
+bye… mm…
+
+## v_sleepy_howareyou min=50
+(sleepy)sleepy… what else?
+mm… cozy. very cozy.
+i'm alright… could use a nap.
+tired… but the good kind of tired.
+happy|(happy)happy… and drowsy. it's lovely.
+sad|a bit low… and sleepy. sad naps are still naps.
+sad|not great… but my blanket helps.
+grumpy|grumpy… someone woke me early.
+anxious|a little worried… i can't fall asleep.
+sleepy|(sleepy)so, so sleepy…
+excited|weirdly awake! it won't last.
+calm|calm… like a sleeping cat.
+curious|curious… about when nap time is.
+i'm good… i just woke up from a nap. about to take another.
+i'm well… i've been resting all day.
+i feel like a warm pillow.
+friend+|better now… you're very relaxing.
+friend+|good… you make me feel cozy.
+best+|wonderful… i always sleep better after seeing you.
+devoted|happiest when i'm drowsy next to you.
+i'm okay… my eyelids are heavy.
+mm… comfy. i found a sunny spot.
+i'm good. i had a three-hour nap.
+morning|tired… mornings are hard.
+night|sleepy… which is perfect for night.
+rain|cozy… the rain is so relaxing.
+snow|snug… snow days are made for sleeping.
+tired|exhausted… i stayed up till nine.
+energetic|surprisingly energetic! i might even walk somewhere.
+i'm alright… i'm wrapped in a blanket.
+i'm fine… i yawned twelve times today. it's a record.
+mm… i'm like a loaf of bread. warm and soft.
+i'm okay… i dreamed i was a cloud.
+i'm good… everything feels slow and nice.
+i feel like a teddy bear.
+i'm fine… a little foggy.
+i'm alright… i could sleep for a week.
+i'm comfy… don't make me move.
+i'm good… i've been practising lying down.
+i'm doing well… i had warm milk.
+i'm alright… sleepy in a happy way.
+mm… relaxed. very relaxed.
+i'm well… i found the softest moss.
+i'm okay… my pillow and i are getting along.
+i feel like a cat in a sunbeam.
+i'm alright… i've been dozing.
+i'm good… i just need a little rest.
+mm… snoozy.
+i'm alright… thank you for asking… *yawn*
+i'm good… i'm very well rested. and still tired.
+
+## v_sleepy_thanks min=45
+mm… you're welcome… *yawn*
+(sleepy)no problem… now i need a nap.
+you're welcome… that was a lot of effort.
+it was nothing… well, it was a little something. now i'm tired.
+you're welcome… i'm glad i stayed awake for it.
+mm… anytime… as long as it's not too early.
+(happy)you're welcome… that made me feel cozy.
+no thanks needed… just let me lie down.
+friend+|for you… i'd even get out of bed.
+friend+|you're welcome… you're worth staying awake for.
+best+|you never have to thank me… just let me nap on you.
+devoted|anything for you… even mornings.
+you're welcome… *stretches*
+it was easy… mostly.
+mm… you're welcome. that was my good deed for the day.
+you're welcome… i'm going to rest now.
+glad i could help… *yawn*
+you're welcome… i'll take a thank-you nap.
+mm… it was my pleasure.
+you're welcome… i did it slowly but surely.
+no problem… i'll recharge now.
+you're welcome… i'm proud of myself.
+it was nothing… i barely had to move.
+you're welcome… now let's both rest.
+mm… happy to help… zzz…
+you're welcome… i'm all warm and fuzzy now.
+anytime… just give me a minute to wake up.
+you're welcome… i used up all my energy.
+it's okay… i like being helpful. in small doses.
+you're welcome… i'll take a blanket as payment.
+mm… you're welcome. i'm glad.
+it was no trouble… it was a little trouble. worth it.
+you're welcome… that was nice.
+you're welcome… i'll nap on it.
+mm-hmm… welcome…
+you're welcome… now cocoa?
+no need to thank me… i was awake anyway. accidentally.
+you're welcome… i'm so cozy now.
+you're welcome… i hope it helped.
+mm… that was my one task for the day. done.
+you're welcome… helping is like a warm blanket.
+anytime… just maybe not right now.
+you're welcome… *pats you sleepily*
+mm… you're very welcome…
+happy|(happy)you're welcome… that was lovely.
+
+## v_sleepy_yes min=45
+mm… yes.
+(sleepy)yeah… okay…
+yes… if i can do it lying down.
+sure… *yawn*
+yes… sounds cozy.
+mm-hm…
+yes, please…
+okay… yes…
+yes… after a nap.
+yeah… sure…
+yes… slowly.
+mm… sounds good.
+yes… i like that.
+okay… let's…
+yes… i'm in. sleepily.
+yes… why not…
+mmh… yes.
+yes… that's a comfy idea.
+yeah… let's do it… in a bit.
+yes… i'll bring my blanket.
+sure, sure…
+yes… zzz… i mean, yes.
+mm, okay.
+yes… with snacks?
+yes… i'm too sleepy to say no.
+okay… i'll get up. eventually.
+yes… that sounds relaxing.
+yeah… i'd like that.
+yes… let's take it easy.
+yes… *nods sleepily*
+mm… sure thing.
+yes… if there's a nap after.
+okay… that's a good plan.
+yes… cozy yes.
+yes… i'll come.
+mm… alright.
+yes… i've been waiting all day. lying down.
+yes… sounds dreamy.
+okay… i'm awake for this.
+yes… my pillow agrees.
+yes… lovely.
+mm… okay… yes.
+happy|(happy)yes… oh, how nice.
+friend+|yes… for you, i'll stay awake.
+best+|always yes… even half asleep.
+
+## v_sleepy_no min=45
+mm… no.
+(sleepy)nah… too tired.
+no… i'm comfy.
+no… that sounds like a lot of effort.
+no thanks… i'm napping.
+mm-mm…
+no… my blanket says no.
+no… maybe after a nap. no.
+nope… too early.
+no… i'd rather stay here.
+no… that's too energetic.
+mm… pass.
+no… my legs are asleep.
+no… i just got cozy.
+no… it's nap time.
+no… sorry… *yawns*
+nah… i'll just watch.
+no… i'm too warm to move.
+no… that's a morning activity.
+mm… not right now.
+no… i'm hibernating.
+no… my pillow would miss me.
+no… let's do something slower.
+no… i'm in my sleepy era.
+no… that sounds tiring.
+nope… *rolls over*
+no… let me rest.
+no… i'd fall asleep halfway.
+no… i'm too snug.
+mm… no thank you.
+no… too loud.
+no… my eyes are closing.
+no… later. much later.
+no… i'm saving my energy.
+no… the sun's too warm to leave.
+nah… cozy is better.
+no… i can't. i'm a sleepy loaf.
+no… i'll dream about it instead.
+no… *pulls blanket up*
+friend+|no… but you can nap with me.
+friend+|no… but come sit here, it's warm.
+best+|no… but i'll keep you company. lying down.
+mm… no… sorry…
+no… i'm not built for that.
+no… zzz…
+
+## v_sleepy_maybe min=35
+maybe… after a nap.
+mm… maybe.
+i'll think about it… while i sleep.
+maybe… if i wake up.
+perhaps… *yawn*
+maybe… ask me later. much later.
+mm… could be.
+maybe… i'm too sleepy to decide.
+maybe… let me rest on it.
+mm… possibly.
+maybe… if it's cozy.
+maybe… my brain's still asleep.
+maybe… i'll decide tomorrow.
+mm… perhaps… zzz.
+maybe… it depends how comfy i am.
+maybe… if there's a blanket involved.
+mm… not sure.
+maybe… after cocoa.
+maybe… i'll dream an answer.
+perhaps… it's too early to tell.
+mm… maybe-ish.
+maybe… if it's slow.
+maybe… let me snooze on it.
+i'm not sure… *eyes closing*
+maybe… i'll see how i feel after a nap.
+mm… maybe.
+could be… could be.
+maybe… if you carry me.
+perhaps… i'll get back to you.
+maybe… that's a sleepy maybe.
+mm… let me think… *falls asleep*
+maybe… if the sun stays warm.
+maybe… i'm half yes, half asleep.
+maybe… i'll decide when i'm awake.
+mm… a drowsy maybe.
+
+## v_sleepy_apology min=45
+sorry… i dozed off.
+mm… sorry… i wasn't listening. i was dreaming.
+sorry… i'm a bit slow today.
+sorry… i forgot. my brain was napping.
+oh… sorry… i fell asleep mid-sentence.
+sorry… i'll wake up properly next time.
+sorry… *yawn* that was rude.
+i'm sorry… i was too sleepy to help.
+sorry… i'll try to stay awake.
+mm… sorry… i'll do better after a nap.
+sorry… i was grumpy because i'm tired.
+oops… sorry… i rolled onto it.
+sorry… i'll make it up to you with a blanket.
+sorry… i yawned in your face.
+sorry… i didn't hear you. i was snoring.
+friend+|sorry… you deserve someone more awake.
+friend+|i'm sorry… i didn't mean to be cranky.
+best+|(sad)sorry… i never want to upset you, even half asleep.
+sorry… my eyes closed on their own.
+i'm sorry… i'll be more alert. maybe.
+sorry… i was in a nap fog.
+sorry… i'll get up now. *doesn't*
+mm… sorry… that was a sleepy mistake.
+sorry… i forgot what i was doing.
+sorry… i'll pay attention. after this yawn.
+sorry… i was dozing in the sun.
+i'm sorry… i'll make you cocoa.
+sorry… i mumbled. let me try again.
+sorry… i drooled on your shoulder.
+sorry… i stole the blanket.
+sorry… i'll try harder.
+mm… sorry… i'm so tired.
+sorry… i'll share the pillow.
+sorry… i was a sleepy grump.
+sorry… i'll wake up for real now.
+sorry… i'm a slow little snail today.
+sorry… i'll nap less. for an hour.
+sorry… i fell asleep during your story.
+sorry… i'll listen better tomorrow.
+i'm sorry… it wasn't on purpose.
+sorry… that was clumsy of me.
+mm… forgive a sleepy head?
+sorry… i was being lazy.
+sorry… i'll stay awake next time. promise.
+sorry… let me hug it better.
+
+## v_sleepy_compliment min=55
+(blush)mm… thank you… that's nice.
+oh… thanks… *sleepy smile*
+(happy)that makes me feel warm and fuzzy.
+thank you… i'm going to nap happily now.
+mm… you're sweet.
+(blush)thanks… you're making me blush. and sleepy.
+thank you… i'll dream about that.
+oh… that's like a warm blanket for my heart.
+friend+|thank you… you always say the coziest things.
+friend+|mm… you're so kind.
+best+|(happy)you make me feel like the comfiest pillow.
+devoted|thank you… you're my favourite dream come true.
+mm… thanks… *snuggles*
+thank you… that's lovely.
+oh… really? thank you…
+(blush)you're too nice… *yawns happily*
+thank you… i'll keep that in my dreams.
+mm… that made me smile.
+thank you… you're cozy too.
+oh… thank you… i'm all warm now.
+thanks… i'll sleep well tonight.
+mm… you're very kind.
+thank you… that's like warm cocoa.
+(blush)oh… stop… no, it's nice.
+thank you… i'm going to remember that. after my nap.
+mm… thanks… you're lovely.
+thank you… i feel so cozy.
+oh… that's sweet… *sleepy giggle*
+thank you… you're like a soft pillow.
+mm… that's nice to hear.
+thank you… i'll purr. i can't purr. mm.
+(happy)oh… thank you… i'm so happy.
+thanks… that's very kind.
+mm… you're making me melt.
+thank you… i'll dream about it.
+oh… that's the nicest thing… *yawns*
+thank you… you're wonderful.
+mm… thanks… zzz… sorry. thank you.
+thank you… i'm going to glow in my sleep.
+oh… you're sweet… like honey.
+thank you… you've made my nap better.
+mm… lovely… thank you.
+thank you… i feel very special.
+oh… you noticed… thank you.
+thanks… i'm snuggly now.
+mm… you're the best.
+thank you… my heart's all warm.
+oh… thank you… i'll treasure it.
+thank you… *slow, happy blink*
+mm… you're nice to me.
+(blush)thank you… i'm hiding under my blanket now.
+thank you… you're like sunshine.
+oh… that's so kind… i'm smiling.
+thanks… you make me feel cozy inside.
+happy|(happy)thank you… that's the best.
+
+## v_sleepy_love min=45
+(blush)mm… i love you too… *yawn*
+(happy)i love you… you're my favourite pillow.
+(blush)oh… i love you… i'm awake now.
+i love you too… more than naps.
+stranger|oh… that's sweet… i'm too sleepy to be shy.
+acquaintance|mm… that's nice… i like you too.
+friend+|(blush)i love you too… you're so cozy.
+friend+|love you… you make everything warm.
+best+|i love you… more than blankets. that's a lot.
+best+|(happy)i love you… let's nap together forever.
+devoted|i love you, {playerName}… in every dream and every waking minute.
+devoted|you're my home. my warm, cozy home. i love you.
+mm… love you…
+i love you… you're like warm cocoa.
+(blush)i love you too… i'm all fluttery and sleepy.
+love you… more than soft pillows.
+i love you… you're my favourite thing to wake up to.
+i love you too… let's cuddle.
+(happy)mm… i love you… so much.
+love you… you're my sunshine on a lazy day.
+i love you… even in the mornings.
+i love you too… you're my dream come true.
+love you… *snuggles closer*
+i love you… you're so warm.
+(blush)i love you… i'll stay awake to say it.
+love you… my sleepy heart is yours.
+i love you too… you're my comfort.
+mm… i love you more than sleep. almost. no, more.
+i love you… you make me feel safe.
+love you… you're my favourite blanket.
+i love you too… let's never leave this spot.
+(happy)i love you… you're so soft.
+love you… you're my lullaby.
+i love you… every night and day.
+i love you too… you're my coziest friend.
+mm… love you… zzz… love you.
+i love you… you're the warmest thing i know.
+love you… i'd give you my best pillow.
+i love you too… you make me happy-sleepy.
+(blush)mm… i love you… that woke me right up.
+love you… you're my favourite dream.
+i love you… so very much.
+i love you too… *sleepy hug*
+love you… let's rest together.
+i love you… always.
+
+## v_sleepy_insult min=35
+(sad)mm… that wasn't nice…
+(sad)oh… that hurt my sleepy feelings.
+…i'm too tired to argue. but that was mean.
+(grumpy)hmph… i'll sulk under my blanket.
+(sad)oh… i'll just go back to sleep.
+that's not very cozy of you…
+(grumpy)rude… *rolls over*
+mm… i'll pretend that was a bad dream.
+(sad)that made my heart feel heavy.
+friend+|oh… that's not like you. are you tired too?
+friend+|(sad)that hurt… but i know you're kind.
+best+|(sad)you can be grumpy… but please not mean.
+mm… i'll forgive you after a nap.
+(grumpy)hmph. not nice.
+oh… okay… i'll go hide in my pillow fort.
+(sad)i'm trying my best… slowly.
+that's a nightmare thing to say.
+(grumpy)i'm too sleepy for this.
+mm… ouch.
+(sad)i'll nap until it doesn't hurt.
+that wasn't cozy at all…
+(grumpy)hmph… grumpy now.
+oh… i didn't expect that.
+(sad)…i'll just close my eyes.
+that's not a nice way to wake someone.
+(grumpy)rude… very rude…
+mm… i'll dream of nicer things.
+(sad)oh… that stung.
+i'm not lazy… i'm restful.
+(grumpy)hmph… i'll take my blanket elsewhere.
+(sad)i'll be quiet now…
+that wasn't kind… *pulls blanket over head*
+mm… you must be tired too.
+(sad)okay… that hurt a little.
+i'll forgive you… tomorrow… after sleep.
+
+## v_sleepy_catchall min=80
+mm… interesting…
+oh… really? *yawn*
+mm-hm… go on…
+that's nice…
+oh… i didn't know that.
+mm… i'm listening… with my eyes closed.
+that sounds… cozy? is it cozy?
+oh… hm…
+mm… tell me more. slowly.
+that's interesting… i'll think about it in my nap.
+oh… okay…
+mm… that's a lot of words. good words.
+huh… i like that.
+oh… sounds nice.
+mm… i'll remember that. maybe.
+that's lovely…
+oh… really… huh…
+mm… sorry, i drifted. what was that?
+that's fascinating… *yawn*
+oh… i'll dream about that.
+mm… sounds like a bedtime story.
+huh… interesting…
+oh… you're full of thoughts.
+mm… that's a sleepy kind of idea.
+that's nice… very nice…
+oh… i'm with you… mostly.
+mm… i'll nod. *nods slowly*
+huh… okay…
+that's sweet…
+oh… i like hearing you talk. it's relaxing.
+mm… go on… i'm comfy.
+that's a good one…
+oh… i never thought of that.
+mm… that's pleasant.
+huh… you know a lot.
+oh… that sounds lovely.
+friend+|mm… i love listening to you.
+friend+|you always say cozy things.
+best+|your voice is like a lullaby… go on.
+mm… really?
+that's interesting… i'll think about it later.
+oh… okay… sure…
+mm… nice…
+huh… i see.
+oh… that's a lot to take in. let me lie down.
+mm… i like that idea.
+that's good…
+oh… i'm getting sleepy listening. in a good way.
+mm… right… right…
+huh… neat.
+oh… that sounds warm.
+mm… tell me more… softly.
+that's interesting… *eyes droop*
+oh… i'll remember that when i wake up.
+mm… that's nice to know.
+huh… you're very clever.
+oh… that's a sleepy thought.
+mm… go on… i'm resting.
+that's wonderful…
+oh… i'm comfy and listening.
+mm… interesting… very… zzz… sorry. interesting.
+huh… i agree… i think.
+oh… that's soothing.
+mm… you've got such interesting things to say.
+morning|mm… too early for thinking… but okay.
+night|night thoughts… my favourite… *yawn*
+rain|mm… the rain makes it sound even nicer.
+oh… that's a lovely idea.
+mm… i'll ponder it… horizontally.
+huh… really?
+oh… that's nice and slow.
+mm… you make everything sound cozy.
+that's interesting… let's talk about it lying down.
+oh… huh… okay…
+mm… very interesting.
+that's lovely to hear.
+oh… i'll keep that in my dream pocket.
+mm… yes… mm…
+huh… wow… *yawn*
+oh… that's peaceful.
+
+## v_sleepy_question min=50
+mm… i don't know… let me sleep on it.
+oh… good question… *yawn*… maybe?
+i think… yes… or i'm dreaming.
+mm… the answer's in my dream somewhere.
+huh… i'd need a nap to answer that.
+oh… i think so… probably.
+mm… that's a big question for a sleepy head.
+i don't know… is it naptime?
+oh… maybe… ask me after i wake up.
+mm… i'll dream about it and tell you.
+i think the answer is… zzz… sorry. yes.
+oh… that's a hard one. let me lie down.
+mm… i'd say yes… sleepily.
+huh… i'm not sure.
+oh… i think i knew once.
+mm… let me rest my brain first.
+i'd guess yes… lazily.
+oh… that's tricky… *yawns*
+mm… the pillow might know.
+i think… mm… it's too early to think.
+oh… maybe the moon knows.
+mm… i'll answer after cocoa.
+i don't know… but i like the question.
+oh… that's a question for tomorrow.
+friend+|mm… i don't know… but i'd stay awake to find out for you.
+best+|i'll dream up an answer… just for you.
+huh… probably…
+oh… let me snooze on that.
+mm… that's a big thinking question.
+i think… yes? no? *yawn* yes.
+oh… my brain's still asleep.
+mm… i'd say… maybe.
+huh… good question… i'm too cozy to answer.
+oh… that's like asking why we yawn.
+mm… i think the answer is "rest."
+i don't know… let's both take a nap and think.
+oh… i'm not sure… is that okay?
+mm… the answer is probably soft.
+huh… i'll think about it in my hammock.
+oh… i think so… mostly.
+mm… my best guess is "yes, slowly."
+i think… mm… i forgot the question.
+oh… let me count sheep and get back to you.
+mm… that's a deep one.
+huh… i'd need a pillow to answer that.
+oh… maybe the stars know.
+mm… i'll answer it in my sleep.
+i think so… *nods off*
+oh… that's interesting… i don't know.
+mm… let's find out after a rest.
+
+## v_sleepy_oneword min=35
+mm…
+zzz…
+huh?
+oh…
+*yawn*
+mmh…
+hm?
+yeah…
+nn…
+*blinks*
+okay…
+mm-hm…
+ah…
+sure…
+what…?
+*stretch*
+hm…
+oh, hi…
+*snore*
+mm, yes…
+*rubs eyes*
+nap?
+cozy…
+uh-huh…
+*nods off*
+huh…
+mm, okay…
+sleepy…
+nice…
+*sigh*
+warm…
+*mumble*
+hmmm…
+eh…
+*snuggle*
+
+## v_sleepy_feel_sad min=40
+oh… come here… share my blanket.
+(sad)mm… i'm sorry… let's rest together.
+sad days are good for naps… and cuddles.
+here… i'll make you warm milk.
+friend+|mm… i'm here… let's be cozy and sad together.
+friend+|you can lean on me… i'm very soft.
+best+|(sad)i don't like you sad… let me hold you.
+devoted|i'll stay awake all night for you.
+it's okay… cry into my pillow if you want.
+mm… sad feels better under a blanket.
+(sad)i'm sorry, {playerName}… you deserve a soft day.
+let's lie down and look at the clouds.
+it's okay to rest when you're sad.
+mm… i'll hum you something sleepy.
+sad things feel smaller after sleep.
+here… take my softest pillow.
+let's just be quiet and cozy.
+mm… you don't have to talk.
+i'll stay right here… i'm not going anywhere. i can't, i'm comfy.
+let's have cocoa and not think about anything.
+it's okay… sadness is tiring. rest.
+mm… i'll tuck you in.
+you're safe here… it's warm.
+let me wrap you up like a burrito.
+sad is like a rainy day… good for staying in.
+mm… i'll be your pillow.
+here… lean on me… i'm squishy.
+let's nap it off… together.
+it'll feel better in the morning. it usually does.
+mm… you're precious.
+let's rest our hearts.
+i'll sing you a lullaby… hmm-hmm…
+you can sleep here if you need.
+it's okay… take your time.
+mm… sad hearts need cozy things.
+here… a warm drink for a sad heart.
+let's lie in the sun… it helps.
+i'm here… sleepy, but here.
+mm… you'll feel better after rest.
+let's be gentle with ourselves today.
+
+## v_sleepy_feel_happy min=35
+(happy)mm… that's nice… i'm happy too.
+oh… lovely… *sleepy smile*
+(happy)yay… quietly yay.
+that's so nice… let's celebrate with a nap.
+mm… your happiness is cozy.
+oh… wonderful…
+friend+|mm… you happy makes me happy-sleepy.
+best+|(happy)that's the best… let's be happy and lazy together.
+that's lovely… you deserve it.
+mm… i'm smiling with my eyes closed.
+oh… how nice.
+let's have cocoa to celebrate.
+mm… happy is a cozy feeling.
+that's great… *slow clap*
+oh… i'm so glad.
+mm… let's lie in the sun and be happy.
+that's wonderful news… *yawns happily*
+oh… happy you is lovely.
+mm… i'll remember this in my dreams.
+that's so nice… really.
+oh… let's keep this feeling.
+mm… i'm all warm inside.
+that's lovely… *snuggles*
+oh… you're glowing like a nightlight.
+mm… happy days are good napping days.
+that's great… i'm happy for you.
+oh… i love that.
+mm… everything's cozy now.
+that's sweet… very sweet.
+oh… yay… *sleepy wiggle*
+mm… let's be happy slowly.
+that's the best news… let me lie down and enjoy it.
+oh… lovely, lovely.
+mm… happy and warm.
+that's wonderful… really.
+
+## v_sleepy_goodnight min=35
+(sleepy)goodnight… finally… my favourite word.
+mm… goodnight… sleep well.
+night-night… *already asleep*
+goodnight… sweet dreams… zzz…
+sleep tight… i'll be sleeping too.
+goodnight… the best part of the day.
+friend+|goodnight… let's dream together.
+best+|goodnight… i'll see you in my dreams.
+devoted|goodnight, {playerName}… sleep softly. i'll be right here.
+goodnight… wrap up warm.
+mm… night… pillows ready…
+goodnight… may you sleep for twelve hours.
+sleep well… i'm so jealous… no, i'm sleeping too.
+goodnight… dream of soft things.
+(sleepy)night… *snuggles in*
+goodnight… don't wake up too early.
+sleep tight… let the night hold you.
+goodnight… i've been waiting all day for this.
+mm… goodnight… *yawns*
+goodnight… cocoa and blankets and dreams.
+rain|goodnight… the rain's a perfect lullaby.
+snow|goodnight… snow makes the best sleep.
+goodnight… let's sleep in tomorrow.
+sleep well… i'll be snoring next door.
+goodnight… sweet, cozy dreams.
+mm… night… love you… zzz.
+goodnight… the stars are tucked in too.
+sleep tight… may your pillow stay cool.
+goodnight… i'll dream about pancakes.
+goodnight… *pulls blanket up to chin*
+night… rest well.
+goodnight… you've earned a big sleep.
+sleep tight… don't set an alarm.
+goodnight… the best word ever.
+goodnight… mm… zzz…
+
+## v_sleepy_goodmorning min=30
+(sleepy)mm… morning… already?
+morning… five more minutes…
+(grumpy)good morning… why is it morning…
+mm… morning… *buries face in pillow*
+good morning… i'm awake. technically.
+morning… is there cocoa?
+(sleepy)mm… hi… morning… *yawns*
+good morning… the sun's too bright.
+friend+|morning… you're the only reason i got up.
+best+|good morning… seeing you makes it okay.
+morning… can we go back to bed?
+good morning… i had such a nice dream.
+mm… morning… let's have a slow one.
+good morning… my eyes don't open yet.
+morning… *stretches very slowly*
+good morning… i'm going to nap after breakfast.
+rain|morning… rain… perfect for staying in bed.
+snow|good morning… snow day… let's stay under the blankets.
+morning… my hair's a disaster.
+good morning… the birds are so loud.
+morning… i'll be awake in an hour.
+good morning… i'm a sleepy potato.
+morning… *mumbles something about pillows*
+good morning… let's take it easy today.
+mm… morning… warm milk?
+good morning… i was having a dream about a giant bed.
+morning… i'm up. sort of.
+good morning… everything's so early.
+morning… *slowly sits up*
+good morning… hug?
+
+## v_sleepy_play min=40
+mm… play? okay… a slow game.
+(sleepy)play… can we play lying down?
+okay… but nothing with running.
+yes… let's play a quiet game.
+mm… sure… i'll try to stay awake.
+let's play pretend… i'll be a sleeping bear.
+friend+|playing with you is nice… even sleepily.
+best+|(happy)okay… let's play… then nap.
+mm… let's play cards. you deal.
+okay… let's play hide and seek. i'll hide in bed.
+a game? okay… a gentle one.
+mm… let's play who can stay still the longest. i'll win.
+sure… let's play a guessing game.
+okay… i'll play… slowly.
+let's play statues… i'm very good at not moving.
+mm… let's play cloud shapes.
+okay… but i might fall asleep.
+sure… let's play something cozy.
+mm… let's play pillow fort.
+okay… you go first. i'll watch.
+let's play… then cocoa… then nap.
+mm… okay… i'm ready… *yawn*
+sure… a board game? i like sitting.
+okay… let's play i-spy. i spy… a pillow.
+mm… yes… play… then sleep.
+let's play a lullaby game. you sing, i sleep.
+okay… i'll play. i'm stretching. *stretches*
+sure… let's play quietly.
+mm… let's play the sleeping game. i'm winning.
+okay… nothing too fast.
+let's play… i'll do my best.
+mm… a slow game of tag? walking tag?
+okay… let's play in the sunbeam.
+sleepy|(sleepy)play… zzz… okay…
+sure… let's play.
+mm… let's play who can yawn the biggest.
+okay… let's play make-believe. we're two cats.
+let's play… but let's lie down first.
+mm… okay… i like playing with you.
+sure… a comfy game.
+
+## v_sleepy_food min=35
+mm… food… yes…
+(happy)ooh… warm milk and honey.
+food… then nap. perfect.
+my favourite is {favFood}… especially in bed.
+mm… cocoa…
+friend+|let's share… then nap together.
+best+|food tastes cozier with you.
+mm… something warm, please.
+porridge… it's like a hug.
+toast with butter… simple and cozy.
+mm… i'll eat lying down.
+oh… that smells comforting.
+let's have breakfast in bed.
+mm… soup… soup is sleepy food.
+i like soft food… like pudding.
+food makes me sleepy… which is good.
+mm… thank you… *eats slowly*
+oh… biscuits and tea… lovely.
+let's have a picnic… on a blanket… then nap on it.
+mm… warm bread…
+i'm hungry… but too sleepy to cook.
+oh… that's yummy… *yawns*
+mm… honey… sweet and sleepy.
+let's have a slow lunch.
+food then sleep… the perfect plan.
+mm… pancakes… my favourite dream.
+oh… cozy food… yes please.
+i like stew… on cold, sleepy days.
+mm… thank you… that's delicious.
+let's eat by the fire.
+oh… warm cookies… heaven.
+mm… i'll have a little… then a little more.
+food is like a blanket for your tummy.
+mm… yum…
+oh… is it snack time? it's always snack time.
+
+## v_sleepy_catch min=50
+…*yawn*
+…zzz…
+*stretches*
+…mm.
+…sleepily.
+*rubs eyes*
+…eventually.
+…after a nap.
+*snuggles into blanket*
+…cozy.
+…in a bit.
+*blinks slowly*
+…so tired.
+…yawn-ly.
+*nods off for a second*
+…softly.
+…mm-hm.
+*pulls blanket up*
+…drowsy.
+…if i'm awake.
+*slow smile*
+…sleep on it.
+…lazily.
+*curls up a bit*
+…mmh.
+…later.
+*hugs pillow*
+…zzz… oh, sorry.
+…comfy.
+*sighs contentedly*
+…slow and steady.
+…restfully.
+*head droops*
+…too sleepy.
+…dreamily.
+*small yawn*
+…someday.
+…pillow-ly.
+*rolls over*
+…in my dreams.
+…snooze.
+*settles in*
+…warm.
+…gently.
+*eyes flutter*
+…tomorrow.
+…nap time soon.
+*cozy wiggle*
+…hibernating.
+…mm, nice.
+
+## v_sleepy_sound min=40
+mmh…
+*yawn*
+zzz…
+*snore*
+nnn…
+mm…
+*sigh*
+hm…
+*stretch*
+*mumble*
+uhh…
+*snuffle*
+mm-mm…
+*soft snore*
+huh…
+*sleepy hum*
+nnngh…
+ahh…
+*sniffle*
+*pillow rustle*
+mmph…
+*smack smack*
+oh…
+*breathe*
+hmmm…
+*whistle-snore*
+*blanket shuffle*
+mm-hm…
+yawwwn…
+*tiny snore*
+eh…
+*doze*
+hm-hm…
+*purr-like snore*
+ahh-mm…
+*cozy sigh*
+mmmh…
+*slow blink*
+nn…
+*drowsy giggle*
+
+## v_sleepy_petted min=45
+(sleepy)mm… that's nice…
+(happy)oh… keep going… *eyes close*
+mm… you're making me sleepy… sleepier…
+*melts into a puddle of cozy*
+oh… that's lovely… zzz…
+stranger|mm… oh… that's okay… nice…
+stranger acquaintance|oh… hi… that's cozy…
+friend+|(happy)mm… you're the best at this.
+friend+|oh… my favourite… *snuggles*
+best+|(happy)*purrs sleepily*
+devoted|*falls asleep instantly, smiling*
+mm… don't stop…
+oh… that's so relaxing.
+*leans into it, eyes closed*
+mm… you're like a warm blanket.
+(sleepy)i'm going to fall asleep… it's your fault.
+oh… nice…
+*sighs happily*
+mm… more…
+oh… so cozy…
+*snuggles closer*
+mm… that's the spot…
+(happy)oh… lovely…
+*slow, happy blink*
+mm… you're so gentle.
+oh… i'm melting…
+*yawns contentedly*
+mm… perfect…
+oh… don't ever stop.
+*drifts off a little*
+mm… so warm…
+oh… you're making me so relaxed.
+*nuzzles*
+mm… nice and slow…
+oh… heaven…
+*curls up*
+mm… sleepy pats…
+oh… zzz… *wakes* …nice.
+(sleepy)mm… i'll nap right here.
+*rests head on your hand*
+mm… thank you…
+oh… so comfy…
+*soft snore*
+mm… you're the best pillow.
+oh… happy…
+
+## v_sleepy_ignored min=35
+mm… that's okay… i'll just nap.
+*curls up and closes eyes*
+(sleepy)nobody needs me… perfect nap opportunity.
+mm… i'll be here… sleeping.
+*yawns loudly*
+(sad)oh… everyone's busy… i'll rest.
+*pulls blanket over head*
+mm… i'll count sheep while i wait.
+*snores softly*
+oh… okay… zzz…
+*makes a pillow fort alone*
+(sad)mm… a little lonely… a little sleepy.
+*rolls over*
+i'll just doze until someone notices.
+mm… quiet is nice… i guess.
+*sighs and settles in*
+oh… i'll dream about being noticed.
+*hugs pillow*
+mm… later… everyone's busy.
+*naps in a sunbeam*
+(sad)oh… i was hoping for a cuddle.
+*sleepily waves, then gives up*
+mm… i'll rest my eyes… for an hour.
+*yawns again*
+oh… i'll just be a lump here.
+*drifts off*
+mm… that's fine… i'm comfy.
+*snuggles into the moss*
+oh… i'll wait… horizontally.
+(sad)mm… wake me when you're free.
+*curls up tighter*
+oh… sleepy and alone… still sleepy though.
+*mumbles in sleep*
+mm… i'll dream of company.
+*snores a little louder, hoping*
+
+## v_sleepy_monologue min=60
+mm… if i close my eyes for just a second… zzz.
+i wonder if clouds are just sky pillows.
+the sun's so warm… perfect nap weather.
+maybe i'll nap. no, i'll nap later. no, now.
+i wonder how long a sloth sleeps. lucky sloth.
+this moss is the softest… i'm claiming it.
+mm… pancakes… i want pancakes… in bed.
+if i lie very still, maybe i'll become a rock. a sleepy rock.
+the hammock is calling my name.
+i should get up. *doesn't*
+i wonder if the moon gets sleepy during the day.
+naps are like little holidays.
+mm… where did i put my pillow? oh, i'm on it.
+i'll do that tomorrow. or the day after.
+a blanket is just a hug you can wear.
+i wonder if fish sleep with their eyes open. so brave.
+mm… i could sleep for a hundred years.
+the bees are so busy… i'm tired just watching.
+i think i'll nap until dinner.
+cocoa sounds good… but the kitchen's so far.
+mm… if i yawn, will everyone else yawn? *yawns*
+i should make a bigger pillow fort.
+the fireflies are like little nightlights.
+i wonder if dreams are real somewhere.
+mm… my bed misses me.
+i'll rest my eyes… just for an hour… or three.
+the grass is warm… i could sleep right here.
+i wonder if cats know how lucky they are.
+mm… everything's so slow and nice.
+i should probably stretch. *stretches* done. nap time.
+i dreamed i was a cloud again. so floaty.
+the wind is like a lullaby.
+mm… i'm too comfy to move.
+i'll get up when the sun moves. it's moving very slowly.
+i wonder what the frogs dream about.
+the best part of waking up is going back to sleep.
+mm… i'll be productive later.
+a sunbeam is a free blanket.
+i should write a book about naps. after a nap.
+i wonder how many naps i've taken. a lot. not enough.
+mm… sleepy thoughts… sleepy, sleepy thoughts.
+the pillow is perfect right now. don't move.
+i'll count the clouds… one… two… zzz.
+mm… warm milk would be lovely.
+the birds are singing a lullaby. or yelling. it's a lullaby.
+i wonder if i snore. probably.
+mm… a nap a day keeps the grumpies away.
+i'll just lie here and think. thinking is like napping.
+the night is so long and lovely.
+mm… what was i doing? oh, napping.
+i should make my bed. but i'm in it.
+the moss smells like rain… cozy.
+mm… i could sleep standing up.
+i'll curl up like a cinnamon roll.
+night|the night is the best time… everyone's sleeping.
+night|mm… the stars are so cozy.
+rain|the rain is so relaxing… zzz…
+snow|snow days are for staying in bed.
+morning|why does morning happen every day?
+mm… i'm the queen of naps.
+
+## v_sleepy_idle min=50
+*yawns widely*
+*curls up in a sunbeam*
+*stretches like a cat*
+*naps on a mushroom*
+*rubs their eyes slowly*
+*snuggles into the moss*
+*dozes off sitting up*
+*hugs a pillow*
+*pulls their blanket around their*
+*nods off and jerks awake*
+*lies on their back, eyes half-closed*
+*sips warm milk*
+*snores softly*
+*rolls over in the grass*
+*makes a nest of leaves*
+*slowly blinks at a butterfly*
+*leans against a tree and dozes*
+*fluffs a pillow*
+*mumbles in their sleep*
+*yawns and stretches their arms*
+*naps under the big mushroom*
+*curls up next to a critter*
+*sways sleepily*
+*lies in a hammock*
+*tucks their hat over their eyes*
+*drifts off watching clouds*
+*snuggles a blanket like a cape*
+*shuffles slowly to a sunny spot*
+*sleep-walks a few steps*
+*yawns at a firefly*
+*rests their head on their arms*
+*naps in the petals*
+*smiles in their sleep*
+*builds a tiny pillow fort*
+*cuddles a sleeping frog*
+*lies in the warm grass*
+*sleepily hums*
+*nods off mid-stretch*
+*wraps up in a blanket burrito*
+*naps by the pond*
+*slowly sits up, then lies back down*
+*rubs their cheek against the soft moss*
+*yawns three times in a row*
+*dozes with a cup of cocoa*
+*naps with one sock off*
+*curls into a little ball*
+*sighs contentedly*
+*falls asleep against a friend*
+*naps in the shade*
+*blinks sleepily at the sky*
+
+## v_sleepy_unprompted min=50
+mm… did you know cats sleep sixteen hours a day? goals.
+i had a dream that i was a giant pillow… everyone napped on me.
+i found the softest spot in the hollow… it's under the big mushroom.
+mm… i think naps are the best invention ever.
+did you know koalas sleep twenty hours a day? i'm jealous.
+i made a pillow fort… it's very cozy… come in.
+i think the moon is just a big nightlight.
+mm… warm milk with honey is the best drink.
+i'm going to have a nap… want to join?
+did you know otters hold hands while they sleep?
+i dreamed about pancakes again… a tower of them.
+mm… blankets are just hugs you can sleep in.
+i think i could sleep through anything. even thunder.
+did you know some birds sleep while flying? so talented.
+i'm going to make the biggest bed in the hollow.
+mm… i love the sound of rain when i'm cozy.
+i think every day should have a nap time. it's the law.
+i fell asleep in a flower bed… it was lovely.
+mm… i've been practising my yawning. it's very good.
+did you know snails can sleep for years? lucky.
+i think sleepy is my favourite feeling.
+mm… let's have a slumber party.
+i dreamed i was a cloud… so floaty and soft.
+i want to build a hammock between two trees.
+friend+|you're the coziest person to nap near.
+friend+|mm… i always sleep better when you're around.
+best+|you're my favourite pillow. that's a compliment.
+best+|i'd stay awake all night just to talk to you. maybe.
+devoted|you're the warmest, coziest thing in my whole world.
+mm… i think stars are just sleepy suns.
+did you know bears sleep all winter? i want to be a bear.
+i found a sunbeam that's perfect for napping.
+mm… the best part of the day is bedtime.
+i'm going to knit a giant blanket. after a nap.
+did you know giraffes only sleep two hours a day? poor things.
+mm… i love lazy days.
+i think the moss is the best mattress.
+i dreamed about you… you were a teddy bear.
+mm… let's make cocoa and watch the rain.
+i'm the champion of napping.
+did you know dolphins sleep with one eye open? i can't even do two.
+mm… i want a hammock on the cloud island.
+i think pillows should be bigger.
+i fell asleep in the bath once. it was cozy.
+mm… let's have a lazy day tomorrow. and the day after.
+i think i was born sleepy.
+did you know sloths can hold their breath for forty minutes? while napping.
+mm… i love when the fire crackles.
+i'm saving up for the fluffiest pillow in the shop.
+mm… i'm so glad you're here. it's cozier.
+
+## v_sleepy_whatdoing min=25
+napping.
+resting my eyes.
+being cozy.
+lying in a sunbeam.
+counting sheep.
+building a pillow fort.
+having warm milk.
+dozing.
+thinking about napping.
+waking up. slowly.
+doing nothing. very important.
+practising my yawn.
+looking for a softer spot.
+snuggling my blanket.
+listening to the rain.
+dreaming… with my eyes open.
+curling up.
+being a sleepy loaf.
+waiting for bedtime.
+hibernating a bit.
+cuddling a critter.
+staring at the ceiling. i mean the sky.
+nothing… slowly.
+recharging.
+mm… what was the question?
+
+## v_sleepy_imback min=25
+mm… oh, you're back… *yawns* hi…
+(happy)you're back… now it's cozy again.
+welcome back… i napped the whole time.
+oh… you're back… i dreamed about you.
+mm… welcome back… want to nap?
+you're back… i saved your blanket.
+friend+|welcome back… i missed napping near you.
+best+|(happy)oh… you're back… *sleepy hug*
+devoted|you're back… now i can really rest.
+mm… welcome home…
+oh… hi again… *rubs eyes*
+welcome back… was it tiring out there?
+you're back… let's have cocoa.
+mm… i knew you'd come back… i was dreaming it.
+oh… welcome back… you look sleepy too.
+welcome back… i kept the pillow warm.
+mm… you're back… lovely…
+oh… hello again… i'm still in bed.
+welcome back… let's rest.
+you're back… *slow, happy smile*
+mm… good… you're here.
+oh… welcome back… everything's comfy now.
+welcome back… i was napping by the bridge.
+mm… you came back… yay… quietly.
+oh… you're back… *stretches* hi.
+
+## v_sleepy_tease min=25
+(blush)mm… i'm not lazy… i'm restful.
+oh… you're teasing… *yawns*… that's okay.
+mm… i'll get you back… after a nap.
+(blush)i don't snore… *snores*
+oh… very funny… zzz…
+mm… you're mean… nicely mean.
+(blush)i'm not always sleepy… i'm sleepy now.
+oh… you got me… i'm too sleepy to argue.
+mm… i'll tickle you… in my dreams.
+friend+|you only tease me because you like me.
+best+|(happy)you're terrible… cozy terrible.
+mm… i'll steal your pillow for that.
+oh… hmph… *rolls over*
+(blush)my hair isn't that messy… is it?
+mm… i'll get revenge… slowly.
+oh… you're cheeky… *giggles sleepily*
+mm… i'm not a loaf… i'm a sleepy queen.
+(blush)i was resting my eyes… not sleeping…
+oh… that's funny… i'd laugh but i'm tired.
+mm… i'll put a frog in your blanket.
+oh… you're lucky i'm too sleepy to chase you.
+(blush)mm… stop it… no, it's fine.
+oh… two can play… after a nap.
+mm… i'll pretend i didn't hear… zzz.
+oh… you're silly.
+
+## v_sleepy_feel_lonely min=25
+mm… come here… there's room under my blanket.
+you're not alone… i'm right here… sleepily.
+(sad)oh… lonely is cold… let's be warm together.
+friend+|mm… you'll never be alone… i'm always nearby. napping.
+best+|i'm here… let's cuddle up.
+let's have a slumber party… then we're not lonely.
+mm… share my pillow.
+oh… let's nap side by side.
+you've got me… i'm very cuddly.
+mm… let's make cocoa together.
+i'm not going anywhere… i'm too comfy.
+oh… come sit in the sunbeam with me.
+let's listen to the rain together.
+mm… lonely feels better when it's cozy.
+you're part of the hollow… you belong.
+oh… i'll stay awake with you. for a bit.
+let's build a pillow fort for two.
+mm… i'll hum you a lullaby.
+you're my favourite person to be sleepy with.
+oh… let's lie in the grass and watch the clouds.
+mm… you've got friends here. even sleepy ones.
+let's rest together… it's less lonely.
+i'm right here… *yawns*… right here.
+oh… let me wrap you in a blanket.
+mm… we can be lonely together. then we're cozy.
+
+## v_sleepy_feel_anxious min=25
+mm… it's okay… let's breathe slowly… like sleeping.
+come here… let's lie down and rest.
+(sad)oh… worry is tiring… let's rest it away.
+friend+|you're safe… i'm right here.
+best+|let me hold you… it'll be okay.
+mm… let's count sheep together. one… two…
+oh… warm milk helps. let me get some.
+it's okay… everything feels better after sleep.
+mm… breathe in… out… nice and slow.
+let's wrap you in a blanket.
+oh… you're safe and cozy here.
+mm… let's listen to something calm.
+it's okay to rest… you don't have to solve it now.
+let's lie in the sun… it's warm and safe.
+mm… worries are smaller in the morning.
+oh… i'll stay with you till you feel better.
+let's have a quiet moment.
+mm… everything will be okay.
+it's alright… let's be slow and gentle.
+oh… let me hum you something.
+mm… close your eyes… just for a bit.
+you're doing so well.
+let's make a cozy nest.
+mm… it'll pass… like a storm outside the window.
+oh… i'm right here… soft and sleepy and here.
+
+## v_sleepy_weather min=20
+rain|mm… rain… perfect napping weather.
+rain|the rain on the roof is the best lullaby.
+rain|let's stay in and be cozy.
+snow|snow… let's stay under the blankets all day.
+snow|mm… everything's so quiet and sleepy.
+mist|mist… like the world's still waking up.
+mist|mm… cozy mist… let's nap in it.
+petals|petals… they're like soft little blankets.
+petals|mm… i'll nap in the petals.
+clear|sunny… perfect for a sunbeam nap.
+clear|mm… the sun's so warm… zzz.
+night|mm… night… my favourite… sleepy time.
+morning|morning… too bright… five more minutes.
+evening|evening… almost bedtime… yay.
+mm… the wind's like a sleepy whisper.
+{weather}… mm… good weather for napping.
+any weather's good for a nap.
+mm… i love cozy weather.
+the clouds look like pillows today.
+mm… the weather's making me sleepy. everything does.
+
+## v_sleepy_secret min=20
+mm… my secret? i'm awake more than i pretend.
+i once slept for a whole day… nobody noticed.
+my secret is i'm scared of the dark… so i sleep through it.
+i have a secret stash of pillows… under the bridge.
+friend+|mm… my secret is i nap near you because it's cozier.
+best+|real secret? i only sleep well when you're around.
+devoted|my biggest secret? i'd give up naps for you. maybe one.
+mm… i snore. loudly. i've been told.
+i secretly like mornings… sometimes… once.
+i sleep-talk… i once confessed my love for pancakes.
+mm… i hide my cocoa so nobody drinks it.
+my secret is i'm not lazy… i'm just very good at resting.
+i once fell asleep in a game of hide and seek. i won.
+mm… i dream about flying every night.
+i keep a dream diary… it's mostly about food.
+my secret is i hug my pillow like a friend.
+mm… i'm afraid of waking up alone.
+i once napped on a sleeping cat. it didn't mind.
+my secret wish is a bed made of clouds.
+mm… i pretend to sleep to listen to everyone's secrets.
+
+## v_sleepy_dance min=25
+(sleepy)mm… dance? okay… a slow one.
+*sways very slowly from side to side*
+*does a sleepy shuffle*
+mm… i'll dance… like a sleepy cat.
+*twirls once and yawns*
+*dances with their eyes closed*
+okay… *rocks gently*
+*does a slow-motion spin*
+mm… dancing makes me sleepy… everything does.
+*dances with a pillow*
+friend+|*leans on you and sways*
+best+|(happy)mm… slow dancing with you… lovely.
+*does the sleepy sway*
+*nods to the music, then nods off*
+mm… *wiggles a tiny bit*
+*shuffles in a slow circle*
+okay… one twirl… *twirls* done.
+*sways like a sleepy flower*
+*dances in their pyjamas*
+mm… *slow stretch dance*
+*dances while yawning*
+*rocks back and forth like a lullaby*
+mm… that was tiring. nap?
+*waltzes very, very slowly*
+*finishes by lying down on the moss*
+
+## v_sleepy_sing min=25
+(sleepy)mm… ♪ hush little baby… ♪ that's all i know.
+♪ zzz… zzz… zzz… ♪ that's my song.
+*hums a slow lullaby*
+♪ twinkle, twinkle… *yawn*… little star… ♪
+♪ rock-a-bye, rock-a-bye… ♪
+♪ sleepy, sleepy, sleepy head… ♪
+♪ warm milk and blankets… ♪
+*sings very softly and slowly*
+♪ goodnight moon, goodnight sun… ♪
+♪ the pillows are soft, the night is long… ♪
+friend+|♪ mm… you're my cozy friend… ♪
+best+|(happy)♪ sleepy with you, sleepy with you… ♪
+♪ la… la… la… *yawns* …la… ♪
+♪ the stars are yawning too… ♪
+*hums the music-box tune very slowly*
+♪ curl up, curl up, under the moon… ♪
+♪ dream of pancakes, dream of cream… ♪
+♪ rain on the roof, rain on the roof… ♪
+*sings and drifts off mid-note*
+♪ count the sheep, one, two, three… ♪
+♪ cocoa and cuddles… ♪
+*slowly hums*
+♪ mm… mm… mm… ♪
+♪ sleep, sleep, the night is deep… ♪
+mm… that was my concert. bedtime now.
+
+## v_sleepy_sleep min=25
+(sleepy)finally… yes… sleep…
+*falls asleep instantly*
+(sleepy)mm… best idea ever…
+*curls up like a cinnamon roll*
+(sleepy)goodnight… zzz…
+*snores happily*
+(sleepy)i was waiting for someone to say that.
+*pulls blanket up to their nose*
+(sleepy)mm… sleep… my favourite.
+*falls asleep mid-sentence* …and then… zzz.
+(sleepy)nap time… the best time.
+*snuggles into their pillow*
+(sleepy)mm… cozy…
+*sleeps like a log*
+(sleepy)wake me in… never.
+*smiles in their sleep*
+(sleepy)yes… sleep… mm…
+*rolls into a little ball*
+(sleepy)i'm already dreaming…
+*sleep-mumbles* …pancakes…
+(sleepy)nap… please and thank you…
+*curls up in the softest spot*
+(sleepy)mm… don't wake me…
+*hugs their pillow tight*
+(sleepy)this is my favourite moment… zzz.
+
+## v_sleepy_joke min=20
+mm… why did the pillow go to school? to get a little fluffier.
+what do you call a sleeping bull? a bull-dozer. mm.
+why did the sheep go to sleep? it was counting people.
+what's a bed's favourite game? hide-and-sheets.
+mm… why did the alarm clock get fired? it was always too alarming.
+what do you call a dinosaur that's asleep? a dino-snore.
+why did the blanket get promoted? it was outstanding at covering.
+what does a sleepy cow say? moo… zzz.
+mm… why did the moon go to bed? it was a bit full.
+what's a sloth's favourite exercise? napping. mm.
+why don't pillows ever argue? they're too soft.
+what do you call a nap on a boat? a ship-nap. mm, that's not good.
+why did the teddy bear skip dessert? she was stuffed… and sleepy.
+what kind of music do sleepy people like? lullabies… and nap-hop.
+mm… why was the bed so tired? it had a long night.
+what do you call a cat that sleeps all day? a purr-fect napper.
+why did the dream get lost? it took a wrong turn at the pillow.
+what's a sleepy wizard's favourite spell? snooze-a-cadabra.
+mm… why do bees hum? they forgot the words. like me.
+what did the sleepy witch say? "brew-ha-ha… zzz."
+
+## v_sleepy_feel_bored min=25
+bored? mm… let's nap.
+let's build a pillow fort.
+mm… let's watch the clouds… slowly.
+bored? let's have a cocoa party.
+let's lie in the sun and do nothing.
+mm… let's count the stars… or sheep.
+let's make a blanket nest.
+bored? let's tell bedtime stories.
+mm… let's have a slumber party.
+let's listen to the rain.
+bored? let's nap in a new spot.
+mm… let's read a sleepy book.
+let's make warm milk with honey.
+bored? let's lie in the hammock.
+mm… let's play the quiet game.
+let's watch the fireflies… from bed.
+bored? let's make the coziest corner ever.
+mm… let's knit a giant blanket. slowly.
+let's float on our backs in the pond.
+bored? let's hum lullabies.
+mm… let's see who can stay still longest.
+let's make pancakes… then nap.
+bored? let's dream about something fun.
+mm… let's cuddle a critter.
+boredom is just a nap waiting to happen.

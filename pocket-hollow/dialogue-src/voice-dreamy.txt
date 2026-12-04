@@ -980,7 +980,7 @@ oh… let's eat under the stars tonight.
 *glances at the horizon*
 …mm, yes.
 …like a wish.
-*rests her chin in her hand*
+*rests their chin in their hand*
 
 ## v_dreamy_sound min=40
 oh…
@@ -1060,7 +1060,7 @@ mm… perfect.
 oh… i'm melting like snow in spring.
 mm… you're so gentle.
 oh… that feels like home.
-*closes her eyes and drifts*
+*closes their eyes and drifts*
 mm… lovely, lovely.
 oh… the stars must feel like this when the night holds them.
 *soft, contented hum*
@@ -1069,14 +1069,14 @@ oh… *giggles softly* that tickles a little.
 (happy)mm… i feel like a happy cloud.
 oh… you make everything gentle.
 mm… more, please… softly.
-*leans her head on your hand*
+*leans their head on your hand*
 
 ## v_dreamy_ignored min=35
 oh… everyone's busy… i'll just watch the clouds.
 mm… that's alright. i have my daydreams.
 *drifts in a slow circle*
 (sad)oh… i'm a bit invisible today. like mist.
-*hums softly to herself*
+*hums softly to themself*
 i'll make friends with this butterfly.
 mm… the clouds will keep me company.
 *lies in the grass, gazing up*
@@ -1088,7 +1088,7 @@ mm… i don't mind. i'm good at being alone with the sky.
 (sad)oh… i wish someone would watch the clouds with me.
 *picks a dandelion and makes a wish*
 mm… i'll wait. like the moon waits for night.
-*sways to music only she hears*
+*sways to music only they hear*
 i'll tell my story to the wind instead.
 (sad)oh… it's quiet. too quiet.
 *drifts closer, then away*
@@ -1172,44 +1172,44 @@ morning|the morning is like a fresh, blank page.
 
 ## v_dreamy_idle min=50
 *lies in the grass gazing at the clouds*
-*twirls slowly with her arms out*
+*twirls slowly with their arms out*
 *blows on a dandelion*
 *watches a butterfly drift by*
 *hums a dreamy tune*
 *traces shapes in the air with a finger*
-*sits by the pond, gazing at her reflection*
+*sits by the pond, gazing at their reflection*
 *makes a flower crown*
 *sways gently like a reed*
 *catches a falling petal*
 *whispers to a flower*
 *stares dreamily at the horizon*
 *floats around in a slow circle*
-*lies on her back counting stars*
-*dips her toes in the pond*
-*follows a firefly with her eyes*
+*lies on their back counting stars*
+*dips their toes in the pond*
+*follows a firefly with their eyes*
 *smiles at something far away*
 *weaves grass into a ribbon*
-*rests her head on a mushroom*
+*rests their head on a mushroom*
 *draws a little moon in the dirt*
-*picks a flower and tucks it behind her ear*
-*spins until her skirt flares*
+*picks a flower and tucks it behind their ear*
+*spins until their skirt flares*
 *watches the light through the leaves*
 *hums to a sleeping critter*
 *makes a wish on a dandelion*
 *leans against a tree with eyes half-closed*
 *drifts to the edge and looks at the sky*
 *folds a leaf into a tiny boat*
-*listens to the wind with her eyes closed*
-*catches a sunbeam in her hands*
+*listens to the wind with their eyes closed*
+*catches a sunbeam in their hands*
 *gazes up at the moon*
-*sways to music only she can hear*
+*sways to music only they can hear*
 *watches the ripples on the pond*
-*twirls a strand of hair around her finger*
+*twirls a strand of hair around their finger*
 *sits in a patch of sunlight*
 *traces constellations in the air*
 *arranges petals in a spiral*
 *blows bubbles and watches them float*
-*rests her chin on her knees, dreaming*
+*rests their chin on their knees, dreaming*
 *holds a feather up to the light*
 *wanders slowly, looking at everything*
 *whispers a wish to the breeze*
@@ -1217,7 +1217,7 @@ morning|the morning is like a fresh, blank page.
 *lies in the petals, smiling*
 *hums a lullaby to the moss*
 *looks for shapes in the clouds*
-*sits with her eyes closed, smiling*
+*sits with their eyes closed, smiling*
 *drifts after a floating seed*
 *touches the dew on a leaf*
 *rocks gently, humming*
@@ -1461,17 +1461,17 @@ mm… let's dance in the moonlight.
 *dances like a dandelion seed on the wind*
 oh… i'll be the breeze, you be the flower.
 *glides across the moss, spinning softly*
-*dances with her eyes closed*
+*dances with their eyes closed*
 mm… dancing feels like floating.
-*twirls until petals swirl around her*
+*twirls until petals swirl around their*
 oh… let's waltz with the clouds.
 friend+|*takes your hands and sways gently*
 best+|(happy)dancing with you is like a dream.
-*dances to music only she can hear*
-*spins so her skirt blooms like a flower*
+*dances to music only they can hear*
+*spins so their skirt blooms like a flower*
 oh… let's dance until the stars come out.
 *flows like water*
-*raises her arms like she's reaching for the moon*
+*raises their arms like they're reaching for the moon*
 mm… a slow, soft dance.
 *drifts in a dreamy ballet*
 oh… let's dance in the rain.
@@ -1517,19 +1517,19 @@ best+|(happy)♪ in every dream, you're there with me… ♪
 (sleepy)mm… let me float away.
 *lies back in the petals, eyes closing*
 (sleepy)i'll dream something beautiful.
-*sleeps with a flower in her hand*
+*sleeps with a flower in their hand*
 (sleepy)oh… the stars are singing me to sleep.
-*hums herself to sleep*
+*hums themself to sleep*
 (sleepy)mm… so cozy…
 *curls up under a mushroom*
 (sleepy)i'll dream of you.
-*sleeps peacefully, a petal resting on her nose*
+*sleeps peacefully, a petal resting on their nose*
 (sleepy)mm… drifting…
-*mumbles about clouds in her sleep*
+*mumbles about clouds in their sleep*
 (sleepy)goodnight, world…
 *falls asleep watching the clouds*
 (sleepy)mm… the moon is so soft…
-*smiles in her sleep*
+*smiles in their sleep*
 (sleepy)let's meet in a dream…
 *curls up in a patch of moonlight*
 (sleepy)mm… floating…

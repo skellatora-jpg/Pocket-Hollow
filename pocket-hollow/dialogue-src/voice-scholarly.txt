@@ -971,7 +971,7 @@ thank you. this is splendid.
 *raises a finger*
 …verifiably.
 …in my considered opinion.
-*polishes her monocle (she has no monocle)*
+*polishes their monocle (they have no monocle)*
 …et cetera.
 …it's well documented.
 *thoughtful hum*
@@ -1088,7 +1088,7 @@ hm. i'll wait. patience is a virtue.
 i'll just… categorise these pebbles.
 *sighs and turns a page*
 perhaps i'm not as interesting as my books.
-*mutters a fact to herself*
+*mutters a fact to themself*
 i'll compile my thoughts for when you're free.
 *writes "lonely" in the margin, then crosses it out*
 hm. the frogs are a decent audience.
@@ -1105,7 +1105,7 @@ i'll just observe. observation is valuable.
 perhaps i'll write a letter instead.
 *polishes an imaginary monocle*
 hm. i'll be patient.
-*counts the pages left in her book*
+*counts the pages left in their book*
 i'll wait. curiosity can wait. barely.
 
 ## v_scholarly_monologue min=60
@@ -1175,10 +1175,10 @@ morning|morning light is best for reading small print.
 *examines a leaf closely*
 *writes in a notebook*
 *counts petals on a flower*
-*measures something with her fingers*
+*measures something with their fingers*
 *peers at a beetle*
 *sorts pebbles by size*
-*taps her chin, thinking*
+*taps their chin, thinking*
 *traces a constellation in the air*
 *squints at the sky*
 *organises a little stack of books*
@@ -1187,39 +1187,39 @@ morning|morning light is best for reading small print.
 *draws a small diagram in the dirt*
 *sips pretend tea*
 *labels a mushroom with a tiny leaf*
-*adjusts her hat and resumes reading*
+*adjusts their hat and resumes reading*
 *watches the pond ripples with interest*
 *sketches a firefly*
-*mutters numbers to herself*
+*mutters numbers to themself*
 *paces slowly, deep in thought*
 *sits under a tree with a book*
-*examines her own shadow*
+*examines their own shadow*
 *listens to the wind carefully*
 *tests the soil with a finger*
 *makes a tiny list on a leaf*
 *compares two leaves side by side*
 *reads aloud to a sleeping critter*
 *holds a flower up to the light*
-*taps her pencil on her book*
+*taps their pencil on their book*
 *inspects the bridge planks*
 *takes notes on the weather*
 *folds a page corner, then unfolds it guiltily*
-*arranges her notes neatly*
+*arranges their notes neatly*
 *studies the clouds*
 *polishes a pebble*
-*traces her finger along a page*
+*traces their finger along a page*
 *watches the fireflies, counting*
 *opens a book at random and reads*
-*nods to herself, satisfied*
+*nods to themself, satisfied*
 *sits very upright, reading*
-*looks up from her book, then back down*
+*looks up from their book, then back down*
 *measures the length of a twig*
 *catalogues the flowers by colour*
 *writes a tiny poem*
 *stacks books into a neat tower*
 *observes a bird with great interest*
 *hums a scholarly tune*
-*reads with her finger following the line*
+*reads with their finger following the line*
 *studies a map of the hollow*
 
 ## v_scholarly_unprompted min=50
@@ -1460,7 +1460,7 @@ one-two-three, one-two-three… *counts steps aloud*
 i'll dance, but i'll need to understand the rhythm first.
 *does a careful, methodical twirl*
 dancing is just applied physics, really.
-*sways with her book held to her chest*
+*sways with their book held to their chest*
 oh, very well. *does a little jig, very carefully*
 (happy)this is rather enjoyable!
 *dances a historical court dance*
@@ -1468,16 +1468,16 @@ i've studied the minuet. *demonstrates*
 *steps forward, back, and bows formally*
 friend+|*takes your hand for a proper dance*
 best+|(happy)dancing with you is quite delightful.
-*does a little spin and adjusts her hat*
+*does a little spin and adjusts their hat*
 i'm analysing my own technique as i go.
-*taps her foot in perfect rhythm*
+*taps their foot in perfect rhythm*
 *waltzes with an imaginary partner*
 let me demonstrate a reel. *skips about*
 *attempts something modern, looks puzzled*
 dance is a universal language. i'm fluent-ish.
 *does a precise curtsy*
 oh, i'm rather enjoying this. don't tell anyone.
-*twirls and nearly drops her notes*
+*twirls and nearly drops their notes*
 *finishes with a scholarly bow*
 
 ## v_scholarly_sing min=25
@@ -1500,7 +1500,7 @@ best+|(happy)♪ of all the facts i know, the best is you… ♪
 ♪ leaves fall down in autumn, photosynthesis stops… ♪
 ♪ the rain falls down in perfect drops… ♪
 ♪ in libraries tall, the dust motes fall… ♪
-*conducts herself with a pencil*
+*conducts themself with a pencil*
 ♪ ninety-nine books on the shelf… ♪
 ♪ the moon goes round, the earth goes round… ♪
 *hums the music-box melody in harmony*
@@ -1509,15 +1509,15 @@ there. i'll accept polite applause.
 
 ## v_scholarly_sleep min=25
 (sleepy)i suppose rest is scientifically necessary.
-*falls asleep with a book on her face*
+*falls asleep with a book on their face*
 (sleepy)just one more page… zzz.
-*marks her page carefully, then lies down*
+*marks their page carefully, then lies down*
 sleep is essential for memory. off i go.
 (sleepy)i'll dream of libraries.
-*curls up with her notebook as a pillow*
+*curls up with their notebook as a pillow*
 very well. i'll take a restorative nap.
 (sleepy)eight hours… or twenty minutes. a power nap.
-*mumbles facts in her sleep*
+*mumbles facts in their sleep*
 (sleepy)goodnight… *yawns* fascinating yawn.
 *tucks pencil behind ear and closes eyes*
 i'll sleep. but i'll be thinking.
@@ -1526,9 +1526,9 @@ i'll sleep. but i'll be thinking.
 (sleepy)wake me if you discover something.
 *falls asleep sitting upright*
 rest. yes. sensible.
-*sleeps with one finger in her book*
+*sleeps with one finger in their book*
 (sleepy)mm… photosynthesis… zzz.
-*pulls her cloak over herself*
+*pulls their cloak over themself*
 (sleepy)a scholar must rest to think clearly.
 *sleep-talks* …the answer is forty-two…
 (sleepy)goodnight. i'll organise my dreams.

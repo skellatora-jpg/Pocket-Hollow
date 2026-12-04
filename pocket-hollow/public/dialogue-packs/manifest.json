@@ -1,49 +1,61 @@
 {
  "v": 1,
- "built": "2026-12-04T17:29:07.190Z",
+ "built": "2026-12-04T17:38:14.203Z",
  "packs": [
   {
    "id": "voice-bold",
    "file": "voice-bold.json",
    "count": 1505,
-   "bytes": 132203
+   "bytes": 132223
   },
   {
    "id": "voice-dreamy",
    "file": "voice-dreamy.json",
    "count": 1504,
-   "bytes": 147621
+   "bytes": 147679
   },
   {
    "id": "voice-goofy",
    "file": "voice-goofy.json",
    "count": 1515,
-   "bytes": 144473
+   "bytes": 144511
   },
   {
    "id": "voice-grumpysweet",
    "file": "voice-grumpysweet.json",
    "count": 1505,
-   "bytes": 158227
+   "bytes": 158257
   },
   {
    "id": "voice-mischievous",
    "file": "voice-mischievous.json",
    "count": 1502,
-   "bytes": 159970
+   "bytes": 159990
+  },
+  {
+   "id": "voice-noble",
+   "file": "voice-noble.json",
+   "count": 1502,
+   "bytes": 136221
   },
   {
    "id": "voice-scholarly",
    "file": "voice-scholarly.json",
    "count": 1504,
-   "bytes": 158591
+   "bytes": 158644
   },
   {
    "id": "voice-shy",
    "file": "voice-shy.json",
    "count": 1515,
-   "bytes": 132783
+   "bytes": 132828
+  },
+  {
+   "id": "voice-sleepy",
+   "file": "voice-sleepy.json",
+   "count": 1505,
+   "bytes": 138560
   }
  ],
- "total": 10550
+ "total": 13557
 }

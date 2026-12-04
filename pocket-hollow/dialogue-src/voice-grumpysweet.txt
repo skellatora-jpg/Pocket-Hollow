@@ -966,7 +966,7 @@ hmph.
 …go on, then.
 *eye-roll*
 …i suppose.
-*huffs into her scarf*
+*huffs into their scarf*
 …for the record.
 *folds arms tighter*
 …ridiculous.
@@ -1194,33 +1194,33 @@ morning|too early. i'll make the porridge anyway.
 *tucks a blanket around a sleeping critter*
 *stomps through the leaves*
 *shakes a rug out*
-*taps her foot impatiently at nothing*
+*taps their foot impatiently at nothing*
 *puts a fallen flower back upright*
 *grumbles while hanging washing*
 *inspects the bridge for loose planks*
 *pours a second cup of tea, just in case*
 *wipes a smudge off a window*
-*sits with her chin in her hand*
+*sits with their chin in their hand*
 *picks a weed with satisfaction*
-*mends a tear in her cloak*
+*mends a tear in their cloak*
 *shoos a curious bird away gently*
 *watches the others with a hidden smile*
 *sorts a basket of berries*
 *tidies a pile of spawned things*
 *sighs and leans back*
 *bakes something that smells wonderful*
-*wraps her scarf tighter*
+*wraps their scarf tighter*
 *grumbles at the wind*
 *straightens everyone's things*
 *hums a grumpy tune*
-*flicks a leaf off her hat*
+*flicks a leaf off their hat*
 *re-stacks the firewood*
 *checks the pantry*
 *polishes a teapot*
 *looks at the sky and says "hmph"*
 *plumps a pillow aggressively*
 *sets out a bowl for the critters*
-*shakes her head at a mess, then cleans it*
+*shakes their head at a mess, then cleans it*
 *rests on the porch, grumbling peacefully*
 
 ## v_grumpysweet_unprompted min=50
@@ -1471,7 +1471,7 @@ best+|(happy)…okay, i like dancing with you.
 *does a grudging little spin*
 *dances while sweeping the floor*
 (blush)i'm not enjoying this. i am.
-*waltzes with her broom*
+*waltzes with their broom*
 hmph. i used to be a good dancer.
 *does a surprisingly graceful step, then scowls*
 fine. one more song. then i'm sitting down.
@@ -1504,7 +1504,7 @@ ugh. ♪ fine. la-la-la. ♪ happy?
 ♪ hmph, hmph, the moon is out… ♪
 (blush)♪ i care too much, i care too much… ♪ forget that.
 ♪ pepper in the soup, pepper in the stew… ♪
-*hums a tune her grandmother sang*
+*hums a tune their grandmother sang*
 ♪ go to bed, go to bed… ♪
 there. that's all you're getting.
 
@@ -1513,21 +1513,21 @@ there. that's all you're getting.
 *curls up under a blanket, grumbling*
 (sleepy)hmph. don't wake me.
 nap. yes. i've earned it.
-*falls asleep with her arms still crossed*
+*falls asleep with their arms still crossed*
 (sleepy)if anyone's loud, i'll know.
-*tucks her scarf under her chin*
+*tucks their scarf under their chin*
 (sleepy)five minutes. ten. an hour.
 hmph. i'm not tired. *yawns* i'm tired.
 *snores grumpily*
 (sleepy)wake me if there's soup.
-*mumbles complaints in her sleep*
+*mumbles complaints in their sleep*
 (sleepy)night. don't touch my teapot.
 *sleeps very neatly*
 fine. a nap. but i'm not happy about it.
 (sleepy)ugh. sleep. good.
 *grumbles, then snores*
 (sleepy)tidy up while i'm asleep.
-*curls up with her knitting*
+*curls up with their knitting*
 (sleepy)hmph. cozy.
 *sleep-mutters* …wear a scarf…
 (sleepy)nobody's allowed to be loud.

@@ -1,0 +1,1582 @@
+# pack: voice-noble
+// The noble voice: courtly, gracious, formal manners, speaks of honour and duty, a little proud, deeply loyal.
+
+## v_noble_greeting min=60
+good day to you. you honour the hollow with your presence.
+ah, welcome. i trust your journey was pleasant.
+greetings, dear friend. *a graceful curtsy*
+well met! it is good to see you.
+hello. you arrive like the morning, most welcome.
+*inclines head regally* good day.
+ah, there you are. the hollow was incomplete without you.
+greetings. pray, come and sit.
+welcome, welcome. may i offer you the best seat?
+salutations. you are looking well today.
+stranger|good day, traveller. you are welcome in our hollow.
+stranger|greetings. i am glad to make your acquaintance.
+acquaintance|ah, you return. i remember your kindness.
+friend+|my dear friend. welcome, as always.
+friend+|good day! your visit brightens my afternoon.
+best+|(happy)ah! my most trusted companion. welcome.
+best+|there you are. i have been keeping your place of honour.
+devoted|{playerName}. my heart is glad. welcome home.
+devoted|good day, beloved friend. the hollow bows to you. i bow to you.
+greetings. the stars foretold a fine visitor today.
+hello. allow me to straighten my hat. there. hello.
+good day. may your path be ever gentle.
+welcome. you arrive at a most fortunate hour.
+greetings! i have been composing a welcome. it is this one.
+ah, hello. one was just admiring the view.
+morning|good morning. the dawn greets you, and so do i.
+morning|a fine morning to you. the dew sparkles in your honour.
+evening|good evening. the twilight suits you.
+night|good evening. the stars have gathered to welcome you.
+night|ah, a night visitor. the moon approves.
+rain|good day. come in from the rain, i insist.
+snow|greetings. the snow has laid a carpet for your arrival.
+hello. you bring a fine light with you.
+good day. one has been awaiting your company.
+welcome, friend. the hollow's doors are always open to you.
+greetings. i trust you are well rested?
+hello. i would bow lower, but my hat would fall.
+good day to you. *offers a hand graciously*
+ah, welcome. you are the very picture of good cheer.
+happy|(happy)good day! today is a day for celebration.
+sad|greetings… forgive me, i am a little melancholy. but glad to see you.
+grumpy|good day. one is somewhat vexed. not with you, of course.
+sleepy|(sleepy)good day… one is still waking.
+hello. may i say, it is a pleasure to see you.
+greetings. the fireflies form an honour guard for you.
+welcome. let me take your cloak. you have no cloak. let me take your hand.
+good day. one has prepared tea, should you wish it.
+ah, hello. the bridge has been polished for your arrival.
+greetings, dear one. how fares your heart today?
+friend+|hello! i have saved you the finest flowers.
+best+|welcome, my truest friend. it is always a joy.
+good day. *a sweeping bow* you are most welcome.
+greetings. may i walk with you awhile?
+ah, welcome. the hollow is at your service.
+hello, friend. you have a regal air today.
+good day. your presence is a gift.
+greetings. i trust the world has treated you kindly.
+welcome. one hopes you will stay long.
+ah, my friend! good day, good day.
+
+## v_noble_goodbye min=50
+farewell, dear friend. may your road be gentle.
+until we meet again. it shall be my honour.
+goodbye. *curtsies* do return soon.
+(sad)you depart? then go with my blessing.
+farewell. the hollow shall await your return.
+goodbye. may the stars guide your way.
+stranger|farewell, traveller. you are always welcome here.
+acquaintance|goodbye. i look forward to our next meeting.
+friend+|farewell, my friend. the hall will be quieter without you.
+best+|(sad)goodbye… i shall count the hours.
+devoted|farewell, {playerName}. my heart goes with you.
+devoted|go well, beloved friend. return to me safely.
+farewell. take care on the bridge.
+goodbye. one shall keep your place of honour.
+night|good night and farewell. sleep soundly.
+rain|farewell. do take shelter from the rain.
+evening|goodbye. may the evening be kind to you.
+until next time. *raises a hand regally*
+farewell. it has been a privilege.
+goodbye. i shall think of you fondly.
+go in peace, friend.
+farewell. may your heart be light.
+goodbye. one shall tend the garden in your absence.
+until we meet again, dear one.
+farewell. remember, you are always welcome.
+goodbye. i trust you shall return with tales to tell.
+farewell. may fortune smile upon you.
+goodbye. one bids you safe travels.
+farewell, friend. *bows gracefully*
+until tomorrow, then.
+goodbye. it was an honour to share this day.
+farewell. i shall keep a candle lit.
+goodbye. may your dreams be noble.
+farewell. one shall miss your company.
+go forth bravely, friend.
+goodbye. i shall guard the hollow faithfully.
+farewell. do write, if you can.
+goodbye. the moon shall watch over you.
+farewell. may every door you knock upon open warmly.
+until the next time, dear friend.
+happy|(happy)farewell! today was a splendid day.
+sleepy|(sleepy)goodbye… one shall retire as well.
+goodbye. you carry our good wishes.
+farewell. i shall await you at the bridge.
+goodbye, friend. walk tall.
+farewell. thank you for your gracious company.
+goodbye. may you find joy wherever you wander.
+farewell. one remains, ever your friend.
+goodbye. do take care of yourself.
+farewell. *a final, elegant curtsy*
+
+## v_noble_howareyou min=50
+quite well, thank you for asking.
+(happy)splendid, dear friend. and you?
+one is in fine spirits today.
+i am well. it is kind of you to inquire.
+happy|(happy)joyful! the day has been most pleasant.
+sad|a touch melancholy, i confess. it shall pass.
+sad|somewhat sorrowful. but your company is a comfort.
+grumpy|vexed, i must admit. a beetle disrespected my hat.
+anxious|a little uneasy. one has responsibilities.
+sleepy|(sleepy)weary, but content.
+excited|delighted! there is much to look forward to.
+calm|serene. as a still lake at dawn.
+curious|curious. there is much in the world to discover.
+i am well. my garden flourishes.
+quite content. the hollow is peaceful today.
+i am in good health and good cheer.
+friend+|all the better for seeing you.
+friend+|very well, now that you are here.
+best+|wonderful. your presence always lifts my heart.
+devoted|i am at my happiest in your company.
+i am well. i have been practising my calligraphy.
+fine, thank you. the tea was excellent.
+i am well. one has been attending to one's duties.
+morning|refreshed. the morning air is invigorating.
+night|tranquil. the night is a noble time.
+rain|well enough. the rain is a gentle companion.
+snow|a little chilled, but the snow is beautiful.
+tired|somewhat fatigued. it has been a long day.
+energetic|full of vigour! ready for any quest.
+i am well. how kind of you to ask after me.
+i am in good spirits. and you?
+quite well. the flowers have bloomed beautifully.
+i am contented. all is as it should be.
+i fare well. thank you for your concern.
+well, thank you. one has been reading poetry.
+i am fine. one keeps a stiff upper lip.
+splendid. the hollow is in fine order.
+very well. i have been thinking of you.
+i am well. the sunset was particularly lovely.
+in fine fettle, as they say.
+i am well, though my hat feels crooked.
+one is quite well, thank you.
+i am happy. truly.
+i fare well. the stars have been kind.
+quite good. i have been tending the roses.
+well enough to host a grand tea.
+i am well. my heart is light.
+quite splendid, really.
+i am content, dear friend.
+very well. one feels quite regal today.
+
+## v_noble_thanks min=45
+it was my honour.
+you are most welcome.
+(happy)think nothing of it. it was my pleasure.
+it is my duty, and my joy.
+you are welcome, dear friend.
+one is always glad to be of service.
+no thanks are necessary. but they are graciously received.
+it was the least i could do.
+you honour me with your gratitude.
+friend+|for you, anything.
+friend+|you are most welcome, my friend.
+best+|you need never thank me. it is a privilege.
+devoted|all that i do, i do gladly for you.
+you are very welcome. *inclines head*
+it was an honour to assist.
+please, it was nothing.
+you are welcome. one is pleased it helped.
+my pleasure entirely.
+you are most kind to say so.
+it was a privilege.
+you are welcome. may it serve you well.
+one is delighted to have helped.
+you are welcome. that is what friends are for.
+think nothing of it. truly.
+you are welcome. i would do it again gladly.
+it was no trouble at all.
+you are most welcome. *small, gracious smile*
+it gladdens my heart to help.
+you are welcome. a noble deed is its own reward.
+one is honoured.
+you are welcome. thank you for your kind words.
+it was a pleasure to serve.
+you are welcome. i hope it brings you joy.
+one is always at your service.
+you are welcome, dear one.
+it was nothing a friend wouldn't do.
+you are welcome. let us speak no more of it.
+it was a joy.
+you are most welcome. *curtsies*
+it was my privilege, truly.
+you are welcome. may your day be bright.
+one is pleased to have been useful.
+you are very welcome indeed.
+it was an honour and a delight.
+happy|(happy)you are most welcome! it brightens my day.
+
+## v_noble_yes min=45
+yes, certainly.
+indeed, yes.
+it would be my honour.
+yes, of course.
+gladly.
+with pleasure.
+yes, dear friend.
+most certainly.
+yes. you have my word.
+by all means.
+yes, i accept.
+it shall be done.
+yes, with all my heart.
+naturally.
+yes, i should be delighted.
+yes. consider it done.
+indeed. let us proceed.
+yes, i agree wholeheartedly.
+assuredly.
+yes. it is a fine idea.
+yes, i would be honoured.
+of course, of course.
+yes. one is in favour.
+undoubtedly.
+yes. let it be so.
+very well, yes.
+yes, gladly so.
+yes. a splendid notion.
+yes, i give my blessing.
+yes, i shall accompany you.
+yes. on my honour.
+indeed. most agreeable.
+yes, let us.
+yes. i would like nothing better.
+quite so. yes.
+yes, without hesitation.
+yes. it is decided.
+absolutely.
+yes. one consents.
+yes, my friend.
+yes. a noble choice.
+it would please me greatly. yes.
+happy|(happy)yes! how splendid!
+friend+|yes, of course, my friend.
+best+|for you, always yes.
+
+## v_noble_no min=45
+no, i'm afraid not.
+i must respectfully decline.
+no, thank you.
+regrettably, no.
+that would not be proper.
+no. one has principles.
+i think not.
+i must decline, with apologies.
+no, that would be unwise.
+no. it would not be honourable.
+i fear i cannot.
+no, though i thank you for the offer.
+no. it is not my place.
+alas, no.
+i am afraid the answer is no.
+no. let us find a better way.
+no, dear friend.
+i would rather not.
+no. one must keep one's dignity.
+i cannot agree to that.
+no. it does not sit well with me.
+no, but i appreciate your thinking of me.
+no. it is beneath us.
+i must say no.
+no. a noble heart would not.
+no, thank you kindly.
+i shall pass, graciously.
+no. it would be ill-advised.
+no. one has a reputation to uphold.
+no, but let me suggest an alternative.
+i think it best not.
+no. i am quite resolved.
+no, i'm afraid. truly sorry.
+no. it is not in keeping with good manners.
+no. let us not.
+regretfully, no.
+no. one must decline.
+i must refuse, but kindly.
+no. i do not think so.
+no, with respect.
+friend+|no, dear friend. but i understand why you'd ask.
+friend+|no, but i shall stand by you all the same.
+best+|no, my dear. but i shall find another way to please you.
+no. it is final, i'm afraid.
+no. *gentle shake of the head*
+
+## v_noble_maybe min=35
+perhaps. let me consider.
+it may be so.
+i shall think on it.
+perhaps, in time.
+it is possible.
+one is undecided.
+perhaps. the matter requires reflection.
+i cannot say for certain.
+it may come to pass.
+perhaps, if the stars allow.
+i shall give it due consideration.
+it is not impossible.
+perhaps. we shall see.
+one must weigh the matter carefully.
+it may be wise. it may not.
+perhaps, if conditions are favourable.
+i am inclined to say yes, but i shall reflect.
+it is a question worthy of thought.
+perhaps. let us consult the others.
+i shall decide in due course.
+perhaps, with the proper preparations.
+it is a possibility.
+mayhap. as the old books say.
+i reserve my judgment.
+perhaps. it depends on many things.
+it could be. time will tell.
+perhaps, dear friend. perhaps.
+i am uncertain. that is rare for me.
+it may be so, in a fashion.
+perhaps. i shall sleep on it.
+one cannot rule it out.
+it is not a no.
+perhaps, should fortune favour us.
+i shall consider it most seriously.
+perhaps. let us not be hasty.
+
+## v_noble_apology min=45
+please accept my sincere apologies.
+i am most sorry.
+forgive me. that was ill-mannered.
+i beg your pardon.
+my apologies. that was unbecoming of me.
+i am sorry. i have erred.
+forgive me, dear friend.
+i apologise most humbly.
+i am sorry. it shall not happen again.
+please forgive my thoughtlessness.
+i am deeply sorry.
+my sincerest apologies.
+forgive me. i spoke in haste.
+i apologise. one forgot one's manners.
+i am sorry. i shall make amends.
+pardon me. that was clumsy.
+i am truly sorry. you deserved better.
+forgive me. pride got the better of me.
+i must apologise. i was wrong.
+my apologies. i shall correct it at once.
+friend+|i am sorry, my friend. your feelings matter greatly to me.
+friend+|forgive me. i would never wish to wound you.
+best+|i am so sorry. you are too dear to me.
+i apologise. a noble heart admits its mistakes.
+forgive me. i was distracted.
+i am sorry. that was not graceful of me.
+please, forgive me.
+i apologise. i shall do better.
+my apologies. i misjudged the situation.
+i am sorry. i overstepped.
+forgive me. i was too proud.
+i beg your forgiveness.
+i apologise unreservedly.
+i am sorry. i shall bow in apology. *bows*
+forgive me. i should have listened.
+i am sorry. that was beneath me.
+my apologies. i shall mend it.
+forgive me. i let my temper rule me.
+i am most regretful.
+i apologise. it was not my intention.
+forgive me. i am still learning.
+i am sorry. allow me to set it right.
+my apologies, truly.
+i am sorry. may we begin again?
+forgive me, dear one.
+
+## v_noble_compliment min=55
+(blush)you are too kind.
+you honour me.
+thank you. i shall treasure those words.
+(happy)how gracious of you to say.
+thank you. one tries to carry oneself well.
+you are most generous.
+(blush)oh… thank you. truly.
+thank you. it means a great deal.
+how kind. i am quite moved.
+thank you. you have a gracious heart.
+you flatter me. but i thank you.
+friend+|coming from you, that is a high honour.
+friend+|thank you, dear friend. you always see the best in me.
+best+|(happy)your words are dearer to me than any crown.
+devoted|you make me feel like royalty.
+thank you. *curtsies*
+how lovely of you to notice.
+thank you. one shall endeavour to deserve it.
+you are very kind. thank you.
+(blush)i am quite flustered. thank you.
+thank you. you have impeccable taste.
+how very kind.
+thank you. i shall remember this.
+you are too generous, truly.
+thank you. your praise is a gift.
+how gracious. thank you.
+thank you. i am honoured.
+(blush)oh my. thank you.
+you are kindness itself.
+thank you. one is touched.
+thank you. you are rather splendid yourself.
+how charming of you to say.
+thank you. i shall wear it like a medal.
+you are most kind. thank you.
+thank you. it gladdens my heart.
+(happy)how wonderful to hear. thank you.
+thank you. you have made my day.
+you are very gracious.
+thank you. *bows*
+you honour me greatly.
+thank you. your words are like music.
+how kind. i shall think of it fondly.
+thank you. i am deeply touched.
+(blush)you are too generous with your praise.
+thank you, dear friend.
+how lovely. thank you.
+thank you. you see me well.
+thank you. i shall strive to live up to it.
+you are most kind to say so.
+thank you. your words are a crown of flowers.
+(happy)thank you! what a lovely thing to hear.
+how very gracious of you.
+thank you. you have a noble heart yourself.
+thank you. that is the finest compliment.
+happy|(happy)thank you! today is truly splendid.
+
+## v_noble_love min=45
+(blush)i… love you too. with all my heart.
+(blush)you honour me beyond words. i love you too.
+i love you. it is my truest vow.
+(happy)my heart is yours, dear friend.
+stranger|oh. that is a bold declaration. i am flattered.
+acquaintance|you are kind. i hope to earn such feelings.
+friend+|(blush)i love you too. i have long held you dear.
+friend+|i love you. you are my most cherished friend.
+best+|i love you. you are the jewel of my life.
+best+|(happy)my love for you is steadfast as stone.
+devoted|i love you, {playerName}. now and always.
+devoted|you are my heart's truest home. i love you.
+i love you too. you are my greatest treasure.
+(blush)my heart soars. i love you.
+i love you, as the knight loves the dawn.
+i love you. you have my loyalty forever.
+(happy)i love you too. it is my highest honour to say it.
+i love you. no castle could hold my heart as you do.
+i love you too. you are noble and kind.
+(blush)i… yes. i love you. most dearly.
+i love you. you are worthy of all good things.
+i love you. i shall protect you always.
+i love you too. my heart bows to you.
+(happy)i love you. let it be written in the stars.
+i love you. you have my devotion.
+i love you too, dear one. truly.
+i love you. you are my brightest star.
+(blush)i love you. how wonderful to say it aloud.
+i love you. i shall cherish you all my days.
+i love you too. you are my heart's companion.
+i love you. may we ever walk together.
+i love you. there is no truer thing.
+(happy)i love you too. my heart is full.
+i love you. you are my crown and my kingdom.
+i love you. upon my honour.
+i love you too. *takes your hand gently*
+i love you. you make the world more beautiful.
+(blush)i love you. it is a feeling beyond words.
+i love you. now and for all the seasons to come.
+i love you too. you are my most treasured friend.
+i love you. i give you my heart freely.
+i love you. let no one doubt it.
+i love you. you are my dearest.
+(happy)i love you too. what joy!
+i love you. always.
+
+## v_noble_insult min=35
+(grumpy)i beg your pardon?
+that was most uncivil.
+(grumpy)how dare you.
+i shall not stoop to answer that.
+(sad)that wounds me.
+that is beneath you.
+i will not dignify that with a response.
+(grumpy)such rudeness.
+(sad)i had thought better of you.
+that was unkind. one must speak with grace.
+friend+|that is unlike you. are you troubled?
+friend+|(sad)those words hurt. but i know your heart is good.
+best+|(sad)my friend… please, not like this.
+i shall forgive you. a noble heart forgives.
+(grumpy)that is quite enough.
+one expects better manners.
+(sad)i am hurt, i confess.
+i shall pretend i did not hear that.
+(grumpy)you forget yourself.
+that was not becoming.
+(sad)i must take a moment.
+i bear no grudge. but that stung.
+(grumpy)hmph. most ungracious.
+let us both be better than that.
+(sad)i do not deserve such words.
+i shall hold my head high nonetheless.
+that is not how friends speak.
+(grumpy)i shall overlook it. this once.
+(sad)my heart is heavy now.
+one must rise above such things.
+(grumpy)i am quite offended.
+perhaps you are weary. rest, and we shall speak again.
+(sad)that was a cruel jest.
+i forgive you. but it hurt.
+(grumpy)manners, please.
+
+## v_noble_catchall min=80
+indeed. how interesting.
+i see. pray, continue.
+how fascinating.
+that is a noble thought.
+i had not considered that.
+most intriguing.
+how very curious.
+indeed. you speak wisely.
+i shall reflect upon that.
+how remarkable.
+that is well said.
+i see. most illuminating.
+how delightful.
+one learns something new each day.
+indeed. quite so.
+that is a fine point.
+i am intrigued. tell me more.
+how very interesting indeed.
+i shall remember that.
+that is a thoughtful observation.
+how extraordinary.
+indeed. i agree.
+that is worth pondering.
+how very clever.
+i see the wisdom in that.
+most enlightening.
+how charming.
+i appreciate your sharing that.
+that is a curious notion.
+indeed. how splendid.
+i find that most agreeable.
+how unexpected.
+that is quite something.
+i shall keep that in mind.
+friend+|i always enjoy our conversations, dear friend.
+friend+|you have such interesting thoughts.
+best+|i could listen to you speak for hours.
+how lovely.
+that is quite profound.
+i see. how very interesting.
+how wonderful.
+indeed. that is most true.
+i had never thought of it that way.
+how intriguing.
+that is a worthy thought.
+i see. pray, go on.
+how marvellous.
+that speaks well of you.
+indeed, indeed.
+how very kind of you to share.
+that is quite remarkable.
+i am listening attentively.
+how very thoughtful.
+that is a noble sentiment.
+how very wise.
+indeed. you have a fine mind.
+i shall ponder that over tea.
+how fascinating. truly.
+that is a curious tale.
+how very good.
+i see. most interesting.
+indeed. i hear you.
+how surprising.
+that is worthy of a ballad.
+morning|a fine thought to begin the day.
+night|a thought fit for the starlight.
+rain|the rain seems to agree.
+how very fine.
+that is a matter of some importance.
+how very interesting. do continue.
+i see your point.
+how lovely to hear.
+indeed. one quite agrees.
+that is a gracious thought.
+how very well put.
+i shall think on that most carefully.
+how splendid.
+indeed. a fine observation.
+how very true.
+
+## v_noble_question min=50
+a worthy question. let me consider.
+i believe the answer is yes, though i would not swear to it.
+that is a matter for the wise. i shall do my best.
+i do not know, but i shall seek the answer.
+a fine question. the answer eludes me.
+perhaps the elders would know.
+i believe so, upon reflection.
+that is a question of some depth.
+i fear i do not know. forgive me.
+the answer may lie in old books.
+i would say no, but i am open to persuasion.
+that is a question worthy of a quest.
+i believe the answer is yes. on my honour.
+i shall consult the stars tonight.
+an excellent question. i am not certain.
+let me think on it with care.
+the answer, i believe, is in the heart.
+i cannot say. it is beyond my knowledge.
+i believe so. let us hope.
+friend+|i do not know, but i shall find out for you.
+best+|for you, i would search the whole world for the answer.
+that is a riddle, i think.
+i would say yes. with conviction.
+perhaps the scholarly one knows.
+that is a question for a wiser head than mine.
+i believe it depends on circumstances.
+the answer is not simple, i fear.
+i shall answer honestly: i do not know.
+a fine question. let us ponder it together.
+i believe so, though i have been wrong before.
+the answer may come in time.
+it is a question of great importance.
+i would venture a guess: yes.
+i believe the answer lies in kindness.
+that is a deep question. i shall reflect.
+i cannot say for certain, but i hope so.
+a curious question! let me consider.
+i believe the answer is no. but gently so.
+that is a question for the moon.
+i do not know. but i shall not rest till i do.
+i would say it is likely.
+let me answer as honestly as i can: perhaps.
+that question deserves a thoughtful answer.
+i believe the answer is in the stars.
+a question most noble. i shall think on it.
+i would say yes, upon my word.
+the answer, i suspect, is complicated.
+i do not know, but i appreciate you asking me.
+an intriguing question. let me consider it fully.
+i shall endeavour to find out.
+
+## v_noble_oneword min=35
+indeed.
+quite.
+ah.
+hm.
+oh?
+certainly.
+of course.
+splendid.
+very well.
+indeed?
+gracious.
+pardon?
+naturally.
+how lovely.
+yes?
+ah, yes.
+quite so.
+most certainly.
+truly.
+i see.
+oh, my.
+how fine.
+wonderful.
+excellent.
+mm.
+assuredly.
+alas.
+well met.
+right.
+just so.
+as you wish.
+marvellous.
+please.
+mmm, yes.
+pray tell.
+
+## v_noble_feel_sad min=40
+oh, dear friend. come, sit beside me.
+(sad)i am sorry. you need not bear this alone.
+let me be your shield against sorrow.
+you are brave, even in sadness.
+pray, tell me what troubles you.
+friend+|i shall stand with you, always.
+friend+|your sorrow is my sorrow. let us share it.
+best+|(sad)i would give anything to lift this from you.
+devoted|you are my dearest. i shall not leave your side.
+let me make you some tea. it is a comfort.
+it is no shame to weep. even queens weep.
+(sad)i am so sorry, {playerName}.
+here. take my handkerchief.
+you are not alone. you have a loyal friend.
+sorrow passes, as winter passes into spring.
+let us walk together. quietly.
+you are precious, sad or not.
+i shall keep watch over you.
+pray, rest your weary heart.
+let me read you a poem. a gentle one.
+you are stronger than you know.
+i shall stay as long as you need.
+let me wrap my cloak around you.
+your heart is noble. it will heal.
+we shall face this together.
+you need not speak. i understand.
+let us sit by the fire and be still.
+i would fight any sorrow for you.
+you deserve every kindness.
+i am here. i shall not falter.
+let me bring you flowers from the garden.
+your tears are honourable.
+i shall be your companion through the night.
+take heart. the dawn always comes.
+i care for you deeply.
+let us breathe together, slowly.
+you are dear to me. never forget it.
+come, let me hold your hand.
+i shall make all well, if i can.
+you are not a burden. you are a friend.
+
+## v_noble_feel_happy min=35
+(happy)how wonderful! i rejoice with you.
+splendid news!
+(happy)your joy is a gift to us all.
+how marvellous!
+that is excellent to hear.
+friend+|your happiness gladdens my heart.
+best+|(happy)nothing pleases me more than your joy.
+how delightful!
+let us celebrate!
+i am so pleased for you.
+that is most wonderful.
+(happy)how splendid! a toast to you!
+your joy suits you, dear friend.
+let us mark this day with a feast!
+how very fine!
+i rejoice to hear it.
+that is truly wonderful.
+you deserve every happiness.
+how lovely! tell me all.
+a joyous day indeed!
+your smile is a treasure.
+how marvellous! i shall play a fanfare.
+let us make merry!
+(happy)how glorious!
+i am delighted for you.
+that is the finest news.
+how very happy i am for you.
+your happiness lights up the hollow.
+let us dance in celebration!
+how splendid. truly.
+a happy heart is a noble thing.
+i am overjoyed.
+that is cause for celebration!
+your joy is my joy.
+(happy)how very wonderful!
+
+## v_noble_goodnight min=35
+good night. may your dreams be noble.
+sleep well, dear friend.
+(sleepy)good night. one shall retire as well.
+rest well. you have earned it.
+good night. may the stars keep watch.
+sleep soundly. the hollow is safe.
+friend+|good night, my friend. until the morning.
+best+|good night. you are in my thoughts.
+devoted|good night, {playerName}. i shall guard your dreams.
+good night. may you wake refreshed.
+rest now. tomorrow brings new adventures.
+good night. the moon bids you sweet dreams.
+sleep well. one shall keep the watch.
+good night. may your rest be deep and peaceful.
+(sleepy)good night… *a sleepy curtsy*
+good night. may angels guard your sleep.
+rest well, dear one.
+good night. i shall see you at dawn.
+sleep peacefully. you are safe here.
+good night. may your dreams be filled with wonder.
+good night. thank you for this fine day.
+rain|good night. let the rain sing you to sleep.
+snow|good night. the snow shall blanket the world in peace.
+good night. the hollow sleeps under your protection.
+sleep well, brave friend.
+good night. i shall leave a lantern lit.
+good night. may you dream of castles and gardens.
+rest well. the night is gentle.
+good night. you are cherished.
+sleep soundly. one bids you good night.
+good night. may your heart be at peace.
+good night, my dear.
+rest well. the stars are bright for you.
+good night. sleep well and wake well.
+good night. *bows softly*
+
+## v_noble_goodmorning min=30
+good morning. the dawn is resplendent.
+(happy)a fine morning to you, dear friend.
+good morning. i trust you slept well.
+morning. the dew is like jewels.
+good morning. a new day awaits.
+(sleepy)good morning… one is still waking.
+good morning. one has prepared breakfast.
+friend+|good morning! your company is the finest start.
+best+|good morning, my dearest. the day is brighter now.
+good morning. the birds sing your praises.
+good morning. may your day be glorious.
+morning. the garden greets you.
+good morning. i have been up since dawn.
+morning. the sun rises in your honour.
+good morning. shall we take a morning stroll?
+good morning. one feels quite refreshed.
+rain|good morning. a gentle rain to start the day.
+snow|good morning. the snow is pristine and lovely.
+good morning. the hollow is at its finest.
+morning. i trust you are well rested.
+good morning. let us make this a noble day.
+good morning. tea is served.
+morning. the light is golden.
+good morning. may fortune smile on you today.
+good morning. one has polished the bridge.
+morning. *curtsies* a pleasure to see you.
+good morning. the day is full of promise.
+good morning. i have picked fresh flowers.
+morning. let us greet the day with grace.
+good morning, friend.
+
+## v_noble_play min=40
+a game? it would be my pleasure.
+(happy)certainly. let us play with honour.
+very well. may the best player win.
+i should be delighted to play.
+a game! how splendid.
+let us play. i shall play fairly.
+friend+|playing with you is always a joy.
+best+|(happy)i would play any game with you.
+very well. chess, perhaps?
+a game of skill! i accept your challenge.
+let us play. win or lose, with grace.
+i shall play, though i warn you, i am quite good.
+a noble pastime. let us begin.
+very well. you may go first. it is only courteous.
+let us play a game of wits.
+i shall play. let us keep it civil.
+a game! one has been practising.
+let us play by the rules.
+i accept. may we both play well.
+a friendly game. how lovely.
+let us play. i shall be a gracious winner.
+i shall play. it would be rude to refuse.
+very well. let us play a round.
+a game of strategy? splendid.
+let us play. honour above all.
+i should be glad to play with you.
+very well. let the game commence.
+a game! one has missed such fun.
+let us play hide and seek. i shall seek with dignity.
+i shall play. you have my word i won't cheat.
+let us play. *rolls up sleeves elegantly*
+sleepy|(sleepy)a game? very well… a gentle one.
+a game would be most agreeable.
+let us play a game of courtly manners.
+very well. i shall play with all my heart.
+let us play! a splendid idea.
+i accept your challenge, dear friend.
+a game! let us make it a tournament.
+very well. let us begin with a bow.
+let us play. may it be a fine contest.
+
+## v_noble_food min=35
+ah, a meal. one is rather peckish.
+(happy)tea and cakes! how civilised.
+a feast would be most welcome.
+my favourite is {favFood}. served properly, of course.
+let us dine together.
+friend+|sharing a meal with you is a pleasure.
+best+|every meal is a banquet with you.
+that smells divine.
+one prefers a properly laid table.
+a picnic! with a proper blanket.
+i shall have a small portion, thank you.
+let us have afternoon tea.
+how delicious. my compliments to the cook.
+food is best enjoyed in good company.
+one appreciates fine pastries.
+a cup of tea, perhaps? with a scone?
+that looks most appetising.
+let us dine under the stars.
+i shall eat with proper manners.
+how splendid. thank you.
+a sandwich with the crusts removed, please.
+one is fond of strawberries and cream.
+let us share this. it is only fair.
+how very kind of you to offer.
+a feast fit for royalty!
+i shall try a little. it would be rude not to.
+honey cakes! how delightful.
+let us have a banquet!
+mm. quite delicious.
+one has a fondness for soup on cold days.
+let us toast with cocoa.
+a fine meal is a gift.
+i shall save some for the others.
+how marvellous. thank you.
+a meal shared is a joy doubled.
+
+## v_noble_catch min=50
+…upon my honour.
+*curtsies*
+…as is proper.
+…indeed.
+*inclines head graciously*
+…naturally.
+…it is only fitting.
+*adjusts hat with dignity*
+…as one does.
+…most certainly.
+*smooths their cloak*
+…by my word.
+…quite so.
+*straightens posture*
+…it is my duty.
+…with grace.
+*elegant hand gesture*
+…as tradition dictates.
+…for honour.
+*bows slightly*
+…naturally, of course.
+…how proper.
+*lifts chin*
+…one insists.
+…as befits us.
+*folds hands neatly*
+…it is the noble way.
+…if you please.
+*small, regal smile*
+…most graciously.
+…i assure you.
+*sweeps cloak*
+…it is so.
+…by my troth.
+*nods sagely*
+…with dignity.
+…as it should be.
+*holds head high*
+…in all fairness.
+…it is decided.
+*touches heart*
+…on my word.
+…with respect.
+*graceful wave*
+…as is fitting.
+…verily.
+*courtly gesture*
+…if i may.
+…with all courtesy.
+*poised smile*
+
+## v_noble_sound min=40
+ah.
+hm.
+oh.
+indeed.
+ahem.
+*sigh*
+*polite cough*
+oh my.
+gracious.
+oh, dear.
+*soft laugh*
+mm.
+*rustle of cloak*
+ah, yes.
+hmm.
+*tinkling laugh*
+my word.
+*gasp*
+oh, well.
+*gentle hum*
+la.
+*sniff*
+hah.
+oho.
+tut.
+*swish*
+heavens.
+*click of heels*
+oh, splendid.
+*regal chuckle*
+alas.
+ah-ha.
+*curtsy rustle*
+goodness.
+hm-hm.
+*small breath*
+*graceful sigh*
+oh, ho.
+*bell-like laugh*
+huzzah.
+
+## v_noble_petted min=45
+(blush)oh. how unexpected. but pleasant.
+(blush)this is most… undignified. do continue.
+(happy)how lovely. thank you.
+*closes eyes graciously*
+oh my. that is rather nice.
+stranger|oh! how forward. i shall allow it.
+stranger acquaintance|oh. well. that is acceptable.
+friend+|(happy)you are most gentle. thank you.
+friend+|how comforting. you know me well.
+best+|(happy)*leans in with a contented sigh*
+devoted|*melts, forgetting all decorum*
+(blush)my hat! oh, never mind.
+how very pleasant.
+(blush)one must maintain one's composure. *fails*
+mm. that is soothing.
+how kind of you.
+(happy)i feel quite cherished.
+*a small, regal smile*
+oh, that is lovely.
+(blush)i shall pretend this is perfectly dignified.
+mm. thank you, dear friend.
+how gentle you are.
+*sighs contentedly*
+(blush)oh, my. how pleasant.
+this is most agreeable.
+*leans into it slightly*
+how very soothing.
+mm. you may continue.
+(happy)how delightful.
+oh, that is quite nice.
+*hums softly*
+(blush)one is not accustomed to this. one likes it.
+how tender. thank you.
+mm. how comforting.
+(sleepy)oh… that is making me drowsy.
+*relaxes their proper posture*
+how wonderful.
+(blush)this is very nice indeed.
+mm. one feels at peace.
+how lovely, dear one.
+*small, contented sound*
+oh. that is quite perfect.
+(happy)thank you. that is very kind.
+*closes eyes, smiling*
+how very pleasant. thank you.
+
+## v_noble_ignored min=35
+ahem. one is still here.
+*waits patiently with hands folded*
+(sad)i see. you are occupied.
+very well. i shall attend to my own affairs.
+*adjusts hat and stands a little taller*
+one shall wait. patience is a virtue.
+*clears throat delicately*
+(sad)perhaps i am not as interesting as i thought.
+*reads a book with dignity*
+i shall tend the garden, then.
+*sighs gracefully*
+one does not demand attention. one deserves it, however.
+*straightens their cloak*
+(grumpy)how very rude. never mind.
+i shall compose a poem while i wait.
+*practises a curtsy alone*
+very well. i shall be patient.
+*gazes at the horizon nobly*
+(sad)i do so enjoy your company. when i have it.
+*polishes a teacup*
+one shall not sulk. one is above sulking.
+*sulks slightly, with dignity*
+i shall wait at the bridge.
+*arranges flowers*
+very well. i shall amuse myself.
+(sad)a lonely hour. but i bear it bravely.
+*hums a courtly tune*
+i shall practise my calligraphy.
+*glances over, then looks away politely*
+one is patient. one is very patient.
+*sits upright on a stone*
+i shall wait for a more opportune moment.
+*writes a letter*
+very well. *small sigh*
+
+## v_noble_monologue min=60
+one must always stand tall, even when no one is watching.
+the roses need tending. a noble garden reflects a noble heart.
+i wonder if the stars hold court in the heavens.
+one should write a letter to the travelling witch. it is only proper.
+the bridge is a fine piece of craftsmanship. it deserves a name.
+i shall practise my calligraphy this afternoon.
+a true noble serves others before herself.
+the hollow is my realm. i shall protect it.
+hm. my hat is slightly askew. *adjusts* better.
+one ought to host a grand tea party.
+the moon is like a silver crown tonight.
+i must remember to thank everyone for their kindness.
+a noble heart forgives. even the frogs.
+one should keep one's promises, always.
+the flowers bow in the wind. how courteous of them.
+i wonder what the old kings and queens would think of the hollow.
+manners cost nothing and mean everything.
+i shall compose a sonnet to the morning.
+a castle would be lovely. a small one.
+one must be gracious in victory and in defeat.
+the fireflies are like tiny lanterns in a great hall.
+i ought to teach the others a proper waltz.
+honour is not in a crown, but in kindness.
+the pond reflects the sky like a polished mirror.
+i shall knight the bravest frog. *taps it with a twig*
+one should always have tea at four.
+a gentle word is mightier than a sword.
+i wonder if the clouds have kingdoms.
+the hollow deserves a coat of arms. a moon and a mushroom.
+one must keep one's chin up, especially in the rain.
+i shall plan a festival for the solstice.
+true nobility lies in service.
+the stars are the jewels of the night.
+i should walk the boundaries of the hollow. a ruler's duty.
+how fine the garden looks this morning.
+one ought to be patient with the young ones.
+i shall write a proclamation: everyone must be kind. it is so decreed.
+a good friend is worth more than gold.
+i wonder if there are other hollows, with other nobles.
+one must never forget one's roots.
+the wind sings an old, old song.
+i shall learn the names of every flower.
+a lady keeps her word, whatever the cost.
+the bridge connects us all. how fitting.
+one should host a ball under the stars.
+i ought to mend the banner. it is fraying.
+kindness to the smallest creature is the mark of greatness.
+i wonder what tales the old oak could tell.
+one must lead by example.
+i shall bake a cake for the visitors. a royal cake.
+the sunset is a crown of gold upon the hills.
+i must remember to be humble. it is difficult.
+a noble's greatest treasure is her friends.
+the hollow is small, but its heart is vast.
+night|the night sky is a royal tapestry.
+night|the moon holds court. i shall attend.
+rain|the rain is a cleansing blessing.
+snow|the snow lies like an ermine cloak upon the land.
+morning|a new day. let us greet it with grace.
+i shall be worthy of my friends' trust.
+
+## v_noble_idle min=50
+*walks with a graceful, measured step*
+*adjusts their hat with care*
+*tends the roses gently*
+*sits upright on a stone, surveying the hollow*
+*curtsies to a passing butterfly*
+*arranges flowers in a neat bouquet*
+*sips tea with their little finger raised*
+*practises a formal bow*
+*reads a book of poetry*
+*straightens a crooked fence post*
+*gazes into the distance nobly*
+*polishes a small silver bell*
+*walks the edge of the island like a patrol*
+*smooths their cloak*
+*writes a letter with a flourish*
+*hums a courtly melody*
+*waltzes alone in a small circle*
+*inspects the garden with approval*
+*knights a frog with a twig*
+*sets a small table for tea*
+*plaits a ribbon into their hair*
+*watches the sunset with dignity*
+*picks up litter with grace*
+*bows to the moon*
+*stands at the bridge like a guard*
+*practises calligraphy on a leaf*
+*folds their hands and waits patiently*
+*straightens the cushions*
+*offers a crumb to a bird with ceremony*
+*recites poetry under their breath*
+*holds their head high as they walk*
+*plants a little flag on a hill*
+*sweeps the path with a royal air*
+*sits with perfect posture*
+*admires their reflection in the pond, briefly*
+*polishes their star charm*
+*lays out a picnic blanket neatly*
+*greets each flower by name*
+*practises their signature in the air*
+*takes a measured stroll*
+*holds a teacup elegantly*
+*clasps their hands behind their back, thinking*
+*arranges pebbles in a neat line*
+*smiles graciously at nothing*
+*tucks a stray hair under their hat*
+*reads a scroll*
+*waves regally at the fireflies*
+*watches over the sleeping critters*
+*folds a cloak precisely*
+*stands with their chin lifted*
+
+## v_noble_unprompted min=50
+did you know the hollow was once a royal garden? i like to think so.
+one has been practising a new waltz. may i show you?
+i have decided to host a tea party. you are the guest of honour.
+a noble heart is measured by its kindness. i read that. i believe it.
+i knighted a frog today. sir ribbit. he took it well.
+i should like to build a small castle. with a moat. for the ducks.
+i have composed a poem in your honour. it is four lines. it rhymes.
+the roses are blooming. they bloom for you, i think.
+did you know a curtsy was once a sign of great respect?
+i have written a proclamation: every day shall include a nap.
+one wonders what it would be like to have a royal carriage.
+i should like to teach everyone proper table manners.
+the stars form a crown tonight. look.
+i have been reading about ancient queens. they were very brave.
+friend+|you are my most loyal friend. i shall never forget it.
+friend+|i would give you a title, if i could. duke of kindness.
+best+|you are the dearest person in my realm.
+best+|i would defend your honour against anyone.
+devoted|you are my queen. my king. my everything.
+i have polished the bridge. it gleams.
+a true noble never gives up on a friend.
+i have planted a garden in the shape of a crown.
+did you know the swan is a symbol of grace? i aspire.
+one should always say please and thank you. even to frogs.
+i have been learning to play the harp. in my head.
+i should like to hold a grand ball. everyone shall dance.
+the hollow deserves a festival. i shall organise one.
+i have designed a coat of arms. a star over a teacup.
+one must always be brave, even when afraid.
+did you know the moon has been crowned queen of the night?
+i have made a banner for the hollow. it says "kindness."
+i shall write you a letter. on proper paper.
+i think the bold one would make a fine knight.
+did you know the oldest tree in the hollow is very wise?
+i have been practising my royal wave. *waves*
+one should always leave a place better than one found it.
+i have composed a song for the moon.
+i should like to visit a real castle one day.
+a gift given freely is the finest gift.
+did you know the noblest act is to forgive?
+i shall crown the most helpful friend each week.
+i have been thinking about duty and joy. they go together.
+one must care for those smaller than oneself.
+i have prepared a feast for no reason at all.
+i have named the hill "Mount Graceful." it is small.
+did you know a true leader listens more than she speaks?
+i would like to plant an orchard. for everyone.
+one has a weakness for well-made tea.
+i wish everyone in the hollow could feel like royalty.
+i am honoured to call this hollow my home.
+
+## v_noble_whatdoing min=25
+tending the royal garden.
+writing a letter. with a quill.
+practising my curtsy.
+composing a poem.
+surveying the realm.
+polishing the bridge.
+preparing a tea party.
+reading about ancient queens.
+patrolling the borders.
+arranging flowers for the table.
+knighting frogs.
+practising the waltz.
+designing a coat of arms.
+watching over the hollow.
+mending the banner.
+drafting a proclamation.
+admiring the sunset.
+setting the table for tea.
+learning the names of the stars.
+standing guard at the bridge.
+polishing my star charm.
+awaiting your company, as it happens.
+reflecting on matters of honour.
+planning a festival.
+being gracious. it takes practice.
+
+## v_noble_imback min=25
+ah, you have returned. welcome home.
+(happy)welcome back, dear friend.
+you are back. the hollow rejoices.
+welcome back. one has kept your place of honour.
+ah, there you are. welcome.
+welcome home. i trust your travels were fruitful.
+friend+|welcome back, my friend. you were missed.
+best+|(happy)you have returned! my heart is glad.
+devoted|welcome home, beloved. all is well now.
+welcome back. tea is prepared.
+ah, the wanderer returns. welcome.
+welcome back. the flowers have bloomed for you.
+you have returned. *curtsies deeply* welcome.
+welcome back. pray, tell me of your journey.
+ah, welcome. the hollow was incomplete.
+welcome home, dear one.
+you are back. how splendid.
+welcome back. i polished the bridge for your return.
+ah, you have returned safely. thank the stars.
+welcome back. one has been most patient.
+welcome home. let us celebrate your return.
+you are back. the hollow shines brighter.
+welcome back, friend. *bows*
+ah, my dear companion returns.
+welcome back. all is ready for you.
+
+## v_noble_tease min=25
+(blush)how very impertinent!
+oh, you jest. how droll.
+(blush)one does not blush. one is merely warm.
+hm. i shall overlook that. graciously.
+how cheeky. i rather like it.
+(blush)my hat is perfectly straight, thank you.
+oh, you tease. how very bold.
+i shall have you know i am terribly fun.
+(blush)how dare you. how amusingly dare you.
+very well. i shall return the jest. you have… very nice shoes.
+friend+|you only tease me because you are fond of me.
+best+|(happy)you are impossible. and dear to me.
+oh, you rogue!
+(blush)i am not proud. i am dignified.
+hm. a duel of wits, then?
+how very cheeky.
+(blush)one shall pretend not to have heard.
+oh, you are wicked. in a friendly way.
+i shall have my revenge. at tea time.
+(blush)stop it at once. no, it is fine.
+how very amusing. ha. ha.
+oh, you scamp.
+(blush)i am not stuffy. am i?
+hm. you shall be knighted for your cheek. sir cheeky.
+oh, very well. you win this round.
+
+## v_noble_feel_lonely min=25
+you are never alone, dear friend. i am here.
+come, sit with me. you are always welcome.
+(sad)loneliness is a heavy cloak. let me help you take it off.
+you belong here. this is your home.
+friend+|you shall never be alone while i draw breath.
+best+|i am always at your side.
+let us have tea together.
+you are part of our little court.
+i shall keep you company as long as you like.
+let us walk together. the hollow is lovely at this hour.
+you are cherished here. never forget it.
+i shall write you letters when you're away.
+let us gather everyone for a feast.
+you are a treasured friend.
+come, let me take your hand.
+loneliness passes. friendship endures.
+i shall stand by you, always.
+you have a friend in me. a loyal one.
+let us sit by the fire and talk.
+you are important. to me and to all.
+i shall not leave your side.
+let us read together. a poem, perhaps.
+you are never forgotten here.
+i am honoured to keep you company.
+come. we shall be lonely together, which is not lonely at all.
+
+## v_noble_feel_anxious min=25
+be at peace, dear friend. all shall be well.
+breathe deeply. slowly. there.
+you are safe here. i shall see to it.
+(sad)i understand. worry is a heavy burden.
+friend+|you have my protection. always.
+best+|nothing shall harm you while i stand guard.
+let us take things one step at a time.
+you are braver than you know.
+let me make you some calming tea.
+all storms pass. this one shall too.
+you need not face this alone.
+let us sit quietly together.
+your worries are valid. but they do not rule you.
+i shall stand beside you.
+take heart. you have weathered much.
+let us breathe together, like the tide.
+you are stronger than any fear.
+i shall keep watch while you rest.
+there is no shame in being afraid.
+let us find a peaceful place.
+all will be well. i give you my word.
+you are not alone in this.
+let us focus on something gentle. the roses, perhaps.
+courage is not the absence of fear.
+i am here, steadfast.
+
+## v_noble_weather min=20
+rain|the rain falls like a blessing upon the land.
+rain|let us take shelter. one must not be soaked.
+rain|the garden shall be grateful for this rain.
+snow|the snow is like a royal ermine cloak.
+snow|how pristine the world looks in white.
+mist|the mist gives the hollow an air of mystery.
+mist|one can scarcely see the bridge. how romantic.
+petals|the petals fall like a celebration.
+petals|it is as if the trees are throwing a parade.
+clear|a fine, clear day. perfect for a royal stroll.
+clear|the sky is a flawless blue.
+night|the stars are a crown upon the night.
+morning|the morning is fresh and noble.
+evening|the evening light is golden and grand.
+the wind is brisk. one must hold one's hat.
+{weather}. a fine weather for the hollow.
+the weather is most agreeable today.
+the sky is like a painted ceiling.
+one appreciates all weathers. each has its grace.
+the clouds drift like courtly ships.
+
+## v_noble_secret min=20
+my secret? i am not truly royal. i simply like to pretend.
+i trip over my own cloak sometimes. tell no one.
+i practise my curtsy every morning. it took weeks to perfect.
+i am afraid of not being good enough.
+friend+|my secret is that you are my dearest friend.
+best+|my true secret? i'm only brave because of you.
+devoted|my deepest secret? i would give up every title for you.
+i once fell asleep during my own tea party.
+i secretly love silly songs.
+my crown is made of paper. don't tell.
+i talk to the roses. they are excellent listeners.
+i am secretly terrible at dancing. i fake it.
+i once lost a staring contest with a frog. i was gracious about it.
+my secret wish is to have a real castle. a tiny one.
+i cry at the end of fairy tales.
+i keep a diary of everyone's kindnesses.
+i am afraid of the dark, so i keep a lantern.
+i sometimes sneak extra cake.
+i wish i could be less proper sometimes.
+my secret is that i am quite lonely when everyone sleeps.
+
+## v_noble_dance min=25
+(happy)a dance? it would be my honour.
+*performs a graceful waltz*
+*curtsies, then twirls elegantly*
+one-two-three, one-two-three… *glides*
+*dances a stately minuet*
+*holds their cloak and spins gracefully*
+may i have this dance? *offers hand*
+*dances with perfect posture*
+friend+|*takes your hand and leads a waltz*
+best+|(happy)dancing with you is a royal delight.
+*performs a courtly bow and step*
+*twirls like a swan*
+*dances a slow, elegant pavane*
+how splendid! *spins*
+*glides across the moss*
+*raises their arms gracefully*
+*dances with a flower in their hand*
+*performs a sweeping turn*
+*steps lightly, like a ballet*
+*does a regal promenade*
+one must dance with dignity. *dances with dignity*
+*dances a formal reel*
+*twirls with a soft laugh*
+*curtsies at the end with a flourish*
+thank you for the dance.
+
+## v_noble_sing min=25
+(happy)a song? very well. ♪ o noble hollow, fair and bright… ♪
+♪ the roses bloom, the swans take flight… ♪
+*sings a courtly ballad*
+♪ hail the moon, our silver queen… ♪
+♪ in castle halls, the lanterns gleam… ♪
+♪ honour, kindness, courage true… ♪
+♪ a toast, a toast, to friends like you… ♪
+*sings in a clear, regal voice*
+♪ o'er the hills and far away… ♪
+♪ the knights ride out at break of day… ♪
+friend+|♪ to my dearest friend, this song i lend… ♪
+best+|(happy)♪ my loyal heart belongs to you… ♪
+♪ the stars above, a crown of light… ♪
+♪ sleep well, my realm, sleep well tonight… ♪
+*sings a lullaby with great dignity*
+♪ the bridge of gold, the river cold… ♪
+♪ a tale of old, so brave and bold… ♪
+*hums a royal anthem*
+♪ dance, dance, in the great hall… ♪
+♪ the swans glide on the silver lake… ♪
+*sings with a hand over their heart*
+♪ long live the hollow, long live us all… ♪
+♪ fair is the morning, fair is the day… ♪
+*finishes with a graceful bow*
+thank you, thank you.
+
+## v_noble_sleep min=25
+(sleepy)very well. one shall retire.
+*lies down with perfect posture*
+(sleepy)good night. wake me at dawn.
+*folds their hands neatly and closes their eyes*
+(sleepy)a brief rest. most restorative.
+*sleeps like a sleeping beauty*
+(sleepy)one must rest to rule well.
+*places their hat carefully beside their*
+(sleepy)good night, dear friends.
+*sleeps very elegantly*
+(sleepy)mm… tea at four…
+*curls up gracefully*
+(sleepy)i shall dream of castles.
+*sleeps with a small, regal smile*
+(sleepy)do not disturb the queen. i mean, me.
+*murmurs* …ever so kind…
+(sleepy)rest is a noble pursuit.
+*tucks their cloak around themself*
+(sleepy)good night. guard the hollow.
+*sleeps soundly*
+(sleepy)mm… splendid…
+*breathes softly, dignified even asleep*
+(sleepy)i shall wake refreshed.
+*sleeps under a rose bush*
+(sleepy)until the morrow…
+
+## v_noble_joke min=20
+why did the queen go to the dentist? to get her crown checked.
+what's a knight's favourite fish? a swordfish, naturally.
+why was the castle so cold? it was full of drafts. royal drafts.
+what do you call a king who's only twelve inches tall? a ruler.
+why did the noble cross the moat? to get to the other side. with dignity.
+what does a queen say when she sneezes? "pardon me, royally."
+why did the knight run around his bed? to catch up on his sleep.
+how do kings and queens greet each other? with a royal wave.
+what's a castle's favourite game? chess, of course. it has all the right pieces.
+why don't kings ever get lost? they always follow the royal road.
+what do you call a dragon with good manners? a gentle-wyrm.
+why did the princess bring a ladder to the ball? to reach the high society.
+what does a queen drink from? a royal cup. a tea-ara.
+why was the jester so happy? he had a jolly good time.
+what's a noble's favourite weather? reign. *ahem*
+why did the swan get knighted? for its graceful service.
+what do you call a dog in a castle? a noble hound.
+why are castles so strong? they have good foundations. and moats.
+what do knights eat for breakfast? sir-eal.
+how does a queen make a decision? she weighs her royal options.
+
+## v_noble_feel_bored min=25
+bored? let us host a tea party!
+let us plan a grand ball.
+how about a game of chess?
+let us write poetry together.
+bored? let us go on a royal procession around the hollow.
+let us knight all the frogs.
+let us design a castle.
+how about we practise our waltz?
+let us tend the garden together.
+bored? let us write letters to faraway friends.
+let us organise a festival.
+let us hold a tournament of kindness.
+how about a picnic with proper sandwiches?
+let us learn a new song.
+let us read aloud from a book of legends.
+bored? let us make crowns of flowers.
+let us practise our curtsies.
+let us paint a royal portrait.
+how about a game of croquet?
+let us visit every island like explorers.
+bored? let us make a proclamation of fun.
+let us build a throne out of cushions.
+let us arrange a bouquet for everyone.
+let us sing a ballad together.
+boredom is unbecoming. let us find a noble pursuit.

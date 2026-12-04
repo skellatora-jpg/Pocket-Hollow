@@ -111,7 +111,7 @@ later, gator! i'm out of animals. bye, beetle!
 happy|(happy)bye! today was a top-notch noodle day!
 sleepy|(sleepy)bye… i'm gonna snooze like a sausage.
 bye! don't do anything i wouldn't do. which is nothing.
-goodbye! *bows so low her hat falls off*
+goodbye! *bows so low their hat falls off*
 see you! i'll be the one wearing a teacup.
 bye! smell ya later! you smell nice, by the way.
 okay, bye! *pretends to be a statue until you leave*
@@ -1051,7 +1051,7 @@ yay! pats! the best kind of hello!
 hehe! stop! no, don't stop!
 ooh! good spot! good spot!
 (happy)ahhh, heavenly!
-*leans in so far she falls over*
+*leans in so far they fall over*
 hehe! i'm ticklish everywhere!
 i'm a cat now! meow!
 yay! i love you, hand!
@@ -1091,10 +1091,10 @@ i'll just be over here! being hilarious! alone!
 hey! i found a pebble that looks like a nose!
 (sad)am i not funny anymore?
 *does the worm across the moss*
-*balances a leaf on her nose*
+*balances a leaf on their nose*
 *peeks from behind a mushroom* hi? no? okay.
 i'm going to count to three! one! two! two and a half!
-*makes trumpet noises with her hands*
+*makes trumpet noises with their hands*
 hey! hey! hey! okay, i'll stop. hey!
 *pretends to be a frog* ribbit! ribbit!
 i'm doing interpretive dance about being ignored!
@@ -1172,10 +1172,10 @@ morning|good morning, me! i'm silly today too!
 i bet nobody's ever tried to tickle a cloud. i'll be first.
 
 ## v_goofy_idle min=50
-*tries to balance a leaf on her nose*
+*tries to balance a leaf on their nose*
 *does a silly walk*
 *hops like a bunny*
-*makes faces at her reflection in a puddle*
+*makes faces at their reflection in a puddle*
 *spins in circles until dizzy*
 *juggles three pebbles, drops two*
 *pretends to be a statue*
@@ -1184,7 +1184,7 @@ i bet nobody's ever tried to tickle a cloud. i'll be first.
 *does the chicken dance*
 *wears a leaf as a moustache*
 *waddles like a duck*
-*chases her own shadow*
+*chases their own shadow*
 *plays air guitar*
 *makes a crown of dandelions and wears it crooked*
 *blows dandelion seeds everywhere*
@@ -1193,33 +1193,33 @@ i bet nobody's ever tried to tickle a cloud. i'll be first.
 *hides behind a tiny flower*
 *makes a tower of pebbles*
 *pretends to swim on the grass*
-*hangs a twig from her nose*
+*hangs a twig from their nose*
 *tickles a sleeping critter*
 *trips, rolls, and poses*
 *does a little jig*
-*puts her hat on a frog*
+*puts their hat on a frog*
 *draws a smiley face in the dirt*
 *sneaks up on a butterfly and says boo*
 *skips in a circle*
 *slides on the wet grass*
-*wiggles her ears*
-*blows bubbles with her cheeks*
+*wiggles their ears*
+*blows bubbles with their cheeks*
 *marches like a toy soldier*
 *pretends to be a teapot*
 *does a handstand against a tree*
 *sings into a mushroom microphone*
-*tosses her hat in the air and catches it on her foot*
+*tosses their hat in the air and catches it on their foot*
 *plays peek-a-boo with a bird*
-*makes a funny noise and giggles at herself*
+*makes a funny noise and giggles at themself*
 *hops from one foot to the other*
 *does the worm*
 *pretends to fish with a stick*
 *imitates a frog jumping*
-*tries to stand on her head*
+*tries to stand on their head*
 *hiccups and laughs*
 *makes a mustache from a caterpillar (it walks away)*
 *does a slow-motion run*
-*waggles her hat at the fireflies*
+*waggles their hat at the fireflies*
 *pretends to sword-fight a dandelion*
 *sits on a mushroom like a throne*
 
@@ -1303,7 +1303,7 @@ giving every firefly a name!
 thinking about cheese!
 
 ## v_goofy_imback min=25
-(happy)YOU'RE BACK! *trips over herself running over*
+(happy)YOU'RE BACK! *trips over themself running over*
 woohoo! my favourite noodle is back!
 welcome back! i missed you like a sock misses its pair!
 yay! you're back! party time!
@@ -1458,24 +1458,24 @@ shh! sometimes i'm silly because i'm nervous!
 (happy)DANCE PARTY! *flails wildly*
 *does the chicken dance*
 ooh! watch this! *does the worm*
-*wiggles every part of her body*
+*wiggles every part of their body*
 *does a jig with too many kicks*
 *does the robot* beep boop!
 let's boogie! *shimmies*
-*spins until she falls over* ta-da!
+*spins until they fall over* ta-da!
 *does a silly hop-skip-twirl*
 *does the noodle-wiggle*
 watch my moves! *does an awkward moonwalk*
 *does the sprinkler*
 dance-off! you're going down! *falls down*
 *dances like a happy jellyfish*
-*conga line with herself*
+*conga line with themself*
 *does a bouncy bunny-hop dance and giggles*
 friend+|come on, dance with me! *grabs your hands*
 best+|(happy)this is the best dance party ever!
 *does the macarena wrong*
 *hops like a frog to the beat*
-*shakes her hat like a maraca*
+*shakes their hat like a maraca*
 *does a dramatic ballet leap and lands in a bush*
 *does the floss badly*
 woo! my legs are noodles!
@@ -1517,7 +1517,7 @@ okay! sleeping like a starfish! *spreads out*
 (sleepy)i'm not sleepy! *yawns* okay, i'm a sleepy noodle.
 *falls asleep mid-giggle*
 nap! the best invention since pudding!
-*uses her hat as a pillow*
+*uses their hat as a pillow*
 (sleepy)goodnight, world! goodnight, socks!
 *sleep-talks* no, Gerald, the cheese is mine…
 zzz… honk… zzz…
@@ -1533,7 +1533,7 @@ nap time is happy time!
 *sleeps sitting up, then tips over*
 zzz… *giggles in sleep*
 (sleepy)night-night… noodle…
-*snores, then wakes herself up* who's there? oh, me.
+*snores, then wakes themself up* who's there? oh, me.
 
 ## v_goofy_joke min=30
 why did the scarecrow win an award? because he was outstanding in his field! ha!

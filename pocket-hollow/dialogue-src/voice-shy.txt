@@ -452,7 +452,7 @@ thank you… you noticed. you always notice.
 that's so nice… i'll be glowing for ages.
 (blush)i… don't know what to say. thank you.
 thank you… i was practising being good at things.
-oh… me? *looks behind herself* oh, me.
+oh… me? *looks behind themself* oh, me.
 thank you… i hope i can make you feel like that too.
 that's the second-best thing anyone's said. the first was also you.
 thank you… i'm going to tell a beetle about it.
@@ -984,13 +984,13 @@ um, if that's okay.
 *tiny nod*
 …shh.
 …i mean it, though.
-*fiddles with her charm*
+*fiddles with their charm*
 …mostly.
 …okay.
 *hat wobble*
 …that's all.
 …hee.
-*holds her own hands*
+*holds their own hands*
 …i'm glad i said it.
 …was that too much?
 *soft giggle*
@@ -1112,7 +1112,7 @@ hm… maybe later.
 …i'll talk to this pebble then.
 (sad)…was it something i said?
 …i'll be very patient.
-*hums to herself*
+*hums to themself*
 …that's alright. i'm good at quiet.
 …i hope you're okay.
 *glances over, glances away*
@@ -1204,20 +1204,20 @@ morning|morning makes everything sparkly. too sparkly.
 snow|the snow makes everyone quiet. like me.
 
 ## v_shy_idle min=50
-*sits on the moss and hugs her knees*
+*sits on the moss and hugs their knees*
 *watches a firefly carefully*
-*fixes her hat, then fixes it again*
+*fixes their hat, then fixes it again*
 *draws a tiny flower in the dirt*
 *hums very softly*
-*peeks at everyone from behind her hat*
+*peeks at everyone from behind their hat*
 *picks a daisy and doesn't know who to give it to*
 hm… quiet day.
 *counts pebbles*
 *stretches with a little squeak*
-*smooths her capelet*
+*smooths their capelet*
 *whispers to a mushroom*
 it's nice here…
-*tucks a braid behind her ear*
+*tucks a braid behind their ear*
 *sits very still so a butterfly lands*
 *traces clouds with a finger*
 *tidies a corner of moss*
@@ -1225,12 +1225,12 @@ it's nice here…
 *sways a tiny bit to the wind*
 *smiles at nothing in particular*
 *wanders in a careful little circle*
-*rests her chin on her hands*
+*rests their chin on their hands*
 *makes a tiny wish on a dandelion*
-*taps her boots together*
+*taps their boots together*
 *listens to the grass*
 *hides a pebble for later*
-*plays with her star charm*
+*plays with their star charm*
 *does one very quiet twirl*
 *arranges three leaves in a row*
 *looks up and smiles at the sky*
@@ -1243,12 +1243,12 @@ mm… peaceful.
 *folds a leaf into a tiny boat*
 *watches the water ripple*
 *sniffs a flower and sneezes quietly*
-*yawns behind her hand*
-*checks her pockets for crumbs*
+*yawns behind their hand*
+*checks their pockets for crumbs*
 *walks along the edge very carefully*
 *straightens a fallen twig*
 *leans against a mushroom*
-*hums the menu song under her breath*
+*hums the menu song under their breath*
 *tries to whistle, only breath comes out*
 *smiles shyly at a passing bird*
 *stacks two pebbles and celebrates quietly*
@@ -1321,14 +1321,14 @@ okay… just one twirl. one. okay two.
 i'll dance if you dance first.
 *hat falls off mid-spin* …oops.
 dancing makes me giggly.
-*holds her skirt and does a little bow*
+*holds their skirt and does a little bow*
 okay… a slow dance. like a leaf falling.
 *sways like a flower*
 i'll dance a tiny bit. a sliver of dance.
 (blush)you're making me do a happy wiggle.
 friend+|*dances a bit more freely* okay this is fun.
 best+|(happy)i'll dance with you. hold my hands?
-*bounces once and hides behind her hat*
+*bounces once and hides behind their hat*
 it's a shy dance. it's mostly standing.
 *spins, then curtseys very properly*
 hee… my heart is dancing more than my feet.
@@ -1340,7 +1340,7 @@ okay… i'll try the wiggle. *wiggles*
 okay… only a little song. la-li-lu…
 i'm not loud… so it's a whisper song.
 ♪ little moss, little moss… ♪ that's all i know.
-*sings into her sleeve* ♪ hm-hm-hmmm ♪
+*sings into their sleeve* ♪ hm-hm-hmmm ♪
 ♪ fireflies, fireflies, please glow for me… ♪
 okay… don't listen too hard. ♪ la-la… ♪
 ♪ the moon is small, and so am i… ♪
@@ -1363,7 +1363,7 @@ i sang! did you hear? it was small.
 
 ## v_shy_sleep min=25
 (sleepy)okay… nap time.
-*curls up under her hat*
+*curls up under their hat*
 (sleepy)mm… i'll sleep a little.
 night… *yawns*
 okay… i'll rest my eyes. just my eyes.
@@ -1372,14 +1372,14 @@ i'm sleepy… can you stay nearby?
 *snuggles into the moss*
 okay… i'll dream something nice for you.
 (sleepy)sleep sounds perfect.
-*tucks her braids under her chin*
+*tucks their braids under their chin*
 mm… cozy.
 okay… wake me if something nice happens.
 (sleepy)i'm already halfway there…
 *yawns a tiny yawn*
 yes… sleep. good idea.
 i'll sleep right here. it's my spot.
-*pulls her capelet around herself*
+*pulls their capelet around themself*
 okay… goodnight, for now.
 (sleepy)five minutes… or fifty.
 *curls into a little ball*
