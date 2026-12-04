@@ -78,11 +78,20 @@ Weather follows the season and changes every few minutes; `/weather rain` (or sn
 ## Friendships, rare events and minigames
 - **Friends, rivals and crushes:** pairs of friends grow closer, hold friendly contests (rivals keep a score), have small squabbles that always end in a make-up, and sometimes get an innocent crush (blushing, compliments, shy glances). See them in 📖 Book → 💞 Friends.
 - **Rare events:** a travelling witch visits now and then with a gift; meteor showers on some nights (extra falling shards); a mystery egg can appear and hatch into a new friend after about 3 real days. Try them anytime with `/event traveller`, `/event meteor`, `/event egg`.
-- **Minigames** (🎮 Games tab, or `/play starcatch|hide|memory`): Star Catch (drag your basket, a friend plays too), Hide & Seek (friends hide behind things; tap where you think they are, listen for giggles, no time limit) and Memory Cards (pairs of things you've spawned; your friend remembers cards too). Every game pays star shards, winning pays a little more.
+- **Minigames:** Star Catch, Hide & Seek and Memory Cards now live on the Games Shelf (below).
 - **Calm mode** slows walking, spaces out events, skips squabbles and turns minigames into team play.
+
+## Games Shelf
+Open 🎮 Games in the menu or type `/games`. Pick who plays, pick a mode (**Play** with me, **Watch** them play, **Teach** me, where a friend explains every move), then drag a game box into the arena or press ▶.
+- **Board games:** tic-tac-toe (3×3 and 4×4), Connect 4, checkers (compulsory jumps, kings), dots & boxes, memory match (cards from things you've spawned; friends remember cards they've seen). Undo and hints, speed button when watching.
+- **Quick games:** rock-paper-scissors (friends learn your habits), Petal Guess (word guessing with words they know), Echo Song (musical pattern memory), 20 questions (both ways), riddles (345 original ones), balloon pop, dress-up challenge judged by each friend's taste, Star Catch.
+- **Arena games:** tag, fetch, tiny racing on spawned rides, hide & seek.
+- Friends' AI is minimax tuned by personality and mood: bold ones take risks, sleepy ones slip, best friends sometimes let you win. Skill grows with practice. Records (wins/losses/draws, favourite game, nemesis) show on the shelf.
+- Bored friends invite you to a game. On some evenings they hold a **Game Night** (or `/gamenight`): a round-robin with a leaderboard; watch any match with commentary.
+- Every game pays a few star shards, winning a little more. Shortcuts: `/play <game> [play|watch|teach]`.
 
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.
 
 ## Tests
-`npm test` runs Playwright scenarios at desktop and phone sizes and saves screenshots to `shots/`.
+`npm test` runs Playwright scenarios at desktop and phone sizes and saves screenshots to `shots/`. `npm run test-games` checks every game's rules (wins, illegal moves, draws) and the AI.

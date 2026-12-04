@@ -29,6 +29,7 @@ import { Shards } from './shards.js';
 import { Home } from './home.js';
 import { Depth } from './depth.js';
 import { Minigames } from './minigames.js';
+import { GameShelf } from './games/shelf.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -76,6 +77,7 @@ class Game {
     try { new Home(this); } catch (e) { console.error('home', e); }
     try { new Depth(this); } catch (e) { console.error('depth', e); }
     try { new Minigames(this); } catch (e) { console.error('minigames', e); }
+    try { new GameShelf(this); } catch (e) { console.error('games', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
@@ -585,6 +587,7 @@ class Game {
       try { this.home?.update(dt); } catch (e) { console.warn('home', e); }
       try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
+      try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

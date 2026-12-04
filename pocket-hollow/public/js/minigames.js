@@ -174,64 +174,6 @@ export class Minigames {
     deck.forEach((c, i) => { c.i = i; });
     return deck;
   }
-  startMemory(opp) {
-    const g = this.g, L = this.openLayer('🃏 Memory Cards', opp);
-    const narrow = innerWidth < 600, pairs = narrow ? 6 : 8;
-    const deck = this.memoryDeck(opp, pairs);
-    const A = { id: 'memory', you: 0, them: 0, turn: 'you', open: [], seen: new Map(), busy: false, done: false };
-    const recall = clamp(0.45 + (opp?.brain?.bond?.value ?? 30) / 250 + (opp?.data.traits?.playfulness || 0) * 0.05, 0.4, 0.8) * (this.calm ? 1.05 : 1);
-    const grid = el('div', { class: 'mg-grid' + (narrow ? ' narrow' : '') });
-    const turnEl = el('div', { class: 'mg-turn', 'aria-live': 'polite' });
-    L.L.append(turnEl, grid);
-    const btns = deck.map((c) => el('button', { class: 'mg-cardbtn', 'aria-label': 'face-down card', onclick: () => { if (A.turn === 'you' && !A.busy) flip(c); } }, el('span', { class: 'mg-face' }, c.e)));
-    grid.append(...btns);
-    const render = () => {
-      deck.forEach((c, i) => { btns[i].classList.toggle('up', c.up || c.done); btns[i].classList.toggle('done', c.done); btns[i].setAttribute('aria-label', c.up || c.done ? (c.name || c.e) : 'face-down card'); });
-      L.score.textContent = this.calm ? `pairs found together: ${A.you + A.them}` : `you ${A.you} · ${opp?.name || 'friend'} ${A.them}`;
-      turnEl.textContent = A.turn === 'you' ? 'Your turn: flip two cards' : `${opp?.name || 'Your friend'} is thinking…`;
-    };
-    const flip = (c) => {
-      if (c.up || c.done || A.open.length >= 2) return;
-      c.up = true; A.open.push(c); A.seen.set(c.i, c.e); g.audio.sfx('tap', { pitch: rand(0.9, 1.2) }); render();
-      if (A.open.length === 2) {
-        A.busy = true;
-        const [a, b] = A.open;
-        setTimeout(() => {
-          if (A.done) return;
-          if (a.e === b.e) {
-            a.done = b.done = true; A[A.turn === 'you' ? 'you' : 'them']++; g.audio.sfx('chime', { pitch: 1.2 });
-            if (A.turn === 'you' && chance(0.6)) this.sayIn(opp, 'game_cheer');
-          } else { a.up = b.up = false; A.turn = A.turn === 'you' ? 'them' : 'you'; }
-          A.open = []; A.busy = false; render();
-          if (deck.every((c) => c.done)) return end();
-          if (A.turn === 'them') setTimeout(friendTurn, 900);
-        }, 850);
-      }
-    };
-    // the friend remembers cards it has seen (sometimes it forgets, like anyone)
-    const friendTurn = () => {
-      if (A.done || A.turn !== 'them') return;
-      const hidden = deck.filter((c) => !c.done && !c.up);
-      const known = (c) => A.seen.has(c.i) && chance(recall);
-      let first = null, second = null;
-      for (const a of hidden) { if (!known(a)) continue; const b = hidden.find((x) => x !== a && x.e === a.e && known(x)); if (b) { first = a; second = b; break; } }
-      if (!first) { first = pick(hidden.filter((c) => !A.seen.has(c.i))) || pick(hidden); }
-      flip(first);
-      setTimeout(() => {
-        if (A.done) return;
-        if (!second) { const rest = deck.filter((c) => !c.done && !c.up); second = rest.find((x) => x.e === first.e && A.seen.has(x.i) && chance(recall)) || pick(rest.filter((c) => !A.seen.has(c.i))) || pick(rest); }
-        if (second) flip(second);
-      }, 750);
-    };
-    const end = (early) => {
-      if (A.done) return; A.done = true; this.closeLayer(); this.active = null;
-      if (!early || A.you + A.them > 0) this.finish('memory', { you: A.you, them: this.calm ? 0 : A.them, opp, base: 2, perPoint: 0.5, extra: `(${A.you} pairs) ` });
-    };
-    A.quit = () => end(true);
-    this.active = A;
-    render();
-  }
-
   // ================= 🙈 Hide & Seek (in the hollow) =================
   startHide() {
     const g = this.g;

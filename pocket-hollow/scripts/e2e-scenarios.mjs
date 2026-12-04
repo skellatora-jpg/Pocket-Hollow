@@ -1,5 +1,16 @@
 // Scenarios for scripts/e2e.mjs — each phase adds to this list.
 import fs from 'node:fs';
+/** Play a board game on the Games Shelf table: pick(A) returns your move; friends move on their own. */
+async function playBoard(page, pick, maxSteps = 120) {
+  const src = pick.toString();
+  for (let k = 0; k < maxSteps; k++) {
+    const st = await page.evaluate((src) => { const A = window.__ph.games.active; if (!A || A.over || !A.s) return 'over'; if (A.busy || A.thinking || A.players[A.s.turn].kind !== 'you') return 'wait'; const f = eval('(' + src + ')'); A.tryMove(f(A)); return 'moved'; }, src);
+    if (st === 'over') return;
+    await page.waitForTimeout(st === 'wait' ? 300 : 450);
+  }
+  throw new Error('board game did not finish');
+}
+
 export default [
   {
     name: 'p1-arena',
@@ -722,29 +733,23 @@ export default [
       await shot('friends');
       // minigames: the Games tab is unlocked
       await page.click('.pm-btn[data-tab="games"]');
-      await page.waitForSelector('.mg-card');
+      await page.waitForSelector('.gm-box');
       await shot('games-panel');
       const before = await C(() => window.__ph.shards.n);
-      await page.click('.mg-card:has-text("Star Catch") button');
+      await page.click('.gm-box:has-text("Star Catch") button.mint');
       await page.waitForSelector('.mg-canvas');
       const box = await page.locator('.mg-canvas').boundingBox();
       for (let i = 0; i < 28; i++) { await page.mouse.move(box.x + box.width * (0.2 + (i % 5) * 0.15), box.y + box.height * 0.8); await wait(250); }
       await shot('starcatch');
       await page.click('.mg-x');
       await page.waitForFunction(() => !document.querySelector('.mg-layer') && !window.__ph.minigames.active);
-      // memory cards: play it through by peeking at the deck
+      // memory cards (now on the Games Shelf table): play it through by peeking at the deck
       await C(() => window.__ph.chat.command('/play memory'));
-      await page.waitForSelector('.mg-cardbtn');
-      await shot('memory');
-      for (let guard = 0; guard < 80; guard++) {
-        const st = await C(() => { const A = window.__ph.minigames.active; return A ? { turn: A.turn, busy: A.busy } : null; });
-        if (!st) break;
-        if (st.turn !== 'you' || st.busy) { await wait(400); continue; }
-        await C(() => { const btns = [...document.querySelectorAll('.mg-cardbtn')]; const faces = btns.map((b) => b.textContent); const open = btns.filter((b) => !b.classList.contains('up') && !b.classList.contains('done'));
-          const a = open[0]; const b = open.find((x) => x !== a && x.textContent === a.textContent); a.click(); setTimeout(() => b.click(), 150); });
-        await wait(1300);
-      }
-      await page.waitForFunction(() => !window.__ph.minigames.active, null, { timeout: 30000 });
+      await page.waitForSelector('.gm-table canvas');
+      await page.click('.gm-how button').catch(() => {});
+      await wait(600); await shot('memory');
+      await playBoard(page, (A) => { const s = A.s; const open = A.legal(); if (s.open.length === 1) { const f = s.deck[s.open[0]]; return open.find((i) => s.deck[i] === f) ?? open[0]; } for (const a of open) { const b = open.find((x) => x !== a && s.deck[x] === s.deck[a]); if (b != null) return a; } return open[0]; });
+      await page.click('.gm-bar button:has-text("Done")');
       // hide and seek in the hollow
       await wait(2000);
       await C(() => window.__ph.chat.command('/play hide'));
@@ -758,6 +763,151 @@ export default [
       await wait(1500);
       if ((await C(() => window.__ph.shards.n)) <= before) throw new Error('no shards from games');
       await shot('after');
+    },
+  },
+  {
+    name: 'p14-games',
+    url: '/?t=0.45&weather=clear&nointro',
+    views: process.env.P14_VIEWS ? process.env.P14_VIEWS.split(',') : undefined,
+    async run({ page, view, wait, shot }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log('   ·', view, m);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.games.inviteT = 9999; g.games.nightT = 9999; g.depth && (g.depth.evT = 9999); g.social.t = 9999; });
+      await C(() => window.__ph.chat.command('/adopt starseer'));
+      await page.waitForFunction(() => window.__ph.world.characters.length === 2, null, { timeout: 20000 });
+      await wait(2500);
+      await C(() => { for (const c of window.__ph.world.characters) { c.brain.s.energy = 90; c.brain.wake?.(); } window.__ph.social.t = 9999; if (window.__ph.social.convo) window.__ph.social.end(true); });
+      const startShards = await C(() => window.__ph.shards.n);
+      const done = async () => { await page.waitForSelector('.gm-bar button:has-text("Done")', { timeout: 60000 }); await page.click('.gm-bar button:has-text("Done")'); await page.waitForFunction(() => !document.querySelector('.gm-table')); };
+      const how = async () => { await page.click('.gm-how button', { timeout: 3000 }).catch(() => {}); };
+      // shelf
+      await page.click('.pm-btn[data-tab="games"]');
+      await page.waitForSelector('.gm-box');
+      if ((await page.locator('.gm-box').count()) < 18) throw new Error('shelf is missing games');
+      await shot('shelf');
+      // tic-tac-toe from the shelf button
+      await page.click('.gm-box:has-text("Tic-tac-toe") button.mint');
+      await page.waitForSelector('.gm-how'); await shot('how'); await how();
+      await playBoard(page, (A) => { const l = A.legal(); return l.includes(4) ? 4 : l[0]; });
+      await wait(400); await shot('ttt-end');
+      await done(); log('tic-tac-toe ok');
+      // connect 4, watch mode at full speed
+      await C(() => { window.__ph.games.speed = 3; window.__ph.chat.command('/play connect4 watch'); });
+      await page.waitForSelector('.gm-table canvas'); await wait(2500); await shot('c4-watch');
+      await page.waitForSelector('.gm-bar button:has-text("Done")', { timeout: 120000 }); await done(); log('connect 4 watch ok');
+      // checkers, teach mode: the hint ring shows, take a few turns, then stop
+      await C(() => { window.__ph.games.speed = 1; window.__ph.chat.command('/play checkers teach'); });
+      await page.waitForSelector('.gm-table canvas'); await how();
+      await playBoard(page, (A) => A.legal()[0], 4).catch(() => {});
+      await wait(800); await shot('checkers-teach');
+      await page.click('.gm-table .mg-x'); await page.waitForFunction(() => !document.querySelector('.gm-table')); log('checkers ok');
+      // dots and boxes: play it through
+      await C(() => window.__ph.chat.command('/play dots'));
+      await page.waitForSelector('.gm-table canvas'); await how();
+      await playBoard(page, (A) => { const l = A.legal(); return l[Math.floor(l.length / 2)]; }, 60);
+      await shot('dots-end'); await done(); log('dots ok');
+      // rock paper scissors
+      await C(() => window.__ph.chat.command('/play rps'));
+      await page.waitForSelector('.gm-big'); await how();
+      for (let k = 0; k < 14 && await page.locator('.gm-big:not([disabled])').count(); k++) { await page.locator('.gm-big').nth(k % 3).click().catch(() => {}); await wait(2300); if (k === 1) await shot('rps'); }
+      await done(); log('rps ok');
+      // petal guess: guess the word's letters
+      await C(() => window.__ph.chat.command('/play hangman'));
+      await page.waitForSelector('.gm-key'); await how();
+      await wait(500); await page.keyboard.press('e'); await page.keyboard.press('q'); await wait(400); await shot('hangman');
+      const word = await C(() => [...document.querySelectorAll('.gm-key')].length && window.__ph.games.table && null);
+      void word;
+      for (const l of 'aeioustrnlcdpmhgbfywkvxzj') { if (!(await page.locator('.gm-table').count())) break; if (await page.locator('.gm-bar button:has-text("Done")').count()) break; await page.locator(`.gm-key[data-l="${l}"]`).click({ timeout: 2000 }).catch(() => {}); await wait(120); }
+      await done(); log('petal guess ok');
+      // echo song: watch the friends play it
+      await C(() => { window.__ph.games.speed = 3; window.__ph.chat.command('/play simon watch'); });
+      await page.waitForSelector('.gm-pad'); await wait(1500); await shot('simon');
+      await page.waitForSelector('.gm-bar button:has-text("Done")', { timeout: 120000 }).catch(async (e) => { throw new Error('simon stuck: ' + JSON.stringify(await C(() => ({ round: window.__ph.games.active?.round, over: window.__ph.games.active?.over, status: document.querySelector('.gm-table .mg-turn')?.textContent, bar: document.querySelector('.gm-bar')?.textContent })))); });
+      await done(); log('echo song ok');
+      await C(() => { window.__ph.games.speed = 1; });
+      // 20 questions: you guess their thing
+      await C(() => window.__ph.chat.command('/play twentyq'));
+      await page.waitForSelector('.gm-table'); await how();
+      await page.click('.gm-bar button:has-text("I guess")');
+      await page.locator('.gm-qs button').nth(0).click(); await page.locator('.gm-qs button').nth(1).click(); await page.locator('.gm-qs button').nth(11).click();
+      await wait(300); await shot('twentyq');
+      for (let k = 0; k < 20 && !(await page.locator('.gm-bar button:has-text("Done")').count()); k++) { await page.fill('.gm-guess input', 'zebra' + k); await page.click('.gm-guess button'); await wait(80); }
+      await done(); log('20q ok');
+      // riddles: answer correctly by peeking
+      await C(() => window.__ph.chat.command('/play riddles'));
+      await page.waitForSelector('.gm-riddle'); await how();
+      await wait(400); await shot('riddle');
+      await page.fill('.gm-guess input', 'definitely not it'); await page.click('.gm-guess button'); await wait(300);
+      for (let k = 0; k < 6; k++) { if (await page.locator('.gm-bar button:has-text("Done")').count()) break; await page.click('.gm-bar button:has-text("Tell me")').catch(() => {}); await wait(1700); }
+      await done(); log('riddles ok');
+      // balloon pop: tap the balloons for a bit, then stop
+      await C(() => window.__ph.chat.command('/play balloons'));
+      await page.waitForSelector('.gm-table canvas'); await how();
+      const box = await page.locator('.gm-canvas').boundingBox();
+      for (let k = 0; k < 16; k++) { await page.mouse.click(box.x + box.width * (0.15 + (k % 6) * 0.14), box.y + box.height * (0.3 + (k % 3) * 0.2)); await wait(220); }
+      await shot('balloons');
+      await page.click('.gm-table .mg-x'); await page.waitForFunction(() => !window.__ph.games.table || !!document.querySelector('.gm-bar button:has-text("Done")'));
+      if (await page.locator('.gm-bar button:has-text("Done")').count()) await done();
+      log('balloons ok');
+      // dress-up challenge
+      await C(() => window.__ph.chat.command('/play dressup'));
+      await page.waitForSelector('.gm-dress .st-sw'); await how();
+      await page.locator('.gm-dress .st-sw').nth(1).click(); await page.locator('.gm-dress .st-sw').nth(12).click();
+      await wait(800); await shot('dressup');
+      await page.click('.gm-ready');
+      await page.waitForSelector('.gm-judge', { timeout: 15000 }); await page.waitForSelector('.gm-bar button:has-text("Change back")', { timeout: 15000 });
+      await wait(800); await shot('dressup-judged');
+      await page.click('.gm-bar button:has-text("Change back")'); await page.waitForFunction(() => !document.querySelector('.gm-table')); log('dress-up ok');
+      // tag: tap a friend
+      await C(() => window.__ph.chat.command('/play tag'));
+      await page.waitForSelector('.gm-world-banner'); await wait(1500);
+      const pos = await C(() => { const g = window.__ph, c = g.world.characters[0], p = g.renderer.project(c.x, c.y, c.headHeight * 0.5); return { x: p.x, y: p.y }; });
+      await page.mouse.click(pos.x, pos.y); await wait(600); await shot('tag');
+      if (!(await C(() => window.__ph.games.world?.tagged?.size >= 1))) log('(tag: tap missed, friend ran too fast)');
+      await page.click('.gm-world-banner button:has-text("Stop")'); await page.waitForFunction(() => !window.__ph.games.world);
+      if (await page.locator('.gm-bar button:has-text("Done")').count()) await done();
+      log('tag ok');
+      // fetch: throw twice
+      await C(() => window.__ph.chat.command('/play fetch'));
+      await page.waitForSelector('.gm-world-banner'); await wait(2500);
+      const vp = page.viewportSize();
+      await page.mouse.click(vp.width * 0.35, vp.height * 0.45); await wait(3500); await shot('fetch');
+      await page.click('.gm-world-banner button:has-text("Stop")'); await page.waitForFunction(() => !window.__ph.games.world); await wait(300);
+      log('fetch ok');
+      // tiny racing, watched
+      await C(() => window.__ph.chat.command('/play race watch'));
+      await page.waitForSelector('.gm-world-banner'); await wait(5500); await shot('race');
+      await page.waitForFunction(() => !window.__ph.games.world, null, { timeout: 40000 }); log('race ok');
+      // hide and seek with a friend seeking
+      await wait(1500);
+      await C(() => window.__ph.chat.command('/play hide watch'));
+      await page.waitForSelector('.gm-world-banner'); await wait(6000); await shot('hide-watch');
+      await page.waitForFunction(() => !window.__ph.games.world, null, { timeout: 90000 }).catch(async () => { await page.click('.gm-world-banner button:has-text("Stop")'); });
+      await page.waitForFunction(() => window.__ph.world.characters.every((c) => c.model.root.visible)); log('hide watch ok');
+      // a bored friend invites you
+      await wait(1500);
+      for (let k = 0; k < 30 && !(await page.locator('.gm-invite').count()); k++) { await C(() => { const G = window.__ph.games; G.lastGameAt = 0; for (const c of window.__ph.world.characters) { if (!['idle', 'wander'].includes(c.brain.state)) c.brain.set('idle', 5); c.anim.sleeping = false; } G.maybeInvite(); }); await wait(500); }
+      await page.waitForSelector('.gm-invite', { timeout: 5000 }); await shot('invite');
+      await page.click('.gm-invite button:has-text("Maybe later")');
+      // game night: a couple of matches in the background, then the scores
+      await C(() => window.__ph.chat.command('/gamenight'));
+      await page.waitForSelector('.gm-night-banner');
+      await C(() => { window.__ph.games.night.t = 0; });
+      await page.waitForFunction(() => window.__ph.games.night?.i >= 1, null, { timeout: 20000 });
+      await page.click('.gm-night-banner button:has-text("Scores")'); await wait(500); await shot('gamenight');
+      await page.keyboard.press('Escape');
+      await C(() => { const G = window.__ph.games; G.night.matches.length = Math.min(G.night.matches.length, G.night.i); G.night.t = 0; });
+      await page.waitForFunction(() => !window.__ph.games.night, null, { timeout: 10000 });
+      // records, shards, skill
+      const r = await C(() => { const g = window.__ph, c = g.world.characters[0]; return { recs: Object.keys(c.data.gameRecords || {}).length, skill: Object.keys(c.data.gameSkill || {}).length, played: g.save.data.games.played, shards: g.shards.n, nights: g.save.data.gameNight.nights }; });
+      log(JSON.stringify(r));
+      if (r.recs < 6 || r.skill < 6 || r.played < 8 || r.nights < 1) throw new Error('records not kept ' + JSON.stringify(r));
+      if (r.shards <= startShards) throw new Error('no shards from games');
+      await wait(1000); await shot('after');
     },
   },
 ];
