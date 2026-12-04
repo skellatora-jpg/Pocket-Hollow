@@ -67,6 +67,7 @@ export class Uses {
     chat.talk = async (text) => { try { if (this.fromChat(text)) return; } catch (e) { console.warn(e); } return origTalk(text); };
   }
   say(c, pool, it, emotion) { try { const r = lineFor(c, pool, { ...this.g.chat.env(c), itemName: it?.name || 'thing', noExtras: true }); this.g.speech.say(c, r.text, emotion || r.emotion || 'happy', { hold: 2 }); this.g.chat.pushLog?.(c.name, r.text); } catch (e) { console.warn(e); } }
+  kindFor(it) { return useFor(it)?.kind || null; }
   busy(it) { for (const u of this.active.values()) if (u.it === it) return true; return false; }
 
   // ---------- asking ----------

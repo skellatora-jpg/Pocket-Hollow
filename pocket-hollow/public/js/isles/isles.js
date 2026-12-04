@@ -11,6 +11,7 @@
 //     time, never a countdown), with bouncy clouds, a rainbow slide and a weather machine; then it drifts off.
 // Islands are walkable regions registered in WALK.isles (world.js routes friends over the bridges).
 import * as THREE from 'three';
+import { buildRimDecor } from '../rim-decor.js';
 import { el } from '../ui.js';
 import { W, toon, outline, nightness } from '../render.js';
 import { WALK, walkRegion } from '../world.js';
@@ -174,8 +175,17 @@ export class Isles {
       const prof = [[R + 0.05, 0], [R + 0.1, -0.3], [R * 0.9, -1.1], [R * 0.6, -2.3], [R * 0.3, -3.4], [0.01, -4.1]].reverse().map(([x, y]) => new THREE.Vector2(x, y));
       root.add(M(new THREE.LatheGeometry(prof, 40), '#6f4a6e', 0.04));
       const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.06, 6, 80), new THREE.MeshBasicMaterial({ color: '#8fcbb3', fog: false })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.05; root.add(rim);
-      const n = Math.round(I.r * 34);
-      for (let i = 0; i < n; i++) { const a = (i / n) * TAU + rand(-0.05, 0.05), s = rand(0.2, 0.38); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(TAU), rand(TAU), 0); root.add(st); }
+      const par = I.parent === 'main' ? { x: 0, y: 0 } : ISLE_BY[I.parent] || { x: 0, y: 0 };
+      const PAL = {
+        grove: { leafA: '#7a6fb0', leafB: '#a99ad6', pine: '#5d5490', bush: ['#6f68a0', '#8a7fc0', '#5d5490'], capA: '#9fe3e0', capB: '#ffb3c7' },
+        pond: { leafA: '#6fb592', leafB: '#a8e0b8', bush: ['#5f9a83', '#7fc2a0', '#9fd8a8'], capA: '#fff1dc' },
+        tower: { stone: ['#b8b0d6', '#9a90c0', '#7d74a6'], leafA: '#5d6f9e', leafB: '#8a9ad0', pine: '#4a5a86' },
+        glade: { leafA: '#8fd6a8', leafB: '#c8f0b0', capA: '#ffe39b' },
+      }[I.id] || {};
+      try {
+        buildRimDecor(root, R, { seed: 31 + I.id.length * 7 + Math.round(I.x * 10), avoid: [Math.atan2(par.y - I.y, par.x - I.x), ...(I.id === 'grove' ? [Math.atan2(-2.42 + 1.45, 3.32 - 2.2)] : [])], palette: PAL,
+          lanterns: I.id === 'glade' ? 1 : 2, trees: I.id === 'tower' ? 2 : I.id === 'glade' ? 2 : 3, waterfall: I.id === 'pond' || I.id === 'glade', cliffDrop: 3.4, scale: Math.max(0.6, I.r) });
+      } catch (e) { console.warn('rim decor', e); }
     }
     // locked: a soft mist sits on the island
     const mist = new THREE.Group();

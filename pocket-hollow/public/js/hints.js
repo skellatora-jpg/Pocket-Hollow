@@ -10,7 +10,7 @@ const HINTS = [
   { id: 'spawn', after: 6, icon: '✨', text: () => 'Try /spawn apple — or anything you can imagine', done: (g) => g.save.data.stats.itemsSpawned > 0, needs: ['chat'] },
   { id: 'drag', after: 8, icon: '🎈', text: () => `${touch() ? 'Press and drag' : 'Drag'} things to pick them up and throw them`, done: (g) => !!g.save.data.flags?.dragged, needs: ['spawn'] },
   { id: 'orbit', after: 25, icon: '🌙', text: () => touch() ? 'Drag the sky to look around · pinch to zoom' : 'Drag the sky (or press Q / E) to look around', done: (g) => Math.abs(g.renderer.orbit.yaw) > 20, needs: ['chat'] },
-  { id: 'adopt', after: 60, icon: '🫖', text: () => 'The hollow has room for friends: tap 👭 in the Do menu (or /friends) to see who might come', done: (g) => g.world.characters.length > 1, needs: ['spawn'] },
+  { id: 'adopt', after: 60, icon: '🫖', text: () => 'The hollow has room for friends: open the 👭 Friends tab to see who might come', done: (g) => g.world.characters.length > 1, needs: ['spawn'] },
   { id: 'help', after: 40, icon: '📖', text: () => '/help lists every command · /memories opens her diary', done: () => false, needs: ['adopt'] },
 ];
 
@@ -21,7 +21,7 @@ export class Hints {
   get seen() { const f = (this.g.save.data.flags ||= {}); return (f.hints ||= {}); }
   update(dt) {
     const g = this.g;
-    if (g.scene !== 'game' || g.settings.hints === false) { this.hide(); return; }
+    if (g.scene !== 'game' || g.settings.hints === false || g.tutorial?.on) { this.hide(); return; }
     if (this.cur) {
       this.cur.t += dt;
       if (this.cur.h.done(g) || this.cur.t > 14) { this.seen[this.cur.h.id] = true; this.hide(); this.t = 0; }

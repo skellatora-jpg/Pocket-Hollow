@@ -1,5 +1,6 @@
 // Main menu: living title screen, pill buttons, settings / collection / gallery / about dialogs, easter eggs.
 import { el, $ } from './ui.js';
+import { LORE } from './tutorial.js';
 import { pick, chance, rand } from './util.js';
 import { kv } from './save.js';
 import { smartPanel, openSmartModal } from './ai/smart-ui.js';
@@ -161,11 +162,12 @@ export class Menu {
     const aiRow = el('div', { class: 'row' }, el('span', {}, 'Chat brain', el('small', { class: 'ai-status' }, g.aiAvailable ? 'Claude is connected (via your server key).' : 'Offline dialogue engine (no API key on the server).')), g.aiAvailable ? (() => { const b = el('button', { class: 'toggle' + (s.ai ? ' on' : ''), role: 'switch', 'aria-checked': String(!!s.ai), 'aria-label': 'Use AI chat', onclick: () => { g.setSetting('ai', !g.settings.ai); b.classList.toggle('on', g.settings.ai); b.setAttribute('aria-checked', String(g.settings.ai)); } }, el('span', { class: 'knob' })); return b; })() : el('span', { class: 'badge' }, 'offline'));
     const body = el('div', { class: 'settings' },
       el('h3', {}, 'Sound'), slider('Music', 'music'), slider('Sound effects', 'sfx'), toggle('Mute everything', 'muted'),
-      el('h3', {}, 'Comfort'), sizeRow, toggle('Reduced motion', 'reducedMotion', 'Fewer bounces and particles'), toggle('Colourblind-friendly palette', 'cbPalette'), toggle('Calm mode', 'calm', 'Softer music, slower walking, gentler events, no squabbles, team-up minigames'), toggle('Lighter effects', 'lowFx', 'For older devices'), toggle('Show hints', 'hints', 'Little tips while you play'), toggle('Surprise portals', 'surprisePortals', 'Now and then a star portal stirs open by itself (always with a warning, never in calm mode)'),
+      el('h3', {}, 'Comfort'), sizeRow, toggle('Reduced motion', 'reducedMotion', 'Fewer bounces and particles'), toggle('Colourblind-friendly palette', 'cbPalette'), toggle('Calm mode', 'calm', 'Softer music, slower walking, gentler events, no squabbles, team-up minigames'), toggle('Lighter effects', 'lowFx', 'For older devices'), toggle('Show hints', 'hints', 'Little tips while you play'), toggle('Welcome tour', 'tutorial', 'Lumi shows new Star Keepers around on a new game'), toggle('Surprise portals', 'surprisePortals', 'Now and then a star portal stirs open by itself (always with a warning, never in calm mode)'),
       el('h3', {}, 'Chat'), aiRow, smartPanel(g),
       el('h3', {}, 'Your save'),
       el('div', { class: 'btn-row' },
         el('button', { class: 'pill pill-cream small', onclick: () => { g.replayIntro(); } }, '🎬 Replay intro'),
+        el('button', { class: 'pill pill-lilac small', onclick: () => { g.ui.closeTopModal(); g.tutorial?.replay(); } }, '🏮 Replay the welcome tour'),
         el('button', { class: 'pill pill-mint small', onclick: () => { g.save.exportFile(); g.ui.toast('Save downloaded', { icon: '💾' }); } }, '💾 Export save'),
         el('button', { class: 'pill pill-butter small', onclick: () => fileIn.click() }, '📦 Import save'),
         el('button', { class: 'pill pill-rose small', onclick: async () => {
@@ -203,7 +205,8 @@ export class Menu {
 
   openAbout() {
     const body = el('div', { class: 'about' },
-      el('p', {}, 'Pocket Hollow is a tiny floating garden where round, squishy friends live, remember, and grow.'),
+      el('p', {}, LORE.slice(1).join(' ')),
+      el('p', {}, 'Pocket Hollow is a tiny floating garden where little witches and their friends live, remember, and grow.'),
       el('ul', {},
         el('li', {}, 'Tap a friend to pet them. Tap the grass to call them over.'),
         el('li', {}, 'Type to talk. They remember your name and the things you share.'),

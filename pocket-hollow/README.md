@@ -172,7 +172,7 @@ Weather follows the season and changes every few minutes; `/weather rain` (or sn
 - `/home`, `/inside`, `/shop`, `/movedecor`.
 
 ## Friends you unlock
-Only the first little witch is there at the start. Open `/friends` (✨ Do → 👭 *who might come?*) to see everyone else: each friend has her own arrival screen with a turning 3D preview, lore, how she arrives, and two ways in: a milestone you reach just by playing (become proper friends with someone → Hedge witch, discover 3 recipes → Alchemist, earn 8 mastery stars → Star seer, pats / spawns / chats / days / spells / game wins → the six familiars) or star shards (25–120 ✦). Unlocked friends can be welcomed any time (up to 4 live in the hollow). Friends from older saves stay unlocked.
+Only the first little witch is there at the start. Open the 👭 **Friends** tab (or `/friends`) to see everyone else: each friend has her own arrival screen with a turning 3D preview, lore, how she arrives, and two ways in: a milestone you reach just by playing (become proper friends with someone → Hedge witch, discover 3 recipes → Alchemist, earn 8 mastery stars → Star seer, shoo 25 Gloomlings home → Little wizard (he's bookish, with a tall drooping hat, round glasses and a scarf), pats / spawns / chats / days / spells / game wins → the six familiars) or star shards (25–120 ✦). Unlocked friends can be welcomed any time (up to 4 live in the hollow). Friends from older saves stay unlocked.
 
 ## Friendships, rare events and minigames
 - **Friends, rivals and crushes:** pairs of friends grow closer, hold friendly contests (rivals keep a score), have small squabbles that always end in a make-up, and sometimes get an innocent crush (blushing, compliments, shy glances). See them in 📖 Book → 💞 Friends.
@@ -289,6 +289,14 @@ Nutmeg the squirrel keeps a striped market stall at the front-left edge of the h
 - **Tools:**
   - `npm run sim-battles [waves]` runs 1000 AI-only waves per difficulty and prints win rates, durations and shard income.
   - `npm run check-content` verifies every spell, object, Gloomling, trial, game, decor piece and market item, plus the sounds and dialogue pools they use.
+
+## Everyday care and handy controls
+- **Welcome tour:** on a new game, Lumi the lamplighter (a little chibi guide with a star lantern) pops up after the egg hatches, tells you why the hollow exists, and points at the important buttons one by one: pat your friend, chat, Spawn, Do, Friends, the tummy meters and star shards. **Skip tour** ends it at any time; Settings has a *Welcome tour* switch and *Replay the welcome tour*.
+- **Send one friend:** tap a friend (a gold ring appears under her), then tap the grass anywhere she can walk to: only she goes there and stays a while. ✕ on the chip, Esc or a quick second tap lets go.
+- **Tummies:** small meters under the top bar show how full each friend is. Nobody can starve: a hungry friend just gets a bit glum and rumbly until fed. Tap a glowing meter to give them a snack.
+- **Toys get used properly:** paper planes are thrown and glide, boomerangs curve back, spinning tops get spun, squishy toys squeezed; only balls and other round things get kicked and roll.
+- **Portal rests:** after a battle (or *Not now* on a surprise portal) the portal rests for a few minutes. A surprise portal always shows a warning first.
+- **Island edges:** every island has its own rim of stone clusters, little trees, bushes, mushrooms, fences, signposts, lanterns that glow at night, and springs that spill off the edge as waterfalls.
 
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.

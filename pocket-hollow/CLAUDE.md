@@ -415,3 +415,7 @@ Decision: built as world phase W5 "Visitors" right after W1–W4 (it shares the 
   - **Scripts:** `npm run test-smart` (gate cases plus 200 messages: mock/ollama/none) and `npm run vendor-ai`.
   - **e2e:** `p20-smart`. With vendored libraries it also runs the real wllama engine on a tiny random GGUF. Headless has no WebGPU or network to the hosts, so no real model was run in this sandbox. The CPU engine was checked end to end with a tiny GGUF.
 
+
+## User requests after phase 20 (summarised)
+Portal cooldown + themed warning; cooler but not over-the-top spells; select and send one friend; magical UI facelift; friend unlocks moved to their own 👭 Friends tab; a male wizard friend (unlockable); toys used properly instead of kicked; a hunger meter (never fatal, just a bit sad until fed); more varied island borders (trees, signs, waterfalls off the edge); a first-play welcome tour with a chibi guide who points at menus, a short lore line, and a way to skip it.
+- Polish pass ✅: `battle.js` cooldown + warning, `magic/spell-visuals.js`, `select.js` (send one friend, `brain.goTo` → `stay`), CSS facelift layer, `pocket-menu.js` Friends tab, wizard (`character-art.js` `HE_SPECIES`, `isHe`), `uses.js` throw/spin/squeeze kinds + `brain.updPlay` hand-off (only `rolls` items get kicked), tummy meters + `feed()` in `main.js`, `rim-decor.js` (seeded, merged vertex-colour rim per island: stones, trees, bushes, mushrooms, fences, signs, lanterns, waterfalls), `tutorial.js` (Lumi SVG guide, `LORE`, 11 steps, Skip, settings toggle + replay). e2e `p21-polish`, `p21-tour`.

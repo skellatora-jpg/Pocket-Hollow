@@ -4,6 +4,7 @@
 // this module maps them to 3D (W units per world unit) and back.
 import * as THREE from 'three';
 import { clamp, lerp, damp, ease, TAU, mulberry32, gradientAt, rgba, mixHex, noise1 } from './util.js';
+import { buildRimDecor, updateRimDecor } from './rim-decor.js';
 
 export const W = 10; // three.js units per world unit
 export const PALETTE = {
@@ -241,20 +242,12 @@ export class Renderer {
     this.rimGlowMat = new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
     const glow = new THREE.Mesh(new THREE.TorusGeometry(W, 0.55, 10, 160), this.rimGlowMat); glow.rotation.x = Math.PI / 2; glow.position.y = 0.1; g.add(glow);
     this.rimGlow2 = new THREE.Mesh(new THREE.TorusGeometry(W, 1.3, 10, 160), this.rimGlowMat.clone()); this.rimGlow2.material.opacity = 0.08; this.rimGlow2.rotation.x = Math.PI / 2; this.rimGlow2.position.y = 0.1; g.add(this.rimGlow2);
-    // rim stones
+    // rim: stone clusters, little trees, bushes, a fence, signpost, lanterns and a spring that spills off as a waterfall.
+    // Kept clear where bridges leave (toward each island) and around the market stall and the dock.
     const rng = mulberry32(5);
-    const stoneN = 74;
-    const stones = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), toon('#ffffff'), stoneN);
+    const avoidAt = [[-1.25, -2.3], [2.2, -1.45], [-2.35, 0.15], [0.8, -3.05], [2.5, 1.05], [-0.6, 0.24], [-0.66, 0.6]].map(([x, y]) => Math.atan2(y, x));
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), Sc = new THREE.Vector3(), C = new THREE.Color();
-    for (let i = 0; i < stoneN; i++) {
-      const a = (i / stoneN) * TAU + rng() * 0.04, r = W + 0.15 + rng() * 0.25;
-      P.set(Math.cos(a) * r, 0.05, Math.sin(a) * r);
-      E.set(rng(), rng() * TAU, rng()); Q.setFromEuler(E);
-      const s = 0.32 + rng() * 0.3; Sc.set(s * 1.3, s * 0.75, s);
-      M.compose(P, Q, Sc); stones.setMatrixAt(i, M);
-      stones.setColorAt(i, C.set(mixHex('#b7a3c9', '#8d7aa3', rng())));
-    }
-    g.add(stones);
+    try { buildRimDecor(g, W + 0.2, { seed: 5, avoid: avoidAt, waterfall: true, waterfallAt: 0.55, lanterns: 3, trees: 7, cliffDrop: 9, scale: 1.25 }); } catch (e) { console.warn('rim decor', e); }
     // flowers + mushrooms
     const flowers = [];
     for (let i = 0; i < 34; i++) { const a = rng() * TAU, r = W - 0.3 - rng() * 0.5; flowers.push([Math.cos(a) * r, Math.sin(a) * r]); }
@@ -540,6 +533,7 @@ export class Renderer {
     if (this.orbIsSun !== sunUp) { this.orbIsSun = sunUp; this.orbMat.map.dispose(); this.orbMat.map = canvasTex(this.orbCanvas(sunUp)); this.orbMat.needsUpdate = true; }
     this.orbMat.opacity = 1 - cloudy * 1.5; this.orbGlowMat.opacity = (sunUp ? 0.45 : 0.3) * (1 - cloudy);
     this.sun.position.copy(dir).multiplyScalar(30); this.sun.position.y = Math.max(8, this.sun.position.y);
+    updateRimDecor(1 / 60, night, this.time || 0);
     this.rimGlowMat.opacity = 0.06 + night * 0.08; this.rimGlow2.material.opacity = 0.015 + night * 0.025;
     this.rimMat.color.set(mixHex('#7fbfa6', '#a8d8c4', night));
   }

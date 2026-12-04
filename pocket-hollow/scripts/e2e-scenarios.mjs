@@ -1861,6 +1861,20 @@ export default [
       // ✕ lets go: the next tap is the old group ripple
       await page.click('.send-chip-x'); await wait(200);
       if (await C(() => window.__ph.select.active)) throw new Error('chip ✕ did not clear');
+      // ---- tummies: a hungry friend glows, one tap feeds her
+      await C(() => { const g = window.__ph, c = g.world.characters[0]; c.brain.s.hunger = 92; g.tummyKey = ''; g.renderStatus(); });
+      await wait(400);
+      if (!(await C(() => !!document.querySelector('.tummy.low')))) throw new Error('no hungry tummy');
+      await shot('tummy-hungry');
+      await C(() => document.querySelector('.tummy.low').click());
+      await page.waitForFunction(() => window.__ph.world.characters[0].brain.s.hunger < 80, null, { timeout: 20000 });
+      log('fed: hunger now ' + Math.round(await C(() => window.__ph.world.characters[0].brain.s.hunger)));
+      // ---- a paper plane gets thrown, not kicked
+      await C(async () => { const g = window.__ph, c = g.world.characters[1]; const { resolveItem } = await import('/js/catalogue.js'); const r = await resolveItem('paper plane'); const [it] = g.items.spawn(r.spec, 1, { x: c.x + 0.05, y: c.y + 0.03 }); window.__plane = it; g.after(0.6, () => g.uses.start(c, it, { asked: true })); });
+      await page.waitForFunction(() => window.__ph.uses.active.get(window.__ph.world.characters[1].id)?.sub === 'fly', null, { timeout: 15000 });
+      await wait(350); await shot('plane-throw');
+      const pz = await C(() => window.__plane.z); log('plane in the air at z=' + pz.toFixed(3));
+      if (!(pz > 0.02)) throw new Error('plane is not flying');
       // ---- surprise portal: themed warning, Not now -> cooldown, then accept
       await C(() => window.__ph.battle.warn('left')); await wait(900);
       await shot('portal-warn');
@@ -1884,6 +1898,38 @@ export default [
       await C(() => window.__ph.pocketMenu.close()); await wait(200);
       await C(() => window.__ph.chat.command('/memories')); await wait(700); await shot('ui-modal');
       await C(() => { while (window.__ph.ui.closeTopModal()); }); await wait(300);
+    },
+  },
+  {
+    name: 'p21-tour',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await C(() => { window.__phE2ETutorial = 1; });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await C(() => { const g = window.__ph; for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; });
+      await page.waitForSelector('.tut.in', { timeout: 30000 });
+      const n = await C(() => window.__ph.tutorial.list.length);
+      log('tour steps: ' + n);
+      const want = { 1: 'lore', 4: 'pat', 5: 'chat', 6: 'spawn', 8: 'tummy', 9: 'shards' };
+      for (let i = 1; i <= n; i++) {
+        await wait(view === 'phone' ? 2600 : 2200);
+        if (want[i]) await shot('tour-' + i + '-' + want[i]);
+        if (i === 4) { const p = await C(() => { const c = window.__ph.world.characters[0]; c.brain?.set('idle', 30); c.stop(); return window.__ph.renderer.project(c.x, c.y, c.headHeight * 0.5); }); await page.mouse.click(p.x, p.y); await page.waitForFunction((k) => window.__ph.tutorial.i >= k, i, { timeout: 8000 }); log('patting moved the tour on'); continue; }
+        if (i < n) await page.click('.tut-next'); else await page.click('.tut-next');
+      }
+      await page.waitForFunction(() => !window.__ph.tutorial.on, null, { timeout: 5000 });
+      if (await C(() => window.__ph.save.data.flags.tutorialDone) !== 'done') throw new Error('tour not marked done');
+      // replay from settings, then skip
+      await C(() => window.__ph.tutorial.replay()); await page.waitForSelector('.tut.in'); await wait(600);
+      await page.click('.tut-skip'); await wait(600);
+      if (await C(() => window.__ph.save.data.flags.tutorialDone) !== 'skipped') throw new Error('skip not recorded');
+      if (await C(() => !!document.querySelector('.tut'))) throw new Error('tour still showing after skip');
+      log('replay + skip ok');
     },
   },
 ];

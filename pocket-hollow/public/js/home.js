@@ -3,6 +3,7 @@
 // into bed at night. Furniture goes inside, garden things go outside, and all of it is bought with shards
 // earned by playing. "Peek inside" lifts the roof off so you can watch them potter about.
 import * as THREE from 'three';
+import { buildRimDecor } from './rim-decor.js';
 import { el } from './ui.js';
 import { W, toon, outline, canvasTex, nightness } from './render.js';
 import { WALK, walkRegion, inHouse } from './world.js';
@@ -463,7 +464,8 @@ export class Home {
     g.add(M(new THREE.LatheGeometry(prof, 48), '#6f4a6e', 0.04));
     const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.07, 6, 96), new THREE.MeshBasicMaterial({ color: '#8fcbb3', fog: false })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.05; g.add(rim);
     this.rimGlow = new THREE.Mesh(new THREE.TorusGeometry(R, 0.4, 8, 96), new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); this.rimGlow.rotation.x = Math.PI / 2; this.rimGlow.position.y = 0.08; g.add(this.rimGlow);
-    for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU + rand(-0.04, 0.04); const s = rand(0.25, 0.45); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(3), rand(3), rand(3)); g.add(st); }
+    // a lived-in border (kept clear where the bridge lands and in front of the cottage door)
+    try { buildRimDecor(g, R, { seed: 21, avoid: [Math.atan2(-HOME.y, -HOME.x), Math.PI / 2], sign: false, lanterns: 2, trees: 4, waterfall: true, waterfallAt: Math.atan2(-HOME.y, -HOME.x) + 2.2, cliffDrop: 4.2, scale: 0.85 }); } catch (e) { console.warn('rim decor', e); }
     // wild flowers around the edge (kept clear of where the cottage stands)
     for (let i = 0; i < 26; i++) { const a = rand(TAU), r = R * (0.7 + rand(0.22)), x = Math.cos(a) * r, z = Math.sin(a) * r; if (nearRect(HOME.x + x / W, HOME.y + z / W, 0.08)) continue; g.add(at(cyl(0.02, 0.02, 0.35, '#5f9a83', 5, 0), x, 0.17, z)); g.add(at(ball(0.1, pick(['#ffc3a0', '#ffb3c7', '#fff1dc', '#ffe39b', '#e6c9ff']), 0.012), x, 0.36, z)); }
     // before the bridge: a little signpost on the near edge so you wonder what's there

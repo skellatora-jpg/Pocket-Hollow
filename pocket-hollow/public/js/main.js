@@ -22,6 +22,7 @@ import { installItems } from './item-play.js';
 import { Social, relation, friendLabel } from './social.js';
 import { Hints } from './hints.js';
 import { Selection } from './select.js';
+import { Tutorial } from './tutorial.js';
 import { Living } from './living.js';
 import { Interact } from './interact.js';
 import { Uses } from './uses.js';
@@ -94,6 +95,7 @@ class Game {
     try { new Minigames(this); } catch (e) { console.error('minigames', e); }
     try { new GameShelf(this); } catch (e) { console.error('games', e); }
     try { this.select = new Selection(this); } catch (e) { console.error('select', e); }
+    try { new Tutorial(this); } catch (e) { console.error('tutorial', e); }
     try { new Magic(this); } catch (e) { console.error('magic', e); }
     try { new Friends(this); } catch (e) { console.error('friends', e); }
     try { new Isles(this); const pd = this.onDrawOverlay; this.onDrawOverlay = (ctx) => { pd?.(ctx); try { this.isles?.draw(ctx); } catch (e) { console.warn(e); } }; } catch (e) { console.error('isles', e); }
@@ -178,6 +180,7 @@ class Game {
       el('button', { class: 'icon-btn hud-menu', 'aria-label': 'Back to the menu', onclick: () => this.backToMenu() }, '☰'),
       el('button', { class: 'icon-btn hud-photo', 'aria-label': 'Photo mode', onclick: () => this.styleSys?.openPhoto() }, '📷'),
       this.statusEl = el('button', { class: 'status-pill', 'aria-expanded': 'false', onclick: () => this.toggleStatus() }),
+      this.tummyEl = el('div', { class: 'tummy-row', role: 'group', 'aria-label': 'Tummies' }),
       this.statusCard = el('div', { class: 'status-card hidden', role: 'region', 'aria-label': 'How your friend is doing' }));
     this.wakeEl = el('button', { id: 'wake', class: 'wake-screen hidden', 'aria-label': 'Tap to wake up the hollow', onclick: () => this.wake() },
       el('span', { class: 'wake-text' }, 'Tap to wake up the hollow'), el('span', { class: 'wake-sub' }, '🎧 cozier with sound on'));
@@ -197,6 +200,7 @@ class Game {
     const b = c.brain, m = b.mood;
     const txt = `${c.name} · ${moodEmoji(m)} ${m}`;
     if (this.statusEl.textContent !== txt) this.statusEl.textContent = txt;
+    this.renderTummies();
     if (this.statusCard.classList.contains('hidden') && !force) return;
     const s = c.data.stats;
     const bar = (label, v, cls) => el('div', { class: 'bar-row' }, el('span', {}, label), el('div', { class: 'bar ' + cls, role: 'meter', 'aria-valuenow': Math.round(v), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': label }, el('i', { style: { width: Math.round(v) + '%' } })));
@@ -204,6 +208,42 @@ class Game {
       el('div', { class: 'sc-head' }, el('b', {}, c.name), el('span', { class: 'chip' }, b.bond.label)),
       bar('Mood', s.mood, 'mint'), bar('Energy', s.energy, 'butter'), bar('Tummy', 100 - s.hunger, 'peach'), bar('Bond', s.bond, 'rose'),
       el('div', { class: 'chips' }, ...traitTags(c.data.traits).map((t) => el('span', { class: 'chip' }, t)), el('span', { class: 'chip' }, 'doing: ' + (c.anim.sleeping ? 'sleeping' : b.state))));
+  }
+
+  /** One little tummy meter per friend (top of the screen). Hungry friends never get hurt, just a bit sad,
+   *  so the meter glows and a 🍎 button appears to feed them. */
+  renderTummies() {
+    const cs = this.world.characters.filter((c) => c.brain);
+    const key = cs.map((c) => `${c.id}:${Math.round((100 - c.brain.s.hunger) / 10)}:${c.anim.sleeping ? 1 : 0}`).join('|') + '|' + this.focusId;
+    if (key === this.tummyKey) return; this.tummyKey = key;
+    const hungry = (c) => c.brain.s.hunger > 62;
+    this.tummyEl.replaceChildren(...cs.map((c) => {
+      const full = 100 - c.brain.s.hunger, lvl = full > 66 ? 'full' : full > 38 ? 'ok' : 'low';
+      return el('button', { class: `tummy ${lvl}` + (c.id === this.focusId ? ' focus' : ''), title: `${c.name}'s tummy`, 'aria-label': `${c.name}'s tummy: ${lvl === 'full' ? 'full' : lvl === 'ok' ? 'a little peckish' : 'hungry'}${hungry(c) ? '. Tap to feed' : ''}`,
+        onclick: () => { this.focusId = c.id; if (hungry(c)) this.feed(c); else { this.audio.sfx('tap'); c.emote(full > 66 ? '♥' : '…'); } this.tummyKey = ''; this.renderStatus(true); } },
+        el('span', { class: 'tummy-ico', 'aria-hidden': 'true' }, hungry(c) ? '🍎' : full > 66 ? '😋' : '🍽️'),
+        el('span', { class: 'tummy-name' }, c.name),
+        el('span', { class: 'tummy-bar', 'aria-hidden': 'true' }, el('i', { style: { width: Math.round(full) + '%' } })));
+    }));
+  }
+  /** Tapping a hungry friend's tummy: a snack pops up right beside her and she tucks in. */
+  async feed(c) {
+    if (this.feedBusy) return; this.feedBusy = true; setTimeout(() => { this.feedBusy = false; }, 1500);
+    const fav = c.data.likes && Object.entries(c.data.likes).filter(([n, v]) => v > 0.3).map(([n]) => n);
+    const name = (fav?.length && Math.random() < 0.5 ? pick(fav) : null) || pick(['cookie', 'apple', 'cupcake', 'strawberry', 'muffin', 'pear', 'honey toast', 'blueberry pie', 'rice ball', 'pancake']);
+    try {
+      const { resolveItem } = await import('./catalogue.js');
+      let r = await resolveItem(name); if (!r || r.status !== 'ok' || !r.spec?.tags?.edible) r = await resolveItem('cookie');
+      if (r?.status !== 'ok' || !this.world.characters.includes(c)) return;
+      const [it] = this.items.spawn(r.spec, 1, { x: c.x + (c.facing || 1) * 0.09, y: c.y + 0.05 });
+      if (!it) return;
+      it.vz = 0.5;
+      if (c.anim.sleeping) c.brain.wake();
+      c.using && this.uses?.stop(c);
+      this.after(0.5, () => { if (!it.dead) c.brain.set('eat', 12, it); });
+      c.emote('!'); this.audio.sfx('pop', { pitch: 1.2 });
+      this.save.data.stats.fed = (this.save.data.stats.fed || 0) + 1;
+    } catch (e) { console.warn('feed', e); }
   }
 
   // ---------- settings ----------
@@ -392,6 +432,7 @@ class Game {
       this.after(1.3, () => this.speech.say(c, '…!', 'surprised', { hold: 0.8 }));
       this.after(2.8, () => { c.setEmotion('happy', 2); this.chat.say(c, `oh! hello. i'm ${c.name}. is this… home?`, 'happy'); remember(c, { what: 'hatched', clause: 'i hatched and you were the first thing i saw', kind: 'care', valence: 0.9 }); this.onHatched?.(c); });
       this.after(5, () => { this.hatch = null; });
+      this.after(4.2, () => { try { this.tutorial?.maybeStart(); } catch (e) { console.warn('tutorial', e); } });
     }
   }
 
@@ -611,6 +652,11 @@ class Game {
   }
   onIdleChatter(c) {
     if (this.scene !== 'game' || this.speech.sayingFor(c) || this.chatFocusedRecently()) return;
+    if (c.brain?.s.hunger > 72 && Math.random() < 0.55) {
+      c.setEmotion('sad', 2); c.emote('🍎');
+      this.speech.say(c, pick(['my tummy is rumbling…', '*tummy grumbles* …was that me?', 'is it snack time? it feels like snack time.', 'i could eat a whole cloud. a cookie cloud.', 'hungry… just a little bit. okay, a lot.', 'i keep thinking about cookies.', 'a snack would make everything cozier.']), 'sad', { hold: 2.2 });
+      return;
+    }
     const env = { ...this.chat.env(c), noExtras: true };
     const intent = this.idleIntent(c, env);
     const r = lineFor(c, intent, env);
@@ -681,7 +727,7 @@ class Game {
       try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
-      try { this.select?.update(dt); } catch (e) { console.warn('select', e); }
+      try { this.select?.update(dt); this.tutorial?.update(dt); } catch (e) { console.warn('select', e); }
       try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
       try { this.isles?.update(dt); } catch (e) { console.warn('isles', e); }
       try { this.hobbies?.update(dt); } catch (e) { console.warn('hobbies', e); }

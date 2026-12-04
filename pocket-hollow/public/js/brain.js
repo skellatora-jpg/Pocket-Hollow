@@ -105,6 +105,7 @@ export class Brain {
     // mood gently drifts toward what needs allow; never punishing, just sleepy/sad
     let target = 62 + this.traits.playfulness * 6;
     if (s.hunger > 70) target -= 18;
+    if (s.hunger > 88) target -= 8;     // properly hungry: a bit sad until fed (never more than that)
     if (s.energy < 25) target -= 10;
     target += (s.bond / 100) * 10;
     s.mood += (target - s.mood) * Math.min(1, 0.06 * m * 6);
@@ -314,9 +315,19 @@ export class Brain {
     const c = this.c, T = this.target;
     if (!T || T.dead) { this.set('idle', 2); return; }
     if (T.carriedBy !== c && dist(c.x, c.y, T.x, T.y) > 0.13) { c.moveTo(T.x + rand(-0.03, 0.03), T.y + 0.06, 0.32); return; }
-    if (!this.playStarted) { this.playStarted = true; this.add('mood', 6); this.add('bond', 0.5); this.c.data.counters.plays++; this.game.onPlay?.(c, T); }
+    if (!this.playStarted) {
+      this.playStarted = true; this.add('mood', 6); this.add('bond', 0.5); this.c.data.counters.plays++; this.game.onPlay?.(c, T);
+      // a toy with a proper way to play (throw the plane, spin the top, squeak the duck…) gets played with properly
+      const U = this.game.uses;
+      if (U && !T.rolls && !T.held) { const k = U.kindFor?.(T); if (k && k !== 'carry' && U.start(c, T, { auto: true })) return; }
+      if (!T.rolls && T.tags?.size !== 'large') T.carry?.(c, this.dur + 1);   // otherwise pick it up and play with it in her hands
+    }
     c.setEmotion('playful', 0.5);
-    if (c.z <= 0 && chance(dt * 2.2)) { c.jump(rand(0.3, 0.5)); this.game.audio.sfx('giggle', { pitch: c.look.voice }); T.bump?.(rand(-0.3, 0.3), rand(-0.2, 0.2), 0.4); }
+    if (c.z <= 0 && chance(dt * 2.2)) {
+      c.jump(rand(0.3, 0.5)); this.game.audio.sfx('giggle', { pitch: c.look.voice });
+      if (T.rolls) T.bump?.(rand(-0.3, 0.3), rand(-0.2, 0.2), 0.4);                       // balls get a little kick
+      else if (T.carriedBy === c && chance(0.35)) { T.carriedBy = null; T.vz = 0.7; T.vx = rand(-0.05, 0.05); T.vy = 0; this.game.after(0.55, () => { if (!T.dead && this.state === 'play' && this.target === T) T.carry?.(c, this.dur - this.t + 1); }); }   // toss it up and catch it
+    }
     if (T.carriedBy === c) { if (c.arrived(0.04) || chance(dt * 0.5)) c.moveTo(rand(-0.55, 0.55), rand(-0.45, 0.45), 0.3); }
     else if (chance(dt * 0.8)) { const a = rand(TAU); c.moveTo(T.x + Math.cos(a) * 0.12, T.y + Math.sin(a) * 0.08, 0.3); }
     if (this.t > this.dur) { this.playStarted = false; if (T.carriedBy === c) T.carriedBy = null; this.learnLike(T, 0.1); this.set('idle', 2); }
