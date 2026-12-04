@@ -682,7 +682,7 @@ export default [
       await page.waitForFunction(() => window.__ph.home.tend?.at, null, { timeout: 40000 });
       await wait(1200); await shot('garden-tend');
       await page.waitForFunction(() => (window.__ph.save.data.flags.tended || 0) >= 1, null, { timeout: 15000 });
-      console.log(`   · ${view} ${tender} tended the garden`);
+      console.log(`   · ${tender} tended the garden`);
       // back to the hollow; a falling star to catch
       await page.click('.hud-home');
       await page.waitForFunction(() => !window.__ph.home.visiting);

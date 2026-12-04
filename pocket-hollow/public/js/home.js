@@ -40,7 +40,7 @@ const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
 // where: 'out' garden, 'in' inside the cottage, 'both'. r = footprint radius (world units, after scaling).
 // seats: spots friends can use, in model units {dx, dz, h}; kind 'sit' or 'bed'. wall: snaps against a wall.
 export const DECOR = [
-  { id: 'plot', name: 'Garden plot', icon: '🥕', cost: 12, where: 'out', r: 0.1, desc: 'Plant a seed; it grows while you play. Friends water and weed it now and then (and sometimes find a star shard or something for 🧪 Mix in the soil). Tap when ripe to harvest.' },
+  { id: 'plot', name: 'Garden plot', icon: '🥕', cost: 12, where: 'out', r: 0.14, desc: 'Plant a seed; it grows while you play. Friends water and weed it now and then (and sometimes find a star shard or something for 🧪 Mix in the soil). Tap when ripe to harvest.' },
   { id: 'flowerbed', name: 'Flower bed', icon: '🌷', cost: 8, where: 'out', r: 0.06, desc: 'A ring of stones full of flowers.' },
   { id: 'fountain', name: 'Fountain', icon: '⛲', cost: 30, where: 'out', r: 0.09, desc: 'A sparkling little fountain.' },
   { id: 'bench', name: 'Garden bench', icon: '🪑', cost: 10, where: 'out', r: 0.07, desc: 'For sitting and watching clouds.', seats: [{ dx: -0.28, dz: 0.02, h: 0.42 }, { dx: 0.28, dz: 0.02, h: 0.42 }], kind: 'sit' },
@@ -108,14 +108,15 @@ function buildDecor(id, rec = {}) {
   const g = new THREE.Group(); const u = { glow: [], spin: [], sway: [] };
   switch (id) {
     case 'plot': {
+      const outer = g; const inner = new THREE.Group(); inner.scale.setScalar(1.45); outer.add(inner);
       // a raised bed: plank frame, dark soil, three furrows, a little seed-packet marker
-      g.add(at(box(2.0, 0.2, 1.5, '#a87a58'), 0, 0.1, 0));
-      g.add(at(box(1.84, 0.06, 1.34, '#5e3f33', 0), 0, 0.2, 0));
-      for (let i = -1; i <= 1; i++) g.add(at(box(1.7, 0.07, 0.2, '#6f4b3c', 0), 0, 0.24, i * 0.42));
-      for (const [cx, cz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(at(box(0.16, 0.3, 0.16, '#8a5f4e', 0.015), cx * 0.96, 0.15, cz * 0.71));
-      const stake = at(box(0.05, 0.5, 0.05, '#c9a27a', 0.01), 0.92, 0.35, 0.78); g.add(stake);
-      const tag = at(box(0.26, 0.18, 0.03, '#fff1dc', 0.012), 0.92, 0.62, 0.8); g.add(tag); u.tag = tag;
-      const plants = new THREE.Group(); g.add(plants); u.plants = plants; break;
+      inner.add(at(box(2.0, 0.2, 1.5, '#a87a58'), 0, 0.1, 0));
+      inner.add(at(box(1.84, 0.06, 1.34, '#5e3f33', 0), 0, 0.2, 0));
+      for (let i = -1; i <= 1; i++) inner.add(at(box(1.7, 0.07, 0.2, '#6f4b3c', 0), 0, 0.24, i * 0.42));
+      for (const [cx, cz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) inner.add(at(box(0.16, 0.3, 0.16, '#8a5f4e', 0.015), cx * 0.96, 0.15, cz * 0.71));
+      const stake = at(box(0.05, 0.5, 0.05, '#c9a27a', 0.01), 0.92, 0.35, 0.78); inner.add(stake);
+      const tag = at(box(0.26, 0.18, 0.03, '#fff1dc', 0.012), 0.92, 0.62, 0.8); inner.add(tag); u.tag = tag;
+      const plants = new THREE.Group(); inner.add(plants); u.plants = plants; break;
     }
     case 'flowerbed': {
       for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; g.add(at(M(new THREE.IcosahedronGeometry(0.14, 0), '#d8cfe6', 0.02), Math.cos(a) * 0.6, 0.08, Math.sin(a) * 0.45)); }
@@ -966,7 +967,7 @@ export class Home {
     const tidy = (x) => -(x.brain.traits?.messiness || 0);
     const c = free.sort((a, b) => tidy(b) - tidy(a) + rand(-0.6, 0.6))[0];
     const m = plots.sort((a, b) => (b.rec.wet ? 0 : 1) - (a.rec.wet ? 0 : 1) + rand(-0.5, 0.5))[0];
-    const side = chance(0.5) ? 1 : -1, x = m.rec.x + side * 0.12, y = m.rec.y + 0.07;
+    const side = chance(0.5) ? 1 : -1, x = m.rec.x + side * 0.16, y = m.rec.y + 0.09;
     if (walkRegion(x, y) === 'out') return;
     this.tend = { c, m, x, y, t: 0 };
     if (walkRegion(x, y) === 'home') c.stayHomeUntil = Date.now() + 60000;
