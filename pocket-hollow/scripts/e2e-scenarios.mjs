@@ -1919,7 +1919,7 @@ export default [
       for (let i = 1; i <= n; i++) {
         await wait(view === 'phone' ? 2600 : 2200);
         if (want[i]) await shot('tour-' + i + '-' + want[i]);
-        if (i === 4) { const p = await C(() => { const c = window.__ph.world.characters[0]; c.brain?.set('idle', 30); c.stop(); return window.__ph.renderer.project(c.x, c.y, c.headHeight * 0.5); }); await page.mouse.click(p.x, p.y); await page.waitForFunction((k) => window.__ph.tutorial.i >= k, i, { timeout: 8000 }); log('patting moved the tour on'); continue; }
+        if (i === 4) { const p = await C(() => { const c = window.__ph.world.characters[0]; c.brain?.set('idle', 30); c.stop(); return window.__ph.renderer.project(c.x, c.y, c.headHeight * 0.5); }); await page.mouse.click(p.x, p.y); await page.waitForFunction((k) => window.__ph.tutorial.i >= k, i, { timeout: 8000 }).catch(async (e) => { console.log(await C((pt) => { const g = window.__ph; const el = document.elementFromPoint(pt.x, pt.y); return JSON.stringify({ i: g.tutorial.i, patted: g.tutorial.patted, pets: g.save.data.stats.pets, under: el && (el.className || el.tagName), at: !!g.world.characterAt(pt.x, pt.y), pt }); }, p)); throw e; }); log('patting moved the tour on'); continue; }
         if (i < n) await page.click('.tut-next'); else await page.click('.tut-next');
       }
       await page.waitForFunction(() => !window.__ph.tutorial.on, null, { timeout: 5000 });

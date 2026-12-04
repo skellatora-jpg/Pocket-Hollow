@@ -583,6 +583,7 @@ class Game {
     this.down = { char: c, stroke: 0, t0: performance.now() };
     this.focusId = c.id;
     this.select?.tapFriend(c);
+    if (this.tutorial) this.tutorial.patted = true;
     if (!c.brain) { this.simplePet(c); return 'ok'; }
     const r = c.brain.pet(x, y);
     this.smart?.feedback(c, 'pet');

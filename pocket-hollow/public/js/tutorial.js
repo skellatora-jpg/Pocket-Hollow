@@ -98,7 +98,7 @@ function steps(g) {
     { face: 'wave', text: LORE[0] + ' I\'m Lumi. I light the lanterns round here.' },
     { face: 'happy', text: LORE[1] },
     { face: 'proud', text: LORE[2] },
-    { face: 'happy', at: () => { const c = g.world.characters[0]; return c && g.renderer.project(c.x, c.y, c.headHeight * 0.55); }, text: () => `This is ${name()}, your very first friend. ${tap} her to give her a pat!`, wait: () => (g.save.data.stats.pets || 0) > 0 },
+    { face: 'happy', at: () => { const c = g.world.characters[0]; return c && g.renderer.project(c.x, c.y, c.headHeight * 0.55); }, text: () => `This is ${name()}, your very first friend. ${tap} her to give her a pat!`, wait: () => !!g.tutorial?.patted || (g.save.data.stats.pets || 0) > 0 },
     { face: 'wink', at: '.chat-bar', text: 'She understands what you type, too. Say hello down here, or ask her anything you like.', wait: () => (g.save.data.stats.messages || 0) > 0 },
     { face: 'happy', at: '.pm-btn[data-tab="spawn"]', text: '🎁 Spawn makes things appear. Toys, snacks, hats… anything you can imagine. She\'ll play with them, eat them, or wear them.' },
     { face: 'proud', at: '.pm-btn[data-tab="do"]', text: '✨ Do is for asking her to dance, sing, nap, learn tricks… and 👭 Friends shows who else might move in once you\'ve played a while.' },
@@ -125,7 +125,7 @@ export class Tutorial {
     const g = this.g;
     if (this.on) return;
     g.pocketMenu?.close?.(); g.hints?.hide?.();
-    this.on = true; this.i = -1; this.list = steps(g);
+    this.on = true; this.i = -1; this.patted = false; this.list = steps(g);
     this.ring = el('div', { class: 'tut-ring hidden', 'aria-hidden': 'true' });
     this.lumi = svg(LUMI);
     this.textEl = el('p', { class: 'tut-text', 'aria-live': 'polite' });
