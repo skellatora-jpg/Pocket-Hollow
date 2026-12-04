@@ -1,0 +1,368 @@
+# pack: convos-any
+// Exchanges that suit any two residents, from strangers to best friends.
+
+## convo any
+A: hello! nice weather for it.
+B: for what?
+A: oh, just for it. in general.
+
+A: is that your hat?
+B: it's on my head, so i think so.
+A: (happy)fair enough.
+
+A: (curious)do you know what that noise is?
+B: i think it's a frog.
+A: it sounds like a squeaky door.
+B: it might be a frog who sounds like a squeaky door.
+
+A: excuse me, have you seen a pebble? round, grey, a bit shiny?
+B: there are about a thousand of those.
+A: oh. this one has a smiley face.
+B: (surprised)…oh, that one. it's by the pond.
+
+A: hello, {B}.
+B: hello, {A}.
+A: that's all. just hello.
+B: (happy)lovely hello.
+
+A: it's {timeOfDay} already!
+B: time goes quickly in the hollow.
+A: or we're just having fun.
+
+A: do you smell that?
+B: smells like rain.
+A: or soup.
+B: (happy)rain soup.
+
+A: i wonder what's beyond the hills.
+B: more hills, probably.
+A: and then?
+B: (thinking)a very big hill.
+
+A: careful, there's a snail on the path.
+B: (surprised)oh! hello, snail.
+A: it's going to take him all day to cross.
+B: then we'll walk round him all day.
+
+A: is the {itemName} yours?
+B: no, i thought it was yours.
+A: maybe it belongs to the hollow.
+B: (happy)then it belongs to everyone.
+
+A: would you like some berries?
+B: are they the good kind?
+A: they're the purple kind.
+B: that's the good kind.
+
+A: brr. it's chilly.
+B: you can stand in my sunbeam.
+A: (happy)thank you. it's a very good sunbeam.
+
+A: what are you looking at?
+B: that cloud.
+A: what does it look like?
+B: a cloud.
+A: (happy)honest answer.
+
+A: did you hear {playerName} talking to the frog?
+B: (happy)the frog answered!
+A: it did not.
+B: it went "ribbit". that's an answer.
+
+A: what's your favourite colour?
+B: the colour of the sky just before it's dark.
+A: (thinking)is that blue?
+B: it's blue with a secret.
+
+A: oops! sorry, i bumped you.
+B: that's alright. i'm very bumpable.
+
+A: i think it's going to rain.
+B: how can you tell?
+A: my braids are curling.
+B: (happy)very scientific.
+
+A: do you know any good songs?
+B: i know one about a teapot.
+A: how does it go?
+B: "i'm a teapot." that's all i remember.
+
+A: look, a butterfly!
+B: it's landed on your hat.
+A: (surprised)is it? don't move.
+B: you're the one who'd have to not move.
+
+A: what are you doing?
+B: being a statue.
+A: why?
+B: (thinking)practice.
+
+A: have you tried the tea at the cottage?
+B: it's very strong.
+A: it made my ears pop.
+B: (happy)that's how you know it's good.
+
+A: i can't decide what to do today.
+B: you could do nothing.
+A: i did nothing yesterday.
+B: then you're very good at it. do it again.
+
+A: (sleepy)i'm so sleepy.
+B: it's the {weather}.
+A: or it's the moss. the moss is very soft.
+B: it's both. nap.
+
+A: do you like the new decorations?
+B: i like the lamp.
+A: i like the lamp too.
+B: (happy)we agree on lamps.
+
+A: what's that on your sleeve?
+B: a ladybird. she's been there all morning.
+A: (happy)she must like you.
+
+A: is it supper yet?
+B: it's never supper when you want it to be.
+A: (sad)tragic.
+
+A: hello! sorry, i forgot your name for a second.
+B: it's {B}.
+A: (blush){B}! of course. i'm {A}.
+B: i know. you wear it well.
+
+A: the bridge is wobbling a bit.
+B: it does that when someone's happy.
+A: who's happy?
+B: (happy)me, now that you're here.
+
+A: did you see the mushrooms glowing last night?
+B: i thought i dreamed it.
+A: maybe we dreamed it together.
+
+A: how many stars do you think there are?
+B: at least twelve.
+A: there's more than twelve.
+B: (thinking)i was only counting the ones i like.
+
+A: what's your favourite thing to eat?
+B: anything someone made for me.
+A: (happy)that's the best answer i've heard.
+
+A: hold this, please.
+B: what is it?
+A: a feather. i need both hands for this cartwheel.
+B: (surprised)oh, go on then.
+
+A: i think i'm lost.
+B: you're in the hollow.
+A: oh. then i'm not lost. i'm home.
+
+A: shh, the bunny's asleep.
+B: (sleepy)so am i, nearly.
+A: then shh for both of you.
+
+A: did you hear thunder?
+B: that was my tummy.
+A: (surprised)that's quite a tummy.
+B: it's been waiting since breakfast.
+
+A: what's your favourite place in the hollow?
+B: right by the pond, where the frogs sit.
+A: mine's by the nest.
+B: we should swap for a day.
+
+A: do you want to see a trick?
+B: yes please.
+A: *wiggles ears*
+B: (surprised)how?!
+A: a magician never tells.
+
+A: i like your boots.
+B: they're muddy.
+A: that's what i like about them.
+
+A: is that a new song?
+B: i'm humming the kettle's song.
+A: (happy)the kettle has a lovely voice.
+
+A: are you busy?
+B: very. i'm watching the grass grow.
+A: can i help?
+B: (happy)sit down. you're hired.
+
+A: i found a feather. want half?
+B: how do you have half a feather?
+A: (thinking)…i'll find another one.
+
+A: the {itemName} moved!
+B: i moved it.
+A: oh. it looked so sure of itself.
+
+A: good {timeOfDay}!
+B: good {timeOfDay} to you too.
+A: (happy)now it's twice as good.
+
+A: what do you think the owl is saying?
+B: "who's there?"
+A: should we answer?
+B: (happy)"it's us! hello!"
+
+A: do you hear the rain?
+B: it's like it's telling a story.
+A: what's it about?
+B: puddles, mostly.
+
+A: it smells like the bakery's open.
+B: there's no bakery in the hollow.
+A: (surprised)then where's that smell from?
+B: …let's follow it and find out.
+
+A: i'm going to sit here.
+B: i'm going to sit here too.
+A: (happy)great plan.
+
+A: is it just me, or is the moon wearing a hat?
+B: it's a cloud.
+A: it's a cloud hat.
+
+A: hello! are you new?
+B: i've been here all along.
+A: (surprised)really? i'm sorry i didn't notice.
+B: that's alright. i'm very good at being quiet.
+
+A: let's see who can stay still longest.
+B: okay. go.
+A: …
+B: …
+A: (happy)you blinked!
+B: blinking doesn't count.
+
+A: did you sleep well?
+B: i dreamed i was a teapot.
+A: were you a good teapot?
+B: (happy)i was very full of tea.
+
+A: what's that you're carrying?
+B: a stick.
+A: what's it for?
+B: (thinking)i haven't decided. that's the fun part.
+
+A: excuse me, which way to the cottage?
+B: over the bridge, past the big mushroom, and follow the smell of toast.
+A: (happy)perfect directions.
+
+A: there's a spider on the bench.
+B: she's knitting.
+A: then we'll sit on the other end.
+
+A: do you know {playerName} well?
+B: well enough to know they're kind.
+A: (happy)that's the most important part.
+
+A: i'm going to the pond. coming?
+B: is it far?
+A: about forty steps.
+B: (sleepy)i'll meet you halfway. at step twenty. in an hour.
+
+A: what's your secret for being so calm?
+B: tea and naps.
+A: just that?
+B: lots of tea. lots of naps.
+
+A: what did you have for breakfast?
+B: porridge. and a strawberry.
+A: one strawberry?
+B: it was a very big strawberry.
+
+A: the wind's strong today.
+B: hold on to your hat.
+A: (surprised)too late! it's in the tree!
+B: the tree looks very smart now.
+
+A: what are you writing?
+B: a list of things i like.
+A: what's first?
+B: (happy)this moment. i just added it.
+
+A: do you think it'll snow?
+B: if we wish hard enough.
+A: *wishes very hard*
+B: (thinking)…give it a few weeks.
+
+A: that's a lovely flower.
+B: i'm growing it for someone special.
+A: who?
+B: (blush)i'll tell you when it blooms.
+
+A: hello! i made too many muffins.
+B: (excited)that's my favourite problem.
+A: help me solve it?
+B: i'm an expert.
+
+A: do you ever talk to the trees?
+B: all the time.
+A: do they talk back?
+B: they rustle. it's a sort of yes.
+
+A: the fireflies are spelling something.
+B: what does it say?
+A: (thinking)i think it says "goodnight".
+B: or "good knight". we should find a knight.
+
+A: careful! the bridge is slippery.
+B: (surprised)whoa! that was close.
+A: you did a very graceful wobble.
+B: thank you. i practise.
+
+A: is that your stomach rumbling?
+B: no, it's the frog.
+A: the frog is very far away.
+B: (blush)…it's my stomach.
+
+A: what's the best kind of weather?
+B: the kind you can watch from a window.
+A: (happy)with a blanket.
+B: and a cocoa.
+
+A: are you scared of the dark?
+B: only the very dark bits.
+A: let's light a lantern, then.
+B: (happy)a lantern for two.
+
+A: i like your laugh.
+B: which one?
+A: you have more than one?
+B: (happy)the snorty one and the quiet one. you'll hear both eventually.
+
+A: who taught you to whistle?
+B: the kettle.
+A: really?
+B: it was a very patient kettle.
+
+A: i've never been to the far island.
+B: it's lovely. there are glowing mushrooms.
+A: will you take me?
+B: (happy)first thing tomorrow.
+
+A: let's play a game.
+B: what game?
+A: the one where we sit very comfortably.
+B: (happy)i'm brilliant at that game.
+
+A: what's in your pocket?
+B: three pebbles, a button, and a secret.
+A: what's the secret?
+B: (happy)another pebble.
+
+A: did you hear that?
+B: hear what?
+A: …nothing. i think it was the wind.
+B: the wind says hello, then.
+
+A: i'm practising my bow.
+B: *bows back*
+A: (happy)now we're both very polite.
+
+A: i'm glad you're here.
+B: so am i.
+A: (happy)well, that's sorted.

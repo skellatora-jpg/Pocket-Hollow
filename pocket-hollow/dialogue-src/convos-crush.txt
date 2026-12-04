@@ -1,0 +1,286 @@
+# pack: convos-crush
+// Innocent crushes: blushes, shy compliments, flowers, a lot of looking at boots.
+
+## convo crush
+A: (blush)i, um. i picked you a flower.
+B: (surprised)for me?
+A: it's a bit squashed.
+B: (blush)it's perfect.
+
+A: (blush)your hat looks nice today.
+B: it's the same hat.
+A: it looks nicer on… today.
+B: (blush)thank you.
+
+A: do you want to sit together? at the picnic? if you want. you don't have to.
+B: (happy)i'd like that.
+A: (blush)oh! good. great. good.
+
+A: (blush)i saved you the strawberry.
+B: the big one?
+A: the biggest.
+B: (blush)you're very kind.
+
+A: i like your laugh.
+B: (blush)my snorty laugh?
+A: especially the snorty one.
+
+A: (blush)i wrote you a poem.
+B: (surprised)can i read it?
+A: it's only two lines.
+B: "you are nice. / like rice." …oh, {A}.
+A: (blush)rice is very nice.
+
+A: the moon's pretty tonight.
+B: it is.
+A: (blush)not as… um. it's very round.
+B: (happy)it is very round.
+
+A: (blush)do you want to share my umbrella?
+B: it's not raining.
+A: oh. it might, though.
+B: (blush)then i'd better stand close.
+
+A: you have a petal in your hair.
+B: (surprised)oh! can you get it?
+A: (blush)…i'll leave it. it suits you.
+
+A: i made two cups of cocoa by accident.
+B: by accident?
+A: (blush)by… mostly accident.
+B: (happy)lucky me.
+
+A: (blush)i dreamed about you last night.
+B: (surprised)what happened?
+A: we just had tea. it was very nice tea.
+B: (blush)that sounds like a lovely dream.
+
+A: you're very good at… things.
+B: what things?
+A: (blush)all of them. most of them. the important ones.
+
+A: can i walk you home?
+B: we live in the same hollow.
+A: (blush)i can walk you to the other side of it.
+B: (happy)i'd like that.
+
+A: (blush)is it warm today, or is it just me?
+B: it's {weather}.
+A: …it's just me, then.
+
+A: i knitted you a scarf.
+B: it's very long!
+A: (blush)i didn't know when to stop.
+B: (happy)i'll wear it forever.
+
+A: you look happy today.
+B: (blush)i'm talking to you.
+A: (blush)oh.
+
+A: i found a heart-shaped pebble.
+B: it's lovely.
+A: (blush)you can have it. if you want. it made me think of… pebbles.
+B: (happy)i'll keep it in my pocket.
+
+A: do you want to watch the fireflies?
+B: (happy)together?
+A: (blush)that was the plan. yes. together.
+
+A: (blush)your eyes are the same colour as… the nice bit of the sky.
+B: (blush)which bit?
+A: the bit just before the stars come out.
+
+A: i practised saying hello to you.
+B: (surprised)how did it go?
+A: (blush)better in practice.
+B: (happy)it went very well just now.
+
+A: (blush)you can have the cosy chair.
+B: it's your chair.
+A: i'd like you to have it.
+B: we could share it.
+A: (blush)…it's a very small chair.
+
+A: do you like daisies?
+B: i love daisies.
+A: (blush)i'll plant a hundred.
+
+A: (blush)sorry, i was staring.
+B: at what?
+A: at… the tree. behind you. it's a good tree.
+B: (happy)it is a good tree.
+
+A: you smell like strawberries.
+B: (blush)i had jam.
+A: (blush)it's a very nice jam.
+
+A: i made you a crown of clover.
+B: (blush)am i a queen?
+A: you're always a queen. now you have a crown.
+
+A: (blush)can i tell you something?
+B: of course.
+A: …i like the way you hum.
+B: (blush)i'll hum more, then.
+
+A: want to count stars with me?
+B: how many?
+A: (blush)all of them. it'll take ages.
+B: (happy)good.
+
+A: you were very brave today.
+B: i was shaking.
+A: (blush)you were very brave and very shaky. i liked both.
+
+A: (blush)i baked you a cake.
+B: (surprised)it's heart-shaped!
+A: it was meant to be round. it went heart-shaped on its own.
+B: (blush)clever cake.
+
+A: will you dance with me? at game night?
+B: (blush)i'm not very good.
+A: neither am i. we can be bad together.
+B: (happy)deal.
+
+A: (blush)i saved this seat. for you. not for anyone else.
+B: (happy)thank you.
+A: i had to shoo away three butterflies.
+
+A: you dropped this.
+B: that's not mine.
+A: (blush)…it is now. it's a flower.
+
+A: do you think {playerName} noticed?
+B: noticed what?
+A: (blush)nothing. that i like the bridge. very much. when you're on it.
+
+A: (blush)you're my favourite person to stand next to.
+B: (blush)i like standing next to you too.
+A: let's keep standing, then.
+
+A: i wrote your name in the snow.
+B: (surprised)i saw! with a little heart.
+A: (blush)that was a… snow blob.
+B: (happy)a heart-shaped blob.
+
+A: are you cold?
+B: a little.
+A: (blush)here. my capelet.
+B: (blush)now you'll be cold.
+A: i'm very warm. for some reason.
+
+A: (blush)what's your favourite flower?
+B: why?
+A: no reason. scientific reasons.
+B: (happy)daisies.
+A: (blush)noted. for science.
+
+A: i made the moon look at us.
+B: how?
+A: (blush)i asked nicely.
+
+A: you're very good at listening.
+B: (blush)you're very good at talking.
+A: only to you.
+
+A: (blush)i think the frog likes you.
+B: really?
+A: it's not the only one.
+B: (blush)…oh.
+
+A: want to go see the rainbow?
+B: (excited)there's a rainbow?
+A: there will be, if we wait.
+B: (blush)i'll wait with you.
+
+A: (blush)your boots match the sunset.
+B: they're brown.
+A: it's a brown sunset today.
+
+A: i like being quiet with you.
+B: (blush)…
+A: …
+B: (happy)me too.
+
+A: (blush)can i hold your hand? across the bridge? it's wobbly.
+B: it's not wobbly.
+A: it might be.
+B: (blush)…better safe than sorry.
+
+A: do you like sunsets or sunrises?
+B: sunsets.
+A: (blush)me too. now.
+
+A: i saw a shooting star and made a wish.
+B: what was it?
+A: (blush)can't tell you.
+B: is it about me?
+A: (blush)…can't tell you.
+
+A: your spell was beautiful.
+B: it fizzled.
+A: (blush)it fizzled beautifully.
+
+A: (blush)do you want to make a snowman? together?
+B: (happy)a snow-couple. two snowmen.
+A: (blush)holding hands.
+
+A: i've been thinking.
+B: about what?
+A: (blush)about how you said hello this morning. it was a very good hello.
+
+A: (blush)you're humming my favourite song.
+B: i learned it because you hum it.
+A: (blush)…oh.
+
+A: can i sit here?
+B: (happy)i saved it for you.
+A: (blush)you did?
+B: i always do.
+
+A: (blush)you have the nicest freckles.
+B: i don't have freckles.
+A: you have one. right there. it's my favourite.
+
+A: will you be at the campfire tonight?
+B: if you are.
+A: (blush)i am now.
+
+A: (blush)i drew you.
+B: (surprised)is that me?
+A: it's a bit of a potato.
+B: (happy)a very pretty potato.
+
+A: i like your hands.
+B: (surprised)my hands?
+A: (blush)they're good at holding cocoa. and pebbles. and things.
+
+A: (blush)happy {timeOfDay}.
+B: happy {timeOfDay} to you.
+A: …that's all. i just wanted to say it.
+
+A: the fireflies are all over you.
+B: (surprised)i'm very glowy!
+A: (blush)you always are.
+
+A: (blush)i'll carry your basket.
+B: it's empty.
+A: …i'll carry it very carefully.
+
+A: do you want the last cookie?
+B: we can share.
+A: (blush)you have the bigger half.
+B: (happy)then you have the sweeter half.
+
+A: (blush)i'm glad you came to the hollow.
+B: so am i.
+A: …especially me. i'm especially glad.
+
+A: (blush)what if i said i liked you?
+B: (blush)i'd say i like you too.
+A: …oh. good. that's good.
+B: (happy)it's very good.
+
+A: (blush)you're my favourite thing about mornings.
+B: i thought you hated mornings.
+A: i used to.

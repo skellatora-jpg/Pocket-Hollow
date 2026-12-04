@@ -1,0 +1,336 @@
+# pack: convos-rivals
+// Friendly rivals: playful competition, never mean, always a bit fond underneath.
+
+## convo rivals
+A: bet i can jump further than you.
+B: (excited)bet you can't.
+A: …okay, you won. best of three?
+
+A: i've been practising my spells.
+B: so have i.
+A: mine sparkle more.
+B: (grumpy)mine sparkle longer.
+A: (happy)let's call it a sparkle-tie.
+
+A: i finished the puzzle first.
+B: i let you.
+A: you did not.
+B: (blush)…i didn't. well done.
+
+A: race you to the mushroom!
+B: go!
+A: (surprised)hey, you started early!
+B: i started on time. you started late.
+
+A: i found five pebbles.
+B: i found six.
+A: one of those is a snail.
+B: (surprised)…oh. sorry, snail.
+
+A: my tower is taller.
+B: mine is wider.
+A: wider isn't a competition.
+B: everything's a competition if you try hard enough.
+
+A: i'll beat you at checkers this time.
+B: you said that last time.
+A: (grumpy)and i nearly did.
+B: (happy)nearly is a very good word.
+
+A: my cocoa is hotter than yours.
+B: mine has more marshmallows.
+A: (thinking)…can i have one?
+B: just one. rival rules.
+
+A: i caught the most stars at star catch.
+B: i caught the shiniest.
+A: that's not how points work.
+B: it is in my heart.
+
+A: i'm going to be the best witch in the hollow.
+B: not if i'm the best first.
+A: (happy)then we'll take turns.
+B: alright. you can have tuesdays.
+
+A: you're good at this. it's annoying.
+B: you're good at it too. it's very annoying.
+A: (happy)good.
+
+A: i can stand on one leg for a whole minute.
+B: i can do it with my eyes closed.
+A: prove it.
+B: …*wobbles over*
+A: (happy)a valiant effort.
+
+A: i've decided we're nemeses.
+B: (surprised)since when?
+A: since you beat me at connect four.
+B: (happy)fair. hello, nemesis.
+
+A: next time i'll win.
+B: next time i'll let you think you're winning.
+A: (grumpy)that's worse.
+
+A: who's the fastest walker in the hollow?
+B: me.
+A: who's the second fastest?
+B: also me. when i'm in a hurry.
+
+A: i can whistle louder than you.
+B: *whistles*
+A: *whistles louder*
+B: (happy)the birds are confused now.
+
+A: i grew the biggest pumpkin.
+B: i grew the roundest one.
+A: (thinking)roundness counts for a lot.
+B: i'm glad you see it my way.
+
+A: my hat is pointier.
+B: my hat is fancier.
+A: (surprised)yours has a feather!
+B: rival advantage.
+
+A: i'll beat you at memory cards.
+B: i never forget anything.
+A: what did you have for breakfast yesterday?
+B: (thinking)…toast. probably. it's always toast.
+
+A: you win this round.
+B: (happy)i'll write it in my diary.
+A: in pencil, please. i'll win the next one.
+
+A: i bet i can make you laugh first.
+B: i bet you can't.
+A: *makes a very silly face*
+B: (happy)…pfft. that's not fair.
+
+A: the frog likes me more.
+B: the frog likes everyone the same.
+A: it croaked at me twice.
+B: (grumpy)…it croaked at me once.
+
+A: rematch?
+B: (excited)always.
+A: same game?
+B: harder game.
+A: (happy)even better.
+
+A: did you see my cartwheel?
+B: it was more of a cart-tumble.
+A: (blush)it was artistic.
+B: it was very artistic.
+
+A: i'm going to plant more flowers than you.
+B: i'll plant faster.
+A: (happy)the garden wins either way.
+
+A: i caught the biggest fish today.
+B: you let it go.
+A: it was still the biggest.
+B: (happy)i'll take your word for it. and the fish's.
+
+A: i'm a better baker than you.
+B: your cake was flat.
+A: it was a pancake on purpose.
+B: (happy)a very good pancake.
+
+A: you've been practising.
+B: (surprised)how can you tell?
+A: you only wobbled twice.
+B: you noticed my wobbles?
+A: (blush)a good rival notices everything.
+
+A: i'm going to win game night.
+B: we'll see about that.
+A: (excited)we will see about that!
+B: …that's what i said.
+
+A: you're very good at hide and seek.
+B: so are you. i never found you.
+A: (surprised)i was behind the tree the whole time.
+B: the whole time?! well played.
+
+A: i've learned a new spell.
+B: i've learned two.
+A: (grumpy)show-off.
+B: (happy)i'll teach you one.
+A: …thank you.
+
+A: bet you can't eat just one berry.
+B: bet i can.
+A: …
+B: (blush)i ate four.
+A: (happy)knew it.
+
+A: who's better at stargazing?
+B: the one who finds the moon first.
+A: there it is.
+B: (grumpy)that's not fair, it's very big.
+
+A: my snowman's taller.
+B: mine has a hat.
+A: (surprised)where did you get a hat?
+B: it's your hat.
+
+A: i'll beat you next time.
+B: you always say that.
+A: one day it'll be true.
+B: (happy)i'm looking forward to it.
+
+A: i'm the champion of skipping stones.
+B: i got four skips!
+A: i got five.
+B: …was one of them a frog?
+
+A: winner chooses the next game.
+B: then i choose a nap.
+A: (happy)that's a terrible game. i love it.
+
+A: i'm going to read more books than you this week.
+B: i read a whole book yesterday.
+A: it was a picture book.
+B: (happy)a very long picture book.
+
+A: you got lucky.
+B: luck is a skill.
+A: (thinking)…is it?
+B: i'm very lucky, so i'd know.
+
+A: i want a rematch.
+B: you lost by one point.
+A: (grumpy)one point is a whole point.
+B: (happy)alright, rematch. bring your best.
+
+A: i'm better at tag.
+B: you're it.
+A: (surprised)what? when?
+B: just now. run!
+
+A: i can balance a spoon on my nose.
+B: i can balance two.
+A: (surprised)how?
+B: one's very small.
+
+A: let's see who can be quietest.
+B: …
+A: …
+B: (happy)…you breathed loudly.
+A: breathing doesn't count!
+
+A: you beat me fair and square.
+B: you nearly had me.
+A: (happy)i'll get you next time.
+B: i'll be ready.
+
+A: i'm going to collect more acorns than you.
+B: i've got thirty.
+A: (surprised)thirty?!
+B: the squirrel helped. don't tell anyone.
+
+A: i made a better sandcastle.
+B: mine has a moat.
+A: mine has a frog in it.
+B: (surprised)…ok, that's very good.
+
+A: i'll pick the next game.
+B: you picked the last one.
+A: i lost the last one. loser picks.
+B: (happy)that's a new rule. fine.
+
+A: my potion fizzed the most.
+B: mine fizzed the prettiest.
+A: (thinking)fizzing isn't about pretty.
+B: everything's about pretty.
+
+A: i bet i can stay awake longer than you.
+B: (sleepy)bet you… zzz.
+A: (happy)i win.
+
+A: my spell was brighter.
+B: mine was louder.
+A: loud isn't better.
+B: (happy)it was a very nice loud.
+
+A: you've gotten good at checkers.
+B: i've been practising against the frog.
+A: (surprised)the frog plays checkers?
+B: badly.
+
+A: let's arm wrestle.
+B: gently?
+A: (happy)the gentlest arm wrestle ever.
+B: …i think we both won.
+
+A: i'm counting the clouds faster than you.
+B: you skipped one.
+A: i did not.
+B: (thinking)the little one. it counts.
+
+A: we're rivals, right?
+B: the best kind.
+A: what's the best kind?
+B: (happy)the kind that share their snacks after.
+
+A: you won the dance-off.
+B: you made it very hard.
+A: (blush)did i?
+B: you did a spin i've never seen.
+A: that was me falling over.
+
+A: i'll beat you at the riddle game.
+B: what has a neck but no head?
+A: …a bottle.
+B: (grumpy)you've heard it before.
+
+A: i'm going to climb higher than you.
+B: it's a very small hill.
+A: higher on the very small hill.
+
+A: i can hold my breath for ages.
+B: …
+A: …
+B: (surprised)you're turning pink!
+A: (happy)*gasp* you breathed first!
+
+A: next game night, it's you and me in the final.
+B: (excited)i'll be there.
+A: i'll bring my lucky pebble.
+B: i'll bring two.
+
+A: okay. you're better at hopscotch.
+B: (happy)i knew you'd admit it.
+A: i'm better at everything else.
+B: we'll see.
+
+A: you always win at rock-paper-scissors.
+B: you always pick rock.
+A: (surprised)…do i?
+B: every time.
+A: then i'll pick paper.
+B: (happy)i know.
+
+A: i'm the best at finding four-leaf clovers.
+B: you found one.
+A: one more than you.
+B: (grumpy)…that's annoyingly true.
+
+A: who's tidier?
+B: me.
+A: there's a sock on your head.
+B: (surprised)…it's a very tidy sock.
+
+A: i'll beat your score at balloon pop.
+B: my score was forty.
+A: (surprised)forty?!
+B: (happy)i popped some twice.
+
+A: you're my favourite rival.
+B: you're my only rival.
+A: then i'm your favourite too.
+B: (happy)…alright, you win this one.
+
+A: rematch tomorrow?
+B: rematch tomorrow.
+A: (happy)loser makes the tea.
+B: i'll start practising my tea.

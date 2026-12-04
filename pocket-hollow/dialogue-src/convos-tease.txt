@@ -1,0 +1,304 @@
+# pack: convos-tease
+// Teasers: gentle ribbing between good friends. Always fond, never cruel.
+
+## convo tease
+A: you've got a leaf in your hair.
+B: (surprised)where?
+A: …it's a lot of leaves, actually.
+B: (blush)it's a look.
+
+A: were you snoring just now?
+B: i don't snore.
+A: then the hollow has a very large bee.
+
+A: nice hat. did a goose sit on it?
+B: (grumpy)it's meant to be bent.
+A: (happy)it's beautiful. very goose-chic.
+
+A: you hum when you eat.
+B: i do not.
+A: you're humming right now.
+B: (blush)…it's a happy biscuit.
+
+A: did you just trip over nothing?
+B: there was a very small pebble.
+A: (happy)i'll alert the pebble police.
+
+A: you're walking like a sleepy duck.
+B: (sleepy)i am a sleepy duck.
+A: quack.
+
+A: is that your third scone?
+B: it's my second.
+A: i counted three.
+B: (blush)one was very small.
+
+A: you sang to the frog again, didn't you?
+B: it was a duet.
+A: (happy)the frog has better pitch.
+
+A: your spell turned my tea purple.
+B: (surprised)it's supposed to be warm!
+A: it's purple and warm. two for one.
+
+A: you've had that face all morning.
+B: what face?
+A: the "i've had a very good idea" face.
+B: (happy)…i might have had a very good idea.
+
+A: you fell asleep standing up.
+B: (sleepy)i was resting vertically.
+
+A: i see you've been in the mud.
+B: what gave it away?
+A: you're mostly mud.
+B: (happy)it's a spa treatment.
+
+A: did you just bow to a mushroom?
+B: it was a very important mushroom.
+A: (happy)my apologies, your mushroomness.
+
+A: you've been looking at {playerName} a lot.
+B: (blush)have not.
+A: you waved at them three times.
+B: …they're very wave-able.
+
+A: is your boot on the wrong foot?
+B: (surprised)…both of them are.
+A: bold choice.
+
+A: you laughed so hard you snorted.
+B: (blush)i did not snort.
+A: you snorted twice. it was adorable.
+
+A: you've got cocoa on your nose.
+B: it's a beauty mark.
+A: (happy)a brown, chocolatey beauty mark.
+
+A: i saw you talking to your reflection.
+B: i was practising.
+A: practising what?
+B: (blush)saying hello confidently.
+A: (happy)you were very confident.
+
+A: you said "goodnight" to the sun.
+B: it was setting!
+A: (happy)it's going to come back, you know.
+B: it's polite to say goodbye anyway.
+
+A: you're very slow at hide and seek.
+B: i'm very thorough.
+A: you looked under the same leaf four times.
+B: (grumpy)you could have been very small.
+
+A: is that a sock or a mitten?
+B: it's a sock-mitten.
+A: you put a sock on your hand.
+B: (happy)it's warm. don't judge.
+
+A: you tried to catch a cloud yesterday.
+B: i nearly did.
+A: you jumped very high.
+B: (happy)the cloud was impressed.
+
+A: you've been "just resting your eyes" for an hour.
+B: (sleepy)they were very tired eyes.
+
+A: you put sugar in the soup.
+B: (surprised)was that sugar?
+A: it was very sweet soup.
+B: …it's a dessert soup now.
+
+A: you waved at the scarecrow.
+B: it waved back.
+A: that was the wind.
+B: (happy)the wind's friendly too.
+
+A: you're wearing your hat backwards.
+B: it's forwards for the back of my head.
+A: (happy)very clever.
+
+A: did you name every pebble in the pond?
+B: only the nice ones.
+A: what's that one called?
+B: (happy)that's {A}. it's a bit lumpy.
+A: hey!
+
+A: you hid behind a sapling.
+B: it was a big sapling.
+A: it was thinner than your arm.
+B: (blush)i was very skinny-hiding.
+
+A: you've been practising your spooky voice.
+B: (surprised)how did you know?
+A: you said "boo" to a bunny.
+B: it was a very brave bunny.
+
+A: your cartwheel was a roll.
+B: it was a cart-roll. it's advanced.
+A: (happy)i'll add it to the dictionary.
+
+A: you sneezed on the dandelion.
+B: it was a wish!
+A: a very wet wish.
+B: (happy)those are the strongest kind.
+
+A: i caught you dancing alone.
+B: i was… stretching.
+A: with a twirl at the end?
+B: (blush)a stretching twirl.
+
+A: you told the owl a knock-knock joke.
+B: it laughed.
+A: it said "who".
+B: (happy)that's the right answer!
+
+A: you've drawn a cat with six legs.
+B: it's a very fast cat.
+A: (happy)fair enough.
+
+A: you got lost on a very small island.
+B: it's bigger than it looks.
+A: you walked in a circle five times.
+B: (grumpy)it's a round island!
+
+A: did you knit a scarf for the snowman?
+B: he looked cold.
+A: (happy)he's made of snow.
+B: that's why he looked cold.
+
+A: you took the biggest slice again.
+B: they were all the same size.
+A: you cut them.
+B: (blush)…they were nearly the same size.
+
+A: you cried at the story about the duck.
+B: the duck found its family!
+A: (happy)it was a very good duck.
+
+A: why are your pockets so bumpy?
+B: snacks.
+A: how many snacks?
+B: (blush)enough for an emergency. or two.
+
+A: you jumped when the kettle whistled.
+B: it was very sudden!
+A: it does it every time.
+B: (grumpy)and every time it's sudden.
+
+A: you've got grass stains on your knees.
+B: i was talking to the beetles.
+A: on your knees?
+B: (happy)they're very short beetles.
+
+A: you hugged a tree yesterday.
+B: it looked lonely.
+A: it's in a forest.
+B: (happy)you can be lonely in a crowd.
+
+A: you snore like a tiny trumpet.
+B: (blush)a musical snore!
+A: a very musical snore.
+
+A: your hair's doing the thing again.
+B: what thing?
+A: the "i fought a hedge" thing.
+B: (happy)i won, though.
+
+A: you tried to sit on a bubble.
+B: i've seen it done.
+A: where?
+B: (thinking)…in a dream.
+
+A: you've been practising your evil laugh.
+B: mwahaha.
+A: (happy)that's the least evil laugh i've ever heard.
+B: (grumpy)it's evil-adjacent.
+
+A: you can't whistle.
+B: *phhhhht*
+A: (happy)…that's spitting.
+B: it's whistle-spitting. it's a skill.
+
+A: you wrote "i love naps" on the wall.
+B: (sleepy)it's true. truth should be written down.
+
+A: you gave the moon a nickname.
+B: it's "moony".
+A: very original.
+B: (happy)it suits it.
+
+A: you lost a staring contest to a frog.
+B: (grumpy)it doesn't blink!
+A: it blinked once.
+B: …it was a very fast blink.
+
+A: you're very proud of that pebble.
+B: it's a heart shape.
+A: it's a potato shape.
+B: (happy)a heart-shaped potato.
+
+A: you spelled "magic" with a k.
+B: it's fancier.
+A: (happy)majik. very fancy.
+
+A: you were humming the frog song in your sleep.
+B: (blush)the frogs have catchy songs.
+
+A: why are there petals in your boots?
+B: i was keeping them safe.
+A: in your boots?
+B: (happy)nobody would look there.
+
+A: you sat on the {itemName}.
+B: (surprised)i thought it was a cushion.
+A: it was very much not a cushion.
+
+A: you blushed when {playerName} said hello.
+B: (blush)it's warm today.
+A: it's {weather}.
+B: …it's warm in my face.
+
+A: you put your shoes on the wrong feet. again.
+B: they're having an adventure.
+A: (happy)they look confused.
+
+A: you're scared of the goose.
+B: everyone's scared of the goose.
+A: (happy)fair. the goose is terrifying.
+
+A: you said you'd only have one biscuit.
+B: i did have one.
+A: one plate.
+B: (blush)i'm a big-picture witch.
+
+A: you tried to teach a snail to fetch.
+B: it was learning!
+A: it moved one inch.
+B: (happy)in the right direction!
+
+A: you snort when you giggle.
+B: (blush)i don't— *snort*
+A: (happy)there it is.
+
+A: you're wearing two different socks.
+B: they're best friends. they wanted to come together.
+A: (happy)can't argue with that.
+
+A: you fell asleep in the middle of your own story.
+B: (sleepy)it was a very relaxing story.
+
+A: you asked the bridge how its day was.
+B: and it creaked back.
+A: (happy)a very nice creak.
+
+A: you're terrible at keeping secrets.
+B: i am not.
+A: what's {playerName}'s surprise?
+B: it's a cake— (surprised)oh no.
+
+A: you named your spoon.
+B: everyone should name their spoon.
+A: what's its name?
+B: (happy)spoony.
+A: of course it is.

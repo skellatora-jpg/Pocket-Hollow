@@ -1,0 +1,327 @@
+# pack: convos-mentor
+// Mentors: one friend gently teaching the other — spells, gardening, life in the hollow.
+
+## convo mentor
+A: hold your wand a little lower.
+B: like this?
+A: perfect. now swish, don't flick.
+B: (excited)it sparkled!
+
+A: the trick to bread is patience.
+B: how much patience?
+A: more than you think. then a little bit more.
+B: (thinking)that's a lot of patience.
+
+A: when you plant a seed, say hello to it.
+B: does that help?
+A: (happy)it helps you remember it's alive.
+
+A: you're rushing the spell.
+B: i'm excited!
+A: good. now be excited slowly.
+
+A: (thinking)how did it go?
+B: it fizzled.
+A: what did you learn?
+B: …not to sneeze in the middle?
+A: (happy)a very important lesson.
+
+A: to find the north star, start at the big dipper.
+B: where's that?
+A: see the shape like a soup ladle?
+B: (excited)oh! there!
+
+A: a good friend listens more than they talk.
+B: like you.
+A: (happy)i'm still learning too.
+
+A: try stirring the potion clockwise.
+B: what happens anticlockwise?
+A: (thinking)it tastes of socks.
+B: clockwise it is.
+
+A: you did well today.
+B: i made three mistakes.
+A: and you fixed two. that's very good.
+
+A: the best way to learn a song is to sing it badly first.
+B: i'm very good at that part.
+A: (happy)then you're nearly there.
+
+A: let me show you how to skip a stone.
+B: i always get one skip.
+A: flatter stone. lower arm. flick the wrist.
+B: (excited)three! i got three!
+
+A: why do you think the plant is drooping?
+B: it's sad?
+A: (happy)close. it's thirsty.
+B: oh! i'll get it a drink.
+
+A: never brew a potion when you're grumpy.
+B: why not?
+A: the potion gets grumpy too.
+
+A: the moon changes shape. do you know why?
+B: it's shy?
+A: the sun lights a different side each night.
+B: (thinking)so it's not shy. it's just turning around.
+
+A: you're holding the needles too tight.
+B: knitting is hard.
+A: loosen your shoulders. the yarn can tell when you're tense.
+B: (happy)oh, that's better.
+
+A: what would you do if a friend was sad?
+B: give them a biscuit?
+A: (happy)that's a good start. then what?
+B: sit with them?
+A: that's the most important bit.
+
+A: let's practise the levitation spell.
+B: on what?
+A: something soft. like a feather.
+B: (surprised)it's floating!
+A: steady… steady… beautiful.
+
+A: always say thank you to the garden.
+B: does it say you're welcome?
+A: (happy)it grows. that's its way of saying it.
+
+A: what's the first rule of the kitchen?
+B: don't eat the cookie dough?
+A: (happy)wash your hands. the second is don't eat all the cookie dough.
+
+A: you've got a natural talent for this.
+B: (blush)really?
+A: really. but talent likes practice. keep going.
+
+A: to read the weather, look at the clouds.
+B: those ones are fluffy.
+A: fluffy means a nice day.
+B: and grey?
+A: grey means bring a brolly.
+
+A: you don't have to be perfect. you just have to try.
+B: what if i try and it goes wrong?
+A: then you try again. that's all magic is.
+
+A: watch how the bee goes from flower to flower.
+B: it's so busy.
+A: it never takes too much from any one. that's good manners.
+
+A: i'll show you the secret path to the pond.
+B: (excited)a secret path?
+A: it's mostly just the path. but we call it secret.
+
+A: why is your hat crooked?
+B: i don't know how to wear it.
+A: tilt it a little forward. confidence, but not too much.
+B: (happy)i feel very witchy now.
+
+A: when you're nervous, take three slow breaths.
+B: one… two… three.
+A: how do you feel?
+B: (happy)like a calm cloud.
+
+A: let me teach you a card trick.
+B: is it magic?
+A: it's practice dressed up as magic.
+
+A: the trick to a good nap is a good pillow.
+B: i use my arm.
+A: (sleepy)…we'll get you a pillow.
+
+A: be patient with the frog. it takes a while to trust you.
+B: how long?
+A: (thinking)usually about three flies' worth.
+
+A: you're stirring too fast.
+B: it's taking forever.
+A: soup is the one thing that should take forever.
+
+A: i'm proud of how far you've come.
+B: you helped.
+A: i pointed. you walked.
+
+A: let's try the light spell. say the words softly.
+B: "lumi-lumi-loo."
+A: (happy)beautiful. look, a glow.
+B: (excited)it's tiny!
+A: tiny lights are still lights.
+
+A: when you meet someone new, smile first.
+B: what if they don't smile back?
+A: then you've still smiled. that's never wasted.
+
+A: do you know why we let fish go after catching them?
+B: so they can be caught again?
+A: (happy)so they can go home to their families.
+
+A: the stars are like a map. learn them and you'll never be lost.
+B: what if it's cloudy?
+A: then you stay home and have cocoa.
+
+A: try painting what you feel, not what you see.
+B: i feel… orange.
+A: (happy)then paint orange.
+
+A: a good leader doesn't shout.
+B: what do they do?
+A: they listen, then they go first.
+
+A: this plant needs more sun.
+B: how can you tell?
+A: it's leaning toward the window. plants always tell you what they want.
+
+A: when you cast a shield, imagine a bubble.
+B: a big one?
+A: big enough for everyone you love.
+B: (thinking)…that's a very big bubble.
+
+A: let's practise your broom balance.
+B: (surprised)i'm wobbling!
+A: knees soft, eyes forward. you've got it.
+
+A: it's okay to say "i don't know".
+B: even for you?
+A: (happy)especially for me. i say it every day.
+
+A: a gift doesn't have to be big.
+B: what makes it good?
+A: that you thought about the person when you chose it.
+
+A: you've got flour on your nose.
+B: is that bad?
+A: (happy)it means you're a real baker now.
+
+A: in a storm, the willow bends.
+B: why doesn't it break?
+A: because it doesn't fight the wind. sometimes, neither should we.
+
+A: let me show you how to fold a paper boat.
+B: (excited)will it float?
+A: if you fold it with care.
+B: it's floating!
+
+A: always leave the campfire safe.
+B: how?
+A: water, stir, water again. until it's cold to touch.
+
+A: you're getting better at this.
+B: i burned three batches.
+A: and the fourth is golden. that's the important one.
+
+A: how do you think the hollow stays so cosy?
+B: magic?
+A: (happy)everyone being kind. that's the magic.
+
+A: try listening to the wind.
+B: what's it saying?
+A: (thinking)usually that the weather's going to change.
+
+A: here's a secret: everyone's a bit scared sometimes.
+B: (surprised)even you?
+A: even me. i just do it anyway.
+
+A: you're learning to read the tea leaves?
+B: they all look like tea leaves.
+A: (happy)that's the first lesson. they mostly are.
+
+A: let's practise the warming charm.
+B: on my hands?
+A: on your mittens. it's safer.
+B: (happy)they're toasty!
+
+A: to make a friend, be a friend.
+B: that sounds simple.
+A: it is. it's just not always easy.
+
+A: hold the kitten gently. support her back legs.
+B: like this?
+A: (happy)perfect. she's purring.
+
+A: the secret to a good garden is weeding a little every day.
+B: every day?
+A: a little bit. it's like brushing your hair.
+
+A: you made a mistake, and you said sorry. that was brave.
+B: it felt scary.
+A: brave things usually do.
+
+A: count the stars in that cluster.
+B: one, two… seven!
+A: the seven sisters. they've been friends forever.
+B: (happy)like us.
+
+A: when you cast, think of something happy.
+B: like cake?
+A: (happy)cake works very well.
+
+A: let me show you the fastest way to the cottage.
+B: is it a shortcut?
+A: it's the long way, but you're too busy chatting to notice.
+
+A: everyone learns at their own pace.
+B: i'm very slow.
+A: snails get everywhere, eventually.
+
+A: what do you do if you find a lost critter?
+B: help it home?
+A: (happy)first you sit very still, so it knows you're kind.
+
+A: write down your spells. it helps you remember.
+B: my handwriting is messy.
+A: messy is fine. forgotten isn't.
+
+A: you're ready to try it on your own.
+B: (surprised)already?
+A: you've been ready for a while. i just wanted to watch.
+
+A: let's practise patience. we'll watch the bread rise.
+B: …is it rising?
+A: very slowly.
+B: (sleepy)i'm learning a lot about patience.
+
+A: before a big spell, check who's nearby.
+B: why?
+A: so nobody gets surprised by glitter.
+
+A: being kind to yourself is part of being kind.
+B: how do i do that?
+A: start by forgiving your burnt toast.
+
+A: the oldest tree in the hollow is over there.
+B: how old?
+A: older than anyone remembers.
+B: (thinking)it's seen a lot of picnics.
+
+A: that was your best try yet.
+B: (happy)really?
+A: really. i'll tell {playerName}.
+
+A: when you're stuck, take a walk.
+B: does it help?
+A: the answer's usually somewhere on the path.
+
+A: i was just like you when i started.
+B: (surprised)really?
+A: i set my hat on fire. twice.
+B: (happy)i feel much better now.
+
+A: remember: tidy as you go.
+B: but i'm in the middle of something.
+A: that's the best time. it's less to tidy later.
+
+A: you've taught me something today.
+B: (surprised)me? what?
+A: that it's fine to laugh at yourself.
+
+A: want to try the stargazing telescope?
+B: (excited)yes!
+A: one eye closed, and very gently turn this.
+B: i can see the moon's freckles!
+
+A: one more try?
+B: one more try.
+A: (happy)that's the spirit.

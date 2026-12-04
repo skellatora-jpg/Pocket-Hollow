@@ -1,7 +1,43 @@
 {
  "v": 1,
- "built": "2026-12-04T19:41:53.128Z",
+ "built": "2026-12-04T19:46:42.049Z",
  "packs": [
+  {
+   "id": "convos-any",
+   "file": "convos-any.json",
+   "count": 77,
+   "bytes": 17958
+  },
+  {
+   "id": "convos-crush",
+   "file": "convos-crush.json",
+   "count": 62,
+   "bytes": 15142
+  },
+  {
+   "id": "convos-friends",
+   "file": "convos-friends.json",
+   "count": 91,
+   "bytes": 22102
+  },
+  {
+   "id": "convos-mentor",
+   "file": "convos-mentor.json",
+   "count": 74,
+   "bytes": 17521
+  },
+  {
+   "id": "convos-rivals",
+   "file": "convos-rivals.json",
+   "count": 66,
+   "bytes": 16786
+  },
+  {
+   "id": "convos-tease",
+   "file": "convos-tease.json",
+   "count": 66,
+   "bytes": 15615
+  },
   {
    "id": "idle-a",
    "file": "idle-a.json",
@@ -111,5 +147,5 @@
    "bytes": 32087
   }
  ],
- "total": 18287
+ "total": 18723
 }

@@ -1,0 +1,426 @@
+# pack: convos-friends
+// Two friends chatting. {A} speaks the A lines, {B} the B lines.
+
+## convo friends
+A: (happy){B}! i saved you the sunny spot.
+B: (happy)you always do. scoot over.
+
+A: do you ever think about how lucky we are?
+B: every time the kettle sings.
+A: (happy)me too.
+
+A: i had a dream you were a giant mushroom.
+B: (surprised)was i a nice mushroom?
+A: the nicest. you had polka dots.
+
+A: want to go look at the pond?
+B: only if we can throw one pebble each.
+A: deal. but i'm keeping the shiny ones.
+
+A: (thinking)what's your favourite sound?
+B: the bridge creaking when someone's coming to visit.
+A: mine's you laughing.
+B: (blush)oh, stop it.
+
+A: i made you a daisy chain.
+B: (happy)it's crooked!
+A: so are you. that's why it suits you.
+B: (happy)rude. lovely. thank you.
+
+A: are you cold? you look cold.
+B: a little.
+A: here. half my scarf.
+B: (happy)it's very long, isn't it.
+A: i knitted it for two.
+
+A: {B}, did you hear the frogs last night?
+B: they were singing in harmony!
+A: i think they've been practising.
+B: we should give them a medal.
+
+A: let's do nothing together.
+B: (happy)my favourite plan.
+
+A: i can't remember a day before you got here.
+B: there were some. they were quieter.
+A: (happy)worse, too.
+
+A: what are you humming?
+B: i don't know. i made it up just now.
+A: hum it again. i want to learn it.
+
+A: (sad)i'm having a soggy sort of day.
+B: then we'll sit under the big leaf and be soggy together.
+A: (happy)…that helps more than you'd think.
+
+A: guess what i found.
+B: a pebble?
+A: (surprised)how did you know?
+B: it's always a pebble. show me anyway.
+
+A: do you want the last biscuit?
+B: do you?
+A: …we could split it.
+B: (happy)the only answer.
+
+A: i like how you say good morning.
+B: how do i say it?
+A: like the morning is a present.
+
+A: race you to the bridge?
+B: walk me to the bridge?
+A: (happy)fine, walk. the slowest walk ever.
+
+A: if you were a season, which would you be?
+B: autumn. crunchy on the outside.
+A: and soft on the inside?
+B: (blush)don't tell anyone.
+
+A: thank you for yesterday.
+B: what did i do?
+A: you noticed i was quiet. and you stayed.
+B: (happy)that's what friends are for.
+
+A: the moon's very big tonight.
+B: maybe it's come closer to listen.
+A: then let's tell it something nice.
+B: hello, moon. we like you.
+
+A: i've decided you're my favourite.
+B: favourite what?
+A: just favourite.
+B: (blush)oh.
+
+A: {playerName} came to see us today!
+B: (happy)i know! i did a twirl.
+A: i saw. very elegant.
+
+A: the {itemName} looks lonely.
+B: let's go and sit by it.
+A: (happy)now it has two friends.
+
+A: let's make a wish on the first star.
+B: what will you wish for?
+A: if i tell you it won't come true.
+B: i bet it's about cake.
+A: (surprised)…it is a bit about cake.
+
+A: i taught the frog to wave.
+B: (surprised)really?
+A: well, it moved its foot. i'm counting it.
+
+A: sometimes i forget what i was going to say.
+B: me too.
+A: what were we talking about?
+B: (happy)no idea. it was nice, though.
+
+A: i think the moss grew softer since we started sitting here.
+B: maybe it likes us.
+A: or maybe we're very good at sitting.
+
+A: should we have a picnic?
+B: in this {weather}?
+A: especially in this {weather}.
+B: (happy)i'll bring the blanket.
+
+A: you're humming again.
+B: am i?
+A: you always hum when you're happy.
+B: then i'll hum all day.
+
+A: will you still be my friend when we're old and wobbly?
+B: we'll be the wobbliest friends in the hollow.
+A: (happy)good.
+
+A: what's the nicest thing that happened today?
+B: this. right now.
+A: (happy)mine too.
+
+A: i drew a picture of us.
+B: why do i have three arms?
+A: one's for hugging.
+B: (happy)then it's very accurate.
+
+A: (thinking)do you think the stars have friends?
+B: they must. look how close some of them sit.
+A: like us on the log.
+
+A: it's very quiet today.
+B: that's alright. quiet is nice with you.
+
+A: i put a flower in your hat while you were asleep.
+B: (surprised)i wondered why the bees kept visiting.
+
+A: let's count the clouds.
+B: one… two… that one's a duck.
+A: that one's a teapot.
+B: that one's you.
+A: (happy)it is a bit.
+
+A: want to learn a secret handshake?
+B: (excited)yes!
+A: okay. tap, tap, wiggle, bow.
+B: i'll never forget it. tap, tap… what's next?
+
+A: you look happy.
+B: i found a four-leaf clover.
+A: (surprised)can i see?
+B: it's three. but one leaf is very big.
+
+A: i'm going to plant something.
+B: what?
+A: i don't know yet. something that grows slowly, so we can watch.
+
+A: thank you for always waiting for me.
+B: you're worth waiting for.
+A: (blush)you're worth being late for. wait, no.
+B: (happy)i know what you meant.
+
+A: did you get any sleep?
+B: (sleepy)some. the owl was telling stories.
+A: was it a good story?
+B: i fell asleep in the middle. so yes.
+
+A: you've got jam on your nose.
+B: where?
+A: everywhere, a bit.
+B: (happy)saving it for later.
+
+A: if you could visit anywhere, where would you go?
+B: here. but tomorrow.
+A: that's a very cozy answer.
+
+A: i made too much soup.
+B: there's no such thing.
+A: (happy)then come and help me prove it.
+
+A: do you remember the first time we met?
+B: you were hiding behind a mushroom.
+A: i was being mysterious.
+B: you were being adorable.
+
+A: i like your hat today.
+B: it's the same hat.
+A: you're wearing it happier.
+
+A: shall we go and see {playerName}?
+B: (happy)yes! let's walk over slowly so it looks casual.
+A: very casual.
+
+A: look, the fireflies are out.
+B: they're early.
+A: maybe they wanted to see us.
+
+A: i'm going to tell you a joke.
+B: is it the one about the frog?
+A: …no.
+B: it's the one about the frog.
+A: (happy)it's a good one, okay?
+
+A: what does home feel like to you?
+B: warm socks and someone saying my name.
+A: (happy){B}.
+B: (happy)see? like that.
+
+A: if i fall asleep, will you wake me for supper?
+B: i'll wake you for pudding.
+A: even better.
+
+A: (sad)i broke my favourite cup.
+B: we'll glue it.
+A: it won't be the same.
+B: it'll be better. it'll have a story.
+
+A: you're my favourite person to be quiet with.
+B: …
+A: (happy)perfect.
+
+A: let's write a letter to {playerName}.
+B: what should it say?
+A: "we like you very much. please bring snacks."
+B: (happy)short and true.
+
+A: i saw a shooting star!
+B: (excited)did you wish?
+A: i wished you'd see the next one.
+B: (blush)…there! i saw it!
+
+A: is it bedtime yet?
+B: (sleepy)it's always bedtime somewhere.
+A: let's be somewhere.
+
+A: you smell like cinnamon.
+B: i've been baking.
+A: (excited)baking what?
+B: you'll see. close your eyes.
+
+A: do you like the {season}?
+B: i like it more with you in it.
+A: (happy)that's the right answer.
+
+A: i built a tower of pebbles.
+B: (surprised)it's taller than me!
+A: it's nearly taller than me too.
+B: let's not sneeze near it.
+
+A: i'm proud of you, you know.
+B: (surprised)for what?
+A: for being you. it's hard work.
+B: (blush)thanks.
+
+A: shall we sit on the bridge and dangle our feet?
+B: only if we can count the fish.
+A: one… that was a leaf.
+
+A: i think we should start a club.
+B: what kind of club?
+A: a nap club.
+B: (sleepy)i've been a member for years.
+
+A: tell me something nobody knows.
+B: i talk to the moon sometimes.
+A: what does it say?
+B: mostly "goodnight".
+
+A: (happy)i love days like this.
+B: like what?
+A: nothing happening, and all of it good.
+
+A: can i borrow your umbrella?
+B: we can share it.
+A: it's very small.
+B: (happy)we'll stand very close.
+
+A: you were brave today.
+B: i was shaking.
+A: you were shaking and brave. that's the bravest kind.
+
+A: let's name the new flower.
+B: how about "sunny"?
+A: how about "{B}"?
+B: (blush)…that's a very pretty flower.
+
+A: what's in the basket?
+B: two apples, a scone, and a surprise.
+A: what's the surprise?
+B: i ate it. sorry.
+
+A: i don't want today to end.
+B: then let's make tomorrow just as nice.
+A: (happy)deal.
+
+A: does the {weather} make you sleepy?
+B: (sleepy)everything makes me sleepy.
+A: then lean on me.
+
+A: i've been practising a new spell.
+B: (excited)show me!
+A: okay… *a tiny sparkle*
+B: (happy)it's beautiful.
+A: it was supposed to be a rainbow.
+B: it's a beautiful sparkle.
+
+A: we should keep a diary of all our adventures.
+B: page one: we sat on the log.
+A: page two: we sat on the log again.
+B: (happy)riveting.
+
+A: thank you for the letter.
+B: did you like it?
+A: i've read it nine times.
+B: (blush)it was only three lines.
+A: they're very good lines.
+
+A: i'm going to the cottage. want to come?
+B: is there tea?
+A: there's always tea.
+B: then i'm already walking.
+
+A: look at our shadows.
+B: yours is waving.
+A: so is yours.
+B: (happy)even our shadows are friends.
+
+A: what's the best thing about the hollow?
+B: you can hear everyone you love from anywhere.
+A: (happy)that's beautiful.
+B: also the snacks.
+
+A: i'm a bit nervous about the new visitor.
+B: i'll stand next to you.
+A: will you do the talking?
+B: i'll do the waving. you do the smiling.
+
+A: you know what? you're a very good friend.
+B: you're a better one.
+A: impossible.
+B: (happy)let's call it a tie.
+
+A: (excited){B}! it's snowing!
+B: it's {weather}.
+A: …it's snowing in my heart.
+B: (happy)that's very poetic for a tuesday.
+
+A: i lost my sock.
+B: the left one?
+A: how did you know?
+B: it's under my bed. i was keeping it warm.
+
+A: let's go watch the sunset.
+B: it's raining.
+A: then let's watch the rain set.
+B: (happy)that's not a thing. let's go.
+
+A: i saved you a seat at game night.
+B: (happy)next to you?
+A: where else?
+
+A: i think the hollow likes us.
+B: why?
+A: the flowers lean our way.
+B: maybe they're just looking at the sun.
+A: (happy)then we're the sun.
+
+A: are you going to sleep?
+B: (sleepy)just resting my eyes.
+A: for how long?
+B: …zzz.
+A: (happy)goodnight, {B}.
+
+A: i made you a crown out of clover.
+B: (excited)i'm a queen!
+A: queen of the moss.
+B: i'll rule kindly.
+
+A: can i tell you a worry?
+B: always.
+A: what if i'm not very good at anything?
+B: you're very good at being my friend. that counts for everything.
+
+A: we've been friends a long time now.
+B: has it been long?
+A: (happy)it feels short. that's how i know it's good.
+
+A: let's teach {playerName} our secret handshake.
+B: tap, tap, wiggle, bow?
+A: and a little spin at the end.
+B: we never had a spin.
+A: (happy)we do now.
+
+A: i like when you tell stories.
+B: i like when you fall asleep in the middle.
+A: (sleepy)i'm resting my ears.
+
+A: the stars look like spilled sugar.
+B: i want to taste one.
+A: they'd be too hot.
+B: (happy)then i'll blow on it first.
+
+A: do you think we'll always be friends?
+B: we're friends now. let's keep doing now.
+A: (happy)i like that plan.
+
+A: that was a lovely day.
+B: they all are, with you.
+A: (blush)stop, my face is going pink.
+B: it suits you.

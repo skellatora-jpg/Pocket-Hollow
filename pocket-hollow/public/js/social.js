@@ -2,7 +2,7 @@
 // together and have a small scripted moment: a hello, a game of tag, comparing opinions about an
 // item, wondering about the sky, comforting a sad friend, or saying goodnight. Each moment nudges
 // their friendship, can spread opinions, and close friends slowly pick up each other's quirks.
-import { lineFor } from './dialogue.js';
+import { lineFor, CONVOS } from './dialogue.js';
 import { remember, noteItemOpinion } from './memory.js';
 import { QUIRK_POOL } from './dialogue-data/index.js';
 import { nightness } from './render.js';
@@ -63,6 +63,8 @@ export class Social {
       ['play', night < 0.6 && sa.energy > 45 && sb.energy > 40 ? 0.9 + (a.data.traits?.playfulness || 0) + (b.data.traits?.playfulness || 0) * 0.5 : 0],
       ['comfort', sb.mood < 42 ? 5 : 0],
       ['goodnight', night > 0.6 && (sa.energy < 55 || sb.energy < 55) ? 3 : 0],
+      // phase 19: a whole little scripted conversation from the dialogue library
+      ['script', CONVOS.length && ra.meets >= 1 ? 1.6 : 0],
     ];
     return weightedPick(options.filter((o) => o[1] > 0), (o) => o[1])[0];
   }
@@ -111,7 +113,7 @@ export class Social {
       }
       return;
     }
-    if (C.phase === 'talk') { this.talk(C); return; }
+    if (C.phase === 'talk') { if (C.kind === 'script') this.scriptTalk(C); else this.talk(C); return; }
     if (C.phase === 'play') { this.playStep(C, dt); return; }
     if (C.phase === 'after' && C.t > 0.6) this.end(false);
   }
@@ -171,6 +173,60 @@ export class Social {
         break;
       default: this.finish(C, 0.02);
     }
+  }
+  /** Which relationship states fit this pair, for picking a scripted exchange. */
+  relsFor(a, b) {
+    const ra = relation(a, b), rb = relation(b, a), out = ['any'];
+    if (ra.score > 0.3) out.push('friends', 'friends');
+    if ((ra.rival || 0) > 0.2 || (rb.rival || 0) > 0.2 || (ra.games || 0) > 3) out.push('rivals');
+    if ((ra.crush || 0) > 0) out.push('crush', 'crush');
+    const playful = (a.data.traits?.playfulness || 0) > 0.15 || ['mischievous', 'goofy', 'chaotic'].includes(a.data.speech?.arch);
+    if (ra.score > 0.2 && playful) out.push('tease');
+    const lv = (c) => c.data.growth?.level || 1;
+    if (lv(a) >= lv(b) + 2 || ['scholarly', 'noble'].includes(a.data.speech?.arch) || (ra.meets > 6 && chance(0.25))) out.push('mentor');
+    return out;
+  }
+  pickScript(a, b) {
+    const rels = this.relsFor(a, b);
+    const recent = (this.g.save.data.recentConvos ||= []);
+    const recentSet = new Set(recent);
+    let cands = CONVOS.filter((cv) => rels.includes(cv.rel) && !recentSet.has(cv.id) && this.scriptSlotsOk(cv));
+    if (!cands.length) cands = CONVOS.filter((cv) => rels.includes(cv.rel) && this.scriptSlotsOk(cv));
+    if (!cands.length) return null;
+    const pref = cands.filter((cv) => cv.rel !== 'any');
+    const cv = pick(pref.length && chance(0.7) ? pref : cands);
+    recent.push(cv.id); while (recent.length > 300) recent.shift();
+    return cv;
+  }
+  scriptSlotsOk(cv) {
+    const need = new Set(cv.lines.flatMap((l) => [...l.text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])));
+    if (need.has('itemName') && !(this.g.world.items || []).some((i) => !i.dead)) return false;
+    if (need.has('playerName') && !this.g.save.data.player?.name) return false;
+    return true;
+  }
+  fillScript(text, a, b) {
+    const g = this.g, env = g.chat.env(a);
+    const items = (g.world.items || []).filter((i) => !i.dead);
+    const map = { A: a.name, B: b.name, playerName: g.save.data.player?.name || 'you', itemName: items.length ? items[items.length - 1].name : 'thing',
+      weather: { clear: 'sunshine', rain: 'rain', snow: 'snow', mist: 'mist', petals: 'petals', leaves: 'leaves' }[env.weather] || 'weather',
+      timeOfDay: { morning: 'morning', day: 'afternoon', evening: 'evening', night: 'night' }[env.time] || 'day', season: env.season || 'spring' };
+    return text.replace(/\{(\w+)\}/g, (m, k) => map[k] ?? m);
+  }
+  /** Play a library exchange: A and B take turns, one line every ~2.4s. */
+  scriptTalk(C) {
+    const g = this.g;
+    if (!C.script) { C.script = this.pickScript(C.a, C.b); if (!C.script) { C.kind = 'wonder'; return this.talk(C); } C.beat = 0; }
+    const lines = C.script.lines;
+    if (C.line >= lines.length) { if (C.t > C.beat + 1.2) { this.lastScript = C.script.id; this.finish(C, C.script.rel === 'rivals' ? 0.02 : 0.05); } return; }
+    if (C.t < C.beat) return;
+    const L = lines[C.line++];
+    const who = L.who === 'B' ? C.b : C.a, other = who === C.a ? C.b : C.a;
+    const text = this.fillScript(L.text, C.a, C.b);
+    g.speech.say(who, text, L.emotion || 'content', { hold: 2 });
+    g.chat.pushLog?.(who.name, text);
+    if (L.emotion) who.setEmotion(L.emotion, 2);
+    who.lookAt(other.x, other.y, 3);
+    C.beat = C.t + Math.min(3.6, 1.6 + text.length * 0.03);
   }
   playStep(C, dt) {
     const { a, b } = C, g = this.g;
