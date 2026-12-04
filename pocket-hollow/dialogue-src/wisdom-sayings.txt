@@ -1,0 +1,213 @@
+# pack: wisdom-sayings
+// Hollow folk-sayings: things "the old witches say", grandmother advice, weather lore and kitchen wisdom.
+// Original, and a bit silly on purpose.
+
+## @saying min=200
+nature|the old witches say: if the frogs sing early, the rain comes late.
+nature|my grandmother always said: never trust a cloud shaped like a cat. it'll scratch.
+nature|they say if a ladybird lands on you, you'll have a week of small luck.
+nature|the old witches say: when the mushrooms glow, someone's dreaming nearby.
+nature|my grandmother used to say: talk to your plants, but let them have the last word.
+nature|they say a spider web full of dew means a gentle day.
+nature|the old witches say: bees never sting a happy heart. mostly.
+nature|my grandmother said: if the moss is extra soft, sit down. it's asking you to.
+nature|they say if you count the rings of a tree, it gets embarrassed.
+nature|the old witches say: a red sky at night means pudding for tea.
+nature|my grandmother always said: the snail knows the way; it's just not in a hurry.
+nature|they say owls only hoot when they've got something worth saying.
+nature|the old witches say: a robin on the fence is a friend checking in.
+nature|my grandmother said: plant the beans on a happy day, or they'll grow grumpy.
+nature|they say a four-leaf clover is just a three-leaf clover that tried harder.
+nature|the old witches say: when the wind smells of apples, a visitor's coming.
+nature|my grandmother used to say: never pick the last flower. leave it for the bees.
+nature|they say the pond is deepest when it's quiet.
+nature|the old witches say: hedgehogs know when winter's coming. watch the hedgehogs.
+nature|my grandmother always said: if the cat sleeps in the sun, the day will be kind.
+nature|they say dandelion wishes come true if you don't tell anyone. oops.
+nature|the old witches say: the first snowdrop of the year is a promise from spring.
+nature|my grandmother said: a crow that bows to you is a crow that remembers you.
+nature|they say rainbows end in the place you most need to go.
+nature|the old witches say: frost on the window is the winter writing letters.
+stars|the old witches say: if you see a shooting star, wish small. small wishes come true quicker.
+stars|my grandmother used to say: the moon listens best when it's full.
+stars|they say every star has a name, but only the stars know them.
+stars|the old witches say: never point at the moon. wave instead; it's politer.
+stars|my grandmother said: count seven stars and your dreams will be sweet.
+stars|they say the brightest star is the one that's furthest from home and still trying.
+stars|the old witches say: a halo round the moon means it's thinking very hard.
+stars|my grandmother always said: if you can't sleep, tell the stars your worries. they've got room.
+stars|they say a new moon is the best time to start a new hobby.
+stars|the old witches say: if the stars twinkle a lot, they're telling jokes.
+food|the old witches say: stir the soup clockwise for comfort, anticlockwise for courage.
+food|my grandmother used to say: a cake that sinks in the middle has a soft heart.
+food|they say honey tastes sweeter if you say thank you to the bees.
+food|the old witches say: never bake when you're cross. the bread will sulk.
+food|my grandmother said: always bake one extra biscuit. somebody will need it.
+food|they say tea brewed with a song tastes better.
+food|the old witches say: the crust is the best part, and anyone who says otherwise hasn't tried it warm.
+food|my grandmother always said: put a pinch of cinnamon in everything. even your thoughts.
+food|they say if the jam won't set, it's waiting for a special occasion.
+food|the old witches say: a burnt pie is just a pie with stories.
+food|my grandmother used to say: soup fixes sniffles, sadness, and squabbles. in that order.
+food|they say if you drop your toast butter-side down, the floor was hungry.
+food|the old witches say: share the last slice, and you'll never be short of friends.
+food|my grandmother said: never eat a mushroom you haven't been introduced to.
+food|they say cocoa tastes best with mittens on.
+home|the old witches say: sweep the step in the morning and luck walks right in.
+home|my grandmother used to say: a home with a cat in the window is never lonely.
+home|they say a creaky floorboard means the house is talking to you.
+home|the old witches say: hang a sprig of lavender by the door for sweet dreams.
+home|my grandmother said: a candle in the window means "you're welcome here, whoever you are".
+home|they say if you leave your boots facing the door, you'll always come home.
+home|the old witches say: a kettle that sings means the house is happy.
+home|my grandmother always said: mend your socks, and your socks will mend your mood.
+home|they say a house remembers every laugh it's heard.
+home|the old witches say: never close the curtains all the way. leave a gap for the moon.
+home|my grandmother used to say: a cluttered shelf is a shelf full of stories.
+home|they say if the fire crackles, it's telling you a secret.
+home|the old witches say: always have a spare cup, in case the weather comes in for tea.
+friendship|the old witches say: a friend made in the rain is a friend for life.
+friendship|my grandmother used to say: you can tell a true friend by who brings soup when you're poorly.
+friendship|they say if two people laugh at the same moment, they were meant to be friends.
+friendship|the old witches say: never argue on an empty stomach.
+friendship|my grandmother said: a friendship needs watering like a fern. little and often.
+friendship|they say if you share an umbrella, you share your luck.
+friendship|the old witches say: a friend who brings biscuits is a friend indeed.
+friendship|my grandmother always said: say sorry quickly and sorry stays small.
+friendship|they say the best friends are the ones you can be quiet with.
+friendship|the old witches say: give a friend your second-best pebble and keep the best one to show them.
+friendship|my grandmother used to say: if you've lost a friend, check the kitchen. they're usually there.
+kindness|the old witches say: one kind word can mend three broken mornings.
+kindness|my grandmother used to say: be kind to spiders. they're just doing their knitting.
+kindness|they say a kindness done in secret glows twice as bright.
+kindness|the old witches say: if you help a snail across the path, your path gets smoother.
+kindness|my grandmother said: hold the door, and doors will open for you.
+kindness|they say smiling at the moon makes it shine a little brighter.
+kindness|the old witches say: a hug given freely comes back with interest.
+kindness|my grandmother always said: if you can't think of anything nice to say, offer a biscuit.
+kindness|they say a compliment is a flower that never wilts.
+kindness|the old witches say: say thank you to your broom, and it'll sweep twice as well.
+courage|the old witches say: the bravest witches are the ones who cast with shaking hands.
+courage|my grandmother used to say: if it scares you a little, it might be worth doing.
+courage|they say the dark is only scary until you light a candle and look.
+courage|the old witches say: every master was once a disaster.
+courage|my grandmother said: put your boots on, and the rest follows.
+courage|they say if you're nervous, wiggle your toes. it reminds you you're here.
+courage|the old witches say: a fizzled spell is still a spell. it's just shy.
+courage|my grandmother always said: ask the question. curious cats get the cream.
+rest|the old witches say: a nap before noon is worth two after.
+rest|my grandmother used to say: never make a big decision after dark. sleep on it.
+rest|they say if you yawn, someone somewhere is thinking of bed with you.
+rest|the old witches say: a warm brick in the bed beats any spell.
+rest|my grandmother said: count backwards from a hundred and you'll be asleep by sixty.
+rest|they say dreams on a full moon are the most vivid.
+rest|the old witches say: rest your eyes, rest your heart, rest your boots.
+rest|my grandmother always said: a nap is just a quick visit to dreamland.
+rest|they say if you put lavender under your pillow, your dreams will smell nice.
+change|the old witches say: when one door shuts, check the windows.
+change|my grandmother used to say: every season has its own soup.
+change|they say if your hat blows off, it was time for a new adventure.
+change|the old witches say: you can't step in the same puddle twice. it'll be a different puddle.
+change|my grandmother said: change is like new boots. pinchy at first, then perfect.
+change|they say the caterpillar doesn't know about the butterfly, and that's half the fun.
+change|the old witches say: if you're lost, you're just somewhere new.
+growing|the old witches say: a broom learns to fly by falling over a lot.
+growing|my grandmother used to say: practise your spells on cabbages first.
+growing|they say the best potions take three tries.
+growing|the old witches say: never stop learning. even old witches learn new tricks.
+growing|my grandmother said: you don't need to be good to start, but you need to start to be good.
+growing|they say a wand chooses its witch, but the witch has to practise anyway.
+growing|the old witches say: patience is the secret ingredient in everything.
+growing|my grandmother always said: the first stitch is the hardest. the second is a bit easier.
+joy|the old witches say: whistle while you work and the work whistles back.
+joy|my grandmother used to say: dance in the kitchen. the kitchen likes it.
+joy|they say if you laugh before breakfast, you'll laugh all day.
+joy|the old witches say: wear something bright on a grey day.
+joy|my grandmother said: jump in one puddle a day. it's good for you.
+joy|they say if you smile at a mushroom, it grows a little.
+joy|the old witches say: sing loudly. the birds will forgive you.
+joy|my grandmother always said: a giggle a day keeps the gloom away.
+comfort|the old witches say: a cup of tea and a good cry fix most things.
+comfort|my grandmother used to say: the darkest night has the brightest stars.
+comfort|they say a wrapped-up heart heals quickest.
+comfort|the old witches say: if you're sad, hold a warm stone. it helps, somehow.
+comfort|my grandmother said: no storm lasts forever, and no puddle is too deep for boots.
+comfort|they say tears water the seeds of tomorrow's smiles.
+comfort|the old witches say: if you feel lost, go home and put the kettle on.
+comfort|my grandmother always said: a hug is the only thing that fits everyone.
+witch|the old witches say: never cast a spell on a wednesday without a snack.
+witch|my grandmother used to say: a witch's hat should always be slightly crooked. it shows character.
+witch|they say if your cauldron bubbles by itself, it's happy to see you.
+witch|the old witches say: a broom that won't fly needs a pep talk, not a new broom.
+witch|my grandmother said: keep your wand dry and your spirits high.
+witch|they say every witch has one spell they're secretly best at.
+witch|the old witches say: if your potion turns pink, add a joke.
+witch|my grandmother always said: a good witch knows the names of all the frogs.
+witch|they say a star charm on your hat catches the moon's attention.
+witch|the old witches say: if your spell backfires, bow anyway. it's showmanship.
+witch|my grandmother used to say: never brew in a hurry. potions can tell.
+witch|they say if you sneeze while casting, the spell gets a bonus sparkle.
+witch|the old witches say: always carry a spare wand. and a spare biscuit.
+weather|the old witches say: if the cat washes behind its ears, rain's coming.
+weather|my grandmother used to say: when the snails come out, so does the rain.
+weather|they say mist in the morning means sunshine by lunch.
+weather|the old witches say: a windy day is the sky tidying up.
+weather|my grandmother said: if your hair frizzes, the weather's changing its mind.
+weather|they say snow comes quickest to those who wish for it loudly.
+weather|the old witches say: petals in the wind mean spring's showing off.
+weather|my grandmother always said: if the frogs are loud, bring a brolly.
+weather|they say a thunderstorm is just the clouds having a squabble. they'll make up.
+weather|the old witches say: a sunny day after a week of rain is a present. unwrap it outside.
+rain|they say rain on a sunny day means somebody's laughing and crying at once.
+snow|the old witches say: a snowy day is a day off for everyone, even the wind.
+mist|my grandmother said: walk slowly in the mist. it's showing you how.
+morning|the old witches say: whoever wakes the sun gets the first cup of tea.
+morning|my grandmother used to say: open the window first thing and let the day in.
+evening|they say the sunset is the sky blowing kisses goodnight.
+night|the old witches say: leave a little milk out for the moon. it never drinks it, but it's polite.
+night|my grandmother said: if you hear the owl, you're under its protection tonight.
+silly|the old witches say: never trust a goose. they know things.
+silly|my grandmother used to say: if you lose a sock, a bunny has a new sleeping bag.
+silly|they say if you hiccup three times, a frog somewhere sneezes.
+silly|the old witches say: never wear two hats at once. the hats get jealous.
+silly|my grandmother said: if your nose itches, a pie is cooling somewhere.
+silly|they say if you stand on one leg long enough, a flamingo will adopt you.
+silly|the old witches say: if the broom sweeps by itself, give it a raise.
+silly|my grandmother always said: a pebble in your shoe is just a pebble that wanted a ride.
+silly|they say a sneeze at teatime means more cake.
+silly|the old witches say: if a squirrel stares at you, it knows where you hid the nuts.
+silly|my grandmother used to say: if you can lick your elbow, you can fly. nobody's tried hard enough.
+silly|they say a cat that sits on your book has decided you've read enough.
+silly|the old witches say: the moon is made of cheese, but only on tuesdays.
+silly|my grandmother said: if your shoelaces untie themselves, they want to go dancing.
+silly|they say if you whisper to a seashell, a fish somewhere giggles.
+silly|the old witches say: never argue with a toad. you'll lose, and you'll feel silly.
+silly|my grandmother always said: a duck in a hat is a duck with plans.
+silly|they say if you dream of pancakes, you'll wake up hungry. this one's true.
+grandmother|my grandmother used to say: everything is better with a cardigan.
+grandmother|my grandmother said: if it's worth doing, it's worth doing with a snack.
+grandmother|my grandmother always said: never go to bed angry. go to bed with cocoa.
+grandmother|my grandmother used to say: a tidy kitchen is a happy kitchen, but a messy one is a fun one.
+grandmother|my grandmother said: write it down, or the wind will take it.
+grandmother|my grandmother always said: a good story needs a cup of tea and a long evening.
+grandmother|my grandmother used to say: keep a button in your pocket. you never know.
+grandmother|my grandmother said: knit the scarf long. somebody will want to share it.
+grandmother|my grandmother always said: be the first to wave.
+grandmother|my grandmother used to say: you can't hurry the bread, the moon, or a cat.
+grandmother|my grandmother said: if in doubt, add more butter.
+grandmother|my grandmother always said: a smile is the best hat.
+grandmother|my grandmother used to say: every garden needs a weed or two, just to keep it humble.
+grandmother|my grandmother said: listen to the kettle; it knows when it's time.
+grandmother|my grandmother always said: if you're cold, put on a jumper. if you're sad, put on two.
+grandmother|my grandmother used to say: a letter written by hand is a hug in an envelope.
+grandmother|my grandmother said: the more the merrier, but count the biscuits first.
+grandmother|my grandmother always said: be curious, not cross.
+grandmother|my grandmother used to say: you can't pour from an empty teapot, so fill yours first.
+grandmother|my grandmother said: always thank the cook, even if it's you.
+critter|the old critters say: a warm lap is worth any bed.
+critter|they say a wagging tail is the world's shortest poem.
+critter|the old critters say: never chase what you can't catch. unless it's fun.
+critter|they say if a bunny thumps, it's saying "pay attention, i'm important".
+friend+|my grandmother would have liked you. she liked kind people.
+best+|the old witches say a friend like you comes once in a blue moon. i looked. the moon's blue.
+devoted|the old witches say you're lucky if you find one true friend. i found you, {playerName}.

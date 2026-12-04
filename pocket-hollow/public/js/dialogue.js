@@ -17,7 +17,7 @@ export const TAG_CATS = {
   weather: ['clear', 'rain', 'snow', 'mist', 'petals', 'leaves'],
   season: ['spring', 'summer', 'autumn', 'winter'],
   // themes only narrow a pick when the caller asks for one (env.theme); otherwise every themed line fits
-  theme: ['friendship', 'kindness', 'nature', 'courage', 'rest', 'home', 'change', 'stars', 'food', 'growing', 'joy', 'comfort', 'seasons', 'silly'],
+  theme: ['friendship', 'kindness', 'nature', 'courage', 'rest', 'home', 'change', 'stars', 'food', 'growing', 'joy', 'comfort', 'seasons', 'silly', 'weather', 'grandmother'],
   energy: ['tired', 'energetic'],
   species: ['witch', 'critter'],
 };
@@ -357,6 +357,9 @@ function compose(intent, state, opts = {}) {
   const debug = { intent, secondary: opts.secondary || null, det: opts.det ? { ranked: opts.det.ranked, fixes: opts.det.fixes, negations: opts.det.negations, entities: opts.det.entities } : null, ctx, chosen: null, candidates: [], extras: [] };
   let key = intent;
   if (!parsed()[key] || !parsed()[key].length) key = parsed()['@' + intent] ? '@' + intent : 'catchall';
+  // deep questions sometimes get a musing or a proverb from the wisdom library instead
+  const WISE = { philosophy: ['@musing', '@proverb', '@saying'], dreams: ['@musing'], question: ['@musing'] };
+  if (WISE[intent] && rng() < (intent === 'philosophy' ? 0.35 : 0.08)) { const w = WISE[intent][Math.floor(rng() * WISE[intent].length)]; if (parsed()[w]?.length) key = w; }
   // her own voice pack first, about half the time (more once you're close)
   const vkey = `v_${state.arch}_${intent.replace(/^@/, '')}`;
   const vp = parsed()[vkey];

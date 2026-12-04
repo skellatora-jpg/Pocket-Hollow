@@ -1,6 +1,6 @@
 {
  "v": 1,
- "built": "2026-12-04T17:56:47.023Z",
+ "built": "2026-12-04T19:41:53.128Z",
  "packs": [
   {
    "id": "idle-a",
@@ -75,6 +75,12 @@
    "bytes": 138560
   },
   {
+   "id": "wisdom-cheer",
+   "file": "wisdom-cheer.json",
+   "count": 216,
+   "bytes": 24780
+  },
+  {
    "id": "wisdom-fortunes",
    "file": "wisdom-fortunes.json",
    "count": 462,
@@ -97,7 +103,13 @@
    "file": "wisdom-proverbs.json",
    "count": 485,
    "bytes": 62092
+  },
+  {
+   "id": "wisdom-sayings",
+   "file": "wisdom-sayings.json",
+   "count": 208,
+   "bytes": 32087
   }
  ],
- "total": 17863
+ "total": 18287
 }

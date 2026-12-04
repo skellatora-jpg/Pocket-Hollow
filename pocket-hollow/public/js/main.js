@@ -589,7 +589,8 @@ class Game {
     if (quiet > 150000 && roll < 0.18) return 'ignored';
     if (env.weather && env.weather !== 'clear' && roll < 0.36) return 'idle_weather';
     if (env.itemName && roll < 0.5) return 'idle_item';
-    if (roll < 0.6) return 'unprompted';
+    if (roll < 0.56) return 'unprompted';
+    if (roll < 0.64) return ['proverb', 'musing', 'musing', 'poem', 'fortune', 'saying', 'cheer', 'cheer'][Math.floor(Math.random() * 8)];
     if (roll < 0.74) return 'monologue';
     if (roll < 0.84) return 'moment';
     if (roll < 0.92) return 'wander';

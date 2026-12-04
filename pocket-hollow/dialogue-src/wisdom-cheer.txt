@@ -1,0 +1,221 @@
+# pack: wisdom-cheer
+// Gentle cheer: little affirmations and thank-yous friends offer you out of nowhere, plus small gratitude notes
+// to the world. Tagged by theme/mood so the right one turns up on the right day.
+
+## @cheer min=210
+comfort|you're doing better than you think.
+comfort|it's okay to take things slowly.
+comfort|you don't have to be perfect to be wonderful.
+comfort|whatever today was, you made it through.
+comfort|you're allowed to rest.
+comfort|you're not too much. you're just enough.
+comfort|your feelings make sense.
+comfort|it's alright if today was a small day.
+comfort|you're safe here.
+comfort|you can put the heavy things down for a bit.
+comfort|you don't need to have it all figured out.
+comfort|one step at a time is still moving.
+comfort|you're allowed to start again whenever you like.
+comfort|you're loved, even on the grumpy days.
+comfort|there's no wrong way to have a quiet day.
+comfort|you deserve a soft blanket and a warm drink.
+comfort|it's okay to ask for help. i'd help.
+comfort|the hard part doesn't last forever.
+comfort|you're worth being patient with.
+comfort|you can be a bit wobbly and still be strong.
+comfort|you've been carrying a lot. well done.
+comfort|tomorrow doesn't need you yet.
+comfort|you're allowed to cry. i'll sit with you.
+comfort|you're more than one bad moment.
+comfort|it's fine to just breathe for a while.
+comfort|you don't have to earn a rest.
+comfort|even small progress is progress.
+comfort|nothing is wrong with you. you're just tired.
+comfort|you can say no. that's allowed too.
+comfort|you're a good egg.
+joy|you have a lovely laugh.
+joy|you make the hollow brighter.
+joy|you're my favourite visitor.
+joy|you notice things. that's a gift.
+joy|you're really fun to be around.
+joy|your ideas are interesting. i like hearing them.
+joy|the frog likes you. i can tell.
+joy|you have very good taste in snacks.
+joy|you're one of the nice ones.
+joy|you make ordinary things feel special.
+joy|you have a kind face.
+joy|everything's a bit sparklier when you're here.
+joy|you'd be very good at hide and seek. you're good at finding.
+joy|you're a very good listener.
+joy|your curiosity is lovely.
+joy|you're kind to small things. i noticed.
+joy|you have the best ideas for games.
+joy|i always look forward to you coming.
+joy|you remember things. that makes people feel loved.
+joy|you have a warm sort of voice.
+joy|you're the kind of person who'd share an umbrella.
+joy|you're braver than you look. and you look brave.
+joy|you make me want to be a better witch.
+joy|you're very easy to talk to.
+joy|you've got a good heart. it shows.
+joy|your silly side is my favourite side.
+joy|you'd make an excellent tea-party guest.
+joy|you're a good friend to have.
+joy|the hollow's happier since you came.
+joy|you make the moss feel softer. i don't know how.
+growing|look how far you've come.
+growing|you learned something new today. probably. well done.
+growing|you're getting better at things every day.
+growing|mistakes mean you're trying.
+growing|you're allowed to be a beginner.
+growing|you'll get there. you always do.
+growing|it's okay that it's taking a while.
+growing|i'm proud of you for trying.
+growing|every day you're a little bit more you.
+growing|keep going. it's working, even if it's slow.
+growing|you've grown so much since we met.
+growing|the effort counts, even when it doesn't show.
+growing|practice is just magic in slow motion.
+growing|you can do hard things. you've done them before.
+growing|being unsure is part of learning.
+courage|you can do it. i believe in you.
+courage|it's okay to be scared and do it anyway.
+courage|you're braver than the thing that's worrying you.
+courage|try it. i'll be right here.
+courage|you've got this. and if you haven't, i've got you.
+courage|small steps are still brave steps.
+courage|you don't need to be loud to be strong.
+courage|it's alright if your voice shakes. say it anyway.
+courage|go on. the worst that happens is a funny story.
+courage|i'd follow you into any adventure.
+kindness|thank you for being kind to everyone here.
+kindness|thank you for visiting. it means a lot.
+kindness|thank you for taking care of us.
+kindness|thank you for the snacks. and the company.
+kindness|thank you for being patient with me.
+kindness|thank you for listening to my rambles.
+kindness|thank you for the pats. i keep every one.
+kindness|thank you for coming back.
+kindness|thank you for all the little things.
+kindness|thank you for making the hollow home.
+kindness|thank you for laughing at my jokes. even the bad ones.
+kindness|thank you for being gentle.
+kindness|thank you for noticing when i'm quiet.
+kindness|thank you for sharing your day with me.
+kindness|thank you for being here. that's all. just thank you.
+rest|you've done enough for today.
+rest|rest is part of the work.
+rest|a nap would do you good. i'll keep watch.
+rest|let's both take a breath.
+rest|you're allowed a lazy day.
+rest|put your feet up. you've earned it.
+rest|the world can wait while you have a biscuit.
+rest|a little quiet is good for the heart.
+rest|go gently tonight.
+rest|sleep well when it's time. you deserve good dreams.
+friendship|i'm glad you're my friend.
+friendship|you can always talk to me.
+friendship|i'll always save you a seat.
+friendship|you're never a bother.
+friendship|i like who i am when you're around.
+friendship|you're part of the hollow now. for always.
+friendship|you'll always have a friend here.
+friendship|we make a good team.
+friendship|i hope you know how much you matter.
+friendship|i think about you when you're gone. nice thoughts.
+nature|thank you, sun, for coming back every day.
+nature|thank you, moss, for being soft.
+nature|thank you, rain, for the puddles.
+nature|thank you, bees, for being busy so we don't have to.
+nature|thank you, moon, for the nightlight.
+nature|thank you, trees, for the shade.
+nature|thank you, flowers, for showing off.
+nature|thank you, wind, for bringing the smells of far-off places.
+nature|thank you, frogs, for the evening songs.
+nature|thank you, stars, for staying up.
+nature|thank you, snow, for making everything quiet.
+nature|thank you, pond, for holding the sky.
+nature|thank you, bridge, for joining us up.
+nature|thank you, hollow, for being home.
+nature|thank you, little beetle, for doing your best.
+home|i'm grateful for warm socks.
+home|i'm grateful for the kettle.
+home|i'm grateful for crusty bread.
+home|i'm grateful for a roof when it rains.
+home|i'm grateful for the creaky floorboard that says hello.
+home|i'm grateful for blankets. all of them.
+home|i'm grateful for the window seat.
+home|i'm grateful for the last biscuit in the tin.
+home|i'm grateful for the smell of supper.
+home|i'm grateful for a door that's always open.
+home|i'm grateful for the lamp that stays on.
+home|i'm grateful for my favourite mug.
+home|i'm grateful for the chair that knows my shape.
+home|i'm grateful for the nest we made.
+home|i'm grateful for friends who knock twice.
+joy|today i'm grateful for you.
+joy|today i'm grateful for ladybirds.
+joy|today i'm grateful for the colour peach.
+joy|today i'm grateful for giggles.
+joy|today i'm grateful for the bounce in my step.
+joy|today i'm grateful for the way the light comes through the leaves.
+joy|today i'm grateful for jam. all the jam.
+joy|today i'm grateful for small surprises.
+joy|today i'm grateful for the first star.
+joy|today i'm grateful for a good stretch.
+morning|good morning. you're going to have a good day. i've decided.
+morning|morning! the day's glad you're in it.
+morning|today is a fresh page. no mistakes in it yet.
+morning|you woke up. that's the first win of the day.
+morning|be gentle with yourself this morning.
+evening|you did well today.
+evening|whatever didn't get done can wait for tomorrow.
+evening|let the day go. it was a good one, in its way.
+evening|the evening is here to look after you.
+evening|time to be cosy. you've earned it.
+night|sleep well. you're safe.
+night|let the stars do the worrying tonight.
+night|goodnight, kind heart.
+night|rest easy. the hollow's got you.
+night|dream something lovely. you deserve it.
+rain|rainy days are allowed to be slow days.
+rain|stay dry, and if you can't, splash.
+snow|stay warm. you're precious.
+snow|wrap up. the cold can't have you.
+sad|(sad)i'm sorry today's heavy. i'm right here.
+sad|(sad)you don't have to smile for me.
+sad|(sad)let's be quiet together for a bit.
+sad|(sad)it won't always feel like this.
+happy|(happy)i love seeing you happy.
+happy|(happy)your happiness is my favourite weather.
+anxious|you're okay. i promise.
+anxious|let's breathe. in for four, out for four.
+anxious|whatever happens, we'll figure it out.
+anxious|worry less, snack more. it's science.
+sleepy|(sleepy)go to bed. i mean it. kindly.
+grumpy|(grumpy)even grumpy you is welcome here.
+excited|(excited)your excitement is catching!
+critter|*nudges you gently* you're good.
+critter|*sits close, warm and steady*
+witch|i cast a little spell on you. it's called "having a nice day".
+witch|i'd give you my best wand, if you needed it.
+friend+|you mean a lot to me. i don't say it enough.
+friend+|i'm so glad you found the hollow.
+best+|you're my favourite person. officially.
+best+|whatever happens, i'm on your side.
+devoted|{playerName}, you're the best thing in my world.
+devoted|i'd wait forever for you. luckily i don't have to.
+you're doing a lovely job.
+i'm happy you're here.
+you look like you need a hug. here's one, through the air.
+you're a treasure.
+remember to drink some water.
+remember to eat something nice.
+remember to look up at the sky today.
+remember you're loved.
+remember to stretch.
+remember to tell someone they're great.
+remember the frog believes in you.
+remember that bad days end.
+remember that you're good company.
+remember to be kind to you, too.
