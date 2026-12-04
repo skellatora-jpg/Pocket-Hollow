@@ -1153,7 +1153,7 @@ body.photo-mode #hud, body.photo-mode .chat-wrap, body.photo-mode .pm-sheet, bod
 .tut-skip:hover { opacity: 1; }
 .tut-next.small { padding: 0.45em 1.1em; min-height: 40px; font-size: 0.95em; }
 .tut.waiting .tut-next { --c: var(--cream); --cd: #d8c2a4; }
-.tut-ring { position: fixed; z-index: 54; pointer-events: none; border-radius: 22px; box-shadow: 0 0 0 2px rgba(255,233,168,0.9), 0 0 22px 4px rgba(255,233,168,0.45), inset 0 0 16px rgba(255,233,168,0.25);
+.tut-ring { position: fixed; z-index: 54; pointer-events: none !important; border-radius: 22px; box-shadow: 0 0 0 2px rgba(255,233,168,0.9), 0 0 22px 4px rgba(255,233,168,0.45), inset 0 0 16px rgba(255,233,168,0.25);
   transition: left 0.25s ease, top 0.25s ease, width 0.3s ease, height 0.3s ease; animation: tut-pulse 1.6s ease-in-out infinite; }
 .tut-ring.round { border-radius: 50%; }
 .tut-ring.hidden { display: none; }
