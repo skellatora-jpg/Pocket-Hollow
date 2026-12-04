@@ -1,3 +1,4 @@
+import { ROSTER } from './friends.js';
 // In-game menu: a row of buttons above the chat that opens bottom sheets, so nothing needs typing.
 // Every action goes through the same slash commands the chat uses (g.chat.command), so behaviour stays in one place.
 import { el } from './ui.js';
@@ -5,16 +6,15 @@ import { CATALOGUE } from './catalogue.js';
 import { TRICKS, RECIPES } from './interact.js';
 import { WEATHERS } from './living.js';
 import { ACHIEVEMENTS, COSMETICS } from './goals.js';
-import { FRIEND_SPECIES } from './character-art.js';
 import { shuffle } from './util.js';
 
 const CAT_ICON = { food: '🍎', toy: '🧸', animal: '🐰', nature: '🍃', plant: '🌷', magic: '✨', decoration: '🎀', furniture: '🛋️', instrument: '🥁', tool: '🔧', clothing: '👒', mine: '💫' };
 const COLOURS = ['', 'red', 'pink', 'orange', 'yellow', 'green', 'mint', 'blue', 'purple', 'lilac', 'white', 'black', 'gold', 'rainbow'];
 const WX_ICON = { clear: '☀️', rain: '🌧️', snow: '❄️', petals: '🌸', leaves: '🍂', mist: '🌫️', auto: '🔄' };
-const SPECIES_LABEL = { hedgewitch: '🌿 Hedge witch', alchemist: '⚗️ Alchemist', starseer: '🌙 Star seer', familiar: '🐾 A little familiar' };
 const TABS = [
   { id: 'spawn', icon: '🎁', label: 'Spawn' },
   { id: 'do', icon: '✨', label: 'Do' },
+  { id: 'friends', icon: '👭', label: 'Friends' },
   { id: 'mix', icon: '🧪', label: 'Mix' },
   { id: 'book', icon: '📖', label: 'Book' },
   { id: 'games', icon: '🎮', label: 'Games', soon: 'The Games Shelf is on its way' },
@@ -67,7 +67,7 @@ export class PocketMenu {
   }
   render() {
     const id = this.open; if (!id) return;
-    const body = { spawn: () => this.spawnPanel(), do: () => this.doPanel(), mix: () => this.mixPanel(), book: () => this.bookPanel() }[id] || (() => { try { return this.g.panels?.[id]?.(this) || el('p', {}, 'Coming soon!'); } catch (e) { console.warn(e); return el('p', {}, 'That page is a bit crumpled. Try again?'); } });
+    const body = { spawn: () => this.spawnPanel(), do: () => this.doPanel(), friends: () => this.friendsPanel(), mix: () => this.mixPanel(), book: () => this.bookPanel() }[id] || (() => { try { return this.g.panels?.[id]?.(this) || el('p', {}, 'Coming soon!'); } catch (e) { console.warn(e); return el('p', {}, 'That page is a bit crumpled. Try again?'); } });
     const t = TABS.find((x) => x.id === id);
     this.sheet.replaceChildren(
       el('div', { class: 'pm-head' }, el('span', { class: 'pm-title' }, `${t.icon} ${t.label}`), el('button', { class: 'icon-btn pm-x', 'aria-label': 'Close', onclick: () => this.close() }, '✕')),
@@ -138,7 +138,6 @@ export class PocketMenu {
     const items = (this.g.items?.live() || []).filter((i) => !i.removing);
     const itemNames = [...new Set(items.map((i) => i.name))];
     const sec = (title, ...kids) => el('div', { class: 'pm-sec' }, el('h3', {}, title), el('div', { class: 'pm-chips' }, ...kids));
-    const have = new Set(this.chars().map((x) => x.look?.species));
     let teach = TRICKS.find((t) => !known.includes(t)) || TRICKS[0];
     let thing = itemNames[0] || '';
     const word = el('input', { class: 'pm-input small', placeholder: 'a word…', maxlength: '20', 'aria-label': 'A word to teach' });
@@ -161,8 +160,28 @@ export class PocketMenu {
         : sec('With a thing', el('span', { class: 'pm-hint' }, 'spawn something first, then they can wear it, sit on it, play it…'), this.btn('🎁 spawn', () => this.show('spawn'), 'mint')),
       sec('Sky', ...[...WEATHERS, 'auto'].map((w) => this.btn(`${WX_ICON[w]} ${w}`, () => this.cmd(`/weather ${w}`), this.g.weather === w ? 'on' : ''))),
       sec('Islands', this.btn('🗺️ island map', () => this.g.isles ? this.g.isles.openMap() : this.cmd('/islands'), 'mint'), this.btn('🏡 cosiness & stories', () => this.cmd('/cozy')), this.btn('🎈 visitors', () => this.cmd('/visitors')), this.btn('📮 mailbox', () => this.cmd('/mail')), this.btn('📒 scrapbook', () => this.cmd('/scrapbook'))),
-      sec('Friends', this.btn('👭 who might come?', () => this.g.friends ? this.g.friends.open() : this.cmd('/adopt'), 'mint'), ...[...FRIEND_SPECIES, 'familiar'].map((s) => this.btn((this.g.friends && s !== 'familiar' && !this.g.friends.isUnlocked(s) ? '🔒 ' : '') + (SPECIES_LABEL[s] || s), () => this.cmd(`/adopt ${s}`), have.has(s) ? 'dim' : ''))),
     );
+  }
+
+  // ---------- 👭 friends (witches + familiars who can come and live here) ----------
+  friendsPanel() {
+    const g = this.g, F = g.friends, n = g.shards?.n || 0, full = this.chars().length >= 4;
+    if (!F) return el('div', { class: 'pm-col' }, this.btn('👭 who might come?', () => this.cmd('/adopt'), 'mint'));
+    const card = (r) => {
+      const un = F.isUnlocked(r.id), here = F.here(r.id), p = F.progress(r);
+      const status = here ? '💗 lives here' : un ? (full ? 'ready · hollow is full' : '✨ ready to welcome') : r.goal ? `🌱 ${Math.round(p * 100)}% · or ${r.cost} ✦` : `${r.cost} ✦`;
+      return el('button', { class: 'pm-friend' + (un ? '' : ' locked') + (here ? ' here' : '') + (un && !here && !full ? ' ready' : ''), style: { '--fc': r.col }, 'aria-label': `${un ? r.name : 'Locked friend'}: ${status}`, onclick: () => F.open(r.id) },
+        el('span', { class: 'pm-friend-ico', 'aria-hidden': 'true' }, un ? r.icon : '❔'),
+        el('b', {}, un ? r.name : '???'),
+        el('small', {}, status),
+        !un && r.goal ? el('i', { class: 'pm-friend-bar', 'aria-hidden': 'true' }, el('i', { style: { width: (p * 100).toFixed(0) + '%' } })) : null);
+    };
+    const list = ROSTER.filter((r) => r.id !== 'witch');
+    return el('div', { class: 'pm-col' },
+      el('p', { class: 'pm-hint' }, `Friends unlock just by playing, or sooner with star shards (you have ${n} ✦). Up to 4 can live in the hollow at once.`),
+      el('h4', {}, '🧙‍♀️ Witches & wizards'), el('div', { class: 'pm-friends' }, ...list.filter((r) => r.kind === 'witch').map(card)),
+      el('h4', {}, '🐾 Familiars'), el('div', { class: 'pm-friends' }, ...list.filter((r) => r.kind === 'familiar').map(card)),
+      el('div', { class: 'pm-row' }, this.btn('👭 open the friend book', () => F.open(), 'mint'), this.btn('💞 friendships', () => { this.bookTab = 'friends'; this.show('book'); })));
   }
 
   // ---------- 🧪 mix ----------

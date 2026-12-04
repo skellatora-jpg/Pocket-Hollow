@@ -57,9 +57,11 @@ export function makeCharacterData(opts = {}) {
   const look = isHumanoid(species)
     ? { ...defaultLook(species), ...(opts.look || {}) }
     : { species, color: opts.color || pick(BODY_COLORS), accessory: null, voice: 0.85 + Math.random() * 0.4, eyeColor: '#2b1d33', skin: '#ffffff', ...(opts.look || {}) };
-  return { id: opts.id || uid(), name: opts.name || pick(isHumanoid(species) ? WITCH_NAMES : NAMES), born: Date.now(), look, ...opts.extra };
+  return { id: opts.id || uid(), name: opts.name || pick(species === 'wizard' ? WIZARD_NAMES : isHumanoid(species) ? WITCH_NAMES : NAMES), born: Date.now(), look, ...opts.extra };
 }
 export const WITCH_NAMES = ['Wren', 'Tansy', 'Juniper', 'Marigold', 'Hazel', 'Posy', 'Willa', 'Bramble', 'Clementine', 'Elowen', 'Fern', 'Isla', 'Luna', 'Nell', 'Pip', 'Sorrel'];
+
+export const WIZARD_NAMES = ['Rowan', 'Basil', 'Alder', 'Finn', 'Ollie', 'Jasper', 'Bram', 'Linden', 'Teo', 'Milo', 'Cosmo', 'Ash', 'Orrin', 'Quill'];
 
 export const NAMES = ['Mochi', 'Pip', 'Bramble', 'Tofu', 'Clover', 'Puddle', 'Biscuit', 'Fennel', 'Nib', 'Dumpling', 'Wisp', 'Pebble', 'Marzi', 'Sprig', 'Toffee', 'Juniper', 'Bun', 'Mallow', 'Sorrel', 'Kip', 'Nutmeg', 'Dewdrop', 'Fig', 'Pudding'];
 

@@ -964,3 +964,136 @@ body.photo-mode #hud, body.photo-mode .chat-wrap, body.photo-mode .pm-sheet, bod
 .smart-chip.on { border-color: var(--mint); }
 .smart-chip:hover, .smart-chip:focus-visible { background: rgba(60,36,82,0.75); }
 @media (max-width: 560px) { .smart-blend .seg-btn { min-width: 0; font-size: 12px; } .settings .row:has(.smart-blend) { flex-direction: column; align-items: stretch; } }
+
+/* ---------- surprise portal warning ---------- */
+.portal-warn { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 74px); transform: translate(-50%, -16px) scale(0.96); opacity: 0; z-index: 60;
+  width: min(520px, calc(100vw - 32px)); display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; padding: 14px 18px 16px;
+  border-radius: 22px; color: var(--cream); overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(201,176,240,0.28), transparent 55%), linear-gradient(160deg, rgba(52,30,78,0.94), rgba(30,18,48,0.94));
+  border: 1px solid rgba(255,233,168,0.35); box-shadow: 0 0 0 1px rgba(255,233,168,0.08) inset, 0 14px 40px rgba(10,4,20,0.55), 0 0 32px rgba(201,176,240,0.25);
+  backdrop-filter: blur(8px); transition: transform 0.45s cubic-bezier(.2,1.3,.4,1), opacity 0.35s ease; }
+.portal-warn.in { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.portal-warn.out { opacity: 0; transform: translate(-50%, -10px) scale(0.97); }
+.portal-warn-sigil { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; color: #ffe9a8;
+  background: conic-gradient(from 0deg, rgba(201,176,240,0.0), rgba(201,176,240,0.75), rgba(168,230,207,0.6), rgba(255,233,168,0.7), rgba(201,176,240,0.0));
+  animation: pw-spin 3.2s linear infinite; box-shadow: 0 0 18px rgba(201,176,240,0.6); }
+.portal-warn-sigil span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #241536; animation: pw-spin 3.2s linear infinite reverse; text-shadow: 0 0 8px #ffe9a8; }
+.portal-warn-text { display: flex; flex-direction: column; gap: 2px; }
+.portal-warn-text b { font-family: Fredoka, Nunito, system-ui, sans-serif; font-size: 1.08em; letter-spacing: 0.02em; color: #ffe9a8; }
+.portal-warn-text span { font-size: 0.9em; opacity: 0.85; line-height: 1.35; }
+.portal-warn-btns { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.portal-warn-time { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p, 1) * 100%); background: linear-gradient(90deg, #c9b0f0, #ffe9a8); transition: width 0.2s linear; }
+@keyframes pw-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .portal-warn-sigil, .portal-warn-sigil span { animation: none; } }
+
+/* ---------- send one friend (select.js) ---------- */
+.send-chip { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 70px); transform: translateX(-50%); z-index: 40;
+  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 999px; color: var(--cream);
+  font-size: calc(14px * var(--text-scale)); font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; max-width: calc(100vw - 32px);
+  background: linear-gradient(160deg, rgba(52,30,78,0.92), rgba(30,18,48,0.92)); border: 1px solid rgba(255,233,168,0.35);
+  box-shadow: 0 8px 24px rgba(10,4,20,0.45), 0 0 18px rgba(255,233,168,0.18); backdrop-filter: blur(8px);
+  animation: chip-in 0.35s cubic-bezier(.2,1.3,.4,1); }
+.send-chip.hidden { display: none; }
+.send-chip-text { overflow: hidden; text-overflow: ellipsis; }
+.send-chip-dot { color: var(--butter); text-shadow: 0 0 8px var(--butter); animation: pw-spin 6s linear infinite; display: inline-block; }
+.send-chip-x { appearance: none; border: 0; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; color: var(--cream); font-size: 14px;
+  background: rgba(255,241,220,0.1); box-shadow: inset 0 0 0 1px rgba(255,241,220,0.18); flex: none; }
+.send-chip-x:hover { background: rgba(255,241,220,0.2); }
+@keyframes chip-in { from { opacity: 0; transform: translate(-50%, -8px) scale(0.95); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
+/* ---------- 👭 Friends tab ---------- */
+.pm-friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pm-friend { --fc: var(--lilac); appearance: none; cursor: pointer; text-align: left; color: var(--cream); font: inherit;
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 9px 12px; border-radius: 16px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--fc) 22%, transparent), rgba(255,241,220,0.04)); border: 1px solid color-mix(in srgb, var(--fc) 45%, transparent);
+  transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s; position: relative; overflow: hidden; }
+.pm-friend:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(10,4,20,0.35), 0 0 14px color-mix(in srgb, var(--fc) 35%, transparent); }
+.pm-friend-ico { grid-row: span 2; font-size: 26px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(20,10,32,0.4); box-shadow: inset 0 0 0 1px rgba(255,241,220,0.15); }
+.pm-friend b { font-size: 0.95em; }
+.pm-friend small { opacity: 0.8; font-size: 0.78em; }
+.pm-friend.locked { filter: saturate(0.5); }
+.pm-friend.locked .pm-friend-ico { opacity: 0.7; }
+.pm-friend.ready { box-shadow: 0 0 0 1px rgba(255,233,168,0.5), 0 0 16px rgba(255,233,168,0.25); }
+.pm-friend.here small { color: var(--rose); opacity: 1; }
+.pm-friend-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,241,220,0.1); }
+.pm-friend-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--mint), var(--butter)); border-radius: 0 2px 2px 0; }
+
+/* =====================================================================================
+   Magical facelift (layout unchanged): night-sky glass panels with a fine star dust,
+   hairline gold edges, softer moonlit pills, gentle glows instead of bounces.
+   Everything below only restyles existing classes.
+   ===================================================================================== */
+:root {
+  --gold: #ffe9a8; --gold-line: rgba(255, 233, 168, 0.30); --gold-soft: rgba(255, 233, 168, 0.14);
+  --night-a: rgba(58, 34, 84, 0.94); --night-b: rgba(30, 17, 46, 0.95);
+  --stardust:
+    radial-gradient(1px 1px at 12% 22%, rgba(255,241,220,0.55), transparent 60%),
+    radial-gradient(1px 1px at 68% 14%, rgba(255,233,168,0.45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 72%, rgba(201,176,240,0.55), transparent 60%),
+    radial-gradient(1px 1px at 86% 58%, rgba(255,241,220,0.4), transparent 60%),
+    radial-gradient(1px 1px at 54% 44%, rgba(168,230,207,0.35), transparent 60%);
+  --panel-bg: var(--stardust), radial-gradient(120% 80% at 0% 0%, rgba(201,176,240,0.16), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(159,227,200,0.08), transparent 60%), linear-gradient(170deg, var(--night-a), var(--night-b));
+  --panel-size: 210px 210px, 170px 170px, 260px 260px, 190px 190px, 230px 230px, 100% 100%, 100% 100%, 100% 100%;
+  --panel-edge: 0 0 0 1px var(--gold-line) inset, 0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 48px rgba(8, 2, 18, 0.55), 0 0 40px rgba(201,176,240,0.10);
+  --ornament: linear-gradient(90deg, transparent, var(--gold-line) 20%, rgba(255,233,168,0.5) 50%, var(--gold-line) 80%, transparent);
+}
+
+/* --- panels: bottom sheet, dialogs --- */
+.pm-sheet, .modal-card { background: var(--panel-bg); background-size: var(--panel-size); box-shadow: var(--panel-edge); }
+.modal-card { position: relative; border-radius: 26px; }
+.modal-card::before { content: '✦'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 14px; line-height: 20px; padding: 0 9px;
+  color: var(--gold); text-shadow: 0 0 10px rgba(255,233,168,0.8); background: #3a2350; border-radius: 10px; box-shadow: 0 0 0 1px var(--gold-line); pointer-events: none; }
+.pm-head, .modal-head { background: var(--ornament) left bottom / 100% 1px no-repeat; padding-bottom: 10px; margin-bottom: 4px; }
+.pm-title, .modal-head h2 { color: var(--gold); letter-spacing: 0.03em; text-shadow: 0 0 14px rgba(255,233,168,0.35); }
+.modal-head h2 { font-weight: 600; }
+.pm-body h4, .modal-body h4 { color: var(--gold); opacity: 0.9; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: calc(12px * var(--text-scale)); margin: 12px 0 6px;
+  display: flex; align-items: center; gap: 8px; }
+.pm-body h4::after, .modal-body h4::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-line), transparent); }
+.pm-card { background: rgba(255,241,220,0.05); box-shadow: inset 0 0 0 1px rgba(255,241,220,0.08); }
+.modal-wrap { background: radial-gradient(80% 60% at 50% 40%, rgba(40, 20, 60, 0.35), rgba(12, 5, 22, 0.66)); }
+
+/* --- pills: moonlit, softer depth, a glow instead of a bounce --- */
+.pill { background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0) 55%), var(--c);
+  box-shadow: 0 3px 0 var(--cd), 0 8px 18px rgba(14, 4, 26, 0.35), inset 0 0 0 1px rgba(255,255,255,0.35), inset 0 -2px 0 rgba(0,0,0,0.06); }
+.pill:hover { transform: translateY(-2px); filter: saturate(1.06) brightness(1.04);
+  box-shadow: 0 4px 0 var(--cd), 0 10px 22px rgba(14, 4, 26, 0.38), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent), inset 0 0 0 1px rgba(255,255,255,0.45); }
+.pill:hover:not(:active) { animation: none; }
+.pill:active { transform: translateY(2px) scale(0.97); box-shadow: 0 1px 0 var(--cd), 0 3px 8px rgba(14, 4, 26, 0.3), inset 0 0 0 1px rgba(255,255,255,0.3); }
+.pill-ghost { background: linear-gradient(180deg, rgba(255,241,220,0.16), rgba(255,241,220,0.06)); box-shadow: inset 0 0 0 1px var(--gold-line), 0 6px 16px rgba(14,4,26,0.3); }
+
+/* --- round icon buttons + the tool bar: little enchanted tiles --- */
+.icon-btn { background: radial-gradient(circle at 35% 30%, rgba(255,241,220,0.12), transparent 60%), linear-gradient(170deg, rgba(58,34,84,0.88), rgba(30,17,46,0.9));
+  box-shadow: 0 4px 14px rgba(10, 2, 20, 0.35), inset 0 0 0 1px var(--gold-line); }
+.icon-btn:hover { transform: scale(1.06); box-shadow: 0 4px 14px rgba(10, 2, 20, 0.35), inset 0 0 0 1px rgba(255,233,168,0.55), 0 0 16px rgba(255,233,168,0.22); }
+.pm-btn { background: linear-gradient(180deg, rgba(64,38,92,0.88), rgba(32,18,50,0.9)); box-shadow: 0 4px 14px rgba(10,2,20,0.38), inset 0 0 0 1px var(--gold-soft); border-radius: 16px; }
+.pm-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(10,2,20,0.4), inset 0 0 0 1px var(--gold-line), 0 0 14px rgba(201,176,240,0.25); }
+.pm-btn.on { background: radial-gradient(90% 80% at 50% 0%, rgba(255,233,168,0.28), transparent 70%), linear-gradient(180deg, rgba(92,62,128,0.95), rgba(46,28,70,0.95));
+  box-shadow: 0 6px 18px rgba(10,2,20,0.45), inset 0 0 0 1px rgba(255,233,168,0.6), 0 0 18px rgba(255,233,168,0.22); }
+.pm-btn.on .pm-lbl { color: var(--gold); }
+.pm-btn.on::before { content: ''; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+
+/* --- chips --- */
+.pm-chip { box-shadow: inset 0 0 0 1px rgba(255,241,220,0.12); }
+.pm-chip:hover { box-shadow: inset 0 0 0 1px var(--gold-line); }
+.pm-chip.on { background: linear-gradient(180deg, #fff3cf, var(--butter)); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), 0 0 12px rgba(255,233,168,0.35); }
+
+/* --- toasts: a small lit lantern instead of a white pill --- */
+.toast { background: linear-gradient(170deg, rgba(62,38,88,0.95), rgba(34,20,52,0.95)); color: var(--cream); box-shadow: inset 0 0 0 1px var(--gold-line), 0 10px 26px rgba(8,2,18,0.45), 0 0 20px rgba(201,176,240,0.14); backdrop-filter: blur(8px); }
+.toast-ico { filter: drop-shadow(0 0 6px rgba(255,233,168,0.6)); }
+
+/* --- chat bar --- */
+.chat-bar { background: linear-gradient(180deg, rgba(58,34,84,0.82), rgba(30,17,46,0.86)); box-shadow: 0 6px 22px rgba(10, 2, 20, 0.4), inset 0 0 0 1px var(--gold-soft); }
+.chat-wrap.focused .chat-bar { box-shadow: 0 6px 22px rgba(10, 2, 20, 0.45), inset 0 0 0 1px rgba(255,233,168,0.6), 0 0 18px rgba(255,233,168,0.18); }
+.chat-send { background: linear-gradient(180deg, #c8f5e2, var(--mint)); box-shadow: 0 2px 0 var(--mint-deep), inset 0 0 0 1px rgba(255,255,255,0.45); }
+.chat-line { box-shadow: inset 0 0 0 1px rgba(255,241,220,0.06); }
+
+/* --- the main-menu buttons pick up the same moonlight --- */
+.menu-btn.big { letter-spacing: 0.02em; }
+:root[data-reduced-motion="true"] .modal-card::before { text-shadow: none; }
+
+/* main menu: Play stays the one bright lantern; the rest are night-glass with a coloured glow */
+.menu-btn:not(.big) { color: var(--cream); background: radial-gradient(120% 140% at 0% 50%, color-mix(in srgb, var(--c) 38%, transparent), transparent 62%), linear-gradient(175deg, rgba(64,38,92,0.86), rgba(32,18,50,0.9));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent), 0 8px 20px rgba(14,4,26,0.4); backdrop-filter: blur(6px); }
+.menu-btn:not(.big):hover { box-shadow: inset 0 0 0 1px var(--c), 0 10px 24px rgba(14,4,26,0.45), 0 0 20px color-mix(in srgb, var(--c) 40%, transparent); }
+.menu-btn.big { box-shadow: 0 3px 0 var(--cd), 0 10px 26px rgba(14,4,26,0.4), 0 0 26px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 0 1px rgba(255,255,255,0.5); }
+.smart-chip { border-color: var(--gold-line); background: linear-gradient(175deg, rgba(64,38,92,0.8), rgba(32,18,50,0.85)); }

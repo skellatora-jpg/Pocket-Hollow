@@ -232,7 +232,7 @@ export class Hobbies {
       if ((t.playfulness || 0) > 0) { w.music += 2; w.paint += 1.5; w.kite += 1.5; } else { w.write += 2; w.stars += 1.5; }
       if ((-(t.messiness || 0)) > 0) { w.bake += 2; w.sew += 2; } else { w.paint += 1.5; w.garden += 2; }
       if ((t.boldness || 0) > 0) { w.kite += 1.5; w.music += 1; } else { w.write += 1.5; w.sew += 1; }
-      if (c.look.species === 'hedgewitch') w.garden += 3; if (c.look.species === 'alchemist') w.bake += 3; if (c.look.species === 'starseer') w.stars += 3;
+      if (c.look.species === 'hedgewitch') w.garden += 3; if (c.look.species === 'alchemist') w.bake += 3; if (c.look.species === 'starseer') w.stars += 3; if (c.look.species === 'wizard') { w.write += 2; w.kite += 2; }
       const rng = mulberry32(hashStr(c.data.id));
       const keys = Object.keys(w), picks = [];
       while (picks.length < 2) { let tot = 0; for (const k of keys) if (!picks.includes(k)) tot += w[k]; let r = rng() * tot; for (const k of keys) { if (picks.includes(k)) continue; if ((r -= w[k]) <= 0) { picks.push(k); break; } } }

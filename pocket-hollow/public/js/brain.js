@@ -179,6 +179,12 @@ export class Brain {
     let ax = c.x - fx, ay = c.y - fy; const L = Math.hypot(ax, ay) || 1;
     this.set('flee', 3.5, { x: c.x + (ax / L) * 0.7, y: c.y + (ay / L) * 0.7 });
   }
+  /** The player sent her somewhere on her own: walk there, then stay put for `stay` seconds. */
+  goTo(x, y, stay = 20) {
+    this.set('goto', 25, { x, y });
+    this.stay = stay;
+    this.c.moveTo(x, y, 0.27);
+  }
   follow(seconds = 8) { if (this.c.anim.sleeping) this.wake(); this.followT = seconds; this.set('follow', seconds); }
 
   set(state, dur = 3, target = null) {
@@ -195,7 +201,7 @@ export class Brain {
       case 'flee': c.moveTo(target.x, target.y, 0.55); break;
       case 'social': if (target) c.moveTo(target.x, target.y, 0.24); else c.stop(); break;
       case 'sleep': c.stop(); c.setEmotion('yawn', 1.2); if (prev !== 'sleep') this.game.audio.sfx('yawn', { pitch: c.look.voice }); break;
-      case 'idle': c.stop(); break;
+      case 'idle': case 'stay': c.stop(); break;
     }
   }
   pickSpot() {
@@ -222,13 +228,16 @@ export class Brain {
     this.baseT -= dt;
     if (this.baseT <= 0) { this.baseT = 0.8; if (c.emotionT <= 0 && !c.anim.sleeping) c.setEmotion(MOOD_FACE[this.mood] || 'content'); }
     const st = this.state;
-    if (st === 'idle') this.updIdle(dt);
+    if (st === 'idle' || st === 'stay') this.updIdle(dt);
     else if (st === 'wander') { if (c.arrived() || this.t > 8) this.next(); }
     else if (st === 'investigate') this.updInvestigate(dt);
     else if (st === 'play') this.updPlay(dt);
     else if (st === 'eat') this.updEat(dt);
     else if (st === 'sleep') this.updSleep(dt);
     else if (st === 'flee') { if (c.arrived() || this.t > this.dur) { this.set('idle', rand(1.5, 3)); c.setEmotion('scared', 1.5); c.lookAt(c.x - (this.target?.x - c.x || 0), c.y, 2); } }
+    else if (st === 'goto') {
+      if (c.arrived(0.04) || this.t > this.dur) { this.set('stay', this.stay || 20); c.setEmotion('happy', 1.2); c.kick(0.9); this.game.onArrived?.(c); }
+    }
     else if (st === 'follow') this.updFollow(dt);
     else if (st === 'chase') this.updChase(dt);
     else if (st === 'social') { if (this.t > this.dur) this.set('idle', 2); }

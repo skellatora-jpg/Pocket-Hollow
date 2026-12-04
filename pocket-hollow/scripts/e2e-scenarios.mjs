@@ -1046,6 +1046,20 @@ export default [
       await C(() => { const g = window.__ph; g.save.data.stats.pets = 40; g.friends.checkT = 0; });
       await page.waitForFunction(() => window.__ph.friends.isUnlocked('puff'), null, { timeout: 4000 });
       log('milestone unlock ok');
+      // the 👭 Friends tab: every witch, wizard and familiar in one place; the wizard unlocks from portal poofs
+      await page.click('.pm-btn[data-tab="friends"]'); await page.waitForSelector('.pm-friend'); await wait(300);
+      const cards = await C(() => [...document.querySelectorAll('.pm-friend')].map((b) => b.getAttribute('aria-label')));
+      log('friends tab: ' + cards.length + ' cards');
+      if (cards.length < 10) throw new Error('friends tab is missing cards');
+      await shot('friends-tab');
+      await C(() => { const g = window.__ph; (g.save.data.battle ||= {}).poofs = 30; g.friends.checkT = 0; });
+      await page.waitForFunction(() => window.__ph.friends.isUnlocked('wizard'), null, { timeout: 4000 });
+      await C(() => window.__ph.pocketMenu.render()); await page.click('.pm-friend[aria-label^="Little wizard"]');
+      await page.waitForSelector('.fr-wrap .fr-go'); await wait(900); await shot('wizard');
+      await page.click('.fr-go');
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => c.look.species === 'wizard'), null, { timeout: 6000 });
+      log('wizard welcomed: ' + await C(() => window.__ph.world.characters.find((c) => c.look.species === 'wizard').name));
+      await wait(2500); await shot('wizard-here');
       // decor in the hollow, then carried over to the home island
       await C(() => { const g = window.__ph; g.shards.add(200, 'test'); g.home.buildBridgeNow(); g.home.buy('bench'); });
       await wait(1200);
@@ -1558,7 +1572,7 @@ export default [
       await C(() => { const g = window.__ph; g.shards.d.n = 100; g.market.jarT = 0; }); await wait(1500);
       if (await C(() => window.__ph.save.data.market.jar) !== 0) throw new Error('star jar did not pour back');
       // a fight: boosts used, zappy family offered, shards drop and fly to the wallet
-      await C(() => { const g = window.__ph; g.save.data.market.carry = ['bubble']; g.battle.d.pref.family = 'zappy'; g.battle.d.pref.size = 'small'; g.battle.d.pref.diff = 'cozy'; g.chat.command('/portal'); });
+      await C(() => { const g = window.__ph; g.save.data.market.carry = ['bubble']; g.battle.d.pref.family = 'zappy'; g.battle.d.pref.size = 'small'; g.battle.d.pref.diff = 'cozy'; g.battle.d.lastAt = 0; g.chat.command('/portal'); });
       await wait(500); await shot('setup');
       await C(() => [...document.querySelectorAll('.bt-go')][0].click());
       await page.waitForFunction(() => window.__ph.battle.B, null, { timeout: 10000 });
@@ -1620,7 +1634,7 @@ export default [
       await C(() => [...document.querySelectorAll('.gw .mk-tabs .pm-chip')].find((b) => /Awards/.test(b.textContent)).click()); await wait(300); await shot('awards');
       await C(() => window.__ph.ui.closeTopModal()); await wait(300);
       // one-button help
-      await C(() => { const g = window.__ph; Object.assign(g.battle.d.pref, { helpMode: 'one', family: 'mixed', size: 'small', diff: 'cozy' }); g.battle.start({ mode: 'endless' }); });
+      await C(() => { const g = window.__ph; Object.assign(g.battle.d.pref, { helpMode: 'one', family: 'mixed', size: 'small', diff: 'cozy' }); g.battle.d.lastAt = 0; g.battle.start({ mode: 'endless' }); });
       await page.waitForFunction(() => window.__ph.battle.B?.phase === 'fight', null, { timeout: 60000 });
       if (!(await C(() => getComputedStyle(document.querySelector('.gw-help')).display !== 'none'))) throw new Error('help button hidden in one-button mode');
       await C(() => { const B = window.__ph.battle.B; B.meter = 100; for (const w of B.ws.values()) w.hp = 20; });
@@ -1631,7 +1645,7 @@ export default [
       await shot('one-button');
       await C(() => window.__ph.battle.end('closed')); await wait(2500); await C(() => window.__ph.ui.closeTopModal()); await wait(400);
       // spectating with commentary and a highlight
-      await C(() => { const g = window.__ph; g.battle.d.pref.helpMode = 'watch'; g.battle.start({ mode: 'endless' }); g.battle.speed = 3; });
+      await C(() => { const g = window.__ph; g.battle.d.pref.helpMode = 'watch'; g.battle.d.lastAt = 0; g.battle.start({ mode: 'endless' }); g.battle.speed = 3; });
       await page.waitForFunction(() => window.__ph.battle.B?.phase === 'fight', null, { timeout: 60000 });
       await page.waitForFunction(() => (document.querySelector('.gw-ticker')?.textContent || '').length > 5, null, { timeout: 60000 });
       await shot('spectate');
@@ -1795,6 +1809,81 @@ export default [
       await C(() => { window.__ph.smart.setEnabled(false); });
       await say('good night!'); const s3 = await src(); log('smart off → ' + s3);
       if (await C(() => window.__ph.smart.ready)) throw new Error('smart mode should be off');
+    },
+  },
+  {
+    // polish pass: spell visuals, sending one friend somewhere, the surprise-portal warning and cooldown, the UI look
+    name: 'p21-polish',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 }); await wait(500);
+      await shot('menu');
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; g.social.cool = 9999; g.chat.command('/adopt hedgewitch'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(2500);
+      await shot('garden');
+      // ---- a spell from one friend to another: rune circle, bolt, landing
+      await C(() => { const g = window.__ph, [a, b] = g.world.characters; a.x = -0.25; a.y = 0.1; b.x = 0.2; b.y = 0.05; for (const c of [a, b]) { c.stop(); c.brain?.set('idle', 30); } a.lookAt(b.x, b.y, 5); g.renderer.setFocus(0, 0.05, true); });
+      await wait(800);
+      await C(async () => { const { SPELL } = await import('/js/magic/spells.js'); const g = window.__ph, [a, b] = g.world.characters; g.magic.md(a).mana = 100; window.__phCast = g.magic.cast(a, SPELL.heart_bloom, { target: b, from: 'player', force: 'crit' }).then((r) => { window.__phCastR = r; }); });
+      const spellOk = await C(() => !!window.__phCast);
+      if (!spellOk) throw new Error('no cast');
+      await wait(view === 'phone' ? 700 : 900); await shot('spell-charge');
+      await page.waitForFunction(() => window.__ph.magic.vis.live.some((o) => o.kind === 'bolt'), null, { timeout: 15000 }); await wait(250); await shot('spell-bolt');
+      await page.waitForFunction(() => window.__ph.magic.vis.live.some((o) => o.kind === 'impact'), null, { timeout: 15000 }); await wait(150); await shot('spell-land');
+      await page.waitForFunction(() => window.__phCastR, null, { timeout: 15000 }); log('cast → ' + await C(() => window.__phCastR));
+      await page.waitForFunction(() => window.__ph.magic.vis.live.length === 0, null, { timeout: 15000 });
+      // ---- send one friend on her own
+      const [na, nb] = await C(() => window.__ph.world.characters.map((c) => c.name));
+      const tapAt = async (x, y) => { const p = await C(([x, y]) => window.__ph.renderer.project(x, y, 0), [x, y]); await page.mouse.click(p.x, p.y); };
+      const charPt = async (i) => C((i) => { const c = window.__ph.world.characters[i]; return window.__ph.renderer.project(c.x, c.y, c.headHeight * 0.5); }, i);
+      await C(() => { for (const c of window.__ph.world.characters) { c.brain?.set('idle', 40); c.stop(); } });
+      const pa = await charPt(0); await page.mouse.click(pa.x, pa.y); await wait(500);
+      if (!(await C(() => window.__ph.select.active && window.__ph.select.c === window.__ph.world.characters[0]))) throw new Error('friend not selected');
+      await shot('send-selected');
+      await C(() => { const b = window.__ph.world.characters[0].brain, o = b.set.bind(b); window.__setLog = []; b.set = (s2, ...r) => { if (b.state === 'goto' || b.state === 'stay') window.__setLog.push(b.state + '->' + s2 + ' ' + new Error().stack.split('\n').slice(2, 5).join(' | ')); return o(s2, ...r); }; });
+      const before2 = await C(() => { const b = window.__ph.world.characters[1]; return [b.x, b.y]; });
+      await tapAt(0.1, 0.45); await wait(300);
+      const st = await C(() => window.__ph.world.characters.map((c) => c.brain?.state));
+      log('after send: ' + st.join(','));
+      if (st[0] !== 'goto') throw new Error('selected friend did not go');
+      if (st[1] === 'investigate') throw new Error('the other friend came too');
+      await wait(400); await shot('send-walking');
+      await page.waitForFunction(() => window.__ph.world.characters[0].brain.state === 'stay', null, { timeout: 20000 }).catch(async (e) => { console.log(await C(() => { const c = window.__ph.world.characters[0]; return JSON.stringify({ st: c.brain.state, x: c.x, y: c.y, t: c.target, r: c.route, using: !!c.using, log: window.__setLog }); })); throw e; });
+      const posA = await C(() => { const c = window.__ph.world.characters[0]; return [c.x, c.y]; });
+      log(`${na} arrived at ${posA.map((v) => v.toFixed(2))}, ${nb} stayed near ${before2.map((v) => v.toFixed(2))}`);
+      if (Math.hypot(posA[0] - 0.1, posA[1] - 0.45) > 0.1) throw new Error('arrived somewhere else');
+      // ✕ lets go: the next tap is the old group ripple
+      await page.click('.send-chip-x'); await wait(200);
+      if (await C(() => window.__ph.select.active)) throw new Error('chip ✕ did not clear');
+      // ---- surprise portal: themed warning, Not now -> cooldown, then accept
+      await C(() => window.__ph.battle.warn('left')); await wait(900);
+      await shot('portal-warn');
+      if (!(await C(() => !!document.querySelector('.portal-warn.in')))) throw new Error('no portal warning');
+      await page.click('.portal-warn button:has-text("Not now")'); await wait(600);
+      const cd = await C(() => window.__ph.battle.cooldownLeft());
+      log('cooldown after "Not now": ' + Math.round(cd / 1000) + 's');
+      if (!(cd > 60000)) throw new Error('no cooldown after cancel');
+      await C(() => window.__ph.battle.start({ mode: 'endless' })); await wait(300);
+      if (await C(() => !!window.__ph.battle.B)) throw new Error('portal opened during cooldown');
+      const toast = await C(() => [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | '));
+      log('toast: ' + toast);
+      if (!/resting/.test(toast)) throw new Error('no resting toast');
+      await C(() => { const g = window.__ph; g.battle.d.lastAt = 0; g.battle.d.pref.size = 'small'; g.battle.d.pref.diff = 'cozy'; g.battle.warn('right'); }); await wait(600);
+      await page.click('.portal-warn button:has-text("Shoo them home")'); await wait(500);
+      if (!(await C(() => !!window.__ph.battle.B))) throw new Error('accepting did not open the portal');
+      await C(() => window.__ph.battle.end('closed')); await wait(2500); await C(() => { while (window.__ph.ui.closeTopModal()); });
+      if (!(await C(() => window.__ph.battle.cooldownLeft() > 0))) throw new Error('no cooldown after a fight');
+      // ---- the facelift: a menu sheet and a dialog
+      await page.click('.pm-btn[data-tab="do"]'); await wait(500); await shot('ui-sheet');
+      await C(() => window.__ph.pocketMenu.close()); await wait(200);
+      await C(() => window.__ph.chat.command('/memories')); await wait(700); await shot('ui-modal');
+      await C(() => { while (window.__ph.ui.closeTopModal()); }); await wait(300);
     },
   },
 ];

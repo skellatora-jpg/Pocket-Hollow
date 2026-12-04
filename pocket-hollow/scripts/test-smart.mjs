@@ -81,7 +81,7 @@ const MESSAGES = [
   'hmm', 'ok', 'lol', 'purple', 'asdfgh', 'why?', 'do you like snow?', 'what is your favourite word?', 'would you rather fly or swim?', 'what scares you?',
 ];
 const MOODS = ['happy', 'calm', 'sleepy', 'curious', 'sad', 'excited', 'grumpy', 'anxious'];
-const SPECIES = ['witch', 'hedgewitch', 'alchemist', 'starseer'];
+const SPECIES = ['witch', 'hedgewitch', 'alchemist', 'starseer', 'wizard'];
 const rng = mulberry32(2020);
 const pick = (a) => a[Math.floor(rng() * a.length)];
 

@@ -12,10 +12,11 @@ import { nightness } from '../render.js';
 import { rand, pick, chance, clamp, dist, TAU } from '../util.js';
 import { SPELLS, SPELL, SCHOOLS, SCHOOL_IDS, EFFECTS, MODS, ELEMENTS, OBJECT, OBJECTS, PRANKS, composeSpell, incantation, stars, MASTERY_STEPS } from './spells.js';
 import { SpellFx } from './effects.js';
+import { SpellVisuals } from './spell-visuals.js';
 import { SpellBook } from './spellbook.js';
 
 const RUNES = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᛁ', 'ᛃ', 'ᛇ', '✦', '☽', '✧', '❋'];
-const SPECIES_AFF = { witch: { sparkle: 0.15 }, hedgewitch: { nature: 0.2 }, alchemist: { tinker: 0.2 }, starseer: { dream: 0.1, star: 0.15 } };
+const SPECIES_AFF = { witch: { sparkle: 0.15 }, hedgewitch: { nature: 0.2 }, alchemist: { tinker: 0.2 }, starseer: { dream: 0.1, star: 0.15 }, wizard: { star: 0.12, tinker: 0.1 } };
 const ASK_RE = /\b(cast|spell|magic|conjure|summon|enchant|abracadabra)\b|\bcan you (make|turn|change|float|shrink|grow)\b|\bmake it (rain|snow|sunny|stop|night|morning|day)|\bturn (the |my |that |this )?[a-z]+ into\b|\bplease (make|turn)\b/i;
 const CACHE_KEY = 'pockethollow.spells';
 const loadCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch { return {}; } };
@@ -34,6 +35,7 @@ export class Magic {
     M.seenUnlocks ||= [];
     this.M = M;
     this.fx = new SpellFx(this);
+    try { this.vis = new SpellVisuals(game); } catch (e) { console.warn('spell visuals', e); this.vis = null; }
     this.book = new SpellBook(this);
     this.casting = new Map();  // char id -> cast state (for the rune circle)
     this.autoT = new Map();
@@ -210,15 +212,17 @@ export class Magic {
     const words = incantation(c.id, spell.id);
     const st = { c, spell, t: 0, dur: spell.castTime * (opts.from === 'teach' ? 1.3 : 1), words, cols: ELEMENTS[spell.el]?.cols || ['#fff6c8'], target, item };
     this.casting.set(c.id, st);
+    try { st.vis = this.vis?.charge(c, st.cols, st.dur); } catch (e) { console.warn('spell visuals', e); }
     c.armTarget = 1; c.setEmotion?.('thinking', spell.castTime);
     if (!opts.quiet) g.speech.say(c, words, 'playful', { hold: 0.8, speed: 1.4 });
     g.audio.sfx('charge', { pitch: c.look.voice, dur: st.dur });
     return new Promise((resolve) => {
       g.after(st.dur, () => {
         this.casting.delete(c.id); c.armTarget = 0;
-        if (!g.world.characters.includes(c)) { resolve(null); return; }
+        if (!g.world.characters.includes(c)) { st.vis?.release(false); resolve(null); return; }
         let res = 'ok';
         try { res = this.resolve(c, spell, { ...opts, target, item }); } catch (e) { console.warn('cast', e); res = 'fizzle'; }
+        st.vis?.release(res === 'ok' || res === 'crit');
         resolve(res);
       });
     });
@@ -256,7 +260,17 @@ export class Magic {
       g.particles.burst(el.particle === 'confetti' ? 'confetti' : 'sparkle', c.x + (c.facing || 1) * 0.04, c.y, c.headHeight * 0.75, out === 'crit' ? 20 : 10, { color: pick(el.cols), speed: 0.3 });
       if (out === 'crit') g.particles.burst('star', c.x, c.y, c.headHeight + 0.05, 8, { color: '#fff6c8', speed: 0.35 });
       c.kick?.(1.15); c.setEmotion?.('proud', 2);
-      this.fx.apply({ caster: c, target: opts.target, item: opts.item, spell, power });
+      // the spell flies to whoever (or whatever) it's for, and takes effect when it lands
+      const cols = el.cols || ['#fff6c8'];
+      const dest = opts.target && opts.target !== c ? { x: opts.target.x, y: opts.target.y, z: (opts.target.headHeight || 0.2) * 0.6 } : opts.item && !opts.item.dead ? { x: opts.item.x, y: opts.item.y, z: 0.06 } : null;
+      const applyNow = () => { this.fx.apply({ caster: c, target: opts.target, item: opts.item, spell, power }); };
+      const hand = { x: c.x + (c.facing || 1) * 0.032, y: c.y + 0.015, z: (c.headHeight || 0.2) * 0.62 };
+      if (this.vis && dest && dist(hand.x, hand.y, dest.x, dest.y) > 0.06) {
+        try { this.vis.bolt(hand, dest, cols, { power, onHit: () => { this.vis.impact(dest, cols, power); applyNow(); } }); } catch (e) { console.warn('spell visuals', e); applyNow(); }
+      } else {
+        try { this.vis?.impact(dest || { x: c.x, y: c.y, z: (c.headHeight || 0.2) * 0.5 }, cols, power); } catch (e) { console.warn('spell visuals', e); }
+        applyNow();
+      }
       if (EFFECTS[spell.effect].prank && opts.target && opts.target !== c) this.prankLanded(c, opts.target, spell);
       else if (out === 'crit') this.say(c, 'spell_crit', {}, 'joy');
       else if (opts.from !== 'teach' && chance(opts.from === 'auto' ? 0.35 : 0.6)) this.say(c, 'spell_cast', { spellName: spell.name.toLowerCase() }, 'proud');
@@ -524,6 +538,7 @@ export class Magic {
   }
   update(dt) {
     const g = this.g;
+    try { this.vis?.update(dt); } catch (e) { console.warn('spell visuals', e); }
     if (g.scene !== 'game') return;
     for (const c of this.chars()) {
       const D = this.md(c), B = this.bonus(c), s = c.data.stats || {};

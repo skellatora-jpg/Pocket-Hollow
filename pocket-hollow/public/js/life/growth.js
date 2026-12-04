@@ -1,3 +1,4 @@
+import { isHe } from '../character-art.js';
 // Phase 18: progression and polish.
 // - Witch levels: XP from spells, portal fights and games. Each level gives a talent point and a little more mana.
 // - A gentle talent tree: three branches per witch, picked by her personality (bold/shy, tidy/messy, playful/serious).
@@ -236,7 +237,7 @@ export class Growth {
   knows(c) { return this.has(c, 'insight'); }
   onKO(w) {
     const B = this.g.battle.B;
-    if (w.second) { w.second = false; this.g.after(1.4, () => { if (this.g.battle.B === B && w.ko) { this.g.battle.revive(w, null); this.toast(`${w.c.name} found her second wind!`, '🦁'); } }); }
+    if (w.second) { w.second = false; this.g.after(1.4, () => { if (this.g.battle.B === B && w.ko) { this.g.battle.revive(w, null); this.toast(`${w.c.name} found ${isHe(w.c) ? 'his' : 'her'} second wind!`, '🦁'); } }); }
   }
   onPoof(f, w) {
     const g = this.g, B = g.battle.B; if (!B) return 0;
@@ -333,7 +334,8 @@ export class Growth {
     if (!this.tickerEl?.isConnected && !force && !this.watchEl) return;
     if (!force && this.t < this.talkT) return;
     this.talkT = this.t + 3.5;
-    const line = pick(CALL[kind] || CALL.quiet).replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
+    let line = pick(CALL[kind] || CALL.quiet).replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
+    if (v.he) line = line.replace(/\bshe's\b/g, "he's").replace(/\bshe\b/g, 'he').replace(/\bher (up|feet)\b/g, (m, w) => (w === 'up' ? 'him up' : 'his feet'));
     const target = this.tickerEl?.isConnected ? this.tickerEl : this.watchEl;
     if (!target) return;
     target.replaceChildren(el('span', { 'aria-hidden': 'true' }, '🐿️ '), el('b', {}, 'Nutmeg: '), line);
@@ -349,7 +351,7 @@ export class Growth {
     const a = () => (pick(ws.filter((w) => !w.ko)) || ws[0]).c.name;
     if (B.wave > S.wave) { S.wave = B.wave; if (B.wave > 1) this.call('wave', { n: B.wave }, true); }
     if (B.bossFoe && !B.bossFoe.dead && S.boss !== B.bossFoe) { S.boss = B.bossFoe; this.call('boss', { f: B.bossFoe.def.name }, true); }
-    if (B.kos > S.kos) { S.kos = B.kos; const w = ws.find((x) => x.ko); if (w) this.call('ko', { a: w.c.name }, true); }
+    if (B.kos > S.kos) { S.kos = B.kos; const w = ws.find((x) => x.ko); if (w) this.call('ko', { a: w.c.name, he: isHe(w.c) }, true); }
     if (B.combo >= 10 && B.combo >= S.combo + 10) { S.combo = B.combo; this.call('combo', { n: B.combo }); }
     if (B.combo < 3) S.combo = 0;
     if (B.poofs - S.poofs >= 3) { S.poofs = B.poofs; if (chance(0.5)) this.call('big', { a: a() }); }

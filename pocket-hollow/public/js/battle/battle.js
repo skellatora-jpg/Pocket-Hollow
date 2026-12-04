@@ -20,6 +20,12 @@ import { EL_IDS, BEATS, WHY, mult, weakTo, MINIONS, MINI, BOSSES, FOE, FAMILIES,
 const R_ARENA = 0.8;
 const LAMP_RE = /lamp|lantern|candle|torch|light|glow/;
 const MIRROR_RE = /mirror/;
+// Portals need a rest between openings (no pressure: just a gentle cooldown). Surprise portals only come in the open
+// garden, never in calm mode, and always announce themselves first.
+const COOLDOWN_MS = 6 * 60 * 1000, COOLDOWN_CALM_MS = 12 * 60 * 1000;
+const SURPRISE_GAP_MS = [4 * 60 * 1000, 9 * 60 * 1000];   // extra wait after the cooldown before a surprise can come
+const WARN_S = 9;
+const EDGE_NAME = { back: 'far side', left: 'left side', right: 'right side', front: 'near side' };
 const EDGES = { back: -Math.PI / 2, left: Math.PI, right: 0, front: Math.PI / 2 };
 const MK = (geo, col, ol = 0.04, opts) => { const m = new THREE.Mesh(geo, toon(col, opts)); if (ol) outline(m, ol); return m; };
 const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
@@ -149,13 +155,69 @@ export class Battle {
     if (/^(guide|gloom|bestiary|chart)/.test(a)) { this.openSetup('guide'); return; }
     this.openSetup();
   }
+  // ================================================================= cooldown + surprise portals
+  cooldownLeft() {
+    const last = this.d.lastAt || 0; if (!last) return 0;
+    return Math.max(0, last + (this.calm ? COOLDOWN_CALM_MS : COOLDOWN_MS) - Date.now());
+  }
+  surpriseTick(dt) {
+    const g = this.g;
+    if (this.warning) { this.warnTick(dt); return; }
+    if (g.settings.surprisePortals === false || this.calm || g.scene !== 'game') return;
+    if ((this.sT = (this.sT || 0) + dt) < 2) return; this.sT = 0;
+    if (g.ui.modalOpen || g.games?.busy?.() || g.home?.visiting || g.isles?.at || g.hatch || g.world.egg || document.hidden) return;
+    if (this.fighters().length < 1 || Date.now() - (g.sessionStart || 0) < 3 * 60 * 1000) return;
+    if (this.cooldownLeft() > 0) return;
+    if (!this.nextSurpriseAt) { this.nextSurpriseAt = Date.now() + rand(...SURPRISE_GAP_MS); return; }
+    if (Date.now() < this.nextSurpriseAt) return;
+    this.warn();
+  }
+  /** A portal has been chosen to appear: a gentle, themed heads-up first, with a choice. */
+  warn(edge = pick(Object.keys(EDGES))) {
+    const g = this.g; if (this.warning || this.B) return;
+    const ang = EDGES[edge]; const at = { x: Math.cos(ang) * 0.72, y: Math.sin(ang) * 0.72 };
+    const t = el('div', { class: 'portal-warn-time', 'aria-hidden': 'true' });
+    const box = el('div', { class: 'portal-warn', role: 'alertdialog', 'aria-label': 'A star portal is stirring' },
+      el('div', { class: 'portal-warn-sigil', 'aria-hidden': 'true' }, el('span', {}, '✦')),
+      el('div', { class: 'portal-warn-text' },
+        el('b', {}, 'The stars are stirring…'),
+        el('span', {}, `A portal is shimmering open on the ${EDGE_NAME[edge]} of the hollow. Gloomlings are peeking through!`)),
+      el('div', { class: 'portal-warn-btns' },
+        el('button', { class: 'pill pill-mint small', onclick: () => this.acceptWarning() }, '✨ Shoo them home'),
+        el('button', { class: 'pill pill-cream small', onclick: () => this.cancelWarning() }, 'Not now')),
+      t);
+    g.ui.root.append(box);
+    requestAnimationFrame(() => box.classList.add('in'));
+    this.warning = { edge, at, left: WARN_S, box, t, spark: 0 };
+    g.audio.sfx('charge', { dur: 1.2, pitch: 0.8 });
+    const c = this.someone(); if (c) g.after(0.8, () => { try { c.lookAt(at.x, at.y, 3); c.emote('!'); g.speech.say(c, pick(['ooh, the stars are fizzing over there…', 'do you hear that? a portal!', 'gloomlings! i can see their little eyes.', 'the air feels all sparkly. something\'s coming.', 'a portal… should we shoo them home?']), 'surprised'); } catch { /* */ } });
+  }
+  warnTick(dt) {
+    const W8 = this.warning, g = this.g;
+    if (!W8.box.isConnected) { this.warning = null; return; }
+    W8.left -= dt; W8.spark -= dt;
+    W8.t.style.setProperty('--p', String(Math.max(0, W8.left / WARN_S)));
+    // a shimmer where the portal will open
+    if (W8.spark <= 0) { W8.spark = 0.12; g.particles.spawn?.('sparkle', W8.at.x + rand(-0.04, 0.04), W8.at.y + rand(-0.04, 0.04), rand(0.02, 0.16), { color: pick(['#c9b0f0', '#ffe9a8', '#a8e6cf']), life: 1.1, vz: 0.05 }); }
+    if (W8.left <= 0) this.acceptWarning();
+  }
+  acceptWarning() {
+    const W8 = this.warning; if (!W8) return;
+    this.cancelWarning(true);
+    if (!this.start({ mode: 'endless', edge: W8.edge, surprise: true })) this.d.lastAt = Date.now();
+  }
+  cancelWarning(quiet = false) {
+    const W8 = this.warning; if (!W8) return;
+    this.warning = null; W8.box.classList.remove('in'); W8.box.classList.add('out'); setTimeout(() => W8.box.remove(), 450);
+    if (!quiet) { this.d.lastAt = Date.now(); this.nextSurpriseAt = 0; this.toast('The portal fizzles shut. The Gloomlings will try another day 🌙', '🌙'); }
+  }
   toast(t, icon = '🌀') { this.g.ui.toast(t, { icon }); }
   panel(menu) {
     const g = this.g, d = this.d, done = Object.keys(d.trials).length;
     return el('div', { class: 'pm-col' },
       el('p', { class: 'pm-hint' }, 'Open a star portal and the Gloomlings tumble out. Your witches shoo them home with magic; you help with the Star Meter. Nobody gets hurt.'),
       el('div', { class: 'pm-row' },
-        el('button', { class: 'pill pill-mint pm-first', onclick: () => { menu.close(); this.openSetup('endless'); } }, '🌀 Portal Mode'),
+        el('button', { class: 'pill pill-mint pm-first', onclick: () => { menu.close(); this.openSetup('endless'); } }, this.cooldownLeft() > 0 ? `🌙 Portal resting · ${fmtWait(this.cooldownLeft())}` : '🌀 Portal Mode'),
         el('button', { class: 'pill pill-peach', onclick: () => { menu.close(); this.openSetup('trials'); } }, `📜 Story Trials (${done}/${TRIALS.length})`),
         el('button', { class: 'pill pill-cream', onclick: () => { menu.close(); this.openSetup('guide'); } }, '📚 Gloomling guide')),
       el('p', { class: 'pm-hint' }, `Best wave: ${d.best || '—'} · Gloomlings poofed: ${d.poofs} · Bosses calmed: ${Object.keys(d.bosses).length}/${BOSSES.length}`));
@@ -182,7 +244,9 @@ export class Battle {
           g.market?.boostPicker?.() || null,
           el('h4', {}, 'How you help'), chips([{ id: 'play', name: 'Star Keeper', icon: '⭐', desc: 'You tap, point and use boosts' }, { id: 'one', name: 'One button', icon: '✨', desc: 'A single Help! button (or space) uses the best boost' }, { id: 'watch', name: 'Just watch', icon: '🍿', desc: 'Friends use the boosts themselves and Nutmeg commentates' }], 'helpMode', 'How you help'),
           el('p', { class: 'pm-hint' }, `Best wave so far: ${d.best || '—'}`),
-          el('button', { class: 'pill pill-mint bt-go', onclick: () => { m.close(); this.start({ mode: 'endless' }); } }, '🌀 Open the portal'));
+          this.cooldownLeft() > 0
+            ? el('button', { class: 'pill pill-cream bt-go', disabled: true }, `🌙 The portal is resting · ${fmtWait(this.cooldownLeft())}`)
+            : el('button', { class: 'pill pill-mint bt-go', onclick: () => { m.close(); this.start({ mode: 'endless' }); } }, '🌀 Open the portal'));
       } else if (tab === 'trials') {
         const top = this.unlockedTrial();
         inner = el('div', { class: 'pm-col' },
@@ -223,6 +287,9 @@ export class Battle {
     if (g.isles?.at) { this.toast('Head back to the hollow first 🌿'); return false; }
     const cs = this.fighters();
     if (!cs.length) { this.toast('You need a witch friend to open a portal'); return false; }
+    const rest = this.cooldownLeft();
+    if (rest > 0 && !opts.surprise) { this.toast(`The portal is resting ✨ It can open again in ${fmtWait(rest)}`, '🌙'); return false; }
+    this.cancelWarning(true);
     const P = this.d.pref, mode = opts.mode || 'endless';
     P.spectate = P.helpMode === 'watch'; P.oneButton = P.helpMode === 'one';
     const trial = mode === 'trial' ? TRIAL[clamp(opts.trial || 1, 1, TRIALS.length)] : null;
@@ -338,6 +405,7 @@ export class Battle {
   }
   finish(won, why = '') {
     const g = this.g, B = this.B, d = this.d; B.ended = true;
+    d.lastAt = Date.now(); this.nextSurpriseAt = 0;
     // tidy up the field: every Gloomling still around poofs gently (no shards for those)
     for (const f of [...B.foes]) this.removeFoe(f, true);
     this.returnStolen();
@@ -525,7 +593,7 @@ export class Battle {
   // ================================================================= update
   update(dt) {
     this.t += dt;
-    const B = this.B, g = this.g; if (!B) return;
+    const B = this.B, g = this.g; if (!B) { this.surpriseTick(dt); return; }
     if (g.scene !== 'game') { this.end('closed'); return; }
     // the portal grows open and swirls
     const pm = B.portalMesh, ud = pm.userData;
@@ -1302,3 +1370,5 @@ export class Battle {
     ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 2, Math.max(0, w * clamp(k)), 4, 2); ctx.fill();
   }
 }
+
+function fmtWait(ms) { const s = Math.ceil(ms / 1000), m = Math.floor(s / 60); return m ? `${m}:${String(s % 60).padStart(2, '0')}` : `${s}s`; }

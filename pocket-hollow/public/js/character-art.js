@@ -10,7 +10,10 @@ import { toon, outline, canvasTex, W } from './render.js';
 import { clamp, damp, angleLerp, TAU, pick, lighten, darken, rgba, lerp } from './util.js';
 
 export const FAMILIAR_SPECIES = ['puff', 'bun', 'mochi', 'drop', 'moth', 'bear'];
-export const FRIEND_SPECIES = ['hedgewitch', 'alchemist', 'starseer'];
+export const FRIEND_SPECIES = ['hedgewitch', 'alchemist', 'starseer', 'wizard'];
+/** Boys in the cast (for he/him in UI lines). Everyone else is she/her. */
+export const HE_SPECIES = new Set(['wizard']);
+export const isHe = (c) => HE_SPECIES.has(c?.look?.species || c?.species);
 export const SPECIES = ['witch', ...FRIEND_SPECIES, ...FAMILIAR_SPECIES];
 export const BODY_COLORS = ['#9fe3c8', '#ffc3a0', '#c9b0f0', '#ffe39b', '#ffb3c7', '#b8e0f0', '#f6d6ff', '#d7f0a8'];
 export const WITCH_LOOKS = {
@@ -34,6 +37,11 @@ const ROLE_LOOKS = {
   starseer: [
     { hair: '#e6e8ff', cloak: '#3b3a78', dress: '#7a86c8', eyeColor: '#9b6bd6', skin: '#fde6dc', voice: 0.95 },
     { hair: '#b8e0f0', cloak: '#2f3f6e', dress: '#c9b0f0', eyeColor: '#e0913a', skin: '#ffe4d6', voice: 0.98 },
+  ],
+  wizard: [
+    { hair: '#7a5240', hat: '#33507e', cloak: '#3f5f96', dress: '#fff1dc', scarf: '#ffb08a', eyeColor: '#4e8fc4', skin: '#ffe4d6', voice: 0.86 },
+    { hair: '#e8c07a', hat: '#4a3a7a', cloak: '#5d4a96', dress: '#f6e3c4', scarf: '#9fe3c8', eyeColor: '#5fae90', skin: '#fde6dc', voice: 0.9 },
+    { hair: '#3e3550', hat: '#2f5a5e', cloak: '#3f7a7a', dress: '#fff1dc', scarf: '#ffe39b', eyeColor: '#e0913a', skin: '#f3cfb6', voice: 0.84 },
   ],
 };
 export function defaultLook(species = 'witch') {
@@ -240,10 +248,10 @@ function buildArms(body, parts, look, sleeveCol, opts = {}) {
   }
 }
 
-function buildTorso(body, parts, look, top, skirt, skirtLen = 0.5) {
+function buildTorso(body, parts, look, top, skirt, skirtLen = 0.5, hemR = 0.43) {
   const torso = lathe([[0.001, 1.18], [0.165, 1.18], [0.155, 1.3], [0.175, 1.42], [0.19, 1.52], [0.17, 1.6], [0.09, 1.66], [0.001, 1.67]], top); body.add(torso);
   const hemY = 1.24 - skirtLen;
-  const sk = lathe([[0.001, hemY], [0.43, hemY], [0.425, hemY + 0.05], [0.3, hemY + skirtLen * 0.55], [0.19, 1.2], [0.17, 1.26], [0.001, 1.26]], skirt); body.add(sk);
+  const sk = lathe([[0.001, hemY], [hemR, hemY], [hemR - 0.005, hemY + 0.05], [Math.min(0.3, hemR - 0.01), hemY + skirtLen * 0.55], [0.19, 1.2], [0.17, 1.26], [0.001, 1.26]], skirt); body.add(sk);
   parts.skirt = sk;
   const neck = mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.14, 10), look.skin || '#ffe4d6', 0.012); neck.position.y = 1.67; body.add(neck);
   return { hemY };
@@ -262,10 +270,10 @@ function buildHead(body, parts, look, style) {
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 16, 0, TAU, 0, 1.12), hairMat); cap.position.y = 0.53; outline(cap, OL); head.add(cap);
   const back = new THREE.Mesh(new THREE.SphereGeometry(0.665, 32, 16, Math.PI / 2 + 1.0, TAU - 2.0, 0.9, 1.35), hairMat); back.position.y = 0.53; outline(back, OL); head.add(back);
   // bangs
-  const nB = style === 'short-messy' ? 5 : 6;
+  const nB = style === 'short-messy' || style === 'tousled' ? 5 : 6;
   for (let i = 0; i < nB; i++) {
     const t = i / (nB - 1) - 0.5;
-    const bang = mesh(new THREE.SphereGeometry(0.15, 12, 8), hairCol); bang.scale.set(1, style === 'hime' ? 1.35 : 1.55, 0.55);
+    const bang = mesh(new THREE.SphereGeometry(0.15, 12, 8), hairCol); bang.scale.set(1, style === 'hime' ? 1.35 : style === 'tousled' ? 1.2 : 1.55, 0.55);
     bang.position.set(t * 0.78, 0.86 - Math.abs(t) * 0.12, 0.5 - Math.abs(t) * 0.16); bang.rotation.set(-0.35, t * 0.6, -t * 0.5);
     head.add(bang);
   }
@@ -304,6 +312,18 @@ function buildHead(body, parts, look, style) {
       if (Math.cos(a) < 0.5) head.add(tuft);
     }
     for (const s of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.16, 10, 8), hairCol); lock.scale.set(0.9, 1.6, 1.1); lock.position.set(s * 0.58, 0.36, 0.14); head.add(lock); }
+  } else if (style === 'tousled') {
+    // a boy's short, swept-up mop: chunky tufts over the crown and short sideburns
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * TAU + 0.2, el = 0.45 + (i % 3) * 0.28;
+      if (Math.cos(a) > 0.55 && el > 0.6) continue;   // keep the face clear
+      const tuft = mesh(new THREE.ConeGeometry(0.14, 0.34, 8), hairCol, 0.015);
+      tuft.position.set(Math.sin(a) * 0.62 * Math.sin(el), 0.55 + Math.cos(el) * 0.62, Math.cos(a) * 0.62 * Math.sin(el) - 0.04);
+      tuft.lookAt(tuft.position.x * 3, tuft.position.y * 1.8 - 0.4, tuft.position.z * 3); tuft.rotateX(Math.PI / 2);
+      head.add(tuft);
+    }
+    for (const s of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.13, 10, 8), hairCol); lock.scale.set(0.8, 1.15, 1); lock.position.set(s * 0.6, 0.48, 0.16); head.add(lock); }
+    const nape = mesh(new THREE.SphereGeometry(0.42, 16, 10), hairCol, 0.018); nape.scale.set(1.05, 0.55, 0.7); nape.position.set(0, 0.34, -0.36); head.add(nape);
   } else if (style === 'hime') {
     // straight long hair with blunt side locks (hime cut)
     const curtain = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.7, 1.5, 24, 1, true, 0.8, TAU - 1.6), hairMat); curtain.position.y = -0.1; outline(curtain, OL); head.add(curtain);
@@ -398,6 +418,48 @@ const ROLE_BUILDERS = {
     const point = mesh(new THREE.ConeGeometry(0.22, 0.5, 14), look.cloak, 0.02); point.position.set(0, 0.95, -0.55); point.rotation.x = -1.1; head.add(point); parts.hoodTip = point;
     const moon = mesh(new THREE.TorusGeometry(0.1, 0.035, 6, 16, Math.PI * 1.3), '#ffe39b', 0.008, { emissive: '#ffe39b', emissiveIntensity: 0.4 }); moon.position.set(0, 1.06, -0.72); moon.rotation.x = -1.1; head.add(moon);
     return 2.6;
+  },
+  // Wizard: a young lantern-wizard apprentice. Tall straight hat with a floppy tip, round glasses,
+  // a long open robe over a tunic and trousers, a scarf whose ends flutter, a satchel of notes.
+  wizard(body, parts, look) {
+    buildLegs(body, parts, { ...look, tights: look.trousers || '#3a3550', boots: '#6b4a3a' });
+    buildTorso(body, parts, look, look.dress, look.dress, 0.26, 0.24);
+    const belt = mesh(new THREE.TorusGeometry(0.172, 0.026, 6, 24), '#7a5a46', 0.008); belt.rotation.x = Math.PI / 2; belt.position.y = 1.2; body.add(belt);
+    const buckle = mesh(new THREE.BoxGeometry(0.07, 0.06, 0.02), '#ffe39b', 0.006, { emissive: '#7a5a10', emissiveIntensity: 0.25 }); buckle.position.set(0, 1.2, 0.18); body.add(buckle);
+    // the long robe, open at the front, with a cream trim and a few silver stars
+    const robe = lathe([[0.001, 0.5], [0.42, 0.5], [0.41, 0.55], [0.33, 0.95], [0.25, 1.35], [0.22, 1.6], [0.12, 1.7], [0.001, 1.71]], look.cloak, OL, { side: THREE.DoubleSide }, 0.62, TAU - 1.24);
+    body.add(robe); parts.cloak = robe;
+    for (const s of [-1, 1]) { const trim = mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.1, 6), '#fff1dc', 0.004); const a = s * 0.62; trim.position.set(Math.sin(a) * 0.33, 1.02, Math.cos(a) * 0.33); trim.rotation.set(-Math.cos(a) * 0.17, 0, Math.sin(a) * 0.17 * s); body.add(trim); }
+    for (let i = 0; i < 9; i++) { const a = 1.1 + (i / 8) * (TAU - 2.2), y = 0.62 + (i * 5 % 4) * 0.22; const r = 0.42 - (y - 0.5) * 0.17 + 0.006; const st = mesh(new THREE.ExtrudeGeometry(starShape(0.03, 0.013), { depth: 0.01, bevelEnabled: false }), '#e6eaff', 0, { emissive: '#8a90c0', emissiveIntensity: 0.4 }); st.position.set(Math.sin(a) * r, y, Math.cos(a) * r); st.rotation.y = a; body.add(st); }
+    // scarf: a wrap round the neck and two tails
+    const scarfCol = look.scarf || '#ffb08a';
+    const wrap = mesh(new THREE.TorusGeometry(0.13, 0.05, 8, 20), scarfCol, 0.012); wrap.rotation.x = Math.PI / 2; wrap.position.y = 1.66; body.add(wrap);
+    const tails = new THREE.Group(); tails.position.set(0.08, 1.63, 0.12); body.add(tails); parts.scarf = tails;
+    for (const [dx, len, rz] of [[0, 0.3, 0.15], [0.06, 0.22, -0.1]]) { const t = mesh(new THREE.BoxGeometry(0.075, len, 0.025), scarfCol, 0.01); t.position.set(dx, -len / 2, 0.02); t.rotation.z = rz; tails.add(t); const fr = mesh(new THREE.BoxGeometry(0.075, 0.03, 0.026), lighten(scarfCol, 0.35), 0.004); fr.position.set(dx + Math.sin(rz) * len / 2, -len + 0.01, 0.02); fr.rotation.z = rz; tails.add(fr); }
+    // satchel on a strap, with a rolled scroll peeking out
+    const strap = mesh(new THREE.TorusGeometry(0.24, 0.018, 6, 24), '#7a5a46', 0.008); strap.position.set(0, 1.38, 0); strap.rotation.set(Math.PI / 2, -0.75, 0); strap.scale.set(1, 1.2, 1); body.add(strap);
+    const bag = mesh(new THREE.BoxGeometry(0.16, 0.13, 0.07), '#a8805e', 0.012); bag.position.set(-0.24, 1.08, 0.1); bag.rotation.y = -0.5; body.add(bag);
+    const flap = mesh(new THREE.BoxGeometry(0.165, 0.06, 0.075), '#8a6446', 0.008); flap.position.set(-0.24, 1.13, 0.105); flap.rotation.y = -0.5; body.add(flap);
+    const scroll = mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 8), '#fff1dc', 0.006); scroll.position.set(-0.2, 1.2, 0.08); scroll.rotation.z = 0.4; body.add(scroll);
+    buildArms(body, parts, look, look.cloak, { long: true, puff: 0.085, cuff: '#fff1dc' });
+    const head = buildHead(body, parts, look, 'tousled');
+    // round glasses
+    const glasses = new THREE.Group(); glasses.position.set(0, 0.42, 0.56); head.add(glasses); parts.glasses = glasses;
+    for (const s of [-1, 1]) { const rim = mesh(new THREE.TorusGeometry(0.145, 0.022, 8, 20), '#c9a15e', 0, { emissive: '#4a3a10', emissiveIntensity: 0.2 }); rim.position.set(s * 0.2, 0, s === 0 ? 0 : 0.02); rim.rotation.y = s * 0.28; glasses.add(rim); }
+    const bridge = mesh(new THREE.TorusGeometry(0.05, 0.016, 6, 10, Math.PI), '#c9a15e', 0); bridge.position.set(0, 0.03, 0.05); glasses.add(bridge);
+    // the hat: wide floppy brim, tall cone, a soft droop at the tip, a band with a little moon
+    const hat = new THREE.Group(); hat.position.set(0, 0.98, -0.04); hat.rotation.set(-0.16, 0, -0.08); head.add(hat); parts.hat = hat;
+    const hatCol = look.hat || '#33507e';
+    const brimProf = [[0.001, 0.06], [0.86, 0.04], [0.98, -0.04], [0.95, -0.08], [0.82, -0.02], [0.001, 0.0]].map(([x, y]) => new THREE.Vector2(x, y));
+    hat.add(mesh(new THREE.LatheGeometry(brimProf, 40), hatCol, 0.025));
+    const cone = mesh(new THREE.CylinderGeometry(0.2, 0.5, 0.95, 24), hatCol, 0.025); cone.position.y = 0.5; hat.add(cone);
+    const band = mesh(new THREE.CylinderGeometry(0.465, 0.5, 0.14, 24, 1, true), '#e6c27a', 0.012); band.position.y = 0.1; hat.add(band);
+    const mshape = new THREE.Shape(); mshape.absarc(0, 0, 0.11, 0.6, TAU - 0.6, false); mshape.absarc(0.055, 0, 0.085, TAU - 0.9, 0.9, true);
+    const moon = mesh(new THREE.ExtrudeGeometry(mshape, { depth: 0.03, bevelEnabled: false }), '#fff6c8', 0.008, { emissive: '#8a7a30', emissiveIntensity: 0.35 }); moon.position.set(0, 0.11, 0.49); hat.add(moon);
+    const tip = new THREE.Group(); tip.position.y = 0.97; tip.rotation.z = 0.55; hat.add(tip); parts.wTip = tip;
+    const c2 = mesh(new THREE.ConeGeometry(0.2, 0.42, 18), hatCol, 0.02); c2.position.y = 0.2; tip.add(c2);
+    const bell = mesh(new THREE.SphereGeometry(0.06, 10, 8), '#ffe39b', 0.008, { emissive: '#7a5a10', emissiveIntensity: 0.3 }); bell.position.y = 0.42; tip.add(bell);
+    return 3.35;
   },
 };
 export const HUMANOIDS = Object.keys(ROLE_BUILDERS);
@@ -657,6 +719,8 @@ export class CharacterModel {
     if (P.ahoge) { P.ahoge.rotation.z = Math.sin(this.t * 3.1) * 0.12 - vxl * 0.6; P.ahoge.rotation.x = Math.sin(this.t * 2.3) * 0.08 + (a.walking ? Math.abs(Math.sin(ph)) * 0.2 : 0); }
     if (P.flask) P.flask.rotation.z = Math.sin(ph) * (a.walking ? 0.3 : 0.04) + Math.sin(this.t * 1.7) * 0.05;
     if (P.hoodTip) P.hoodTip.rotation.z = Math.sin(this.t * 1.4) * 0.08 - vxl * 0.5;
+    if (P.wTip) P.wTip.rotation.z = 0.55 + Math.sin(this.t * 1.2) * 0.07 - vxl * 0.5;
+    if (P.scarf) { P.scarf.rotation.x = 0.1 + (a.walking ? spd * 1.4 : 0) + Math.sin(this.t * 1.8) * 0.05; P.scarf.rotation.z = -vxl * 0.6 + Math.sin(this.t * 1.1) * 0.04; }
     if (P.seg2) {
       P.seg2.rotation.z = -0.32 + Math.sin(this.t * 1.3) * 0.05 - vxl * 0.3;
       P.seg3.rotation.z = -0.5 + Math.sin(this.t * 1.3 - 0.6) * 0.08 - vxl * 0.4;

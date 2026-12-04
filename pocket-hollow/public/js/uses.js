@@ -38,6 +38,9 @@ export const USES = [
   { kind: 'paint', re: W('paint|paintbrush|easel|crayon|crayons|pencil|chalk|marker'), verb: 'paint with', pool: 'use_paint', dur: [7, 10] },
   { kind: 'light', re: W('lantern|candle|lamp|fairy lights|torch|flashlight|jar of fireflies|pumpkin lantern'), verb: 'carry', pool: 'use_light', dur: [10, 16] },
   { kind: 'wish', re: W('fountain|wishing well|coin|shooting star|comet|dandelion'), verb: 'make a wish on', pool: 'use_wish', dur: [5, 7] },
+  { kind: 'throw', re: W('paper plane|paper airplane|paper aeroplane|plane|airplane|aeroplane|toy plane|glider|frisbee|flying disc|boomerang|shuttlecock|dart'), verb: 'throw', pool: 'use_throw', dur: [9, 14] },
+  { kind: 'spin', re: W('spinning top|top|yo-yo|yoyo|pinwheel|fidget spinner|dreidel|whirligig|windmill'), verb: 'spin', pool: 'use_spin', dur: [6, 9] },
+  { kind: 'squeeze', re: W('rubber duck|duck|squeaky toy|squeaky|squishy|stress ball|slime'), verb: 'squeeze', pool: 'use_squeeze', dur: [5, 8] },
   { kind: 'kick', re: W('ball|football|beach ball|tennis ball|basketball|soccer ball|balloon|yarn'), verb: 'kick', pool: 'use_kick', dur: [5, 8] },
   { kind: 'smell', re: W('flower|rose|tulip|sunflower|daisy|lily|lavender|bouquet|vase'), verb: 'smell', pool: 'use_smell', dur: [4, 6] },
   { kind: 'carry', re: /./, verb: 'pick up', pool: 'use_carry', dur: [5, 9] },
@@ -146,7 +149,7 @@ export class Uses {
       st.unit0 = it.unit; const cap = u.kind === 'kite' ? 0.9 : u.verb === 'wear' ? 0.5 : u.kind === 'umbrella' ? 0.8 : 0.7;
       if (it.unit > cap) it.unit = cap;
       g.audio.sfx('pop', { pitch: 1.2 });
-    } else if (['read', 'cuddle', 'light', 'water', 'carry', 'paint', 'bubbles', 'look', 'crystal', 'photo', 'kick'].includes(u.kind) && it.tags?.size !== 'large' && u.kind !== 'kick') {
+    } else if (['read', 'cuddle', 'light', 'water', 'carry', 'paint', 'bubbles', 'look', 'crystal', 'photo', 'kick', 'throw', 'spin', 'squeeze'].includes(u.kind) && it.tags?.size !== 'large' && u.kind !== 'kick') {
       it.carry(c, st.dur + 2);
     }
     if (u.perch) { c.x = it.x; c.y = it.y + 0.004; c.ground = Math.max(0.01, it.h * u.perch); c.vz = 0.5; c.z = Math.max(c.z, 0.01); if (u.kind !== 'bounce') c.anim.sitting = true; }
@@ -205,6 +208,50 @@ export class Uses {
       case 'kick': if (!st.kicked && dist(c.x, c.y, it.x, it.y) < 0.09) { st.kicked = true; const a = Math.atan2(it.y - c.y, it.x - c.x) + rand(-0.4, 0.4); it.vx = Math.cos(a) * 0.9; it.vy = Math.sin(a) * 0.7; it.vz = 0.6; it.vspin = 8; g.audio.sfx('boing', { pitch: 1.2 }); c.jump(0.3); st.beat = 1; } else if (st.kicked && every(1.6) && st.t < st.dur - 1.5) { st.kicked = false; c.moveTo(it.x - 0.05, it.y + 0.02, 0.32); } else if (!st.kicked) c.moveTo(it.x - 0.04, it.y + 0.01, 0.32); break;
       case 'smell': c.anim.leanExtra = 0.2; if (every(1.4)) { P.spawn('heart', it.x, it.y, it.z + it.h, { vz: 0.12, life: 1, size: 0.025 }); c.setEmotion('content', 1); } break;
       case 'umbrella': if (g.weather === 'rain') c.setEmotion('content', 0.5); else { it.wornSpin = 3; } break;
+      case 'throw': {
+        // pick it up, wind up, let it fly, trot after it, pick it up again
+        st.sub ||= 'hold';
+        if (st.sub === 'hold') {
+          if (it.carriedBy !== c) it.carry(c, 30);
+          c.armTarget = 0.6;
+          if ((st.hold = (st.hold || 0) + dt) > 0.9) {
+            const a = Math.atan2(it.y - c.y, it.x - c.x) || 0, ang = st.throwA ?? (Math.atan2(-c.y, -c.x) + rand(-0.9, 0.9));   // roughly toward the middle
+            st.throwA = undefined;
+            it.carriedBy = null; c.armTarget = 1; c.kick(1.12);
+            const sp = /frisbee|disc|boomerang/.test(it.name) ? 0.7 : 0.5;
+            it.vx = Math.cos(ang) * sp; it.vy = Math.sin(ang) * sp * 0.85; it.vz = 0.55; it.z = Math.max(it.z, c.headHeight * 0.6); it.glideT = 3; it.vspin = 0;
+            if (/boomerang/.test(it.name)) st.boom = ang;
+            g.audio.sfx('whoosh', { pitch: rand(1.1, 1.3) });
+            st.sub = 'fly'; st.hold = 0; st.flyT = 0; c.lookAt(c.x + Math.cos(ang), c.y + Math.sin(ang), 2);
+            if (chance(0.35) && !g.speech.sayingFor(c)) this.say(c, u.pool, it);
+            void a;
+          }
+        } else if (st.sub === 'fly') {
+          st.flyT += dt; c.lookAt(it.x, it.y, 0.5);
+          if (st.boom !== undefined && st.flyT > 0.8 && st.flyT < 1.6) { it.vx -= Math.cos(st.boom) * dt * 1.1; it.vy -= Math.sin(st.boom) * dt * 0.9; }
+          if (chance(dt * 8) && it.z > 0.02) P.spawn('sparkle', it.x, it.y, it.z, { color: '#fff1dc', life: 0.5, size: 0.015 });
+          if ((it.z <= 0.005 && st.flyT > 0.4) || st.flyT > 4) { st.sub = 'fetch'; c.armTarget = 0; c.setEmotion('playful', 1); }
+        } else {
+          c.moveTo(it.x - 0.03, it.y + 0.02, 0.34);
+          if (dist(c.x, c.y, it.x, it.y) < 0.08) { st.sub = 'hold'; st.hold = 0; c.jump(0.25); }
+        }
+        break;
+      }
+      case 'spin': {
+        if (!st.set && st.t > 0.6) { st.set = true; if (/top|dreidel/.test(it.name)) { it.carriedBy = null; it.x = c.x + (c.facing || 1) * 0.07; it.y = c.y + 0.03; it.z = 0.02; } }
+        if (it.carriedBy === c || /top|dreidel/.test(it.name)) it.spin += dt * (14 - Math.min(10, st.t)); 
+        if (/yo-?yo/.test(it.name) && it.carriedBy === c) { it.z = c.headHeight * 0.38 - Math.abs(Math.sin(st.t * 3)) * c.headHeight * 0.3; }
+        c.armTarget = /top|dreidel/.test(it.name) ? 0 : 0.8; c.lookAt(it.x, it.y, 0.5);
+        if (every(1.2)) { c.setEmotion(pick(['joy', 'playful', 'curious']), 1); if (/top|dreidel/.test(it.name)) { it.vspin = 0; } }
+        if (chance(dt * 4)) P.spawn('sparkle', it.x + rand(-0.03, 0.03), it.y, it.z + it.h * 0.6, { color: pick(['#ffe39b', '#9fe3c8', '#ffb3c7']), life: 0.6, size: 0.016 });
+        break;
+      }
+      case 'squeeze': {
+        c.armTarget = 0.7;
+        if (every(rand(0.6, 1.1))) { it.squash = 0.45; g.audio.sfx('squeak', { pitch: rand(1.3, 1.7) }); c.setEmotion(pick(['joy', 'playful']), 0.8); if (chance(0.4)) c.jump(0.18); P.spawn('note', it.x, it.y, it.z + it.h, { text: pick(['♪', '!', '♥']), vz: 0.15, color: '#ffe39b', life: 0.9, size: 0.04 }); }
+        if (chance(dt * 0.4)) c.moveTo(c.x + rand(-0.15, 0.15), c.y + rand(-0.1, 0.1), 0.18);
+        break;
+      }
       case 'carry': if (c.arrived(0.04) || every(3)) c.moveTo(rand(-0.55, 0.55), rand(-0.45, 0.45), 0.2); break;
     }
   }

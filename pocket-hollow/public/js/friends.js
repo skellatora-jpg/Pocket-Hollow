@@ -28,6 +28,10 @@ export const ROSTER = [
     lore: 'Wears a cloak with the real night sewn inside it. Quiet, a little mysterious, secretly hopeless at waking up before noon.',
     arrive: 'rides down on a falling star', col: '#b8c4f0',
     goal: { text: 'Earn mastery stars from casting spells', need: 8, have: (g) => g.magic?.starsEarned?.() || 0 } },
+  { id: 'wizard', name: 'Little wizard', icon: '🧙‍♂️', kind: 'witch', he: true, title: 'apprentice of the lantern light', cost: 100,
+    lore: 'Round glasses, a scarf that is always a bit too long, and a satchel stuffed with spell notes he swears are in order. Very brave about Gloomlings, less brave about spiders.',
+    arrive: 'steps out of a swirl of lantern light', col: '#8fb0e6',
+    goal: { text: 'Shoo Gloomlings home in the 🌀 Portal', need: 25, have: (g) => g.save.data.battle?.poofs || 0 } },
   { id: 'puff', name: 'Puff', icon: '☁️', kind: 'familiar', title: 'a cloud you can hug', cost: 25,
     lore: 'Soft as a sigh, floats a little when happy.', arrive: 'floats in on the breeze', col: '#f6d6ff',
     goal: { text: 'Give your friends pats', need: 30, have: (g) => st(g).pets || 0 } },
@@ -48,7 +52,7 @@ export const ROSTER = [
     goal: { text: 'Win games on the Games Shelf', need: 5, have: (g) => g.save.data.games?.wins || 0 } },
 ];
 export const ROSTER_BY = Object.fromEntries(ROSTER.map((r) => [r.id, r]));
-const ALIASES = { hedge: 'hedgewitch', herbalist: 'hedgewitch', flower: 'hedgewitch', potion: 'alchemist', alchemy: 'alchemist', star: 'starseer', stars: 'starseer', moon: 'starseer', seer: 'starseer' };
+const ALIASES = { hedge: 'hedgewitch', herbalist: 'hedgewitch', flower: 'hedgewitch', potion: 'alchemist', alchemy: 'alchemist', star: 'starseer', stars: 'starseer', moon: 'starseer', seer: 'starseer', wizard: 'wizard', boy: 'wizard', mage: 'wizard', lantern: 'wizard', glasses: 'wizard' };
 
 export class Friends {
   constructor(game) {
@@ -108,6 +112,7 @@ export class Friends {
       const p = g.particles, x = rand(-0.3, 0.3), y = rand(-0.2, 0.2);
       if (id === 'hedgewitch') for (let i = 0; i < 14; i++) p.spawn('sparkle', x + rand(-0.3, 0.3), y + rand(-0.2, 0.2), rand(0.8, 1.4), { vz: -0.25, vx: rand(-0.05, 0.05), vy: 0, life: 2.4, size: 0.03, color: pick(['#fff1dc', '#d7f0a8']) });
       else if (id === 'alchemist') p.burst('dust', x, y, 0.2, 14, { color: pick(['#c9b0f0', '#9fe3c8', '#ffb3c7']), speed: 0.4 });
+      else if (id === 'wizard') for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; g.after(i * 0.03, () => p.spawn('sparkle', x + Math.cos(a) * 0.12, y + Math.sin(a) * 0.08, 0.05 + i * 0.012, { vz: 0.35, life: 1.4, size: 0.03, color: pick(['#ffe39b', '#8fb0e6', '#fff1dc']) })); }
       else if (id === 'starseer') for (let i = 0; i < 10; i++) g.after(i * 0.05, () => p.spawn('star', x - 0.6 + i * 0.06, y - 0.3 + i * 0.03, 1.6 - i * 0.15, { vz: -0.5, vx: 0.2, vy: 0, life: 1.2, size: 0.05, color: '#ffe39b' }));
     } catch { /* effects are optional */ }
     if (r) g.ui.toast(`${r.icon} ${r.name} ${r.arrive}…`, { icon: '✨', ms: 2200 });
@@ -118,7 +123,7 @@ export class Friends {
     const g = this.g, r = ROSTER_BY[id];
     if (!r || this.d.unlocked[id]) return false;
     this.d.unlocked[id] = true;
-    g.ui.toast(`${r.icon} ${r.name} can come to the hollow now! Open 👭 Friends to welcome her${why ? ' · ' + why : ''}`, { icon: '🌟', ms: 4200 });
+    g.ui.toast(`${r.icon} ${r.name} can come to the hollow now! Open 👭 Friends to welcome ${r.he ? 'him' : 'her'}${why ? ' · ' + why : ''}`, { icon: '🌟', ms: 4200 });
     g.audio?.sfx?.('hatch');
     g.save.write?.(true);
     if (this.wrap) this.render();
@@ -128,7 +133,7 @@ export class Friends {
   buy(id) {
     const g = this.g, r = ROSTER_BY[id];
     if (!r || this.isUnlocked(id) || !r.cost) return false;
-    if (!g.shards?.spend(r.cost)) { g.ui.toast(`You need ${r.cost} ✦ — or reach her milestone for free`, { icon: '✦' }); return false; }
+    if (!g.shards?.spend(r.cost)) { g.ui.toast(`You need ${r.cost} ✦ — or reach the milestone for free`, { icon: '✦' }); return false; }
     return this.unlock(id, `${r.cost} ✦`);
   }
 
@@ -177,8 +182,8 @@ export class Friends {
     const un = this.isUnlocked(r.id), here = this.here(r.id), full = chars(g).length >= 4;
     const p = this.progress(r);
     let action;
-    if (here) action = el('p', { class: 'fr-note' }, '💗 She lives in your hollow.');
-    else if (un) action = el('button', { class: 'pill pill-mint fr-go', disabled: full, onclick: () => { this.close(); this.arrive(r.id); } }, full ? 'The hollow is full (4 friends)' : `✨ Welcome ${r.kind === 'familiar' ? r.name : 'her'}`);
+    if (here) action = el('p', { class: 'fr-note' }, r.he ? '💗 He lives in your hollow.' : '💗 She lives in your hollow.');
+    else if (un) action = el('button', { class: 'pill pill-mint fr-go', disabled: full, onclick: () => { this.close(); this.arrive(r.id); } }, full ? 'The hollow is full (4 friends)' : `✨ Welcome ${r.kind === 'familiar' ? r.name : r.he ? 'him' : 'her'}`);
     else action = el('div', { class: 'fr-unlock' },
       r.goal ? el('div', { class: 'fr-goal' }, el('span', {}, `🌱 Free: ${r.goal.text}`), el('div', { class: 'fr-bar', role: 'progressbar', 'aria-valuenow': Math.round(p * 100), 'aria-valuemin': 0, 'aria-valuemax': 100 }, el('i', { style: { width: (p * 100).toFixed(0) + '%' } })), el('small', {}, `${Math.min(r.goal.need, Math.floor(p * r.goal.need))} / ${r.goal.need}`)) : null,
       r.cost ? el('button', { class: 'pill ' + (n >= r.cost ? 'pill-mint' : 'pill-cream') + ' fr-buy', onclick: () => this.buy(r.id) }, `…or invite now · ${r.cost} ✦ (you have ${n})`) : null);

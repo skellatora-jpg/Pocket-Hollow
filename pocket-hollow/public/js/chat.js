@@ -123,7 +123,7 @@ export class ChatSystem {
           ['/dance', 'a little dance'], ['/sing', 'a song'], ['/hug', 'a big hug'], ['/sleep', 'tuck them in'], ['/party', 'dance party!'],
           ['/spawn <thing>', 'conjure anything: /spawn 3 red balloons'], ['/remove [thing]', 'tidy away the newest (or every apple)'], ['/clear', 'tidy everything (treasures stay)'], ['drag an item', 'pick it up and throw it'], ['/weather <kind>', 'rain, snow, petals, leaves, mist, clear or auto'],
           ['/combine a + b', 'mix two things: /combine snowball + carrot'], ['/recipes', 'your recipe book'], ['/give <thing>', 'a present (it goes in the nest)'], ['/nest', 'peek at the treasures'], ['/teach spin', 'teach a trick (spin, bow, flip, twirl, wave…), or /teach word wibble'], ['/trick [name]', 'show off a trick they know'], ['/use <thing>', 'they use it: wear the crown, sit on the chair, play the drum… (or just ask, or drop it on them)'],
-          ['/adopt [hedgewitch | alchemist | starseer]', 'welcome a friend you have unlocked'],
+          ['/adopt [hedgewitch | alchemist | starseer | wizard]', 'welcome a friend you have unlocked'],
           ['/friends', 'who might come to the hollow, and how to unlock them'],
           ['/islands · /visit <island>', 'the island map: open new islands, visit them, journals'],
           ['/fish · /boat · /stargaze [new name]', 'fishing, paper boats and naming stars on the islands'],

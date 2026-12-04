@@ -2,7 +2,7 @@
 import { Renderer, nightness } from './render.js';
 import { Particles } from './particles.js';
 import { AudioEngine } from './audio.js';
-import { World, makeCharacterData, WALK } from './world.js';
+import { World, makeCharacterData, WALK, walkRegion } from './world.js';
 import { FRIEND_SPECIES, FAMILIAR_SPECIES } from './character-art.js';
 import { SpeechSystem } from './speech.js';
 import { UI, el } from './ui.js';
@@ -21,6 +21,7 @@ import { timeAgoText } from './util.js';
 import { installItems } from './item-play.js';
 import { Social, relation, friendLabel } from './social.js';
 import { Hints } from './hints.js';
+import { Selection } from './select.js';
 import { Living } from './living.js';
 import { Interact } from './interact.js';
 import { Uses } from './uses.js';
@@ -92,6 +93,7 @@ class Game {
     try { new Depth(this); } catch (e) { console.error('depth', e); }
     try { new Minigames(this); } catch (e) { console.error('minigames', e); }
     try { new GameShelf(this); } catch (e) { console.error('games', e); }
+    try { this.select = new Selection(this); } catch (e) { console.error('select', e); }
     try { new Magic(this); } catch (e) { console.error('magic', e); }
     try { new Friends(this); } catch (e) { console.error('friends', e); }
     try { new Isles(this); const pd = this.onDrawOverlay; this.onDrawOverlay = (ctx) => { pd?.(ctx); try { this.isles?.draw(ctx); } catch (e) { console.warn(e); } }; } catch (e) { console.error('isles', e); }
@@ -399,7 +401,7 @@ class Game {
     if (this.scene !== 'game' || !this.world.characters.length) return;
     if (this.world.characters.length >= 4) { this.ui.toast('The hollow is cozy and full right now 🌿'); return; }
     const a = arg.toLowerCase().replace(/[^a-z]/g, '');
-    const aliases = { hedge: 'hedgewitch', herbalist: 'hedgewitch', flower: 'hedgewitch', potion: 'alchemist', alchemy: 'alchemist', star: 'starseer', stars: 'starseer', moon: 'starseer', seer: 'starseer' };
+    const aliases = { hedge: 'hedgewitch', herbalist: 'hedgewitch', flower: 'hedgewitch', potion: 'alchemist', alchemy: 'alchemist', star: 'starseer', stars: 'starseer', moon: 'starseer', seer: 'starseer', wizard: 'wizard', boy: 'wizard', mage: 'wizard' };
     const have = new Set(this.world.characters.map((c) => c.look.species));
     let species = FRIEND_SPECIES.includes(a) || FAMILIAR_SPECIES.includes(a) ? a : aliases[a] || (/familiar|pet|critter/.test(a) ? pick(FAMILIAR_SPECIES) : null);
     if (!species) species = pick(FRIEND_SPECIES.filter((s) => !have.has(s))) || pick(FAMILIAR_SPECIES);
@@ -411,13 +413,13 @@ class Game {
     this.save.data.stats.adopted = (this.save.data.stats.adopted || 0) + 1;
     this.particles.burst('sparkle', c.x, c.y, 0.2, 18, { color: '#ffe39b' });
     this.audio.sfx('hatch'); c.jump(0.6); c.setEmotion('happy', 2);
-    const what = { hedgewitch: 'a hedge-witch', alchemist: 'a little alchemist', starseer: 'a star-seer' }[species] || 'a familiar';
+    const what = { hedgewitch: 'a hedge-witch', alchemist: 'a little alchemist', starseer: 'a star-seer', wizard: 'a little wizard' }[species] || 'a familiar';
     this.ui.toast(`${c.name}, ${what}, joined the hollow ✨`);
     const host = this.world.characters.find((o) => o !== c);
     // an old resident wanders over to say hello (waits politely if they're busy)
     const tryGreet = (n) => {
       if (!host || !this.world.characters.includes(c) || n > 12) return;
-      const ok = !this.social.convo && !host.anim.sleeping && !c.anim.sleeping && !this.speech.sayingFor(host) && !this.speech.sayingFor(c) && !['eat', 'flee'].includes(host.brain?.state);
+      const ok = !this.social.convo && !host.anim.sleeping && !c.anim.sleeping && !this.speech.sayingFor(host) && !this.speech.sayingFor(c) && !['eat', 'flee', 'goto', 'stay'].includes(host.brain?.state);
       if (ok) this.social.start(host, c, 'greet'); else this.after(1.5, () => tryGreet(n + 1));
     };
     this.after(4.2, () => tryGreet(0));
@@ -493,7 +495,8 @@ class Game {
       try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
       if (this.pointers.size === 2) { const [a, b] = [...this.pointers.values()]; this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; if (this.down) this.down.drag = true; return; }
       const p = this.renderer.unproject(x, y);
-      this.down = { ground: Math.hypot(p.x, p.y) <= 1 ? p : null, x0: x, y0: y, lx: x, ly: y, t0: performance.now(), drag: false, pending: true };
+      const sendable = this.select?.active && walkRegion(p.x, p.y) !== 'out';
+      this.down = { ground: Math.hypot(p.x, p.y) <= 1 || sendable ? p : null, x0: x, y0: y, lx: x, ly: y, t0: performance.now(), drag: false, pending: true };
       return;
     }
     if (this.scene === 'menu') this.tapGround?.(x, y);
@@ -538,6 +541,7 @@ class Game {
   petCharacter(c, x, y) {
     this.down = { char: c, stroke: 0, t0: performance.now() };
     this.focusId = c.id;
+    this.select?.tapFriend(c);
     if (!c.brain) { this.simplePet(c); return 'ok'; }
     const r = c.brain.pet(x, y);
     this.smart?.feedback(c, 'pet');
@@ -554,13 +558,15 @@ class Game {
   /** A tap on the moss: a ripple, and everyone looks over. */
   groundTap(p) {
     this.pointerWorld = p;
+    if (this.scene === 'game' && this.select?.active && this.select.send(p)) return;
+    if (Math.hypot(p.x, p.y) > 1) return;
     this.particles.spawn('ripple', p.x, p.y, 0, { vx: 0, vy: 0, vz: 0, life: 0.9, size: 0.05, color: '#fff1dc' });
     this.audio.sfx('tap');
     for (const c of this.world.characters) c.brain?.attention(p.x, p.y);
   }
   checkFollow() {
     const d = this.down;
-    if (!d || !d.ground || d.following || d.drag || this.scene !== 'game') return;
+    if (!d || !d.ground || d.following || d.drag || this.scene !== 'game' || this.select?.active) return;
     if (performance.now() - d.t0 > 650) {
       d.following = true;
       if (d.pending) this.groundTap(d.ground);
@@ -675,6 +681,7 @@ class Game {
       try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
+      try { this.select?.update(dt); } catch (e) { console.warn('select', e); }
       try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
       try { this.isles?.update(dt); } catch (e) { console.warn('isles', e); }
       try { this.hobbies?.update(dt); } catch (e) { console.warn('hobbies', e); }

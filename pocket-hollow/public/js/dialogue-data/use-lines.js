@@ -340,6 +340,44 @@ use_wish: { min: 10, lines: `
 |(content)wishes are like seeds.
 |(joy)i have a good feeling about this one.
 `},
+use_throw: { min: 10, lines: `
+|(joy)whoosh! look at it go!
+|(playful)ready… aim… fly, {itemName}!
+|(happy)it's gliding! it's really gliding!
+|(proud)that was my best throw yet.
+|(playful)i'll fetch it myself, thank you.
+|(curious)if i throw it higher, does it go further?
+|(joy)it did a loop! did you see?
+|(happy)up and away!
+|(playful)catch the wind, {itemName}!
+|(content)one more throw. and then one more.
+|(joy)wheee! okay, that was for the {itemName}, not me.
+|(playful)fly, little {itemName}, fly!
+`},
+use_spin: { min: 10, lines: `
+|(joy)round and round and round!
+|(curious)how long can it keep spinning?
+|(playful)i'm getting dizzy just watching.
+|(happy)look, it's dancing!
+|(proud)i'm very good at spinning things.
+|(content)whirr… i like that sound.
+|(playful)faster! faster!
+|(joy)it's like a tiny tornado. a nice one.
+|(curious)does the {itemName} get dizzy?
+|(happy)one more spin!
+`},
+use_squeeze: { min: 10, lines: `
+|(joy)squeak! hehe.
+|(playful)it talks! sort of.
+|(happy)hello, {itemName}. squeak means hello.
+|(playful)squeak squeak. i'm fluent now.
+|(joy)one more squeak. okay, three more.
+|(content)this is the best noise in the hollow.
+|(curious)what is it trying to tell us?
+|(happy)squish!
+|(playful)i'm conducting a squeak orchestra.
+|(joy)it squeaked at me first.
+`},
 use_kick: { min: 10, lines: `
 |(playful)kick!
 |(joy)goal! probably!

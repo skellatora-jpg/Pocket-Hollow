@@ -12,8 +12,8 @@ const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshToo
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
 const q = new URLSearchParams(location.search); const yaw = +(q.get('yaw') || 0); const pose = q.get('pose') || 'idle';
 cam.position.set(Math.sin(yaw) * 13, 3.2, Math.cos(yaw) * 13); cam.lookAt(0, 1.3, 0);
-const list = ['witch', 'hedgewitch', 'alchemist', 'starseer', 'puff'];
-const models = list.map((sp, i) => { const accs = (q.get('acc') || '').split(','); const look = { ...(sp === 'puff' ? { species: 'puff', color: '#ffc3a0', eyeColor: '#2b1d33', skin: '#fff' } : defaultLook(sp)), acc: accs[i % accs.length] || null, eyeStyle: q.get('eyes') || undefined }; const m = new CharacterModel(look, scene); return { m, c: { x: (i - 2) * 0.27, y: 0, vx: pose === 'walk' ? 0.0001 : 0, vy: pose === 'walk' ? 0.05 : 0, emotion: 'happy', action: null, lookAtPt: null,
+const list = ['witch', 'hedgewitch', 'alchemist', 'starseer', 'wizard', 'puff'];
+const models = list.map((sp, i) => { const accs = (q.get('acc') || '').split(','); const look = { ...(sp === 'puff' ? { species: 'puff', color: '#ffc3a0', eyeColor: '#2b1d33', skin: '#fff' } : defaultLook(sp)), acc: accs[i % accs.length] || null, eyeStyle: q.get('eyes') || undefined }; const m = new CharacterModel(look, scene); return { m, c: { x: (i - 2.5) * 0.27, y: 0, vx: pose === 'walk' ? 0.0001 : 0, vy: pose === 'walk' ? 0.05 : 0, emotion: 'happy', action: null, lookAtPt: null,
   anim: { squash: 1, lean: 0, facing: 1, lookX: 0, lookY: 0, blink: 0, eyes: 'normal', mouth: 'smile', blush: 0.4, z: 0, walk: 0.9 + i, walking: pose === 'walk', arm: pose === 'wave' ? 1 : 0, armWave: 0, sleeping: pose === 'sleep', sitting: pose === 'sit', scale: 1 } } }; });
 for (let k = 0; k < 120; k++) for (const { m, c } of models) m.update(c, 1 / 60, cam);
 r.render(scene, cam); window.done = true;

@@ -105,8 +105,8 @@ export function archetypeOf(c) {
   const t = d.traits || {}, b = t.boldness ?? 0, m = t.messiness ?? 0, p = t.playfulness ?? 0;
   const sp = d.look?.species || d.species || 'witch';
   const score = {
-    shy: -b * 1.2 - p * 0.2, bold: b * 1.2 + p * 0.2, goofy: p * 1.1 + m * 0.3, scholarly: -p * 0.9 - m * 0.4 + (sp === 'alchemist' ? 0.9 : 0),
-    grumpysweet: -p * 0.7 + b * 0.3, dreamy: -b * 0.4 + p * 0.2 + (sp === 'hedgewitch' ? 0.8 : 0), mischievous: p * 0.8 + b * 0.4 + m * 0.3,
+    shy: -b * 1.2 - p * 0.2, bold: b * 1.2 + p * 0.2 + (sp === 'wizard' ? 0.4 : 0), goofy: p * 1.1 + m * 0.3, scholarly: -p * 0.9 - m * 0.4 + (sp === 'alchemist' ? 0.9 : 0),
+    grumpysweet: -p * 0.7 + b * 0.3, dreamy: -b * 0.4 + p * 0.2 + (sp === 'hedgewitch' ? 0.8 : 0), mischievous: p * 0.8 + b * 0.4 + m * 0.3 + (sp === 'wizard' ? 0.5 : 0),
     noble: -m * 0.8 + b * 0.4 + (sp === 'starseer' ? 0.9 : 0), sleepy: -b * 0.3 - p * 0.3 + m * 0.2, chaotic: m * 1.1 + p * 0.5,
   };
   // a little per-character seed so two friends with similar traits can still sound different
@@ -163,7 +163,7 @@ export function buildContext(c, env = {}) {
     season: env.season || null,
     theme: env.theme || null,
     energy: (env.energyValue ?? 70) < 35 ? 'tired' : (env.energyValue ?? 70) > 70 ? 'energetic' : null,
-    species: ['witch', 'hedgewitch', 'alchemist', 'starseer'].includes(d.look?.species || d.species || 'witch') ? 'witch' : 'critter',
+    species: ['witch', 'hedgewitch', 'alchemist', 'starseer', 'wizard'].includes(d.look?.species || d.species || 'witch') ? 'witch' : 'critter',
   };
   const mem = env.memories || [];
   const slots = {

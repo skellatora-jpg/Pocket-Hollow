@@ -35,6 +35,7 @@ export class Item {
   bump(vx = 0, vy = 0, vz = 0) { if (this.held) return; this.vx += vx; this.vy += vy; this.vz += vz; this.vspin += rand(-6, 6); this.restT = 0; }
   shrink(k) { this.shrinkK = Math.max(0, this.shrinkK - k); }
   remove() { if (this.dead) return; this.dead = true; this.fading = true; this.held = false; this.carriedBy = null; this.wornBy = null; }
+  get rolls() { return !!(this.tags?.bouncy || /ball|marble|yarn|orange|apple|pumpkin|wheel|egg/.test(this.name || '')); }
   carry(c, secs = 2.5) { if (this.dead || this.held) return false; this.carriedBy = c; this.carryT = secs; return true; }
 
   update(dt) {
@@ -55,7 +56,12 @@ export class Item {
     }
     // gravity (balloons drift up a little and bob)
     if (this.floaty) { const tz = 0.18 + Math.sin(this.sys.game.time * 1.6 + this.born) * 0.04; this.vz += (tz - this.z) * dt * 6 - this.vz * dt * 2; }
-    else this.vz -= GRAV * dt;
+    else if (this.glideT > 0 && this.z > 0.005) {
+      // a thrown paper plane / frisbee: floats, drifts and noses into the wind
+      this.glideT -= dt; this.vz -= GRAV * dt * 0.16; this.vz = Math.max(this.vz, -0.12);
+      const sp = Math.hypot(this.vx, this.vy); if (sp > 0.05) this.spin = Math.atan2(this.vx, this.vy) - Math.PI / 2;
+      this.vx += Math.sin(this.sys.game.time * 3 + this.born) * dt * 0.08;
+    } else { this.glideT = 0; this.vz -= GRAV * dt; }
     this.x += this.vx * dt; this.y += this.vy * dt; this.z += this.vz * dt;
     this.spin += this.vspin * dt; this.vspin *= Math.exp(-dt * 2.5);
     if (this.z <= 0) {
@@ -74,9 +80,13 @@ export class Item {
     }
     // characters gently nudge small things they walk into
     if (this.z < 0.05 && this.unit <= 0.75) for (const c of this.sys.game.world.characters) {
-      if (c === this.carriedBy || c.using?.it === this) continue;
+      if (c === this.carriedBy || c.using?.it === this || c.brain?.target === this) continue;   // never shove away the thing you're walking over to
       const dx = this.x - c.x, dy = this.y - c.y, dd = Math.hypot(dx, dy), min = 0.06 + this.r;
-      if (dd < min && dd > 1e-4) { const p = (min - dd) / dd; this.x += dx * p * 0.6; this.y += dy * p * 0.6; this.vx += dx / dd * 0.12; this.vy += dy / dd * 0.12; }
+      if (dd < min && dd > 1e-4) {
+        const p = (min - dd) / dd; this.x += dx * p * 0.6; this.y += dy * p * 0.6;
+        // only balls and bouncy things roll off; everything else is just stepped round
+        if (this.rolls) { this.vx += dx / dd * 0.12; this.vy += dy / dd * 0.12; }
+      }
     }
     if (Math.hypot(this.vx, this.vy) < 0.01 && this.z === 0) this.restT += dt; else this.restT = 0;
   }
