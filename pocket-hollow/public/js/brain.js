@@ -161,7 +161,7 @@ export class Brain {
     const c = this.c, d = dist(c.x, c.y, item.x, item.y);
     if (tags.scary && d < 0.9) {
       const brave = this.traits.boldness > 0.55 && chance(0.4);
-      if (!brave) { this.scare(item.x, item.y); return 'flee'; }
+      if (!brave) { this.scare(item.x, item.y, item); return 'flee'; }
     }
     if (fresh) c.emote(tags.scary ? '!' : '?');
     if (tags.edible && this.s.hunger > 35) { this.set('eat', 12, item); return 'eat'; }
@@ -169,8 +169,9 @@ export class Brain {
     this.set('investigate', 7, item);
     return 'investigate';
   }
-  scare(fx, fy) {
+  scare(fx, fy, item = null) {
     const c = this.c;
+    this.game.onScared?.(c, item);
     this.fear = 1; this.add('mood', -4); c.data.counters.scares++;
     c.setEmotion('scared', 2.2); c.emote('!'); c.jump(0.5);
     this.game.audio.sfx('gasp', { pitch: c.look.voice });
@@ -192,6 +193,7 @@ export class Brain {
       case 'investigate': case 'eat': case 'play':
         if (target) c.moveTo(target.x, target.y + 0.06, state === 'play' ? 0.3 : 0.22); break;
       case 'flee': c.moveTo(target.x, target.y, 0.55); break;
+      case 'social': if (target) c.moveTo(target.x, target.y, 0.24); else c.stop(); break;
       case 'sleep': c.stop(); c.setEmotion('yawn', 1.2); if (prev !== 'sleep') this.game.audio.sfx('yawn', { pitch: c.look.voice }); break;
       case 'idle': c.stop(); break;
     }
@@ -221,6 +223,7 @@ export class Brain {
     else if (st === 'flee') { if (c.arrived() || this.t > this.dur) { this.set('idle', rand(1.5, 3)); c.setEmotion('scared', 1.5); c.lookAt(c.x - (this.target?.x - c.x || 0), c.y, 2); } }
     else if (st === 'follow') this.updFollow(dt);
     else if (st === 'chase') this.updChase(dt);
+    else if (st === 'social') { if (this.t > this.dur) this.set('idle', 2); }
   }
 
   updIdle(dt) {
@@ -292,12 +295,13 @@ export class Brain {
   updPlay(dt) {
     const c = this.c, T = this.target;
     if (!T || T.dead) { this.set('idle', 2); return; }
-    if (dist(c.x, c.y, T.x, T.y) > 0.13) { c.moveTo(T.x + rand(-0.03, 0.03), T.y + 0.06, 0.32); return; }
+    if (T.carriedBy !== c && dist(c.x, c.y, T.x, T.y) > 0.13) { c.moveTo(T.x + rand(-0.03, 0.03), T.y + 0.06, 0.32); return; }
     if (!this.playStarted) { this.playStarted = true; this.add('mood', 6); this.add('bond', 0.5); this.c.data.counters.plays++; this.game.onPlay?.(c, T); }
     c.setEmotion('playful', 0.5);
     if (c.z <= 0 && chance(dt * 2.2)) { c.jump(rand(0.3, 0.5)); this.game.audio.sfx('giggle', { pitch: c.look.voice }); T.bump?.(rand(-0.3, 0.3), rand(-0.2, 0.2), 0.4); }
-    if (chance(dt * 0.8)) { const a = rand(TAU); c.moveTo(T.x + Math.cos(a) * 0.12, T.y + Math.sin(a) * 0.08, 0.3); }
-    if (this.t > this.dur) { this.playStarted = false; this.learnLike(T, 0.1); this.set('idle', 2); }
+    if (T.carriedBy === c) { if (c.arrived(0.04) || chance(dt * 0.5)) c.moveTo(rand(-0.55, 0.55), rand(-0.45, 0.45), 0.3); }
+    else if (chance(dt * 0.8)) { const a = rand(TAU); c.moveTo(T.x + Math.cos(a) * 0.12, T.y + Math.sin(a) * 0.08, 0.3); }
+    if (this.t > this.dur) { this.playStarted = false; if (T.carriedBy === c) T.carriedBy = null; this.learnLike(T, 0.1); this.set('idle', 2); }
   }
   updEat(dt) {
     const c = this.c, T = this.target;

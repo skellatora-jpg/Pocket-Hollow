@@ -237,3 +237,12 @@ button { font-family: inherit; }
 .memory-row { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 12px; background: rgba(255, 241, 220, 0.07); }
 .memory-row small { opacity: 0.6; white-space: nowrap; font-size: 0.8em; }
 .memory-icon { text-align: center; }
+
+/* ---------- item hover label ---------- */
+.item-label {
+  position: fixed; z-index: 30; pointer-events: none; transform: translate(-50%, -100%);
+  background: rgba(43, 29, 51, 0.82); color: #fff1dc; font: 600 13px/1 var(--font, system-ui);
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: opacity .15s;
+}
+.item-label.hidden { opacity: 0; }

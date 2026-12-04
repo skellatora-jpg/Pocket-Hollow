@@ -19,7 +19,7 @@ export class Bubble {
     this.thought = !!opts.thought;
   }
   update(dt, audio) {
-    this.t += dt;
+    this.t += dt; this.dt = dt;
     if (this.shown < this.text.length) {
       const prev = Math.floor(this.shown);
       this.shown = Math.min(this.text.length, this.shown + dt * this.speed);
@@ -35,10 +35,10 @@ export class Bubble {
   }
   skip() { if (this.shown < this.text.length) this.shown = this.text.length; else this.closing = true; }
 
-  draw(ctx, r, textScale = 1) {
+  /** Measure + place the bubble above the head (before overlap resolution). */
+  layout(ctx, r, textScale = 1) {
     const c = this.char;
     const p = r.project(c.x, c.y, c.bubbleHeight ?? c.headHeight);
-    const headY = p.y;
     const fs = Math.round(clamp(r.R * 0.04, 14, 19) * textScale);
     ctx.font = `600 ${fs}px Fredoka, Nunito, ui-rounded, system-ui, sans-serif`;
     const maxW = Math.min(r.w * 0.7, fs * 15);
@@ -47,8 +47,19 @@ export class Bubble {
     const tw = Math.max(fs * 2.4, ...lines.map((l) => ctx.measureText(l).width));
     const pad = fs * 0.7;
     const bw = tw + pad * 2 + fs * 0.6, bh = lines.length * lh + pad * 1.6;
-    let bx = p.x - bw / 2, by = headY - bh - fs * 0.9;
+    let bx = p.x - bw / 2, by = p.y - bh - fs * 0.9;
     bx = clamp(bx, 8, r.w - bw - 8); by = Math.max(8, by);
+    return { p, fs, lines, lh, pad, bw, bh, bx, by };
+  }
+  draw(ctx, r, textScale = 1, L = null) {
+    L = L || this.layout(ctx, r, textScale);
+    const { p, fs, lines, lh, pad, bw, bh } = L;
+    // ease towards the resolved spot so bubbles slide apart instead of jumping
+    if (this.sx === undefined || this.t < 0.05) { this.sx = L.bx; this.sy = L.by; }
+    const k = 1 - Math.exp(-(this.dt || 0.016) * 12);
+    this.sx += (L.bx - this.sx) * k; this.sy += (L.by - this.sy) * k;
+    const bx = this.sx, by = this.sy;
+    ctx.font = `600 ${fs}px Fredoka, Nunito, ui-rounded, system-ui, sans-serif`;
     const pop = this.t < 0.35 ? ease.outBack(clamp(this.t / 0.35)) : 1;
     const outS = 1 - ease.inCubic(clamp(this.out));
     const s = pop * outS;
@@ -134,5 +145,25 @@ export class SpeechSystem {
   sayingFor(char) { return this.bubbles.find((b) => b.char === char && !b.done); }
   clear() { this.bubbles = []; }
   update(dt) { for (const b of this.bubbles) b.update(dt, this.game.audio); this.bubbles = this.bubbles.filter((b) => !b.done && this.game.world.characters.includes(b.char)); }
-  draw(ctx, r) { const ts = this.game.settings?.textSize || 1; for (const b of [...this.bubbles].sort((a, b2) => a.char.y - b2.char.y)) b.draw(ctx, r, ts); }
+  /** Several characters talking at once: older bubbles keep their spot, newer ones slide aside or up. */
+  draw(ctx, r) {
+    const ts = this.game.settings?.textSize || 1;
+    const placed = [];
+    for (const b of this.bubbles) {
+      const L = b.layout(ctx, r, ts);
+      const gap = 6;
+      const hits = (x, y) => placed.find((q) => x < q.bx + q.bw + gap && x + L.bw + gap > q.bx && y < q.by + q.bh + gap && y + L.bh + gap > q.by);
+      for (let tries = 0; tries < 6; tries++) {
+        const q = hits(L.bx, L.by); if (!q) break;
+        // try beside it (whichever side the speaker is on), else stack above
+        const side = L.p.x >= q.bx + q.bw / 2 ? q.bx + q.bw + gap : q.bx - L.bw - gap;
+        if (side >= 8 && side + L.bw <= r.w - 8 && !hits(side, L.by) && Math.abs(side + L.bw / 2 - L.p.x) < L.bw * 1.1) { L.bx = side; break; }
+        L.by = q.by - L.bh - gap;
+        if (L.by < 8) { L.by = q.by + q.bh + gap; }
+      }
+      placed.push(L);
+      b._L = L;
+    }
+    for (const b of [...this.bubbles].sort((a, b2) => a.char.y - b2.char.y)) b.draw(ctx, r, ts, b._L);
+  }
 }

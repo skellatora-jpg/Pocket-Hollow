@@ -156,4 +156,119 @@ export default [
       if (kept.name !== 'Rosa' || kept.n < 2 || kept.speech < 5) throw new Error('save did not persist memory / speech history');
     },
   },
+  {
+    name: 'p6-spawn',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await wait(2500);
+      const say = async (t, w = 1500) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(w); };
+      const live = () => page.evaluate(() => window.__ph.items.live().map((i) => i.name));
+      await say('/adopt alchemist', 2500);
+      await say('/spawn apple', 2200);
+      let names = await live();
+      if (names.length !== 1 || names[0] !== 'apple') throw new Error('spawn apple failed: ' + names);
+      const lines = await page.evaluate(() => window.__ph.chat.log.map((l) => l.text));
+      console.log('      reaction:', lines[lines.length - 1]);
+      await say('/spawn 3 red balloons'); await say('/spawn chocolate cake'); await say('/spawn teddy bear'); await say('/spawn rubber duck');
+      await say('/spawn glimmerwhisk'); await say('/spawn ghost', 2500);
+      names = await live();
+      console.log('      items:', names.join(', '));
+      if (names.length !== 9) throw new Error('expected 9 items, got ' + names.length);
+      if (!names.includes('red balloon') || !names.includes('chocolate cake') || !names.includes('glimmerwhisk')) throw new Error('names wrong: ' + names);
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('spawned');
+      // a refusal: nothing appears, a gentle line instead
+      await say('/spawn a knife', 1500);
+      if ((await live()).length !== 9) throw new Error('refused item spawned anyway');
+      // hungry character eats
+      await say('/remove ghost', 600);
+      await page.evaluate(() => { const g = window.__ph; for (const c of g.world.characters) { c.brain.s.hunger = 10; } const c = g.world.characters[0]; c.anim.sleeping = false; c.brain.s.hunger = 85; c.brain.next = () => c.brain.set('idle', 9); });
+      await say('/spawn cookie', 400);
+      await page.evaluate(() => { const g = window.__ph; const c = g.world.characters[0]; const it = g.items.live().find((i) => i.name === 'cookie'); c.brain.set('eat', 30, it); });
+      await page.waitForFunction(() => !window.__ph.items.live().some((i) => i.name === 'cookie'), null, { timeout: 25000 }).catch(async (e) => { console.log('      eat debug:', await page.evaluate(() => { const c = window.__ph.world.characters[0]; return c.brain.state + ' ' + c.brain.s.hunger; })); throw e; });
+      const ate = await page.evaluate(() => window.__ph.world.characters[0].data.memory.events.map((e) => e.clause).join(' | '));
+      if (!/ate the cookie/.test(ate)) throw new Error('no eating memory: ' + ate);
+      await page.evaluate(() => { const c = window.__ph.world.characters[0]; delete c.brain.next; });
+      // drag & throw the duck
+      await page.evaluate(() => { const g = window.__ph; const it = g.items.live().find((i) => i.name === 'rubber duck'); it.x = 0.12; it.y = 0.25; it.vx = it.vy = 0; for (const c of g.world.characters) { c.x = -0.4; c.y = -0.2; c.brain?.set('idle', 9); } g.speech.clear(); });
+      // let the camera settle (it eases toward whoever spoke last)
+      let prevP = null;
+      for (let k = 0; k < 40; k++) { const q = await page.evaluate(() => { const g = window.__ph; const it = g.items.live().find((i) => i.name === 'rubber duck'); const p = g.renderer.project(it.x, it.y, 0); return [p.x, p.y]; }); if (prevP && Math.hypot(q[0] - prevP[0], q[1] - prevP[1]) < 0.5) break; prevP = q; await wait(200); }
+      const pos = await page.evaluate(() => { const g = window.__ph; const it = g.items.live().find((i) => i.name === 'rubber duck'); it.vx = it.vy = 0; const p = g.renderer.project(it.x, it.y, it.z + it.h * 0.5); return { x: p.x, y: p.y, wx: it.x, wy: it.y }; });
+      await page.mouse.move(pos.x, pos.y); await page.mouse.down();
+      for (let i = 1; i <= 10; i++) { await page.mouse.move(pos.x + i * 14, pos.y - i * 4); await wait(16); }
+      const held = await page.evaluate(() => window.__ph.items.drag?.it?.name);
+      if (!held) console.log('      drag debug:', JSON.stringify(pos), await page.evaluate(([x, y]) => { const g = window.__ph; const it = g.items.live().find((i) => i.name === 'rubber duck'); const el = document.elementFromPoint(x, y); return { at: g.items.itemAt(x, y)?.name, char: g.world.characterAt(x, y)?.name, el: el?.tagName + '.' + el?.className, it: [it.x, it.y, it.z, it.h, it.dead] }; }, [pos.x, pos.y]));
+      await page.mouse.up(); await wait(1500);
+      const moved = await page.evaluate(() => { const it = window.__ph.items.live().find((i) => i.name === 'rubber duck'); return { x: it.x, y: it.y }; });
+      if (held !== 'rubber duck' || Math.hypot(moved.x - pos.wx, moved.y - pos.wy) < 0.05) throw new Error('drag failed: ' + held + ' ' + JSON.stringify(moved));
+      await say('/remove balloon');
+      names = await live();
+      if (names.some((n) => /balloon/.test(n))) throw new Error('remove balloon failed');
+      for (let i = 0; i < 5; i++) await say('/spawn 10 cookies', 300);
+      await wait(1500);
+      const n = (await live()).length;
+      console.log('      after 50 cookies:', n);
+      if (n > 40) throw new Error('item cap broken: ' + n);
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('crowded');
+      await say('/clear', 1500);
+      const left = await page.evaluate(() => window.__ph.items.live().filter((i) => !i.treasured).length);
+      if (left) throw new Error('/clear left ' + left);
+      const book = await page.evaluate(() => ({ keys: Object.keys(window.__ph.save.data.discovered), n: window.__ph.save.data.stats.itemsSpawned }));
+      console.log('      collection book:', book.keys.join(', '), '· spawned', book.n);
+      if (!book.keys.includes('apple') || book.n < 50) throw new Error('collection book not updated');
+    },
+  },
+  {
+    name: 'p7-social',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await wait(2500);
+      const say = async (t, w = 1500) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(w); };
+      await say('/adopt hedgewitch', 2000); await say('/spawn rubber duck', 1500);
+      await page.evaluate(() => document.activeElement.blur());
+      // the newcomer gets greeted on their own
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => Object.values(c.data.friends || {}).some((r) => r.meets > 0)), null, { timeout: 90000 }).catch(async (e) => { console.log('      social debug:', await page.evaluate(() => JSON.stringify({ log: window.__ph.social.log, convo: window.__ph.social.convo && { k: window.__ph.social.convo.kind, ph: window.__ph.social.convo.phase, t: window.__ph.social.convo.t }, cs: window.__ph.world.characters.map((c) => [c.name, c.brain.state, c.anim.sleeping, c.forcedSleep, !!window.__ph.speech.sayingFor(c)]) }))); throw e; });
+      const run = async (kind) => {
+        await page.evaluate(() => { for (const c of window.__ph.world.characters) { c.anim.sleeping = false; c.forcedSleep = false; c.brain.set('idle', 30); } window.__ph.speech.clear(); });
+        if (kind === 'comfort') await page.evaluate(() => { window.__ph.world.characters[1].brain.s.mood = 25; });
+        await page.evaluate((k) => window.__ph.social.force(k), kind);
+        await page.waitForFunction(() => !window.__ph.social.convo, null, { timeout: 60000 });
+        const log = await page.evaluate(() => window.__ph.chat.log.slice(-3).map((l) => l.who + ': ' + l.text));
+        console.log(`      ${kind}:`, log.join(' / '));
+      };
+      for (const k of ['wonder', 'opinion', 'play', 'comfort']) await run(k);
+      // two characters speaking at once: bubbles must not overlap
+      await page.evaluate(() => { const [a, b] = window.__ph.world.characters; a.x = -0.05; b.x = 0.05; a.y = b.y = 0; window.__ph.speech.say(a, 'this is a fairly long line so the bubble is wide', 'happy'); window.__ph.speech.say(b, 'and so is this one, it is also rather wide', 'happy'); });
+      await wait(1200);
+      const ov = await page.evaluate(() => { const bs = window.__ph.speech.bubbles.map((b) => b._L); const [p, q] = bs; return p && q && p.bx < q.bx + q.bw && p.bx + p.bw > q.bx && p.by < q.by + q.bh && p.by + p.bh > q.by; });
+      if (ov) throw new Error('speech bubbles overlap');
+      await shot('two-bubbles');
+      const rel = await page.evaluate(() => { const [a, b] = window.__ph.world.characters; return a.data.friends[b.id]; });
+      console.log('      friendship:', JSON.stringify(rel));
+      if (!rel || rel.meets < 4 || !(rel.score > 0.2)) throw new Error('friendship did not grow');
+      // close friends pick up each other's quirks
+      const q = await page.evaluate(() => {
+        const g = window.__ph, [a, b] = g.world.characters; const r = g.relation(a, b); r.score = 0.9; r.meets = 10;
+        const before = a.data.speech.quirks.slice(0, 15).join();
+        for (let i = 0; i < 40; i++) g.social.maybeShareQuirk(a, b, r);
+        return { changed: a.data.speech.quirks.slice(0, 15).join() !== before, caught: a.data.caughtFrom };
+      });
+      if (!q.changed || !q.caught?.length) throw new Error('quirk sharing failed');
+      await say('/memories', 900);
+      const diary = await page.evaluate(() => document.querySelector('.memory-list')?.innerText || '');
+      if (!/💞/.test(diary)) throw new Error('memories missing friendship: ' + diary.slice(0, 200));
+      await shot('friends-diary');
+      await page.keyboard.press('Escape');
+    },
+  },
 ];

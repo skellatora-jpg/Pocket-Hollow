@@ -230,7 +230,8 @@ function joinParts(parts) {
   return out.replace(/\s+/g, ' ').replace(/\s([,.!?])/g, '$1').trim();
 }
 export function fill(text, slots) {
-  return text.replace(SLOT_RE, (_, k) => (slots[k] != null ? String(slots[k]) : ''));
+  return text.replace(SLOT_RE, (_, k) => (slots[k] != null ? String(slots[k]) : ''))
+    .replace(/\b([Aa]) (?=[aeiou][a-z])/g, '$1n ');   // "a apple" → "an apple"
 }
 const lowerStart = (s) => s;
 

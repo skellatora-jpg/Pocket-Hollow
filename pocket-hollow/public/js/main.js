@@ -16,6 +16,8 @@ import { ChatSystem } from './chat.js';
 import { lineFor, ensureDialogueData } from './dialogue.js';
 import { ensureMemory, remember, applyTimeAway, pickCallback, markCallbackUsed } from './memory.js';
 import { timeAgoText } from './util.js';
+import { installItems } from './item-play.js';
+import { Social, relation, friendLabel } from './social.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -50,6 +52,9 @@ class Game {
     this.menu = new Menu(this);
     this.buildChrome();
     this.chat = new ChatSystem(this);
+    try { installItems(this); } catch (e) { console.error('items', e); }
+    this.social = new Social(this);
+    this.friendLabel = friendLabel; this.relation = relation;
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
@@ -333,6 +338,14 @@ class Game {
     this.audio.sfx('hatch'); c.jump(0.6); c.setEmotion('happy', 2);
     const what = { hedgewitch: 'a hedge-witch', alchemist: 'a little alchemist', starseer: 'a star-seer' }[species] || 'a familiar';
     this.ui.toast(`${c.name}, ${what}, joined the hollow ✨`);
+    const host = this.world.characters.find((o) => o !== c);
+    // an old resident wanders over to say hello (waits politely if they're busy)
+    const tryGreet = (n) => {
+      if (!host || !this.world.characters.includes(c) || n > 12) return;
+      const ok = !this.social.convo && !host.anim.sleeping && !c.anim.sleeping && !this.speech.sayingFor(host) && !this.speech.sayingFor(c) && !['eat', 'flee'].includes(host.brain?.state);
+      if (ok) this.social.start(host, c, 'greet'); else this.after(1.5, () => tryGreet(n + 1));
+    };
+    this.after(4.2, () => tryGreet(0));
     this.after(1.2, () => this.chat.say(c, pick(["hello! is there room for one more?", "oh. it's lovely here.", "hi! i followed the fireflies.", "…hello. i'm " + c.name + "."]), 'happy'));
     this.save.write(true);
   }
@@ -390,6 +403,12 @@ class Game {
     }
     const c = this.world.characterAt(x, y);
     if (c) { this.petCharacter(c, x, y); return; }
+    if (this.scene === 'game' && this.tryGrabItem?.(x, y)) {
+      this.pointers.set(e.pointerId, { x, y });
+      try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
+      this.canvas.style.cursor = 'grabbing';
+      return;
+    }
     if (this.scene === 'game') {
       this.pointers.set(e.pointerId, { x, y });
       try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
@@ -402,6 +421,7 @@ class Game {
   }
   onPointerMove(e) {
     if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.dragItem?.(e.clientX, e.clientY)) return;
     if (this.pinch && this.pointers.size >= 2) {
       const [a, b] = [...this.pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d > 10 && this.pinch.d > 10) this.renderer.zoomBy(this.pinch.d / d);
@@ -418,7 +438,8 @@ class Game {
       if (d0.drag) return;
     }
     const c = this.world.characterAt(e.clientX, e.clientY);
-    this.canvas.style.cursor = c ? 'grab' : 'default';
+    const hovered = !c && e.pointerType === 'mouse' && !this.down ? this.hoverItem?.(e.clientX, e.clientY) : this.hoverItem?.(-999, -999);
+    this.canvas.style.cursor = c || hovered ? 'grab' : 'default';
     this.pointerWorld = this.renderer.unproject(e.clientX, e.clientY);
     if (this.down && this.down.char && c === this.down.char) {
       this.down.stroke += Math.hypot(e.movementX || 0, e.movementY || 0);
@@ -427,6 +448,7 @@ class Game {
   }
   onPointerUp(e) {
     if (e) this.pointers.delete(e.pointerId);
+    if (this.items?.drag) { this.dropItem?.(); this.canvas.style.cursor = 'default'; this.down = null; return; }
     if (this.pointers.size < 2) this.pinch = null;
     const d0 = this.down;
     if (d0 && d0.pending && !d0.drag && !d0.following && d0.ground) this.groundTap(d0.ground);
@@ -518,6 +540,7 @@ class Game {
       this.checkFollow();
       if (this.scene === 'game' && Math.floor(this.time * 2) !== Math.floor((this.time - dt) * 2)) this.renderStatus();
       if (this.scene === 'game') this.chat.update(dt);
+      try { this.social.update(dt); } catch (e) { console.warn('social', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

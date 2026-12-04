@@ -134,7 +134,7 @@ export function applyTimeAway(c, ms) {
 }
 
 // ---------------------------------------------------------------- diary (/memories)
-const KIND_ICON = { chat: '💬', item: '🎁', activity: '🎈', care: '💗', fact: '📝', name: '🌸', feeling: '🌙' };
+const KIND_ICON = { chat: '💬', item: '🎁', activity: '🎈', care: '💗', fact: '📝', name: '🌸', feeling: '🌙', social: '💞' };
 /** First-person lines the character "writes" about what they remember. */
 export function diaryLines(c, save, n = 12) {
   const m = ensureMemory(c.data), out = [];

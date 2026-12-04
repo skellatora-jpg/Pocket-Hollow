@@ -121,13 +121,15 @@ export class ChatSystem {
       help: () => g.ui.modal('Things to try', el('div', { class: 'help-list' },
         ...[['just type', 'chat with your friend — they remember things'], ['/name <name>', 'tell them your name'], ['/mood', 'how are they feeling?'], ['/memories', 'peek at what they remember'],
           ['/dance', 'a little dance'], ['/sing', 'a song'], ['/hug', 'a big hug'], ['/sleep', 'tuck them in'], ['/party', 'dance party!'],
-          ['/spawn <thing>', 'conjure something into the hollow'], ['/remove', 'remove the newest thing'], ['/clear', 'tidy everything away'],
+          ['/spawn <thing>', 'conjure anything: /spawn 3 red balloons'], ['/remove [thing]', 'tidy away the newest (or every apple)'], ['/clear', 'tidy everything (treasures stay)'], ['drag an item', 'pick it up and throw it'],
           ['/adopt [hedgewitch | alchemist | starseer]', 'a new friend joins the hollow'],
           ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'],
           ['`', 'toggle the dialogue debug panel']].map(([a, b]) => el('div', { class: 'help-row' }, el('code', {}, a), el('span', {}, b)))), { icon: '💬' }),
       memories: () => {
         if (!c) return;
         const lines = diaryLines(c, g.save.data);
+        for (const o of g.world.characters) if (o !== c && c.data.friends?.[o.id]) { const r = c.data.friends[o.id]; lines.unshift({ icon: '💞', text: `${o.name} and i are ${g.friendLabel(r.score)}${r.games ? ` · we've played tag ${r.games}×` : ''}.` }); }
+        for (const q of (c.data.caughtFrom || []).slice(-2)) lines.push({ icon: '💬', text: `i say "${q.text}" now. ${q.from} says it.` });
         const traits = traitTags(c.data.traits || {}).join(', ');
         g.ui.modal(`${c.name}'s little book of memories`, el('div', { class: 'memory-list' },
           el('p', { class: 'memory-sub' }, `${c.name} is ${traits} · you two: ${c.brain?.bond?.label || 'friends'}`),

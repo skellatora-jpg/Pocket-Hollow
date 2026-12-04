@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Item catalogue</title>
+<style>html,body{margin:0;background:#4a3568;overflow:hidden}</style></head><body>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module">
+// Dev page: renders a page of catalogue items in a grid (?page=0..). Used for visual checks.
+import * as THREE from 'three';
+import { CATALOGUE } from './js/catalogue.js';
+import { buildItemModel } from './js/spawn-art.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); document.body.appendChild(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#5b4580');
+scene.add(new THREE.HemisphereLight('#fff1f0', '#6a4a8a', 1.6)); const d = new THREE.DirectionalLight('#fff', 1.6); d.position.set(3, 6, 5); scene.add(d);
+const q = new URLSearchParams(location.search); const page = +(q.get('page') || 0); const per = 60, cols = 12;
+const list = CATALOGUE.slice(page * per, page * per + per);
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 200);
+cam.position.set(0, 9, 26); cam.lookAt(0, -0.5, 0);
+const labels = [];
+list.forEach((e, i) => {
+  const m = buildItemModel({ ...e, key: e.name });
+  const x = (i % cols - (cols - 1) / 2) * 1.6, z = (Math.floor(i / cols) - 2) * 2.2;
+  m.position.set(x, 0, z); m.rotation.y = 0.5; scene.add(m);
+  labels.push({ e, x, z });
+});
+r.render(scene, cam);
+const cv = document.createElement('canvas'); cv.width = innerWidth; cv.height = innerHeight; cv.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(cv);
+const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.font = '11px sans-serif'; g.textAlign = 'center';
+for (const { e, x, z } of labels) { const v = new THREE.Vector3(x, -0.15, z).project(cam); g.fillText(e.name.slice(0, 14) + ' · ' + e.shape, (v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight + 12); }
+window.done = true;
+</script></body></html>

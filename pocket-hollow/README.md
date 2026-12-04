@@ -27,5 +27,12 @@ Run `npm run check-dialogue` (counts, duplicates, slot checks) and `npm run play
 ## Characters
 Characters are built from primitives in `public/js/character-art.js`. Each witch role is one entry in `ROLE_BUILDERS` (body, outfit, hair style, head accessory) with palettes in `ROLE_LOOKS`. Open `/lineup.html` to see the whole cast side by side.
 
+## Items
+`/spawn <anything>` (also `/spawn 3 red balloons`, `/remove apple`, `/clear`). Drag items to pick them up and throw them.
+- The catalogue is `public/js/catalogue-data.js`, one line per item: `name|emoji|shape|#hex|size(T/S/M/L)|flags|category|aliases`. Flags: `e` edible, `t` toy, `s` scary, `f` soft, `n` noisy, `h` shiny, `b` bouncy, `c` cold, `w` warm.
+- Shapes are the procedural builders in `public/js/spawn-art.js` (`B`, plus `ALIAS` for reusing one). Unknown shapes fall back to an emoji card. Open `/items.html?page=0` (pages 0–5) to see every item.
+- Names that aren't in the catalogue: fuzzy/plural/alias match → the head noun ("chocolate cake" → cake) → AI tagging via `/api/tag` when a key is set → keyword guesses. Results are cached in localStorage. Unsuitable requests get a gentle no (blocklist in `catalogue.js`).
+- Reaction lines are the `react_*` groups in `dialogue-data/reactions-*.js`.
+
 ## Tests
 `npm test` runs Playwright scenarios at desktop and phone sizes and saves screenshots to `shots/`.
