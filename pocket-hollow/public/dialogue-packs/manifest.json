@@ -1,7 +1,19 @@
 {
  "v": 1,
- "built": "2026-12-04T17:44:04.852Z",
+ "built": "2026-12-04T17:48:25.104Z",
  "packs": [
+  {
+   "id": "idle-a",
+   "file": "idle-a.json",
+   "count": 631,
+   "bytes": 55296
+  },
+  {
+   "id": "idle-b",
+   "file": "idle-b.json",
+   "count": 593,
+   "bytes": 60849
+  },
   {
    "id": "voice-bold",
    "file": "voice-bold.json",
@@ -63,5 +75,5 @@
    "bytes": 138560
   }
  ],
- "total": 15061
+ "total": 16285
 }

@@ -14,7 +14,8 @@ export const TAG_CATS = {
   trait: ['shy', 'bold', 'tidy', 'messy', 'playful', 'serious'],
   bond: ['stranger', 'acquaintance', 'friend', 'best', 'devoted'],
   time: ['morning', 'day', 'evening', 'night'],
-  weather: ['clear', 'rain', 'snow', 'mist', 'petals'],
+  weather: ['clear', 'rain', 'snow', 'mist', 'petals', 'leaves'],
+  season: ['spring', 'summer', 'autumn', 'winter'],
   energy: ['tired', 'energetic'],
   species: ['witch', 'critter'],
 };
@@ -143,7 +144,7 @@ export function ensureDialogueData(c) {
 
 // ------------------------------------------------------------------ context
 const TIME_WORD = { morning: 'morning', day: 'afternoon', evening: 'evening', night: 'night' };
-const WEATHER_WORD = { clear: 'clear skies', rain: 'rain', snow: 'snow', mist: 'mist', petals: 'falling petals' };
+const WEATHER_WORD = { clear: 'clear skies', rain: 'rain', snow: 'snow', mist: 'mist', petals: 'falling petals', leaves: 'falling leaves' };
 /** Build everything the selector needs to know. `env` is supplied by the game (or by test scripts). */
 export function buildContext(c, env = {}) {
   ensureDialogueData(c);
@@ -155,6 +156,7 @@ export function buildContext(c, env = {}) {
     bond: env.bond || 'stranger',
     time: env.time || 'day',
     weather: env.weather || 'clear',
+    season: env.season || null,
     energy: (env.energyValue ?? 70) < 35 ? 'tired' : (env.energyValue ?? 70) > 70 ? 'energetic' : null,
     species: ['witch', 'hedgewitch', 'alchemist', 'starseer'].includes(d.look?.species || d.species || 'witch') ? 'witch' : 'critter',
   };
@@ -196,7 +198,7 @@ function fits(t, ctx) {
   }
   return true;
 }
-const CAT_W = { mood: 1.7, trait: 1.1, bond: 1.1, time: 1.0, weather: 1.0, energy: 1.2, species: 0.4 };
+const CAT_W = { mood: 1.7, trait: 1.1, bond: 1.1, time: 1.0, weather: 1.0, energy: 1.2, species: 0.4, season: 0.8 };
 function tagScore(t) { let s = 0; for (const [cat, set] of Object.entries(t.tags)) s += (CAT_W[cat] || 1) / Math.sqrt(set.size); return s; }
 function words(text) { return new Set(text.toLowerCase().replace(/\{\w+\}/g, '').replace(/[^a-z' ]/g, ' ').split(/\s+/).filter((w) => w.length > 3)); }
 export function similarity(a, b) {

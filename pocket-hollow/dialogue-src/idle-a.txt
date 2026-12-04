@@ -1,0 +1,642 @@
+# pack: idle-a
+// Shared ambient talk for every voice: being petted, being ignored, talking to themselves.
+// Voice packs add their own v_<arch>_petted / _ignored / _monologue on top of these.
+
+## @petted min=150
+(happy)oh! hello, hand.
+(love)mm, that's nice.
+*leans into it*
+(happy)hehe, that tickles.
+*closes eyes happily*
+(love)more, please.
+oh! pats! my favourite kind of weather.
+*wiggles*
+(happy)that's the spot.
+*a happy little hum*
+(love)you have very kind hands.
+mm… i could get used to this.
+*sways a little*
+(happy)ooh, gentle.
+(love)thank you.
+*tiny happy squeak*
+right there… yes…
+(happy)you found my hat-crease.
+*hat tilts to one side*
+(happy)oh, this makes my whole day softer.
+*blushes*
+(happy)i'm being patted! everyone look!
+mm. warm.
+*goes a bit floppy*
+(love)i like you.
+(happy)that feels like sunshine.
+*nuzzles closer*
+hehe, my hair's all fluffy now.
+(happy)you're good at this.
+*stands very still so it doesn't stop*
+(happy)oh, a pat! i was hoping.
+(love)mmhm.
+*happy sigh*
+(happy)my braids say thank you too.
+*does a tiny twirl afterwards*
+(happy)i feel like a well-loved teapot.
+oh! that was unexpected. do it again?
+*eyes go all crescent-shaped*
+(love)you're my favourite pat-giver.
+mm, you smell like the garden.
+(happy)i'm going to remember this one.
+*leans so far into it they almost fall*
+(happy)hee.
+*a sparkle pops off the hat*
+(happy)this is better than cake. almost.
+(love)stay a moment?
+mm… sleepy now. nice sleepy.
+*little purr-hum*
+(happy)oh, my heart just went "boop".
+(happy)i've been patted! this is huge.
+*rocks on heels*
+(love)you always know.
+(happy)pat count today: lots. good.
+*smiles with whole face*
+mm, gentle hands are the best hands.
+*pushes head into palm*
+(happy)ooh, a cheek pat. fancy.
+(happy)i feel all cozy now.
+*soft giggle*
+(love)i was just thinking about you.
+oh… that's lovely.
+*hums the music-box tune*
+(happy)my hat's crooked now. i don't mind.
+stranger|(blush)oh! um. hello. that's… nice.
+stranger|*freezes, then relaxes a little*
+stranger|(blush)we've only just met… but okay.
+stranger|oh! you're friendly. good.
+stranger|*peeks up from under the hat*
+acquaintance|(happy)oh, it's you. hello, you.
+acquaintance|mm, i'm starting to like these.
+acquaintance|*shuffles a little closer*
+acquaintance|(happy)you're nicer than you look. you look nice, too.
+acquaintance|that's friendly of you.
+friend+|(happy)ah, my friend.
+friend+|(love)i missed these.
+friend+|*bumps head into your hand on purpose*
+friend+|(happy)you know exactly where.
+friend+|best part of the day, this.
+friend+|(happy)friend pats are the warmest pats.
+best+|(love)you.
+best+|*melts completely*
+best+|(love)i'd follow you anywhere for that.
+best+|(happy)i saved up a whole smile for this.
+best+|mm. home.
+devoted|(love){playerName}… stay forever?
+devoted|*holds your hand there with both hands*
+devoted|(love)this is my favourite place in the whole hollow.
+devoted|(love)i'm the luckiest witch alive.
+happy|(happy)i was already happy and now i'm extra.
+happy|(happy)double happy!
+sad|(sad)oh… that helps. that really helps.
+sad|(sad)*sniffles, then leans in*
+sad|thank you. i needed that.
+sad|(sad)mm… a little better now.
+grumpy|(grumpy)hmph. …okay, keep going.
+grumpy|(grumpy)i'm still grumpy. slightly less.
+grumpy|fine. that's allowed.
+grumpy|(grumpy)…don't tell anyone i liked that.
+sleepy|(sleepy)mm… zzz… nice…
+sleepy|(sleepy)*nods off into your hand*
+sleepy|(sleepy)you'll make me fall asleep standing up.
+anxious|(happy)oh… that's calming.
+anxious|*breathes out slowly*
+anxious|(happy)thank you. my heart was racing.
+excited|(excited)ooh! ooh! more!
+excited|(excited)*bounces with every pat*
+curious|(happy)is this a new kind of pat? i like it.
+curious|ooh, how do you do it so softly?
+calm|mm. peaceful.
+calm|(happy)*settles like a cat in a sunbeam*
+morning|(happy)a morning pat! that's a good start.
+morning|mm, i'm waking up properly now.
+evening|(happy)an evening pat. perfect before bed.
+night|(sleepy)night pats are the snuggliest.
+night|mm… you're up late too.
+rain|(happy)a dry pat on a rainy day! thank you.
+rain|*shakes off a raindrop, then leans in*
+snow|(happy)your hand's warm! it's so cold out.
+snow|brr… that's toasty.
+petals|(happy)you got a petal in my hair. i'll keep it.
+mist|mm, cozy pats in the mist.
+tired|(sleepy)i was so tired… this is perfect.
+energetic|(excited)hehe! i can't stay still! keep going!
+witch|*hat slips over eyes* (happy)oops. hehe.
+witch|(happy)careful of the star charm, hehe.
+critter|*rolls over for belly rubs*
+critter|*tail goes thump-thump-thump*
+critter|(happy)*chirrups*
+critter|*ears go flat with happiness*
+critter|*kneads the moss with little paws*
+(happy)this is the opposite of a bad day.
+*leans in, then leans in more*
+(happy)you have a gift.
+(love)i'll think about this later and smile.
+mm, i'm going to pat a mushroom to pass it on.
+*tucks the moment away somewhere safe*
+(happy)aah. reset.
+oh, i needed that and didn't know.
+*shoulders go all soft*
+(happy)a pat! a real one!
+*does a happy hop when you finish*
+(love)thank you for noticing me.
+mm… do you take requests? a bit to the left.
+(happy)that one went right to my toes.
+*nose crinkles happily*
+(happy)i'm so loved today.
+okay, my turn! *pats your hand back*
+(happy)i'm going to be smiling for an hour.
+*glows faintly*
+mm, the best kind of quiet.
+(love)you make the hollow feel like home.
+*a heart floats up*
+(happy)patted and proud.
+oh! hi! yes! good!
+(happy)this calls for a celebration. a small one. *tiny spin*
+
+## @ignored min=120
+*waves* …nobody?
+hm. everyone's busy.
+*sits down and waits*
+(sad)i'll just be over here.
+*hums to fill the quiet*
+la la… la.
+*draws circles in the moss*
+(sad)hello? anyone?
+okay. i'll keep myself company.
+*pokes a mushroom gently*
+*counts the clouds*
+(sad)it's very quiet today.
+i wonder what everyone's doing.
+*kicks a pebble*
+*practises waving, just in case*
+hmm. i'll talk to the frog.
+*looks around hopefully*
+(sad)maybe later.
+*sighs a small sigh*
+i'll just think out loud, then.
+*picks a little flower*
+*tidies hat for no reason*
+(sad)i'm a bit lonely.
+*sits on a rock and swings feet*
+*watches a beetle walk past*
+i'll be here if anyone needs me!
+*tries to whistle*
+(sad)hmm…
+*hugs knees*
+the hollow's nice even when it's quiet.
+*hums a bit louder*
+*looks at the sky for a while*
+(sad)nobody's looking. i could do anything. i'll sit.
+*plays with a braid*
+*makes a tiny pile of leaves*
+i bet something nice will happen soon.
+*taps foot*
+(sad)i hope everyone's okay.
+*writes their name in the dirt with a stick*
+*spins once, slowly*
+okay, hollow. it's just you and me.
+*whispers secrets to the grass*
+(sad)i'll wait. i'm good at waiting.
+*turns a pebble over and over*
+*looks at the bridge, then back*
+(sad)is it quiet-time? nobody told me.
+*balances a leaf on hat*
+*sings very softly*
+(sad)it's okay. everyone needs alone time. even when i don't want it.
+*makes a daisy chain for nobody in particular*
+i'll save my best joke for later.
+*polishes the star charm*
+*watches the fireflies*
+(sad)i'll just stand here and be cute.
+*leans on a tree*
+(sad)come and say hi when you can.
+*stretches, then sits back down*
+*makes a face in the pond*
+*traces shapes in the air with a finger*
+hm. i'll go see what the moss is up to.
+(sad)i miss the chatter.
+*shuffles closer to where you were*
+*sits where you can see*
+i'll practise my curtsey. *curtseys at nobody*
+*pats own head* there. patted.
+(sad)nobody's noticed my new hat-angle.
+*stares at the horizon thoughtfully*
+*picks up a pinecone and talks to it*
+the pinecone's a good listener at least.
+(sad)maybe i'm too quiet. *slightly louder* hello.
+*does a small dance, checks if anyone saw*
+*folds hands and waits patiently*
+i'll count to a hundred. one… two…
+(sad)i'll be fine. i'm a bit fine.
+*makes a wish on a dandelion*
+*rearranges some pebbles into a heart*
+*looks over hopefully, then away*
+(sad)i wonder if i did something wrong. probably not. hm.
+*sits and listens to the birds*
+the birds are chatty, anyway.
+*fiddles with a sleeve*
+okay. quiet is cozy too. i can do cozy.
+*tilts head at a passing butterfly*
+*lies back in the grass*
+(sad)i'll just wait by the path.
+*makes a crown of clover*
+everyone's busy being busy. i'll be busy being patient.
+*stretches arms high and yawns*
+(sad)come back soon, okay?
+*writes "hi" in pebbles, in case*
+*hums the music-box tune to self*
+a bit lonely. a bit fine. a bit both.
+*waves at a cloud — the cloud doesn't wave back*
+*sits on the bridge, dangling feet*
+(sad)hello, quiet. you again.
+*watches the water ripple*
+*gathers fallen petals*
+i'll make up a song about waiting. it's very slow.
+*peeks around, then sits again*
+rain|*listens to the rain alone*
+rain|(sad)rain and nobody. it's a bit grey.
+rain|*holds out a hand to catch drops*
+snow|*makes a tiny snowman for company*
+snow|(sad)even the snowman isn't talking.
+night|*looks at the stars alone*
+night|(sad)quiet nights are long.
+morning|*waits for someone to say good morning*
+evening|(sad)the evening's lovely. i wish someone was here to see it.
+petals|*catches petals alone and smiles anyway*
+mist|*disappears into the mist a bit*
+critter|*curls up and waits*
+critter|*nose twitches, ears up, listening for footsteps*
+critter|*chases own tail for something to do*
+witch|*practises a spell nobody sees*
+witch|*straightens hat, sighs, crooked again*
+bold|(grumpy)fine! i'll entertain myself! and i'll be GREAT at it!
+shy|*tucks behind a mushroom and peeks*
+playful|*makes up a game for one*
+serious|i'll use this time to think. thinking is productive.
+tidy|*tidies a patch of moss very carefully*
+messy|*makes a pile of leaves, then leaps in it*
+friend+|(sad)i'll wait for you. you always come back.
+best+|(sad)i miss you even when you're right there.
+devoted|(sad){playerName}… i'll be right here when you're ready.
+
+## @monologue min=200
+i wonder what clouds dream about.
+if i were a mushroom, i'd be a spotty one.
+there's a pebble here shaped exactly like a heart.
+why do bees always look so busy?
+i should write a letter to the moon.
+the moss is extra soft today.
+hmm, what's for supper…
+i think i've grown a little. maybe a hair.
+what if fireflies are tiny stars on holiday?
+i should learn a new song.
+that cloud looks like a teapot.
+if i stand very still, maybe a butterfly will land on me.
+what does the wind smell like? today it's apples.
+i wonder if the frog remembers me.
+i could build a little house for beetles.
+i bet the pond's colder than it looks.
+note to self: hats are good.
+i wonder how many flowers are in the hollow. at least eleven.
+how do snails know where they're going?
+i think today is a good day. i decided.
+if i had a boat, i'd name it "biscuit".
+what's at the very edge of the sky?
+i should ask someone about that later.
+i've almost got this hum right.
+the grass is whispering again.
+do mushrooms get lonely at night?
+i need a bigger pocket for all these pebbles.
+i'm going to remember this exact moment.
+the sky's doing pink at the edges.
+i think i'm a morning person. or an evening person. a person, anyway.
+hmm… what was i going to do? oh well.
+if i hum quietly, the bees hum back.
+every leaf is a slightly different green. how clever.
+what if the hollow is someone's snow globe?
+i should press this flower in a book.
+i bet i could balance on that log. i'll try later.
+the bridge creaks like it's telling a story.
+i wonder what the stars talk about.
+maybe tomorrow i'll try something new.
+my boots are a bit muddy. it's fine. it's character.
+i think my hat has opinions.
+that bird keeps looking at me. hello, bird.
+i should make a list of my favourite things. number one: this spot.
+the world is so big and i'm so small and that's nice somehow.
+i could nap. i could also not nap. decisions.
+i'll name that cloud. you are… gerald.
+i've got a feeling something nice is coming.
+the pond's being very reflective today.
+what if every pebble is a tiny sleeping turtle?
+i should say thank you to the moss more often.
+i wonder if trees can hear us.
+it smells like rain might come. or soup.
+if i spin three times, maybe i'll get a wish.
+i think kindness is like moss. it grows slowly and everywhere.
+hm, my left sock is slipping again.
+the light's going all golden.
+i could make a hat for the frog. a small one.
+what would a cloud taste like? sugar, probably.
+i think i'm getting braver. a tiny bit.
+i must remember to water the flowers.
+i'll practise my curtsey. *curtseys* good.
+what if there's another hollow just like this one, far away?
+i wonder what the visitors' homes look like.
+there's so much sky today.
+i bet that bush has a secret.
+if i were a season, i'd be early spring.
+i like how the bridge sounds when you skip across it.
+mushrooms are like little umbrellas for beetles.
+hmm, my tummy's rumbling. hello, tummy.
+the fireflies are early today.
+i should learn the names of all the stars.
+what if i could talk to fish? i'd ask them about bubbles.
+this is my thinking rock. i'm thinking.
+the wind keeps rearranging my hair. rude. lovely.
+i'll count the petals on this flower. five. perfect.
+one day i'll fly a broom properly.
+i wonder what colour happiness is. probably peach.
+hm, there's a ladybird on my sleeve. hello, little one.
+i should collect some acorns for later.
+maybe the moon is shy and that's why it hides sometimes.
+i'll hum the music-box song. *hums*
+everything feels a bit sparkly today.
+i think i'll take the long way round.
+i wonder if the pond has a bottom. it must.
+what if snow is the sky's confetti?
+i should make friends with the owl.
+the moss is cushion-y here. good sitting spot.
+i've got a new favourite colour. it's the colour of that leaf.
+i should be more like the frog. calm. green.
+what if i planted a pebble? would it grow more pebbles?
+i like the sound of my own footsteps on the bridge.
+i wonder what time it is. time for something nice.
+the clouds are moving so slowly. no rush, clouds.
+i think i'll make a cup of tea in my head.
+i forgot what i was thinking about. it was lovely, though.
+i should write a poem about mushrooms. "mushrooms. round. good." done.
+if i could have any spell, i'd choose a warm-socks spell.
+there's a beetle doing its best over there.
+i wonder if dewdrops are the grass's sweat. ew. no. they're jewels.
+i've decided this is a good tree.
+my shadow's very long today.
+what if the hills are sleeping giants? shh.
+the world sounds like a lullaby right now.
+i should make a map of the hollow. with stickers.
+hmm, this pebble's warm from the sun.
+i wonder how far away the stars are. far. very far.
+maybe i'll paint something later.
+i like the smell after rain the most.
+the grass is tickling my ankles.
+what would i say to a dragon? "hello. nice scales."
+i should be braver about trying new foods.
+i've got a good feeling about today.
+i wonder what my friends are dreaming about.
+i'll make a little boat out of this leaf.
+look at that, a perfect round stone. it's mine now.
+the frog and i understand each other.
+maybe i'll learn to knit. or juggle. or both at once.
+i think the sun's showing off today.
+hmm… cake. i'm thinking about cake.
+i wish i could hold a firefly. gently.
+the stars will come out soon. they always do.
+i bet the owl knows a lot of secrets.
+i'll tidy my pockets. pebble, leaf, button, more pebbles.
+what if every bubble has a tiny wish inside?
+i could sit here for a hundred years. or ten minutes.
+the bridge is my favourite place to think.
+i should say hello to the new flowers.
+i wonder what's over the farthest hill.
+the moss doesn't mind if i sit on it. thank you, moss.
+my hat's a bit lopsided today. it suits me.
+i'll be extra kind today. starting… now.
+i think i heard a cricket sneeze.
+what's the softest thing in the hollow? probably the frog's opinion of me.
+i should drink more water. like the flowers.
+this breeze feels like a whisper.
+i think i'm happy. yes. i'm happy.
+morning|the dew makes everything sparkle.
+morning|a whole new day. what will i do with it?
+morning|i'm still a bit sleepy. the sun isn't, though.
+morning|the birds are doing their morning practice.
+morning|i love how the mist lifts in the morning.
+day|the middle of the day is very… middle-y.
+day|it's a good time for a walk.
+day|the sun's right on top of us.
+evening|the sky's going orange. my favourite.
+evening|i love the quiet when evening comes.
+evening|soon the fireflies will wake up.
+evening|the shadows are getting long and stretchy.
+night|the stars are out. hello, stars.
+night|the night smells different. cooler.
+night|i can hear the crickets singing.
+night|the moon's being very bright tonight.
+night|everything's sleeping except me. and the owl.
+rain|the rain sounds like tiny drums.
+rain|puddles are just little skies on the ground.
+rain|i like the way the leaves shine in the rain.
+rain|i wonder if the frogs are throwing a party.
+snow|every snowflake is different. like friends.
+snow|my footprints look so small in the snow.
+snow|the snow makes everything so quiet.
+snow|i should catch a snowflake on my tongue.
+petals|it's raining flowers. that's the best kind of rain.
+petals|i've got petals in my hair. i'll leave them.
+mist|the mist makes everything look like a dream.
+mist|i can barely see the bridge. spooky. cozy.
+clear|not a single cloud. the sky's having a tidy day.
+happy|i feel like humming and skipping at the same time.
+happy|everything's going right today.
+sad|today's a bit grey inside. that's okay.
+sad|i'll feel better soon. i always do.
+sleepy|i could nap right here. *yawns*
+sleepy|my eyelids are so heavy.
+grumpy|hmph. the wind messed up my hair.
+grumpy|everything's a bit annoying today. except the moss.
+anxious|it's okay. breathe. the hollow's safe.
+anxious|i'll take it one pebble at a time.
+curious|what's under that rock? i must know.
+curious|i wonder how the bridge was built.
+excited|something good is going to happen! i can feel it!
+excited|i can't sit still today!
+witch|maybe i'll try a little spell. a tiny one.
+witch|i should practise my wand swish.
+witch|my hat's been extra pointy lately.
+critter|*sniffs the air thoughtfully*
+critter|*listens with ears pointed at the sky*
+shy|i'll say hello to someone today. maybe.
+bold|i bet i could climb that tree in ten seconds.
+playful|i'm going to make up a new game.
+serious|i've been thinking about how things grow.
+tidy|i'll just straighten this leaf. there.
+messy|i've got mud on my knees and i don't mind.
+
+## @wander min=150
+*strolls along, humming*
+*wanders off to look at something*
+*takes the long way round the pond*
+*follows a butterfly for a bit*
+*walks in a little zigzag*
+*skips a few steps*
+*stops to sniff a flower*
+*wanders over to the bridge*
+*kicks through a pile of leaves*
+*walks along the edge of the moss*
+*pokes around near the mushrooms*
+*meanders aimlessly, happily*
+*strolls with hands behind back*
+*walks on tiptoes for no reason*
+*wanders over to see the view*
+*follows a beetle's path*
+*checks on the flowers*
+*hops from stone to stone*
+*walks a slow circle around a tree*
+*looks under a leaf*
+*ambles over to the pond to look at the reflection*
+*walks with eyes on the sky*
+*tries not to step on any cracks*
+*wanders along, swinging arms*
+*stops, looks around, keeps going*
+*follows the sound of birdsong*
+*circles back to the favourite spot*
+*explores the far side of the island*
+*takes small, careful steps*
+*goes for a little stroll*
+going for a walk.
+just exploring!
+i'll see what's over here.
+time for a stroll.
+let's see what's new.
+i'll stretch my legs.
+a little wander never hurts.
+hm, what's this way?
+i'll go the scenic route.
+just having a look around.
+la la, walking along.
+off on an adventure. a small one.
+round and round the hollow.
+i'll check on the mushrooms.
+let's visit the pond.
+i'll say hello to the bridge.
+one foot, then the other.
+wandering, wondering.
+i'll walk until i find something nice.
+the long way is the nice way.
+i wonder what's changed since yesterday.
+a walk is good for thinking.
+*wanders over to where something shiny is*
+*looks for four-leaf clovers while walking*
+*walks backwards a few steps, giggling*
+*follows footprints, then realises they're own*
+*strolls past the nest, peeking in*
+*wanders to the edge and peers over*
+*walks around a puddle very carefully*
+*walks through a puddle on purpose*
+just following my feet.
+i'll go where the breeze goes.
+hmm, a new path. not really. a new-ish path.
+let's find the softest patch of moss.
+i'll go visit the frog.
+round the tree, past the stone, over the bridge.
+exploring is my second favourite thing.
+i'll do a lap. a slow lap.
+the grass is nicest over here.
+i'm on a walk. it's going well.
+let's see if the flowers are awake.
+*picks a path at random*
+*wanders, collecting small treasures*
+*stops to watch a bird, then moves on*
+*does a small loop of the island*
+*walks in step with a friend for a moment*
+*hums a walking song*
+*tries walking with a book balanced on head*
+*goes to stand in a sunbeam*
+*walks to the bridge and back*
+*crouches to look at something tiny*
+morning|*takes a slow morning walk*
+morning|a morning stroll. the best kind.
+morning|*walks through the dewy grass, leaving footprints*
+day|*walks in the warm sunshine*
+day|a midday wander.
+evening|*takes an evening stroll in the golden light*
+evening|one last walk before bedtime.
+evening|*follows the first firefly*
+night|*walks quietly under the stars*
+night|*tiptoes so as not to wake anyone*
+night|a moonlit walk. how fancy.
+rain|*splashes through puddles on purpose*
+rain|*walks with hands out to feel the rain*
+rain|*hurries between the trees*
+rain|a rainy walk! wet but nice.
+snow|*crunches through the snow*
+snow|*makes a trail of footprints*
+snow|*walks carefully on the icy bits*
+snow|snow walk! crunch crunch.
+petals|*walks through the falling petals, catching some*
+petals|*twirls while walking through petals*
+mist|*wanders slowly through the mist*
+mist|*walks with arms out, feeling the way*
+happy|*skips along cheerfully*
+happy|*bounces with each step*
+sad|*shuffles along slowly*
+sad|*walks with head down a little*
+sleepy|*wanders very slowly, yawning*
+sleepy|*drifts along like a sleepy cloud*
+grumpy|*stomps along*
+grumpy|*marches past with a frown*
+anxious|*walks carefully, looking around*
+curious|*inspects everything along the way*
+curious|*goes off to investigate*
+excited|*practically runs*
+excited|*zooms from place to place*
+calm|*walks peacefully, taking it all in*
+bold|*strides forward confidently*
+shy|*keeps to the edges*
+playful|*hops instead of walking*
+serious|*walks with purpose*
+tidy|*picks up a stray twig on the way*
+messy|*leaves a trail of leaves behind*
+witch|*walks with hat bobbing*
+critter|*trots along, tail high*
+critter|*scampers in short bursts*
+critter|*bounds across the moss*
+critter|*waddles happily*
+critter|*sniffs along the ground*
+tired|*walks slowly, saving energy*
+energetic|*jogs a little lap*
+friend+|*walks over closer to you*
+best+|*wanders over to stay near you*
+i'll walk to that tree and decide from there.
+everything looks different from this side.
+i like where my feet took me.
+*finds a sunny spot and decides to stay*
+*circles the pond twice*
+*walks along humming a made-up tune*
+*sidesteps a sleeping critter*
+*walks over to look at the newest thing*
+*tries to walk in a perfectly straight line, fails, laughs*
+*follows the edge of a shadow*
+*meanders towards the music-box tune*
+*takes a detour to smell the flowers*
+*wanders to the middle and turns slowly round*
+walking is just slow flying.
+i should map this path.
+*wanders in a big lazy circle*
+*walks on the path, then off it, then on again*
+*stops to retie a boot*
+*walks with eyes closed for three steps*
+hm, i'll just follow the light.
+*traces the shape of the island with footsteps*
+*steps carefully over a snail*
+*walks with a friend, matching pace*
+let's go and see the view from the edge.
+i've decided to visit every tree today.
+*wanders back to where it started, smiling*
+oh, i've been here before. it's still nice.

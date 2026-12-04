@@ -1,0 +1,603 @@
+# pack: idle-b
+// Shared ambient talk: weather-watching, looking at items, napping and sleep-talk, little time-of-day moments.
+
+## @idle_weather min=200
+rain|the rain sounds like tiny feet on the roof.
+rain|everything's so shiny in the rain.
+rain|i love the smell of wet moss.
+rain|*holds out a hand to catch the drops*
+rain|look how the drops make circles in the pond.
+rain|rainy days are for blankets and cocoa.
+rain|the flowers must be so happy right now.
+rain|*tilts head back and lets the rain fall on their face*
+rain|i'm getting a little damp. it's fine.
+rain|the puddles are getting bigger and bigger.
+rain|the frogs are singing about the rain.
+rain|*splashes in a puddle*
+rain|i wonder where rain comes from before the clouds.
+rain|my hat's keeping me mostly dry. mostly.
+rain|the trees look greener already.
+rain|*shakes the rain off like a dog*
+rain|drip, drip, drip. it's like a song.
+rain|i should make a tiny boat for the puddles.
+rain|the rain is washing the whole hollow.
+rain|*huddles under a big leaf*
+rain|listen. the rain's talking to the pond.
+rain|everything sounds softer in the rain.
+rain|the pond's getting fuller.
+rain|i think the snails love this weather.
+rain|*catches a raindrop on the tongue*
+rain|rain is just the sky giving everything a drink.
+rain|the bridge is all slippery now. careful.
+rain|i love how the rain makes the colours brighter.
+rain|*watches a raindrop race down a leaf*
+rain|my boots are squelching. squelch, squelch.
+rain|i hope the bees are somewhere dry.
+rain|the rain makes me want to tell stories.
+rain|*hums along with the rain*
+rain|rain on the roof is the best sound in the world.
+rain|it's a soggy day. a lovely soggy day.
+rain|the clouds must have been very full.
+rain|i'm going to find the biggest puddle.
+rain|a little rainbow might come after this.
+rain|*watches the ripples spread*
+rain|the mushrooms are standing up taller in the rain.
+snow|everything's gone white and quiet.
+snow|*catches a snowflake on a mitten*
+snow|look! no two snowflakes are the same.
+snow|the snow squeaks when you step on it.
+snow|my nose is all cold.
+snow|*makes a snow angel*
+snow|i should build a snowman. a small one.
+snow|the trees are wearing snow hats.
+snow|*blows on cold hands*
+snow|snow makes everything look brand new.
+snow|my breath makes little clouds.
+snow|the pond's got a thin skin of ice.
+snow|*sticks tongue out to catch flakes*
+snow|i love how snow makes the night bright.
+snow|the bridge has a snow blanket now.
+snow|*writes a name in the snow*
+snow|snow is the sky's softest present.
+snow|i wonder if the critters are cozy.
+snow|*shivers, then giggles*
+snow|let's have hot soup after this.
+snow|the flakes are so big today!
+snow|it's like walking on a cloud.
+snow|i can see everyone's footprints.
+snow|*rolls a snowball, very carefully*
+snow|the snow sparkles like sugar.
+snow|my boots leave little holes in the snow.
+snow|the world's been tucked in.
+snow|*watches a snowflake land and melt*
+snow|winter's being extra beautiful today.
+snow|i'm going to need a bigger scarf.
+snow|*stamps feet to keep warm*
+snow|the hollow looks like a cake.
+snow|everyone's gone quiet. the snow's shushing us.
+snow|*leaves a careful line of footprints*
+snow|snowflakes are like tiny stars that fell down.
+petals|it's raining petals!
+petals|*catches a petal and holds it up*
+petals|the air smells like flowers.
+petals|i've got petals in my hair now.
+petals|*twirls in the falling petals*
+petals|every petal is a tiny pink boat.
+petals|the ground's all pink and soft.
+petals|i want to keep all of them.
+petals|*blows a petal off a fingertip*
+petals|it's like the trees are throwing a party.
+petals|the petals are landing on the pond like little rafts.
+petals|*tries to catch five petals at once*
+petals|spring must be so happy.
+petals|i'll make a petal crown.
+petals|*lies down and lets petals land on them*
+petals|the bees are delighted.
+petals|it looks like a dream out here.
+petals|*watches a petal spin all the way down*
+petals|i'm going to press some in a book.
+petals|the petals are dancing in the wind.
+petals|this is the prettiest weather.
+petals|*gathers petals into a little pile*
+petals|petal snow! my favourite.
+petals|i wish i could bottle this.
+petals|*sneezes* oops. a petal tickled my nose.
+mist|everything's gone soft and fuzzy.
+mist|i can hardly see the bridge.
+mist|the mist is like a big cloud that fell asleep here.
+mist|*waves a hand through the mist*
+mist|it's very mysterious today.
+mist|i feel like i'm in a story.
+mist|the trees look like shy giants in the mist.
+mist|*whispers* everything's whispery today.
+mist|the mist tastes a little like rain.
+mist|i hope nobody gets lost.
+mist|it's like the hollow's wearing a veil.
+mist|*squints into the mist*
+mist|the lanterns look so pretty in the mist.
+mist|sounds feel far away today.
+mist|the mist is curling around my boots.
+mist|i'm going to walk very slowly today.
+mist|it feels like the world's holding its breath.
+mist|*draws a shape in the misty air*
+mist|i love a misty morning.
+mist|the pond's disappeared into the mist.
+leaves|the leaves are coming down in swirls.
+leaves|*kicks through a pile of leaves*
+leaves|everything's gone orange and gold.
+leaves|crunch, crunch, crunch.
+leaves|*catches a falling leaf*
+leaves|the trees are getting ready to sleep.
+leaves|i'll jump in the biggest pile.
+leaves|the leaves smell all spicy and warm.
+leaves|*tosses an armful of leaves into the air*
+leaves|this one's red like an apple.
+leaves|autumn is so cozy.
+leaves|*makes a leaf crown*
+clear|not a single cloud!
+clear|the sky's so blue it looks painted.
+clear|*shades eyes and looks up*
+clear|perfect weather for a picnic.
+clear|the sun feels lovely on my face.
+clear|*stretches out in the sunshine*
+clear|i can see all the way to the far hills.
+clear|it's a good day for drying laundry. and witches.
+clear|everything's so bright and clean.
+clear|*finds a sunny spot and settles in*
+clear|what a gorgeous day.
+clear|the sun's making the pond sparkle.
+clear|my shadow's being very sharp today.
+clear|i'm soaking up all the sun.
+clear|a perfect day for exploring.
+clear|the breeze is just right.
+clear|*closes eyes and enjoys the warmth*
+clear|the flowers are all facing the sun.
+clear|i'm going to remember this blue.
+clear|it's a lazy sort of sunny.
+night clear|the stars are so clear tonight.
+night clear|i can see a hundred stars. two hundred.
+night clear|*traces constellations with a finger*
+night clear|the moon's so bright, everything's silver.
+night rain|rain at night is the coziest thing.
+night snow|snow under the moon is magic.
+morning clear|the morning sun is so gentle.
+morning mist|the morning mist is lifting slowly.
+evening clear|look at that sunset!
+evening clear|the clouds are pink and gold.
+evening rain|the rain's making the evening extra cozy.
+the weather's being nice today. well, interesting.
+i wonder what the weather will do tomorrow.
+the wind's changing. i can feel it.
+*sniffs the air* something's coming.
+the clouds are moving fast today.
+*watches the sky change*
+i like all the weathers. they're all different presents.
+the sky can't make up its mind today.
+there's a little breeze. hello, breeze.
+the air feels different. softer.
+*looks up to check the sky*
+i think the weather's changing its mind.
+summer|it's so warm today. summer's showing off.
+summer|i could sit in the shade all day.
+winter|winter's here. time for warm socks.
+spring|spring's waking everything up.
+autumn|autumn's painting everything gold.
+critter|*fluffs up against the cold*
+critter|*shakes off the water*
+critter|*sniffs the wind*
+witch|*holds hat on in the breeze*
+witch|my hat's catching all the weather.
+
+## @idle_item min=150
+ooh, the {itemName}.
+*looks at the {itemName} thoughtfully*
+i like that {itemName}.
+*gives the {itemName} a gentle poke*
+the {itemName} looks happy there.
+hmm, i wonder what the {itemName} is thinking.
+*sits next to the {itemName}*
+that {itemName} has a nice shape.
+*circles the {itemName} slowly*
+the {itemName} is still here. good.
+i keep looking at the {itemName}.
+*tilts head at the {itemName}*
+what a funny {itemName}.
+*hums to the {itemName}*
+i should show the {itemName} to someone.
+the {itemName} catches the light nicely.
+*taps the {itemName} twice for luck*
+i've grown quite fond of the {itemName}.
+the {itemName} would look nice by the nest.
+*straightens the {itemName}*
+i wonder where the {itemName} came from.
+is the {itemName} lonely? i'll stay near it.
+*sniffs the {itemName}*
+hello, {itemName}.
+the {itemName} and i have an understanding.
+*leans against the {itemName}*
+i bet the {itemName} has a story.
+*polishes the {itemName} with a sleeve*
+the {itemName} makes the hollow feel fuller.
+*sneaks another look at the {itemName}*
+i'm keeping an eye on the {itemName}.
+that {itemName}'s my favourite thing right now.
+*nudges the {itemName} a little to the left*
+perfect. the {itemName} is perfect there.
+the {itemName} looks better in the sun.
+i'm going to draw the {itemName} later.
+*whispers something to the {itemName}*
+the {itemName}'s been very well-behaved today.
+*pats the {itemName}*
+i wonder if the {itemName} likes it here.
+*picks up the {itemName}, then puts it back gently*
+the {itemName} needs a name. i'll think of one.
+the {itemName} is a good listener.
+*admires the {itemName} from a distance*
+i've never seen a {itemName} quite like that one.
+*walks a slow circle around the {itemName}*
+the {itemName}'s shadow is fun.
+i'll tell the frog about the {itemName}.
+*stares at the {itemName}, fascinated*
+the {itemName} looks a bit sleepy.
+the {itemName} looks extra bouncy today.
+*counts the things near the {itemName}*
+i'm glad the {itemName} came to live here.
+*sits and studies the {itemName}*
+is the {itemName} getting dusty? *blows on it*
+the {itemName} would make a good pillow. maybe.
+*checks the {itemName} is still there*
+i like having the {itemName} around.
+the {itemName} is so {itemName}-ish. in a good way.
+*gives the {itemName} a little bow*
+the {itemName} and the moss go well together.
+i've decided the {itemName} is lucky.
+*holds the {itemName} up to the light*
+i wonder what the {itemName} would say if it could talk.
+*hugs the {itemName}*
+the {itemName} reminds me of something.
+let's keep the {itemName} safe.
+*sets the {itemName} down very carefully*
+the {itemName}'s at its best right there.
+i could play with the {itemName} later.
+*draws a circle around the {itemName} in the moss*
+the {itemName} needs a friend. i'll be its friend.
+oh, the {itemName} moved! no it didn't. i did.
+*gently spins the {itemName}*
+i'm writing a poem about the {itemName}. "{itemName}, you are good."
+*looks between the {itemName} and the sky*
+the {itemName} is shiny in its own way.
+*sits on the moss facing the {itemName}*
+i'll remember the {itemName} forever. or until lunch.
+everyone should see the {itemName}.
+*arranges some pebbles around the {itemName}*
+the {itemName} looks proud.
+*peeks at the {itemName} from behind a tree*
+that {itemName} wasn't there yesterday. was it?
+i think the {itemName} likes me back.
+*tries to balance the {itemName}*
+the {itemName} is a bit wobbly. like me.
+*says goodnight to the {itemName}*
+the {itemName} would be good in a story.
+*follows the {itemName} with eyes*
+i'll guard the {itemName}.
+*puts a flower next to the {itemName}*
+the {itemName} has the nicest colour.
+i'm going to name a song after the {itemName}.
+*gives the {itemName} a thumbs up*
+shy|*looks at the {itemName}, then looks away, then looks again*
+shy|i like the {itemName}. i won't tell it, though.
+bold|the {itemName} is mine to protect!
+bold|i bet i could carry the {itemName} with one hand.
+playful|ooh, i could make a game with the {itemName}!
+playful|*bounces the {itemName}*
+serious|the {itemName} is quite well made, actually.
+serious|i've been studying the {itemName}. fascinating.
+tidy|the {itemName} should be lined up properly.
+tidy|*dusts the {itemName}*
+messy|the {itemName} looks better a bit wonky.
+messy|*leaves the {itemName} exactly where it fell*
+curious|how does the {itemName} work?
+curious|i wonder what's inside the {itemName}.
+happy|the {itemName} makes me smile.
+happy|*does a little dance next to the {itemName}*
+sad|(sad)the {itemName} is keeping me company.
+sad|(sad)*hugs the {itemName} quietly*
+sleepy|(sleepy)the {itemName} looks comfy…
+sleepy|(sleepy)*dozes off beside the {itemName}*
+grumpy|(grumpy)hmph. the {itemName}'s alright, i suppose.
+grumpy|(grumpy)don't touch my {itemName}.
+excited|(excited)the {itemName}! the {itemName}!
+anxious|the {itemName}'s still safe. good.
+night|the {itemName} looks different in the moonlight.
+night|*says goodnight to the {itemName}*
+morning|good morning, {itemName}.
+rain|the {itemName}'s getting wet. should i move it?
+rain|*shields the {itemName} from the rain*
+snow|the {itemName} has a little snow hat now.
+petals|a petal landed on the {itemName}. pretty.
+critter|*sniffs the {itemName} all over*
+critter|*paws at the {itemName}*
+critter|*curls up next to the {itemName}*
+witch|maybe i could make the {itemName} sparkle. *wand twitch*
+witch|*taps the {itemName} with a wand, nothing happens* hm.
+friend+|you gave me the {itemName}, didn't you? i love it.
+best+|every time i see the {itemName} i think of you.
+the {itemName} is a treasure. a real one.
+*makes a little sign for the {itemName}*
+*practises a trick next to the {itemName}*
+the {itemName} deserves a party.
+i'll write the {itemName} in my diary.
+*pretends the {itemName} is a boat*
+*pretends the {itemName} is a castle*
+*sings softly to the {itemName}*
+i hope the {itemName} stays forever.
+*waves at the {itemName}*
+the {itemName} is having a nice day, i think.
+*carefully counts the bumps on the {itemName}*
+if the {itemName} had a hat, i'd tip it.
+
+## @nap min=150
+(sleepy)zzz…
+(sleepy)mm… five more minutes…
+(sleepy)*snores softly*
+(sleepy)…pancakes…
+(sleepy)*mumbles something about the moon*
+(sleepy)…no, the blue one…
+(sleepy)zzz… zzz…
+(sleepy)*rolls over*
+(sleepy)…hehe… tickles…
+(sleepy)*smiles in sleep*
+(sleepy)…don't eat the hat…
+(sleepy)mm… warm…
+(sleepy)*tiny snore*
+(sleepy)…i can fly…
+(sleepy)*curls up tighter*
+(sleepy)…more cake please…
+(sleepy)*sighs contentedly*
+(sleepy)…the frog says hello…
+(sleepy)zzz… hm?… zzz…
+(sleepy)*kicks one foot*
+(sleepy)…catch the star…
+(sleepy)*nose twitches*
+(sleepy)…i love you, moss…
+(sleepy)*hugs a pillow*
+(sleepy)…not yet… not yet…
+(sleepy)mm… so soft…
+(sleepy)*sleep-giggles*
+(sleepy)…where did the bubbles go…
+(sleepy)*tucks hands under cheek*
+(sleepy)…three biscuits… four…
+(sleepy)zzz… zzz… zzz…
+(sleepy)…shh, the fish are sleeping…
+(sleepy)*hat slips over eyes*
+(sleepy)…yes, i'll be the captain…
+(sleepy)*snuffles*
+(sleepy)…that's a big mushroom…
+(sleepy)*sleep-waves*
+(sleepy)…sparkles everywhere…
+(sleepy)mm… nice…
+(sleepy)*breathes slowly*
+(sleepy)…the bridge is singing…
+(sleepy)*snores a tiny tune*
+(sleepy)…my turn… my turn…
+(sleepy)*wriggles into a comfier spot*
+(sleepy)…hello, cloud…
+(sleepy)zzz… mm…
+(sleepy)…tea, please… with honey…
+(sleepy)*dreams with a little frown, then smiles*
+(sleepy)…i found it…
+(sleepy)*pulls the blanket up*
+(sleepy)…wait for me…
+(sleepy)*sleep-hums the music-box tune*
+(sleepy)…so many stars…
+(sleepy)*one leg twitches like running*
+(sleepy)…catch… catch…
+(sleepy)…the moon's a cookie…
+(sleepy)*sleeps like a little loaf*
+(sleepy)…don't go…
+(sleepy)*a bubble floats from their nose*
+(sleepy)…butterflies… so many…
+(sleepy)zzz… *snort* …zzz.
+(sleepy)…the snow's warm…
+(sleepy)*nuzzles the moss*
+(sleepy)…i'm a fish now…
+(sleepy)*sleep-talks in a made-up language*
+(sleepy)…yes… the purple one…
+(sleepy)*sleeps with mouth slightly open*
+(sleepy)…sing it again…
+(sleepy)*sprawls out like a starfish*
+(sleepy)…i'm the queen of the pond…
+(sleepy)*curls into a ball*
+(sleepy)…more blankets…
+(sleepy)zzz… hehe… zzz…
+(sleepy)…hold my hand…
+(sleepy)*sleeps very peacefully*
+(sleepy)…the bees are dancing…
+(sleepy)*snores a bit louder*
+(sleepy)…we won…
+(sleepy)*smacks lips*
+(sleepy)…soup…
+(sleepy)*tucks feet in*
+(sleepy)…don't wake the dragon… nice dragon…
+(sleepy)mm-hmm…
+(sleepy)…the moss is a bed… the bed is moss…
+(sleepy)*sleep-sighs*
+(sleepy)…i can see the whole hollow…
+(sleepy)*pulls hat down over face*
+(sleepy)…one more story…
+(sleepy)*breathes in, breathes out*
+(sleepy)…let's go to the stars…
+(sleepy)*snoozes in a sunbeam*
+(sleepy)…it's raining jellybeans…
+(sleepy)*rolls onto back*
+(sleepy)…i'm not sleepy… zzz…
+(sleepy)*a little sleepy sparkle drifts up*
+(sleepy)…the owl knows…
+(sleepy)…carrots… so many carrots…
+(sleepy)*holds a pebble tight while sleeping*
+(sleepy)…found my sock…
+(sleepy)zzz… zzz…
+(sleepy)*sleeps soundly*
+(sleepy)…goodnight, everyone…
+(sleepy)*curls around the warm spot*
+night|(sleepy)*sleeps under the stars*
+night|(sleepy)…moonlight… so soft…
+night|(sleepy)*snores along with the crickets*
+day|(sleepy)*naps in a sunny patch*
+day|(sleepy)…just a little afternoon nap…
+morning|(sleepy)…not morning yet… not yet…
+evening|(sleepy)*dozes as the sky turns orange*
+rain|(sleepy)*sleeps to the sound of the rain*
+rain|(sleepy)…drip… drop… zzz…
+snow|(sleepy)*sleeps snug as a bug*
+snow|(sleepy)…snowflakes… cozy…
+petals|(sleepy)*petals land on the sleeping face*
+mist|(sleepy)*naps in the soft mist*
+critter|(sleepy)*tail curled over nose*
+critter|(sleepy)*paws twitch, chasing dream-butterflies*
+critter|(sleepy)*ears flick in sleep*
+critter|(sleepy)*sleeps in a perfect circle*
+critter|(sleepy)*tiny squeak in sleep*
+witch|(sleepy)*hat tumbles off, still asleep*
+witch|(sleepy)…abracadabra… zzz…
+witch|(sleepy)*wand glows faintly while dreaming*
+witch|(sleepy)…the potion's done… zzz…
+happy|(sleepy)*sleeps with a big smile*
+sad|(sleepy)*sniffles a little in sleep*
+sad|(sleepy)…it's okay… it's okay…
+friend+|(sleepy)…{playerName}…
+friend+|(sleepy)…you're here… good…
+best+|(sleepy)…my best friend… zzz…
+devoted|(sleepy)…love you… {playerName}… zzz…
+(sleepy)*sleeps like nothing in the world could bother them*
+(sleepy)…the end… zzz…
+(sleepy)*a soft snore, then a soft smile*
+
+## @moment min=120
+morning|*stretches up high, then touches toes*
+morning|morning stretches! reach, reach!
+morning|*splashes face with dew*
+morning|*yawns and rubs eyes*
+morning|good morning, hollow!
+morning|*opens arms to the sunrise*
+morning|time to start the day. slowly.
+morning|*checks if the flowers woke up too*
+morning|*fixes bedhead with a hand, gives up*
+morning|*breathes in the fresh morning air*
+morning|i wonder what today will bring.
+morning|*waves at the sun*
+morning|a fresh new day. hello.
+morning|*shakes out the sleepiness*
+morning|let's make today a kind one.
+morning|*tidies hair, puts hat on*
+morning|the early bird gets… a lovely view.
+morning|*sips some imaginary tea*
+morning|breakfast first. then everything else.
+morning|the morning's so quiet and new.
+day|*looks around in the bright midday light*
+day|it's the busy part of the day.
+day|*sits down for a little rest*
+day|lunchtime! is it lunchtime? it feels like lunchtime.
+day|*fans face with a leaf*
+day|the sun's high and so am i. on happiness.
+day|*sits in the shade of a tree*
+day|time for a midday snack.
+day|*hums while doing nothing in particular*
+day|the afternoon's so long and lazy.
+day|*takes a deep breath of warm air*
+day|perfect time for a tea break.
+day|*pours some pretend tea for the frog*
+day|i love a lazy afternoon.
+day|*watches the busy bees*
+day|half the day's done. half is left. lovely.
+evening|*watches the sun go down*
+evening|the evening's so golden.
+evening|*yawns a little*
+evening|nearly time for bed. nearly.
+evening|*waves goodbye to the sun*
+evening|the fireflies are waking up.
+evening|*sits and watches the sky change colour*
+evening|time to wind down.
+evening|*wraps up warm*
+evening|the shadows are long and sleepy.
+evening|*hums a slow evening song*
+evening|the first star! make a wish.
+evening|*heads towards the cozy spot*
+evening|another lovely day nearly done.
+evening|*closes eyes and listens to the evening*
+evening|time to think about the day.
+evening|let's have something warm to drink.
+evening|*lights a little lantern*
+night|*looks up at the stars*
+night|everything's so peaceful at night.
+night|*pulls a blanket around*
+night|the moon's keeping watch.
+night|*tiptoes quietly*
+night|night-time is for whispering.
+night|*yawns big*
+night|the crickets are singing the night song.
+night|*finds the softest spot to settle*
+night|i can see the stars twinkling.
+night|*listens to the owl hoot*
+night|the night is soft and dark and safe.
+night|*makes a wish on a star*
+night|bedtime's coming. i can feel it.
+night|the fireflies are like little lanterns.
+night|*looks for shooting stars*
+night|everything's sleeping. shh.
+night|the hollow looks magic at night.
+night|*shivers a little in the cool air*
+night|night sounds are so cozy.
+*does a little stretch*
+*takes a deep breath*
+*sits down for a moment*
+*hums quietly*
+*looks around contentedly*
+*fiddles with a sleeve*
+*taps a foot to an invisible beat*
+*brushes off some moss*
+*adjusts hat*
+*smiles at nothing in particular*
+*twiddles thumbs*
+*looks up at the sky*
+*rocks back and forth on heels*
+*picks a bit of grass and twirls it*
+*watches a cloud drift past*
+*leans against a tree*
+*sighs happily*
+*does a tiny spin*
+*counts on fingers*
+*looks at own reflection in a puddle*
+*shakes out arms*
+*brushes hair out of eyes*
+*taps chin thoughtfully*
+*does a small curtsey to the moss*
+*bounces on toes*
+*looks over at friends*
+*waves at a passing bird*
+*hugs self happily*
+*holds out a hand for a butterfly*
+*traces a pattern in the moss*
+*checks pockets*
+*straightens up proudly*
+*shrugs at nothing*
+*plays with a leaf*
+*looks over at you and smiles*
+critter|*scratches behind an ear*
+critter|*grooms a paw*
+critter|*shakes from nose to tail*
+critter|*sits up tall, looking around*
+critter|*rolls in the grass*
+critter|*yawns with a tiny squeak*
+critter|*stretches front paws out*
+critter|*sniffs the air*
+critter|*circles three times and sits*
+critter|*wiggles nose*
+witch|*twirls wand absent-mindedly*
+witch|*polishes the hat charm*
+witch|*practises a wand flourish*
+witch|*flips through a tiny spellbook*
+witch|*sparkles fizz off the wand tip*
+witch|*straightens capelet*
+witch|*re-ties a braid ribbon*
+witch|*peers into an imaginary crystal ball*

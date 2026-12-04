@@ -14,6 +14,7 @@ import { drawEgg } from './art2d.js';
 import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
 import { ChatSystem } from './chat.js';
 import { lineFor, ensureDialogueData } from './dialogue.js';
+import { loadPacks } from './dialogue-packs.js';
 import { ensureMemory, remember, applyTimeAway, pickCallback, markCallbackUsed } from './memory.js';
 import { timeAgoText } from './util.js';
 import { installItems } from './item-play.js';
@@ -45,6 +46,7 @@ const params = new URLSearchParams(location.search);
 
 class Game {
   constructor() {
+    this.sessionStart = Date.now();
     this.canvas = document.getElementById('game');
     this.settings = loadSettings();
     this.renderer = new Renderer(this.canvas);
@@ -104,6 +106,8 @@ class Game {
     this.fps = { acc: 0, frames: 0, low: 0 };
     this.last = performance.now();
     requestAnimationFrame((t) => this.frame(t));
+    // the big dialogue library arrives a pack at a time once the hollow is up (never blocks anything)
+    setTimeout(() => loadPacks().then((n) => { this.packLines = n; }).catch((e) => console.warn('packs', e)), 1200);
     // the hosted web version is static (no AI proxy): skip the check so nothing 404s; saves stay in this browser
     this.staticHost = !!document.querySelector('meta[name="ph-static"]');
     if (!this.staticHost) fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});
@@ -532,6 +536,7 @@ class Game {
     this.focusId = c.id;
     if (!c.brain) { this.simplePet(c); return 'ok'; }
     const r = c.brain.pet(x, y);
+    this.petTalk(c, r);
     this.onPetted?.(c, r);
     return r || 'ok';
   }
@@ -564,13 +569,43 @@ class Game {
   }
 
   // ---------- ambient speech (brain hooks) ----------
+  /** Sometimes a pat gets a little line back (from the shared @petted pool or her own voice). */
+  petTalk(c, r) {
+    try {
+      this.lastPlayerTouch = Date.now();
+      if (this.scene !== 'game' || this.speech.sayingFor(c) || r === 'woken') return;
+      const now = Date.now();
+      if (now - (c._petTalkAt || 0) < 9000 || Math.random() > (r === 'sleepy-pet' ? 0.25 : 0.45)) return;
+      c._petTalkAt = now;
+      const intent = r === 'sleepy-pet' ? 'nap' : 'petted';
+      const l = lineFor(c, intent, { ...this.chat.env(c), noExtras: true });
+      this.speech.say(c, l.text, l.emotion || (intent === 'nap' ? 'sleepy' : 'happy'), { thought: l.text.startsWith('*'), hold: 1.8 });
+    } catch (e) { console.warn(e); }
+  }
+  /** Which ambient pool to speak from: weather, nearby things, self-talk, little moments, wandering, ignored. */
+  idleIntent(c, env) {
+    const quiet = Date.now() - Math.max(this.lastPlayerTouch || 0, this.chat.lastMsgAt || 0, this.sessionStart || 0);
+    const roll = Math.random();
+    if (quiet > 150000 && roll < 0.18) return 'ignored';
+    if (env.weather && env.weather !== 'clear' && roll < 0.36) return 'idle_weather';
+    if (env.itemName && roll < 0.5) return 'idle_item';
+    if (roll < 0.6) return 'unprompted';
+    if (roll < 0.74) return 'monologue';
+    if (roll < 0.84) return 'moment';
+    if (roll < 0.92) return 'wander';
+    return 'idle';
+  }
   onIdleChatter(c) {
     if (this.scene !== 'game' || this.speech.sayingFor(c) || this.chatFocusedRecently()) return;
-    const r = lineFor(c, Math.random() < 0.25 ? 'unprompted' : 'idle', { ...this.chat.env(c), noExtras: true });
+    const env = { ...this.chat.env(c), noExtras: true };
+    const intent = this.idleIntent(c, env);
+    const r = lineFor(c, intent, env);
+    this.lastIdlePick = { who: c.name, intent, ...(r.debug?.chosen || {}) };
     this.speech.say(c, r.text, 'content', { thought: r.text.startsWith('*') || r.text.length < 14, hold: 2.2 });
   }
   onDream(c) {
     if (this.scene !== 'game' || this.speech.sayingFor(c)) return;
+    if (Math.random() < 0.35) { const n = lineFor(c, 'nap', { ...this.chat.env(c), noExtras: true }); this.speech.say(c, n.text, 'sleepy', { thought: true, hold: 2.2, speed: 18 }); return; }
     let text = null;
     try { text = this.living?.dream(c); } catch (e) { console.warn(e); }
     if (!text) text = lineFor(c, 'dream', { ...this.chat.env(c), noExtras: true }).text;

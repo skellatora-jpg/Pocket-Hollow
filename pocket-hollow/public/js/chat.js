@@ -2,7 +2,7 @@
 // reply side-effects (actions, stats, memory) and the dialogue debug panel (toggle with `).
 import { el } from './ui.js';
 import { detect } from './intents.js';
-import { offlineReply, lineFor, factClause, ensureDialogueData } from './dialogue.js';
+import { offlineReply, lineFor, factClause, ensureDialogueData, PACKS } from './dialogue.js';
 import { remember, pickCallback, markCallbackUsed, lastActivity, addPlayerFact, memoryDigest, favouriteItem, diaryLines } from './memory.js';
 import { traitTags, driftTrait } from './brain.js';
 import { season } from './menu.js';
@@ -309,6 +309,7 @@ export class ChatSystem {
   // ---------- debug panel ----------
   renderDebug(c, det, reply) {
     if (!this.debugOn) return;
+    const g = this.g;
     const d = reply.debug || {};
     const sp = c.data.speech || {};
     const row = (k, v) => el('div', { class: 'dbg-row' }, el('b', {}, k), el('span', {}, v));
@@ -319,7 +320,11 @@ export class ChatSystem {
       row('fixes / neg', [det.fixes.join(', '), det.negations.join(', ')].filter(Boolean).join(' | ') || '–'),
       row('entities', JSON.stringify({ names: det.entities.names, foods: det.entities.foods, places: det.entities.places, facts: det.entities.facts.map((f) => f.type + ':' + f.value) })),
       row('context', d.ctx ? `${d.ctx.mood} · ${d.ctx.traits.join('/')} · ${d.ctx.bond} · ${d.ctx.time} · ${d.ctx.weather} · ${d.ctx.energy || '–'}` : '–'),
-      row('chosen', d.chosen ? `${d.chosen.id}  ${d.chosen.score ?? ''}  ${d.chosen.why || ''}` : '–'),
+      row('voice / pool', `${d.voice || '–'} · ${d.pool || '–'}`),
+      row('pack · line', d.chosen ? `${d.chosen.pack || 'core'} · ${d.chosen.id}` : '–'),
+      row('chosen', d.chosen ? `${d.chosen.score ?? ''}  ${d.chosen.why || ''}` : '–'),
+      row('last idle', g.lastIdlePick ? `${g.lastIdlePick.who}: ${g.lastIdlePick.intent} → ${g.lastIdlePick.pack || 'core'} · ${g.lastIdlePick.id || '–'}` : '–'),
+      row('packs', Object.entries(PACKS).map(([k, v]) => `${k} ${v.count}`).join(' · ') || 'loading…'),
       row('extras', (d.extras || []).join(', ') || '–'),
       row('filtered', d.filtered ? `recent ${d.filtered.recent} · tags ${d.filtered.tags} · slots ${d.filtered.slots}` : '–'),
       row('recent', `templates ${sp.recentT?.length || 0}/100 · openers ${sp.recentO?.length || 0}/15 · closers ${sp.recentC?.length || 0}/15`),
