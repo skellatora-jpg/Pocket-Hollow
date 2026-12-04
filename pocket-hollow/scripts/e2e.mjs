@@ -15,7 +15,7 @@ const { chromium, devices } = playwright;
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const shots = path.join(root, 'shots');
 fs.mkdirSync(shots, { recursive: true });
-const PORT = 5199;
+const PORT = Number(process.env.E2E_PORT) || 5199;
 const BASE = `http://localhost:${PORT}`;
 
 const server = spawn(process.execPath, ['server.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), ANTHROPIC_API_KEY: '' }, stdio: 'pipe' });

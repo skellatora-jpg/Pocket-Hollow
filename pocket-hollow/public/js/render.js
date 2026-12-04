@@ -551,13 +551,14 @@ export class Renderer {
         if (p.y > 1) { p.y -= 1.05; p.x = Math.random(); }
         ctx.globalAlpha = 0.5 + p.s * 0.5; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, 1.2 + p.s * 2.4, 0, TAU); ctx.fill();
       }
-    } else if (weather === 'petals') {
-      for (let i = 0; i < Math.floor(n * 0.35); i++) {
+    } else if (weather === 'petals' || weather === 'leaves') {
+      const leaves = weather === 'leaves';
+      for (let i = 0; i < Math.floor(n * (leaves ? 0.25 : 0.35)); i++) {
         const p = this.weatherParts[i]; p.y += dt * (0.04 + p.v * 0.05); p.x += (0.03 + Math.sin(this.time + p.r) * 0.03) * dt; p.r += dt * (1 + p.s);
         if (p.y > 1) { p.y -= 1.05; p.x = Math.random(); } if (p.x > 1) p.x -= 1;
-        ctx.fillStyle = p.s > 0.5 ? 'rgba(255,190,210,0.85)' : 'rgba(255,214,196,0.85)';
+        ctx.fillStyle = leaves ? (p.s > 0.66 ? 'rgba(255,140,70,0.9)' : p.s > 0.33 ? 'rgba(240,190,80,0.9)' : 'rgba(205,90,70,0.9)') : p.s > 0.5 ? 'rgba(255,190,210,0.85)' : 'rgba(255,214,196,0.85)';
         ctx.save(); ctx.translate(p.x * w, p.y * h); ctx.rotate(p.r); ctx.scale(1, Math.abs(Math.sin(p.r * 0.7)) * 0.7 + 0.3);
-        ctx.beginPath(); ctx.ellipse(0, 0, 5, 3, 0, 0, TAU); ctx.fill(); ctx.restore();
+        ctx.beginPath(); if (leaves) ctx.ellipse(0, 0, 7, 3.5, 0, 0, TAU); else ctx.ellipse(0, 0, 5, 3, 0, 0, TAU); ctx.fill(); ctx.restore();
       }
     } else if (weather === 'mist') {
       for (const m of this.mist) {

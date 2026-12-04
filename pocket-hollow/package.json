@@ -8,12 +8,64 @@
     "start": "node server.js",
     "check-dialogue": "node scripts/check-dialogue.mjs",
     "playtest": "node scripts/playtest.mjs",
-    "test": "node scripts/e2e.mjs"
+    "test": "node scripts/e2e.mjs",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win portable --x64",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux AppImage",
+    "icon": "node scripts/make-icon.mjs",
+    "check-recipes": "node scripts/check-recipes.mjs",
+    "check-qa": "node scripts/check-qa.mjs"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "main": "desktop/main.mjs",
+  "author": "Pocket Hollow",
+  "build": {
+    "appId": "com.pockethollow.game",
+    "productName": "Pocket Hollow",
+    "artifactName": "PocketHollow-${version}-${os}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**",
+      "public/**",
+      "ai-proxy.js",
+      "build/icon.png",
+      "package.json",
+      "!public/**/*.map"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "PocketHollow.exe"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.games"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Game"
+    }
   }
 }

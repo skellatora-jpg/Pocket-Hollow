@@ -124,15 +124,15 @@ export async function tag(body = {}) {
 
 const COMBINE_SCHEMA = {
   type: 'object',
-  properties: { name: { type: 'string' }, emoji: { type: 'string' }, line: { type: 'string' } },
-  required: ['name', 'emoji', 'line'],
+  properties: { name: { type: 'string' }, allowed: { type: 'boolean' }, emoji: { type: 'string' }, line: { type: 'string' } },
+  required: ['name', 'allowed', 'emoji', 'line'],
   additionalProperties: false,
 };
 
 export async function combine(body = {}) {
   try {
     const out = await ask({
-      system: 'You invent whimsical, wholesome results of combining two objects in a cozy pet game. name: 1-3 words, lowercase. line: a short lowercase reaction from the little character.',
+      system: 'You invent whimsical, wholesome results of combining two objects in a cozy pet game. name: 1-3 words, lowercase. line: a short lowercase reaction from the little character. Set allowed=false if either object or the result is not suitable for a cozy all-ages game.',
       user: `combine "${clip(body.a, 40)}" with "${clip(body.b, 40)}"`,
       schema: COMBINE_SCHEMA,
       maxTokens: 600,

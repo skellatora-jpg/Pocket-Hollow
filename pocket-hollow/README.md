@@ -2,13 +2,20 @@
 
 A cozy 3D virtual-pet game for the browser: a little witch lives on a floating moss island, remembers you, and chats.
 
-## Run
+## Play
+- **Windows:** download `PocketHollow.exe` from the [Releases page](../../releases/latest) and double-click it. No install needed; your hollow is saved between launches.
+- **In a browser:** `npm install` then `npm start`, and open http://localhost:5173. No build step. Everything works offline without an API key.
+
+## Desktop app (.exe)
+The desktop app is the same game wrapped in Electron (`desktop/main.mjs`). It serves the game from a private `app://` address, so saves persist.
 ```
-cd pocket-hollow
-npm install        # optional: only needed for AI chat
-npm start          # then open http://localhost:5173
+npm install
+npm run desktop      # run it as a desktop app
+npm run dist:win     # build dist/PocketHollow.exe (portable, single file)
+npm run dist:mac     # .dmg (on a Mac)
+npm run dist:linux   # .AppImage
 ```
-No build step. Everything works offline without an API key.
+Pushing a tag like `v0.2.0` builds the .exe on GitHub Actions and attaches it to a release (`.github/workflows/desktop.yml`). Optional AI chat in the desktop app: put a `.env` file containing `ANTHROPIC_API_KEY=...` next to the .exe.
 
 ## Controls
 - Type to chat; `/help` lists commands. `/adopt hedgewitch` (or `alchemist`, `starseer`) invites a friend.
@@ -33,6 +40,14 @@ Characters are built from primitives in `public/js/character-art.js`. Each witch
 - Shapes are the procedural builders in `public/js/spawn-art.js` (`B`, plus `ALIAS` for reusing one). Unknown shapes fall back to an emoji card. Open `/items.html?page=0` (pages 0–5) to see every item.
 - Names that aren't in the catalogue: fuzzy/plural/alias match → the head noun ("chocolate cake" → cake) → AI tagging via `/api/tag` when a key is set → keyword guesses. Results are cached in localStorage. Unsuitable requests get a gentle no (blocklist in `catalogue.js`).
 - Reaction lines are the `react_*` groups in `dialogue-data/reactions-*.js`.
+
+## Weather & critters
+Weather follows the season and changes every few minutes; `/weather rain` (or snow, petals, leaves, mist, clear, auto) picks it yourself. Critters, dreams and time-of-day moods live in `public/js/living.js`; their lines are in `dialogue-data/world-lines.js`.
+
+## Things they do on their own
+- **Use objects:** they sit on chairs, nap in beds, wear hats and crowns, read books, play instruments (friends dance along), water flowers, cuddle teddies, ride brooms, bounce on trampolines, open presents and more (`public/js/uses.js`, lines in `dialogue-data/use-lines.js`). Ask them ("wear the crown", "sit on the chair"), use `/use drum`, or drop a thing on them.
+- **Answer questions about themselves:** favourite colour, food, animal, season, song, book, smell, number and more, plus age, home, fears, dreams and best friend. Each character settles on their own answers and keeps them, says why if you ask "why?", and often asks you back (`public/js/qa.js`, checked by `npm run check-qa`).
+- **Recipes, gifts, tricks:** `/combine`, `/give`, `/teach`, `/trick`, `/nest`, `/recipes` (`public/js/interact.js`).
 
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.

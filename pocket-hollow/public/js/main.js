@@ -8,7 +8,7 @@ import { SpeechSystem } from './speech.js';
 import { UI, el } from './ui.js';
 import { SaveManager, loadSettings, saveSettings } from './save.js';
 import { Transitions } from './transitions.js';
-import { Menu } from './menu.js';
+import { Menu, season } from './menu.js';
 import { rand, pick, clamp, chance, ease } from './util.js';
 import { drawEgg } from './art2d.js';
 import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
@@ -19,6 +19,9 @@ import { timeAgoText } from './util.js';
 import { installItems } from './item-play.js';
 import { Social, relation, friendLabel } from './social.js';
 import { Hints } from './hints.js';
+import { Living } from './living.js';
+import { Interact } from './interact.js';
+import { Uses } from './uses.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -42,7 +45,7 @@ class Game {
     this.busy = false;
     // Each launch the menu picks a random time of day and weather.
     this.menuDayT = params.has('t') ? Number(params.get('t')) : rand(0, 1);
-    const wx = ['clear', 'clear', 'petals', 'rain', 'mist', 'snow'];
+    const wx = { winter: ['clear', 'snow', 'snow', 'mist'], spring: ['clear', 'petals', 'petals', 'rain'], summer: ['clear', 'clear', 'petals', 'rain'], autumn: ['clear', 'leaves', 'leaves', 'rain', 'mist'] }[season().key] || ['clear'];
     this.weather = params.get('weather') || pick(wx);
     this.dayT = this.menuDayT;
 
@@ -57,6 +60,9 @@ class Game {
     this.social = new Social(this);
     this.friendLabel = friendLabel; this.relation = relation;
     this.hints = new Hints(this);
+    try { this.living = new Living(this); } catch (e) { console.error('living', e); }
+    try { this.interact = new Interact(this); } catch (e) { console.error('interact', e); }
+    try { new Uses(this); } catch (e) { console.error('uses', e); }
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
@@ -507,8 +513,10 @@ class Game {
   }
   onDream(c) {
     if (this.scene !== 'game' || this.speech.sayingFor(c)) return;
-    const r = lineFor(c, 'dream', { ...this.chat.env(c), noExtras: true });
-    this.speech.say(c, r.text, 'sleepy', { thought: true, hold: 2.5, speed: 20 });
+    let text = null;
+    try { text = this.living?.dream(c); } catch (e) { console.warn(e); }
+    if (!text) text = lineFor(c, 'dream', { ...this.chat.env(c), noExtras: true }).text;
+    this.speech.say(c, text, 'sleepy', { thought: true, hold: 2.5, speed: 20 });
   }
   chatFocusedRecently() { return this.chatFocused || (this.chat.lastMsgAt && Date.now() - this.chat.lastMsgAt < 12000); }
 
@@ -519,7 +527,7 @@ class Game {
   }
   updateAmbience() {
     const n = nightness(this.dayT);
-    this.audio.setAmbience({ rain: this.weather === 'rain' ? 1 : 0, crickets: n > 0.5 && this.weather !== 'rain' && this.weather !== 'snow' ? 1 : 0, birds: n < 0.4 && this.weather !== 'rain' ? 1 : 0, wind: this.weather === 'mist' || this.weather === 'snow' ? 1 : 0.2 });
+    this.audio.setAmbience({ rain: this.weather === 'rain' ? 1 : 0, crickets: n > 0.5 && this.weather !== 'rain' && this.weather !== 'snow' ? 1 : 0, birds: n < 0.4 && this.weather !== 'rain' ? 1 : 0, wind: this.weather === 'mist' || this.weather === 'snow' ? 1 : this.weather === 'leaves' ? 0.6 : 0.2 });
     this.world.wind = this.weather === 'rain' ? 0.6 : this.weather === 'mist' ? 0.4 : 0.2;
   }
 
@@ -549,6 +557,9 @@ class Game {
       if (this.scene === 'game') this.chat.update(dt);
       try { this.social.update(dt); } catch (e) { console.warn('social', e); }
       try { this.hints.update(dt); } catch (e) { console.warn('hints', e); }
+      try { this.living?.update(dt); } catch (e) { console.warn('living', e); }
+      try { this.interact?.update(dt); } catch (e) { console.warn('interact', e); }
+      try { this.uses?.update(dt); } catch (e) { console.warn('uses', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);
@@ -568,10 +579,11 @@ class Game {
     r.drawSky(this.dayT, this.weather);
     r.drawArena(this.dayT, this.arenaSkin || 'moss');
     this.world.sync(dt);
+    try { this.living?.sync(); } catch (e) { console.warn(e); }
     r.drawFireflies(this.dayT);
     r.render3D();
     this.particles.draw();
-    r.drawWeather(dt, this.weather, this.settings.calm ? 0.5 : 1);
+    r.drawWeather(dt, this.weather, (this.settings.calm ? 0.5 : 1) * (this.living?.intensity ?? 1));
     this.speech.draw(ctx, r);
     this.onDrawOverlay?.(ctx);
     r.drawVignette();

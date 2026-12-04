@@ -224,6 +224,7 @@ export class Brain {
     else if (st === 'follow') this.updFollow(dt);
     else if (st === 'chase') this.updChase(dt);
     else if (st === 'social') { if (this.t > this.dur) this.set('idle', 2); }
+    else if (st === 'use') { if (this.t > this.dur) this.set('idle', 2); }   // driven by uses.js
   }
 
   updIdle(dt) {

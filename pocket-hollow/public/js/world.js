@@ -44,6 +44,8 @@ export class Character {
   yawn() { if (this.action || this.anim.sleeping) return; this.action = { type: 'yawn', t: 0, dur: 1.8 }; this.setEmotion('yawn', 1.8); this.stop(); this.world.audio?.sfx('yawn', { pitch: this.look.voice }); }
   dance(dur = 5) { this.forcedSleep = false; this.anim.sleeping = false; this.brain?.set('idle', 2); this.action = { type: 'dance', t: 0, dur, beat: 0 }; this.setEmotion('joy', dur); this.stop(); }
   cheer() { this.forcedSleep = false; this.anim.sleeping = false; this.brain?.set('idle', 2); this.action = { type: 'cheer', t: 0, dur: 1.4 }; this.setEmotion('joy', 1.6); this.jump(0.6); }
+  /** A taught trick. q = 0..1 how well it's learned: low quality wobbles and fizzles. */
+  trick(name, q = 1, dur = 1.8) { if (this.anim.sleeping) return; this.brain?.set('idle', dur + 1); this.stop(); this.action = { type: 'trick', name, q, t: 0, dur, beat: 0 }; this.setEmotion(q >= 1 ? 'joy' : 'thinking', dur); }
   emote(sym, color = '#fff1dc') { this.world.particles?.spawn('note', this.x + 0.03, this.y, this.headHeight + 0.02, { text: sym, vz: 0.12, vx: 0, vy: 0, life: 1.3, color, size: 0.05 }); }
   updateAction(dt) {
     const A = this.action; A.t += dt;
@@ -52,7 +54,19 @@ export class Character {
       if (A.beat <= 0) { A.beat = 0.48; this.jump(0.34); this.facing *= -1; if (Math.random() < 0.6) this.emote(Math.random() < 0.5 ? '♪' : '♫', ['#ffe39b', '#ffb3c7', '#9fe3c8'][Math.floor(Math.random() * 3)]); }
       this.armTarget = 1; this.anim.leanExtra = Math.sin(A.t * 6.5) * 0.25;
     } else if (A.type === 'cheer') { this.armTarget = 1; }
-    if (A.t >= A.dur) { this.action = null; this.anim.leanExtra = 0; this.armTarget = 0; if (A.type !== 'yawn') this.setEmotion('happy', 1.5); }
+    else if (A.type === 'trick') {
+      const ok = A.q >= 1 || A.t < A.dur * (0.35 + A.q * 0.5);   // unlearned tricks fizzle partway
+      A.beat -= dt;
+      if (!ok) { this.anim.leanExtra = Math.sin(A.t * 14) * 0.18; if (!A.fizzled) { A.fizzled = 1; this.kick(0.8); this.emote('?', '#cfe4ff'); } }
+      else if (A.name === 'spin' || A.name === 'twirl') { if (A.beat <= 0) { A.beat = 0.11; this.facing *= -1; } if (A.name === 'twirl' && Math.random() < dt * 8) this.world.particles?.spawn('sparkle', this.x, this.y, this.headHeight * 0.6, { color: '#ffe39b', life: 0.7, size: 0.025 }); this.anim.leanExtra = Math.sin(A.t * 20) * 0.1; }
+      else if (A.name === 'bow') { this.anim.leanExtra = Math.min(0.5, A.t * 2) * (A.t < A.dur - 0.5 ? 1 : 0); if (!A.k) { A.k = 1; this.kick(0.85); } }
+      else if (A.name === 'jump' || A.name === 'flip' || A.name === 'hop') { if (A.beat <= 0) { A.beat = A.name === 'hop' ? 0.4 : 0.9; this.jump(A.name === 'flip' ? 0.75 : 0.55); } if (A.name === 'flip' && this.z > 0.01) { if (A.beat > 0.7) this.facing *= -1; this.anim.leanExtra = Math.sin(A.t * 16) * 0.4; } }
+      else if (A.name === 'wave') { this.armTarget = 1; this.anim.leanExtra = Math.sin(A.t * 8) * 0.08; }
+      else if (A.name === 'sit') { this.anim.sitting = A.t < A.dur - 0.3; }
+      else if (A.name === 'sparkle') { if (Math.random() < dt * 14) this.world.particles?.spawn('sparkle', this.x + (Math.random() - 0.5) * 0.12, this.y, this.headHeight * Math.random(), { color: ['#ffe39b', '#ffb3c7', '#9fe3c8'][Math.floor(Math.random() * 3)], life: 0.8, size: 0.025 }); this.armTarget = 1; }
+      else if (A.name === 'wiggle') { this.anim.leanExtra = Math.sin(A.t * 18) * 0.3; }
+    }
+    if (A.t >= A.dur) { this.action = null; this.anim.leanExtra = 0; this.armTarget = 0; if (A.type === 'trick') this.anim.sitting = false; if (A.type !== 'yawn') this.setEmotion(A.type === 'trick' && A.q < 1 ? 'shy' : 'happy', 1.5); }
   }
   get name() { return this.data.name; }
   get look() { return this.data.look; }
@@ -64,7 +78,7 @@ export class Character {
   }
   stop() { this.target = null; }
   lookAt(x, y, dur = 1.5) { this.lookAtPt = { x, y }; this.lookTimer = dur; }
-  jump(power = 0.55) { if (this.z <= 0.001) { this.vz = power; this.kick(1.22); this.world.audio?.sfx('boing', { pitch: this.look.voice }); } }
+  jump(power = 0.55) { if (this.z <= (this.ground || 0) + 0.001) { this.vz = power; this.kick(1.22); this.world.audio?.sfx('boing', { pitch: this.look.voice }); } }
   kick(sq) { this.anim.squash = sq; this.sqVel = 0; }
   arrived(eps = 0.03) { return !this.target || dist(this.x, this.y, this.target.x, this.target.y) < eps; }
 
@@ -93,12 +107,14 @@ export class Character {
       const prev = a.walk;
       a.walk += dt * (10 + spd * 30);
       // tiny hop per step
-      if (this.z <= 0.001 && this.vz === 0) a.hopZ = Math.abs(Math.sin(a.walk)) * 0.018 * clamp(spd / 0.2, 0.4, 1.4);
+      if (this.z <= (this.ground || 0) + 0.001 && this.vz === 0) a.hopZ = Math.abs(Math.sin(a.walk)) * 0.018 * clamp(spd / 0.2, 0.4, 1.4);
       if (Math.floor(prev / Math.PI) !== Math.floor(a.walk / Math.PI)) { this.world.onStep?.(this); }
     } else a.hopZ = damp(a.hopZ || 0, 0, 10, dt);
     // --- jumping (vertical) ---
-    if (this.z > 0 || this.vz !== 0) {
+    const gz = this.ground || 0;   // > 0 while perched on a chair, bed, trampoline…
+    if (this.z > gz || this.vz !== 0 || this.z < gz) {
       this.vz -= 2.6 * dt; this.z += this.vz * dt;
+      if (this.z < gz && this.vz <= 0 && gz > 0 && this.z > gz - 0.2) { this.z = gz; this.vz = 0; }
       if (this.z <= 0) { this.z = 0; if (this.vz < -0.3) { this.kick(0.78); this.world.particles?.burst('dust', this.x, this.y, 0.01, 5, { speed: 0.12, lift: 0.2, life: 0.5 }); } this.vz = 0; }
     }
     a.z = this.z + (a.hopZ || 0);

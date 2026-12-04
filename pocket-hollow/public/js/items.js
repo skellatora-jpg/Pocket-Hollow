@@ -33,7 +33,7 @@ export class Item {
   get height() { return this.h; }
   bump(vx = 0, vy = 0, vz = 0) { if (this.held) return; this.vx += vx; this.vy += vy; this.vz += vz; this.vspin += rand(-6, 6); this.restT = 0; }
   shrink(k) { this.shrinkK = Math.max(0, this.shrinkK - k); }
-  remove() { if (this.dead) return; this.dead = true; this.fading = true; this.held = false; this.carriedBy = null; }
+  remove() { if (this.dead) return; this.dead = true; this.fading = true; this.held = false; this.carriedBy = null; this.wornBy = null; }
   carry(c, secs = 2.5) { if (this.dead || this.held) return false; this.carriedBy = c; this.carryT = secs; return true; }
 
   update(dt) {
@@ -41,6 +41,11 @@ export class Item {
     this.pop = Math.min(1, this.pop + dt * 2.6);
     this.squash *= Math.exp(-dt * 9);
     if (this.held) return;
+    if (this.wornBy) {
+      const c = this.wornBy;
+      if (c.anim?.sleeping && !this.wornSleep || !this.sys.game.world.characters.includes(c)) { this.wornBy = null; this.vz = 0.3; }
+      else { this.x = c.x + (this.wornDX || 0) * (c.facing || 1); this.y = c.y + 0.004; this.z = (c.anim?.z || c.z || 0) + c.headHeight * (this.wornAt ?? 0.92); this.vx = this.vy = this.vz = 0; if (this.wornSpin) this.spin += dt * this.wornSpin; return; }
+    }
     if (this.carriedBy) {
       const c = this.carriedBy;
       this.carryT -= dt;
@@ -64,7 +69,7 @@ export class Item {
     if (d > ARENA) { const nx = this.x / d, ny = (this.y * 1.15) / d; this.x = nx * ARENA; this.y = (ny * ARENA) / 1.15; const vn = this.vx * nx + this.vy * ny; if (vn > 0) { this.vx -= 1.6 * vn * nx; this.vy -= 1.6 * vn * ny; } }
     // characters gently nudge small things they walk into
     if (this.z < 0.05 && this.unit <= 0.75) for (const c of this.sys.game.world.characters) {
-      if (c === this.carriedBy) continue;
+      if (c === this.carriedBy || c.using?.it === this) continue;
       const dx = this.x - c.x, dy = this.y - c.y, dd = Math.hypot(dx, dy), min = 0.06 + this.r;
       if (dd < min && dd > 1e-4) { const p = (min - dd) / dd; this.x += dx * p * 0.6; this.y += dy * p * 0.6; this.vx += dx / dd * 0.12; this.vy += dy / dd * 0.12; }
     }
@@ -157,7 +162,7 @@ export class ItemSystem {
 
   // ---------- drag & throw ----------
   startDrag(it, px, py) {
-    it.carriedBy = null; it.held = true; it.vx = it.vy = it.vz = 0;
+    it.carriedBy = null; if (it.wornBy) { this.game.uses?.release(it); } it.wornBy = null; it.held = true; it.vx = it.vy = it.vz = 0;
     this.drag = { it, hist: [{ x: it.x, y: it.y, t: performance.now() }], moved: 0, sx: px, sy: py };
     this.game.audio.sfx('squeak', { pitch: 1.3, vol: 0.5 });
   }

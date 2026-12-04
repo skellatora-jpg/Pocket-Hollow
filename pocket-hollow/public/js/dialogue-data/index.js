@@ -36,6 +36,9 @@ import reactionsA from './reactions-a.js';
 import reactionsB from './reactions-b.js';
 import reactionsC from './reactions-c.js';
 import chatter from './chatter.js';
+import worldLines from './world-lines.js';
+import interactLines from './interact-lines.js';
+import useLines from './use-lines.js';
 import fragments from './fragments.js';
 import special from './special.js';
 
@@ -44,7 +47,7 @@ export function splitLines(s) {
 }
 
 const MODULES = [greeting, howareyou, compliment, insult, thanks, love, goodbye, catchall, question, item_praise, play, food, sleep, ask_name,
-  feelings, feelings2, self, talk, requests, social, short, items, reactionsA, reactionsB, reactionsC, chatter];
+  feelings, feelings2, self, talk, requests, social, short, items, reactionsA, reactionsB, reactionsC, chatter, worldLines, interactLines, useLines];
 
 export const DATA = {};
 for (const m of MODULES) {

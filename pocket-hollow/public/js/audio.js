@@ -186,6 +186,8 @@ export class AudioEngine {
     if (!this.ready || this.muted) return;
     const p = opt.pitch || 1;
     switch (name) {
+      case 'note': this.bell(MIDI(opt.note || 72), 0, opt.vol || 0.09, opt.dur || 0.9); break;   // instruments: a pentatonic note
+      case 'drum': this.noise({ dur: 0.12, vol: 0.16, freq: 140 * p, q: 1.5, type: 'lowpass' }); this.tone({ f: 120 * p, f2: 60 * p, dur: 0.14, vol: 0.16, type: 'sine' }); break;
       case 'hover': this.tone({ f: 880 * p, f2: 1180 * p, dur: 0.07, vol: 0.05, type: 'sine', rev: 0.05 }); break;
       case 'click': this.tone({ f: 420 * p, f2: 180 * p, dur: 0.12, vol: 0.18, type: 'sine', rev: 0.1 }); this.noise({ dur: 0.05, vol: 0.05, freq: 900, type: 'lowpass' }); break;
       case 'play': [0, 4, 7, 12, 16].forEach((n, i) => this.bell(MIDI(72 + n), i * 0.09, 0.09, 1.4)); break;

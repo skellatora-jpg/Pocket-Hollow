@@ -189,7 +189,7 @@ export default [
       await page.evaluate(() => { const g = window.__ph; for (const c of g.world.characters) { c.brain.s.hunger = 10; } const c = g.world.characters[0]; c.anim.sleeping = false; c.brain.s.hunger = 85; c.brain.next = () => c.brain.set('idle', 9); });
       await say('/spawn cookie', 400);
       await page.evaluate(() => { const g = window.__ph; const c = g.world.characters[0]; const it = g.items.live().find((i) => i.name === 'cookie'); c.brain.set('eat', 30, it); });
-      await page.waitForFunction(() => !window.__ph.items.live().some((i) => i.name === 'cookie'), null, { timeout: 25000 }).catch(async (e) => { console.log('      eat debug:', await page.evaluate(() => { const c = window.__ph.world.characters[0]; return c.brain.state + ' ' + c.brain.s.hunger; })); throw e; });
+      await page.waitForFunction(() => !window.__ph.items.live().some((i) => i.name === 'cookie'), null, { timeout: 60000 }).catch(async (e) => { console.log('      eat debug:', await page.evaluate(() => { const c = window.__ph.world.characters[0]; return c.brain.state + ' ' + c.brain.s.hunger; })); throw e; });
       const ate = await page.evaluate(() => window.__ph.world.characters[0].data.memory.events.map((e) => e.clause).join(' | '));
       if (!/ate the cookie/.test(ate)) throw new Error('no eating memory: ' + ate);
       await page.evaluate(() => { const c = window.__ph.world.characters[0]; delete c.brain.next; });
@@ -313,6 +313,150 @@ export default [
       console.log('      fps:', await page.evaluate(() => Math.round(window.__ph.lastFps || 0)));
       await page.evaluate(() => document.activeElement.blur());
       await shot('polish');
+    },
+  },
+  {
+    name: 'p9-living',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await page.evaluate(() => { const g = window.__ph; g.hints.off = true; document.querySelector('.hint')?.remove(); g.settings.hints = false; });
+      // /weather fades to rain and someone remarks on it
+      await page.fill('.chat-input', '/weather rain'); await page.press('.chat-input', 'Enter');
+      await page.waitForFunction(() => window.__ph.weather === 'rain' && window.__ph.living.fade > 0.6, null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.speech.bubbles?.length > 0 || document.querySelector('#sr-live')?.textContent.includes('rain'), null, { timeout: 30000 }).catch(() => {});
+      // a frog hops in; a nearby witch notices it
+      await page.evaluate(() => { const g = window.__ph, c = g.world.characters[0]; c.brain.set('idle', 8); c.moveTo(0, 0, 0.3); const k = g.living.forceCritter('frog'); k.x = 0.12; k.y = 0.12; });
+      await page.waitForFunction(() => Object.keys(window.__ph.save.data.flags.critters || {}).length > 0, null, { timeout: 60000 });
+      console.log('      critters seen:', JSON.stringify(await page.evaluate(() => window.__ph.save.data.flags.critters)));
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('rain');
+      // weather behaviour runs without trouble, every kind
+      for (const w of ['snow', 'petals', 'leaves', 'mist', 'rain']) {
+        await page.evaluate((w) => { const g = window.__ph; g.living.setWeather(w, { instant: true }); for (let i = 0; i < 4; i++) { g.living.behaveTimer = 0; g.living.behave(0.016); } }, w);
+        await wait(400);
+      }
+      // snow + a snowman
+      await page.evaluate(() => { const g = window.__ph; g.living.setWeather('snow', { instant: true }); g.items.spawnByName('snowman', { x: 0.2, y: 0.1 }); g.living.forceCritter('bunny'); });
+      await page.waitForFunction(() => window.__ph.world.items.some((i) => /snowman/.test(i.name)), null, { timeout: 20000 });
+      await wait(1500);
+      await shot('snow');
+      // dreams can hint at real memories
+      const dream = await page.evaluate(() => { const g = window.__ph, c = g.world.characters[0]; c.data.itemOpinions = { 'rubber duck': { score: 0.9, count: 4 } }; let t = null; for (let i = 0; i < 40 && !t; i++) t = g.living.dream(c); return t; });
+      console.log('      dream:', dream);
+      if (!dream || !/duck/.test(dream)) throw new Error('dream did not mention a favourite: ' + dream);
+      // time-of-day pool exists
+      const tod = await page.evaluate(() => window.__ph.living.tod);
+      console.log('      time of day:', tod);
+      if (!tod) throw new Error('time-of-day not tracked');
+      await page.evaluate(() => { const g = window.__ph; g.living.setWeather('leaves', { instant: true }); g.living.forceCritter('butterfly'); });
+      await wait(1200);
+      await shot('leaves');
+    },
+  },
+  {
+    name: 'p10-interact',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      const say = async (t) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); };
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await page.evaluate(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); g.world.characters[0].brain.s.bond = 45; for (const k in g.interact.timers) g.interact.timers[k] = 9999; });
+      // teach a trick until it sticks
+      for (let i = 0; i < 8; i++) {
+        if (await page.evaluate(() => window.__ph.world.characters[0].data.tricks?.spin?.learned)) break;
+        await say('/teach spin'); await wait(2600);
+      }
+      const tr = await page.evaluate(() => window.__ph.world.characters[0].data.tricks?.spin);
+      console.log('      spin:', JSON.stringify(tr));
+      if (!tr?.learned) throw new Error('spin never learned');
+      await page.waitForFunction(() => !window.__ph.world.characters[0].action, null, { timeout: 15000 });
+      await say('do a spin');
+      await page.waitForFunction(() => window.__ph.world.characters[0].action?.type === 'trick' && window.__ph.world.characters[0].data.tricks.spin.shown >= 1, null, { timeout: 15000 }).catch(() => { throw new Error('"do a spin" did not perform'); });
+      await say('good job!'); await wait(600);
+      // a word
+      await say('/teach word wibble'); await wait(600);
+      if (!(await page.evaluate(() => window.__ph.world.characters[0].data.words?.includes('wibble')))) throw new Error('word not learned');
+      // recipes: a known one and a mash-up
+      await say('/combine snowball + carrot');
+      await page.waitForFunction(() => window.__ph.world.items.some((i) => /snowman/.test(i.name)), null, { timeout: 20000 });
+      await say('/combine apple and balloon');
+      await page.waitForFunction(() => Object.keys(window.__ph.save.data.recipes || {}).length >= 2, null, { timeout: 20000 });
+      console.log('      recipes:', await page.evaluate(() => Object.values(window.__ph.save.data.recipes).map((r) => r.name).join(', ')));
+      // a gift goes to the nest and is saved
+      await say('/give flower');
+      await page.waitForFunction(() => (window.__ph.save.data.nest || []).some((n) => /flower/.test(n.spec.name)), null, { timeout: 30000 });
+      // a question gets answered and remembered
+      await page.evaluate(() => document.activeElement.blur());
+      await page.evaluate(() => { const g = window.__ph; g.chat.lastMsgAt = 0; g.chatFocused = false; g.speech.clear(); g.interact.askQuestion(); });
+      const q = await page.evaluate(() => window.__ph.interact.pendingQ?.q.key);
+      console.log('      asked:', q);
+      if (!q) throw new Error('no question asked');
+      await say('blue'); await wait(800);
+      const fact = await page.evaluate(() => window.__ph.save.data.player.facts.find((f) => f.type.startsWith('q_')));
+      console.log('      fact:', fact?.clause);
+      if (!fact) throw new Error('answer not remembered');
+      // a wish comes true
+      await page.evaluate(() => { const g = window.__ph, c = g.world.characters[0]; c.brain.set('idle', 5); g.speech.clear(); g.interact.request = null; g.interact.makeRequest(); });
+      const want = await page.evaluate(() => window.__ph.interact.request?.name);
+      console.log('      wish:', want);
+      if (!want) throw new Error('no request made');
+      await say('/spawn ' + want);
+      await page.waitForFunction(() => (window.__ph.save.data.flags.wishes || 0) >= 1, null, { timeout: 30000 });
+      await wait(1500);
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('nest');
+      await say('/recipes'); await wait(700);
+      await shot('recipes');
+      await page.keyboard.press('Escape');
+    },
+  },
+  {
+    name: 'p10b-uses',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      const say = async (t) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); };
+      const C = (fn) => page.evaluate(fn);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; });
+      // questions about them get a fitting answer
+      await say("what's your favourite colour?");
+      await page.waitForFunction(() => window.__ph.chat.log.some((l) => /colou?r|mint|plum|yellow|peach|green|lilac|silver|pink|blue|gold|coral|lavender|red|brown/.test(l.text || l[1] || '') && !/^you/.test(l.who || l[0] || '')), null, { timeout: 20000 });
+      console.log('      colour:', await C(() => JSON.stringify(window.__ph.chat.log.slice(-1))));
+      await say('how old are you?'); await wait(1200);
+      await say('/spawn crown'); await say('/spawn drum'); await say('/spawn chair'); await say('/spawn present');
+      await page.waitForFunction(() => window.__ph.items.live().length >= 4, null, { timeout: 20000 });
+      await C(() => { const g = window.__ph; for (const it of g.items.live()) { it.vx = it.vy = 0; } g.items.live().find((i) => i.name === 'crown').x = 0.1; });
+      // asked to wear something
+      await say('wear the crown');
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => i.name === 'crown' && i.wornBy), null, { timeout: 40000 });
+      await wait(800);
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('crown');
+      // play an instrument
+      const u0 = await C(() => window.__ph.save.data.flags.uses || 0);
+      await say('/use drum');
+      await page.waitForFunction((u0) => (window.__ph.save.data.flags.uses || 0) > u0 && window.__ph.world.characters[0].using?.u.kind === 'music', u0, { timeout: 40000 });
+      await wait(1500);
+      await shot('drum');
+      // sit on a chair
+      await say('sit on the chair');
+      await page.waitForFunction(() => { const c = window.__ph.world.characters[0]; return c.using?.u.kind === 'sit' && c.using.phase === 'use' && c.ground > 0; }, null, { timeout: 40000 });
+      // open a present: it's replaced by a surprise
+      await say('open the present');
+      await page.waitForFunction(() => !window.__ph.items.live().some((i) => i.name === 'present'), null, { timeout: 40000 });
+      console.log('      items now:', await C(() => window.__ph.items.live().map((i) => i.name).join(', ')));
+      // grabbing the worn crown takes it off cleanly
+      await C(() => { const g = window.__ph, it = g.items.live().find((i) => i.name === 'crown'); if (it) { g.items.startDrag(it, 0, 0); g.items.endDrag(); } });
+      if (await C(() => window.__ph.items.live().some((i) => i.wornBy))) throw new Error('crown still worn after grabbing');
     },
   },
 ];

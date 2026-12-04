@@ -12,6 +12,10 @@ const article = (n) => (/^[aeiou]/.test(n) ? 'an ' : 'a ') + n;
 export function installItems(g) {
   const sys = new ItemSystem(g);
   g.items = sys;
+  /** Spawn a catalogue item by name without the chat flow (used by the living world, e.g. snowmen). */
+  sys.spawnByName = async (name, at = null) => {
+    try { const r = await resolveItem(name); if (r.status !== 'ok') return null; const its = sys.spawn(r.spec, 1, at); discover(r.spec, 1); return its[0]; } catch (e) { console.warn(e); return null; }
+  };
   const lastSaid = new Map();       // char id -> time of last item line
   const busy = { spawning: false };
 
@@ -66,6 +70,7 @@ export function installItems(g) {
     const items = sys.spawn(spec, count);
     g.ui.announce(count > 1 ? `${count} ${spec.name}s appeared in the hollow` : `${article(spec.name)} appeared in the hollow`);
     discover(spec, count);
+    try { g.onSpawned?.(items, spec); } catch (e) { console.warn(e); }
     // everyone notices; one of them says something about it
     const speaker = pick(g.world.characters.filter((ch) => !ch.anim.sleeping)) || null;
     for (const ch of g.world.characters) {
@@ -188,6 +193,9 @@ export function installItems(g) {
       for (const c of g.world.characters) c.brain?.attention(it.x, it.y);
       return true;
     }
+    // gently dropped on someone: they try it out (wear the hat, hug the teddy, play the drum…)
+    const onto = nearestAwake(it.x, it.y);
+    if (onto && speed < 1.2 && dist(onto.x, onto.y, it.x, it.y) < 0.12 && g.uses?.offer(onto, it)) return true;
     const watcher = nearestAwake(it.x, it.y);
     if (watcher && dist(watcher.x, watcher.y, it.x, it.y) < 0.9) {
       g.after(0.35, () => react(watcher, 'react_moved', it, { gap: speed > 1.2 ? 3 : 7 }));
