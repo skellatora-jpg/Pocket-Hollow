@@ -109,6 +109,7 @@ export class Isles {
   // ---------- state ----------
   isOpen(id) { return !!this.d.open[id]; }
   isWalkable(id) { return this.isOpen(id) && (id !== 'cloud' || (this.d.cloud.here && this.cloudK > 0.98)); }
+  costOf(I) { return this.g.progress?.freeIsle?.(I.id) ? 0 : I.cost; }
   canUnlock(id) { const I = ISLE_BY[id]; if (!I || this.isOpen(id) || I.secret) return false; try { return !I.need || I.need(this.g); } catch { return false; } }
   resolve(arg) {
     const a = String(arg || '').toLowerCase();
@@ -118,7 +119,8 @@ export class Isles {
   unlock(id) {
     const g = this.g, I = ISLE_BY[id];
     if (!this.canUnlock(id)) { g.ui.toast(I?.needText ? `${I.icon} ${I.needText}` : 'Not yet 🌿', { icon: '🔒' }); return false; }
-    if (!g.shards?.spend(I.cost)) { const have = g.shards?.n || 0; g.ui.toast(`You need ${I.cost - have} more ✦ for the ${I.name.toLowerCase()}. Keep playing — it's not going anywhere 🌿`, { icon: '✦', ms: 3400 }); return false; }
+    const cost = this.costOf(I);
+    if (cost > 0 && !g.shards?.spend(cost)) { const have = g.shards?.n || 0; g.ui.toast(`You need ${I.cost - have} more ✦ for the ${I.name.toLowerCase()}. Keep playing — it's not going anywhere 🌿`, { icon: '✦', ms: 3400 }); return false; }
     this.d.open[id] = true;
     this.openIsle(id);
     g.ui.toast(`${I.icon} ${I.name} is open! ${I.drifts ? 'The rainbow mooring is ready — the cloud will drift in now and then.' : 'A bridge is growing…'}`, { icon: '🌉', ms: 4000 });
@@ -173,7 +175,7 @@ export class Isles {
       root.add(M(new THREE.LatheGeometry(prof, 40), '#6f4a6e', 0.04));
       const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.06, 6, 80), new THREE.MeshBasicMaterial({ color: '#8fcbb3', fog: false })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.05; root.add(rim);
       const n = Math.round(I.r * 34);
-      for (let i = 0; i < n; i++) { const a = (i / n) * TAU + rand(-0.05, 0.05), s = rand(0.2, 0.38); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025, { flatShading: true }); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(TAU), rand(TAU), 0); root.add(st); }
+      for (let i = 0; i < n; i++) { const a = (i / n) * TAU + rand(-0.05, 0.05), s = rand(0.2, 0.38); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(TAU), rand(TAU), 0); root.add(st); }
     }
     // locked: a soft mist sits on the island
     const mist = new THREE.Group();
@@ -276,7 +278,7 @@ export class Isles {
       const fdir = { x: I.dir.x, y: I.dir.y }, cp = { x: I.x + fdir.x * (I.r - 0.16), y: I.y + fdir.y * (I.r - 0.16) };
       const [cx, cz] = P(cp.x, cp.y), cyaw = Math.atan2(-fdir.x, -fdir.y);
       const cliff = new THREE.Group(); cliff.position.set(cx, 0, cz); cliff.rotation.y = cyaw; f.add(cliff);
-      for (let k = 0; k < 7; k++) { const r = M(new THREE.IcosahedronGeometry(rand(0.7, 1.1), 0), '#b7a8c9', 0.03, { flatShading: true }); r.position.set(rand(-1.4, 1.4), rand(0.4, 1.6), rand(-0.5, 0.2)); cliff.add(r); }
+      for (let k = 0; k < 7; k++) { const r = M(new THREE.IcosahedronGeometry(rand(0.7, 1.1), 0), '#b7a8c9', 0.03); r.position.set(rand(-1.4, 1.4), rand(0.4, 1.6), rand(-0.5, 0.2)); cliff.add(r); }
       o.cave = at(box(0.9, 1.0, 0.3, '#2a1d3a', 0), 0, 0.5, 0.45); o.cave.visible = !!this.d.found.cave; cliff.add(o.cave);
       for (let k = 0; k < 5; k++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), glowMat(pick(['#c9b0f0', '#9fe3c8', '#ffe39b']), 0.8)); c.position.set(rand(-0.3, 0.3), rand(0.2, 0.8), 0.62); c.visible = !!this.d.found.cave; cliff.add(c); (o.crystals ||= []).push(c); }
       const fallTex = this.fallTexture();
@@ -368,8 +370,19 @@ export class Isles {
     for (const c of g.world.characters) {
       if (c.anim.sleeping || c.using || g.home?.sitters?.has(c)) continue;
       c.isleStay = { id, until: Date.now() + rand(3, 5) * 60 * 1000 };
-      const p = this.spotIn(id); c.brain?.set?.('idle', 8); c.moveTo(p.x, p.y, rand(0.24, 0.3));
+      const p = this.spotIn(id); c.brain?.set?.('idle', 40); c.moveTo(p.x, p.y, rand(0.28, 0.34));
       if (first) { first = false; g.after(rand(3, 5), () => this.say(c, `isle_arrive_${id}`)); }
+    }
+    // nobody free? the nearest awake friend gets up and comes anyway
+    if (first) {
+      const c = g.world.characters.find((x) => !x.anim.sleeping) || g.world.characters[0];
+      if (c) {
+        try { g.home?.release?.(c); } catch { /* */ }
+        if (c.anim.sleeping) { c.forcedSleep = false; c.anim.sleeping = false; }
+        try { g.uses?.stop?.(c, true); } catch { /* */ } c.isleStay = { id, until: Date.now() + rand(3, 5) * 60 * 1000 };
+        const p = this.spotIn(id); c.brain?.set?.('idle', 40); c.moveTo(p.x, p.y, 0.3);
+        g.after(rand(3, 5), () => this.say(c, `isle_arrive_${id}`));
+      }
     }
   }
   leave(quiet = false) {
@@ -565,8 +578,9 @@ export class Isles {
     const p = { x: I.x + 0.2, y: I.y + 0.26 }; c.moveTo(p.x, p.y, 0.26);
     const t0 = this.t;
     const check = () => {
-      if (!g.world.characters.includes(c) || this.t - t0 > 30) return;
-      if (!c.arrived(0.06)) { g.after(0.6, check); return; }
+      if (!g.world.characters.includes(c) || this.t - t0 > 150) return;
+      const there = c.arrived(0.06) || Math.hypot(c.x - p.x, c.y - p.y) < 0.1 || (this.t - t0 > 25 && walkRegion(c.x, c.y) === 'tower');
+      if (!there) { if (c.arrived(0.06) || (!c.target && !c.route?.length)) c.moveTo(p.x, p.y, 0.26); g.after(0.6, check); return; }
       c.lookAt(c.x, c.y - 1, 6);
       if (g.depth?.meteor) { this.say(c, 'tower_meteor'); return; }
       const con = makeConstellation(Date.now() + c.id);
@@ -677,6 +691,17 @@ export class Isles {
       R.root.visible = k > 0.01 && this.isOpen('cloud');
       if (D.here && k > 0.98 && !WALK.isles.some((x) => x.id === 'cloud')) { this.register(I); this.buildBridge(I); if (this.objs.cloud?.slideMesh) this.objs.cloud.slideMesh.visible = true; }
     }
+    // friends who are meant to be on an island but got distracted on the way keep going
+    if ((this.steerT = (this.steerT || 0) - dt) <= 0) {
+      this.steerT = 2;
+      for (const c of g.world.characters) {
+        const s = c.isleStay; if (!s || s.until < Date.now() || !this.isWalkable(s.id)) continue;
+        if (c.anim.sleeping || c.using || c.action || this.sliding?.has(c) || this.fishing?.c === c || g.home?.sitters?.has(c)) continue;
+        const r = walkRegion(c.x, c.y); if (r === s.id) continue;
+        if (c.target || c.route?.length) continue;
+        const p = this.spotIn(s.id); c.moveTo(p.x, p.y, 0.3);
+      }
+    }
     // island visuals
     const o = this.objs;
     if (o.grove) for (const cap of o.grove.caps) {
@@ -686,16 +711,17 @@ export class Isles {
       cap.glow.material.opacity = 0.06 + night * 0.08 + cap.k * 0.32;
     }
     if (o.pond) {
-      o.fallTex.offset.y -= dt * 0.9;
+      const q = o.pond;
+      q.fallTex.offset.y -= dt * 0.9;
       const rain = g.weather === 'rain' ? 1 : 0;
-      this.pondLevel = damp(this.pondLevel ?? rain, rain, 0.08, dt);
-      o.water.position.y = 0.04 + this.pondLevel * 0.1; o.waterHi.position.y = 0.05 + this.pondLevel * 0.1;
-      const sc = 1 + this.pondLevel * 0.08; o.water.scale.set(sc, sc, 1); o.waterHi.scale.set(sc, sc, 1);
-      for (const p of o.pads) p.position.y = 0.07 + this.pondLevel * 0.1 + Math.sin(this.t * 1.3 + p.position.x) * 0.01;
-      for (const b of o.boats) { b.a += dt * 0.25; const I = ISLE_BY.pond, WR = I.r * POND_WATER * W * 0.7, cx = (POND_OFF.x) * W, cz = (POND_OFF.y) * W; b.m.position.x = cx + Math.cos(b.a) * WR * 0.8; b.m.position.z = cz + Math.sin(b.a * 0.8) * WR * 0.7; b.m.position.y = 0.1 + this.pondLevel * 0.1 + Math.sin(this.t * 2 + b.a) * 0.02; b.m.rotation.y = -b.a; }
+      this.pondLevel = damp(this.pondLevel ?? rain, rain, 0.2, dt);
+      q.water.position.y = 0.04 + this.pondLevel * 0.1; q.waterHi.position.y = 0.05 + this.pondLevel * 0.1;
+      const sc = 1 + this.pondLevel * 0.08; q.water.scale.set(sc, sc, 1); q.waterHi.scale.set(sc, sc, 1);
+      for (const p of q.pads) p.position.y = 0.07 + this.pondLevel * 0.1 + Math.sin(this.t * 1.3 + p.position.x) * 0.01;
+      for (const b of q.boats) { b.a += dt * 0.25; const I = ISLE_BY.pond, WR = I.r * POND_WATER * W * 0.7, cx = (POND_OFF.x) * W, cz = (POND_OFF.y) * W; b.m.position.x = cx + Math.cos(b.a) * WR * 0.8; b.m.position.z = cz + Math.sin(b.a * 0.8) * WR * 0.7; b.m.position.y = 0.1 + this.pondLevel * 0.1 + Math.sin(this.t * 2 + b.a) * 0.02; b.m.rotation.y = -b.a; }
       const frogNight = night > 0.6 && (this.frogNight ??= chance(0.6));
       if (night < 0.4) this.frogNight = undefined;
-      o.frogs.forEach((fr, i) => { fr.visible = !!frogNight; if (fr.visible) { fr.position.y = 0.09 + this.pondLevel * 0.1 + Math.max(0, Math.sin(this.t * 4 + i * 1.7)) * 0.03; fr.scale.setScalar(1 + Math.max(0, Math.sin(this.t * 6 + i)) * 0.15); } });
+      q.frogs.forEach((fr, i) => { fr.visible = !!frogNight; if (fr.visible) { fr.position.y = 0.09 + this.pondLevel * 0.1 + Math.max(0, Math.sin(this.t * 4 + i * 1.7)) * 0.03; fr.scale.setScalar(1 + Math.max(0, Math.sin(this.t * 6 + i)) * 0.15); } });
       if (frogNight && this.isWalkable('pond') && chance(dt * 0.4)) g.audio.sfx('boing', { pitch: 0.4 + rand(0.2), vol: 0.25 });
       if (rain && !this.saidRise && this.pondLevel > 0.5) { this.saidRise = true; const c = g.world.characters.find((x) => walkRegion(x.x, x.y) === 'pond' || this.visiting === 'pond'); if (c) this.say(c, 'pond_rise'); }
       if (!rain) this.saidRise = false;
@@ -772,7 +798,7 @@ export class Isles {
         if (I.id === 'cloud' && open) action = this.isWalkable('cloud') ? el('button', { class: 'pill pill-mint', onclick: () => { m?.close?.(); this.visit('cloud'); } }, '☁️ It\'s here! Visit') : el('small', { class: 'pm-hint' }, D.here ? 'drifting in…' : 'Drifting somewhere else. It comes back now and then.');
         else if (open) action = el('button', { class: 'pill pill-mint', onclick: () => { m?.close?.(); this.visit(I.id); } }, `${I.icon} Visit`);
         else if (secret) action = el('small', { class: 'pm-hint' }, '🔍 ' + I.needText);
-        else if (this.canUnlock(I.id)) action = el('button', { class: 'pill ' + (n >= I.cost ? 'pill-mint' : 'pill-cream'), onclick: () => { if (this.unlock(I.id)) m?.close?.(); else render(); } }, `Open it · ${I.cost} ✦`);
+        else if (this.canUnlock(I.id)) action = el('button', { class: 'pill ' + (n >= this.costOf(I) ? 'pill-mint' : 'pill-cream'), onclick: () => { if (this.unlock(I.id)) m?.close?.(); else render(); } }, this.costOf(I) ? `Open it · ${I.cost} ✦` : 'Open it · free (cosiness) 🏡');
         else action = el('small', { class: 'pm-hint' }, `🔒 ${I.needText} · then ${I.cost} ✦`);
         return el('div', { class: 'isle-card' + (open ? ' open' : '') }, el('span', { class: 'isle-ico', 'aria-hidden': 'true' }, secret ? '❔' : I.icon),
           el('div', {}, el('b', {}, secret ? '??? somewhere secret' : I.name), el('p', {}, secret ? 'People say there is a door that only opens for a good answer.' : I.blurb), action));

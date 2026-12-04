@@ -116,7 +116,7 @@ export const VISITORS = [
 export const VISITOR_BY = Object.fromEntries(VISITORS.map((v) => [v.id, v]));
 
 // ---------- little 3D visitors ----------
-function buildVisitor(V) {
+export function buildVisitor(V) {
   const g = new THREE.Group(), u = { bob: null, wings: [], prop: null };
   const body = at(MK(new THREE.SphereGeometry(0.42, 16, 12), V.body, 0.03), 0, 0.42, 0); body.scale.set(1, 0.95, 0.9); g.add(body);
   g.add(at(MK(new THREE.SphereGeometry(0.28, 12, 9), V.belly, 0), 0, 0.36, 0.2)).scale.set(1, 1.1, 0.6);
@@ -214,10 +214,10 @@ export class Visitors {
     const d = game.save.data;
     this.d = d.visitors ||= {};
     this.d.built ||= {}; this.d.met ||= {}; this.d.visits ||= 0; this.d.last ||= 0; this.d.lastId ||= ''; this.d.luck ||= 0; this.d.bought ||= {};
-    this.cur = null; this.t = 0; this.checkT = 20; this.structs = {};
+    this.cur = null; this.t = 0; this.checkT = 150; this.structs = {};
     for (const k of ['dock', 'portal']) if (this.d.built[k]) this.buildStruct(k);
     this.talkBtn = el('button', { class: 'pill pill-cream vis-talk hidden', onclick: () => this.openShop() });
-    document.body.append(this.talkBtn);
+    (game.ui?.root || document.body).prepend(this.talkBtn);
     const prev = game.onCommand;
     game.onCommand = (cmd, arg = '', ...a) => {
       if (cmd === 'visitors' || cmd === 'visitor' || cmd === 'guests') { this.openBook(); return true; }

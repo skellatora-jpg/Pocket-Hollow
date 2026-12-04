@@ -122,9 +122,9 @@ export class IdleLife {
       const it = list[i++]; if (!it || it.dead || !g.world.characters.includes(c)) { this.d.stats.sweeps++; return; }
       this.walkThen(c, it.x, it.y, () => {
         if (it.dead || it.held) return next();
-        it.carry?.(c, 8);
-        this.walkThen(c, PILE.x + rand(-0.03, 0.03), PILE.y + rand(-0.02, 0.02), () => { it.carriedBy = null; it.x = PILE.x + rand(-0.04, 0.04); it.y = PILE.y + rand(-0.03, 0.03); it.z = 0.12; it.vx = it.vy = 0; next(); }, 0.2, 20);
-      }, 0.24, 20);
+        it.carry?.(c, 25);
+        this.walkThen(c, PILE.x + rand(-0.03, 0.03), PILE.y + rand(-0.02, 0.02), () => { it.carriedBy = null; it.x = PILE.x + rand(-0.04, 0.04); it.y = PILE.y + rand(-0.03, 0.03); it.z = 0.12; it.vx = it.vy = 0; next(); }, 0.3, 25);
+      }, 0.3, 25);
     };
     next();
     remember(c, { what: 'tidied', clause: 'i tidied everything into a neat pile', kind: 'activity', valence: 0.5, activity: 'tidying' });
@@ -187,7 +187,7 @@ export class IdleLife {
     const mem = pick(ev)?.clause;
     const rng = mulberry32(hashStr(c.data.id + dayKey()));
     const open = pick([`dear ${you},`, `hi ${you}!`, `${you}!!`, `to my favourite ${you},`, `dearest ${you},`], rng);
-    const mid = mem ? pick([`do you remember? ${mem}. i keep thinking about it.`, `today ${mem}. i wanted you to know.`, `i was thinking about how ${mem}. it made me smile.`], rng) : pick(['i don\'t have any news. i just wanted to write to you.', 'the moss is soft today. i hope your day is soft too.', 'i saw a cloud shaped like you. well, like a rabbit. but i thought of you.'], rng);
+    const mid = mem ? pick([`do you remember? ${mem}. i keep thinking about it.`, `today ${mem}. i wanted you to know.`, `i was thinking about how ${mem}. it made me smile.`], rng) : pick(['i don\'t have any news. i just wanted to write to you.', 'the moss is soft today. i hope your day is soft too.', 'i saw a cloud shaped like you. well, like a rabbit. but i thought of you.', 'i found a pebble that looks like a heart. i\'m keeping it for you.', 'the fireflies were extra bright last night. i counted eleven.', 'i practised my best wave today. it\'s for when you come back.', 'i tried to write a poem but it was mostly about snacks.', 'everyone was a bit sleepy today. it was nice.', 'i learned a new word today. it\'s "snug". i like it a lot.', 'i saved you the best spot on the moss.'], rng);
     const close = pick(['love,', 'your friend,', 'with a hug,', 'from', 'see you soon,', 'xx'], rng);
     return { kind: 'letter', from: c.name, to: 'you', text: `${open}\n${mid}\n${pick(['thank you for looking after us.', 'please come back soon.', 'i made you a drawing but it got rained on.', 'the others say hi.', 'p.s. i\'m not hungry. a snack would be nice though.'], rng)}\n${close} ${c.name}`, day: dayKey(), read: false };
   }

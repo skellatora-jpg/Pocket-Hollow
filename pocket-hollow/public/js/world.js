@@ -4,28 +4,50 @@ import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultLook, i
 
 export const ARENA_LIMIT = 0.84;
 // Walkable ground: the main island, plus (once the bridge is built) a bridge and the home island.
-export const WALK = { home: null, house: null, pace: 1 };   // house: { x0, x1, y0, y1, door: { x, w } } (door on the front edge y1); pace: calm mode slows walking
+export const WALK = { home: null, house: null, pace: 1, isles: [] };   // isles: [{ id, x, y, r, a, b, w, parent }] — more islands, each joined by a bridge (a on the parent, b on the island)   // house: { x0, x1, y0, y1, door: { x, w } } (door on the front edge y1); pace: calm mode slows walking
 export const inHouse = (x, y) => { const h = WALK.house; return !!h && x > h.x0 && x < h.x1 && y > h.y0 && y < h.y1; };
 const doorPts = () => { const h = WALK.house; return { out: { x: h.door.x, y: h.y1 + 0.07 }, in: { x: h.door.x, y: h.y1 - 0.08 } }; };   // home: { x, y, r, a: {x,y} bridge start, b: {x,y} bridge end, w: half width }
 const segDist = (px, py, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, L = vx * vx + vy * vy || 1; const t = Math.max(0, Math.min(1, ((px - a.x) * vx + (py - a.y) * vy) / L)); const qx = a.x + vx * t, qy = a.y + vy * t; return { d: Math.hypot(px - qx, py - qy), qx, qy }; };
 export function walkRegion(x, y) {
   const h = WALK.home;
   if (Math.hypot(x, y) <= ARENA_LIMIT + 0.001) return 'main';
-  if (!h) return 'out';
-  if (Math.hypot(x - h.x, y - h.y) <= h.r + 0.001) return 'home';
-  if (segDist(x, y, h.a, h.b).d <= h.w + 0.001) return 'bridge';
+  if (h) {
+    if (Math.hypot(x - h.x, y - h.y) <= h.r + 0.001) return 'home';
+    if (segDist(x, y, h.a, h.b).d <= h.w + 0.001) return 'bridge';
+  }
+  for (const I of WALK.isles) {
+    if (Math.hypot(x - I.x, y - I.y) <= I.r + 0.001) return I.id;
+    if (segDist(x, y, I.a, I.b).d <= I.w + 0.001) return 'b:' + I.id;
+  }
   return 'out';
+}
+/** Waypoints that lead from a region back to the main island (over each bridge in turn). */
+function exitPts(r) {
+  const h = WALK.home;
+  if (r === 'main' || r === 'out') return [];
+  if (r === 'home') return h ? [h.b, h.a] : [];
+  if (r === 'bridge') return h ? [h.a] : [];
+  const onBridge = r.startsWith('b:'), I = WALK.isles.find((i) => i.id === (onBridge ? r.slice(2) : r));
+  if (!I) return [];
+  const own = onBridge ? [I.a] : [I.b, I.a];
+  return I.parent && I.parent !== 'main' ? [...own, ...exitPts(I.parent)] : own;
+}
+/** The way from one region to another: out to where their paths meet, then in. */
+export function routeBetween(from, to) {
+  const A = exitPts(from), B = exitPts(to);
+  while (A.length && B.length && A[A.length - 1] === B[B.length - 1]) { A.pop(); B.pop(); }
+  return [...A, ...B.reverse()];
 }
 export function clampWalk(x, y) {
   if (walkRegion(x, y) !== 'out') return { x, y };
   const r = Math.hypot(x, y) || 1;
   let best = { x: (x / r) * ARENA_LIMIT, y: (y / r) * ARENA_LIMIT }, bd = Math.abs(r - ARENA_LIMIT);
-  const h = WALK.home;
-  if (h) {
+  for (const h of [WALK.home, ...WALK.isles]) {
+    if (!h) continue;
     const dh = Math.hypot(x - h.x, y - h.y) || 1;
     if (dh - h.r < bd) { bd = dh - h.r; best = { x: h.x + ((x - h.x) / dh) * h.r, y: h.y + ((y - h.y) / dh) * h.r }; }
     const sd = segDist(x, y, h.a, h.b);
-    if (sd.d - h.w < bd) { const k = h.w / (sd.d || 1); best = { x: sd.qx + (x - sd.qx) * k, y: sd.qy + (y - sd.qy) * k }; }
+    if (sd.d - h.w < bd) { bd = sd.d - h.w; const k = h.w / (sd.d || 1); best = { x: sd.qx + (x - sd.qx) * k, y: sd.qy + (y - sd.qy) * k }; }
   }
   return best;
 }
@@ -105,13 +127,8 @@ export class Character {
     // leave the house by the door
     if (WALK.house && inHouse(cx, cy) && !inHouse(x, y)) { const d = doorPts(); pts.push(d.in, d.out); cx = d.out.x; cy = d.out.y; }
     const from = walkRegion(cx, cy), to = walkRegion(x, y);
-    if (h && from !== to && from !== 'out') {
-      // cross the bridge instead of cutting through the air
-      const toHome = to === 'home' || (to === 'bridge' && from === 'main');
-      const bp = toHome ? [h.a, h.b] : [h.b, h.a];
-      if (from === 'bridge') bp.shift();
-      pts.push(...bp);
-    }
+    // cross the bridges instead of cutting through the air
+    if (from !== to && from !== 'out') pts.push(...routeBetween(from, to));
     // come in by the door
     if (WALK.house && inHouse(x, y) && !inHouse(this.x, this.y)) { const d = doorPts(); pts.push(d.out, d.in); }
     if (pts.length) { this.route = [...pts.map((p) => ({ x: p.x, y: p.y })), { x, y }]; this.target = this.route.shift(); return; }

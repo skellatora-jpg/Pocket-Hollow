@@ -381,7 +381,7 @@ export class Progress {
   update(dt) {
     const g = this.g; if (g.scene !== 'game') return;
     this.t += dt;
-    if ((this.checkT -= dt) <= 0) { this.checkT = 5; try { this.recalc(); this.d.seasonSeen[season().key] = 1; } catch (e) { console.warn('cozy', e); } }
+    if ((this.checkT -= dt) <= 0) { this.checkT = 5; try { this.recalc(this.t < 12); this.d.seasonSeen[season().key] = 1; } catch (e) { console.warn('cozy', e); } }
     if ((this.storyT -= dt) <= 0) { this.storyT = rand(25, 45); try { this.checkStories(); } catch (e) { console.warn('story', e); } }
     if ((this.roomT -= dt) <= 0) { this.roomT = rand(120, 200); try { this.visitRoom(); } catch (e) { console.warn('room', e); } }
     // rooms are solid

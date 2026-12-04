@@ -103,6 +103,59 @@ Open 🎮 Games in the menu or type `/games`. Pick who plays, pick a mode (**Pla
 - 🪄 **Magic** tab: mana, affinities, quick spells. `/spellbook` opens the book: a page per school, locked silhouettes with how to unlock, lore, mastery stars, a recently-used tab, treasures (112 wands, hats, charms, familiars, cauldrons, crystal balls, brooms, potions and tomes) with equip slots per witch (hat, wand, charm, familiar) that show on her.
 - Commands: `/cast`, `/spellbook`, `/magic`, `/prank`, `/equip`, `/potion`, `/spellteach`.
 
+## More islands
+Open 🗺️ (top left, once the home bridge is built) or type `/islands`. Every island starts locked. Each one needs something first, then a few ✦ (or a cosiness level, which opens it for free).
+- 🍄 **Mushroom grove**: glowing caps that light up as friends walk past, daytime naps and night foraging for 🧪 Mix ingredients. An old tree hides a tiny door that only opens if you answer its riddle. Behind it is the 🚪 **secret glade**.
+- 🪷 **Lily pond and dock**: catch-and-release fishing with 24 fish in the Pond journal, paper boats, skipping stones and frog choruses. The pond rises when it rains, and something is hidden behind the waterfall.
+- 🔭 **Starwatch tower**: on clear nights friends name constellations, which go into the Star journal (`/stargaze <new name>` renames the latest). It's the Star seer's favourite place.
+- ☁️ **Cloud island**: it only drifts in now and then. It has bouncy clouds, a rainbow slide and a weather machine.
+- Commands: `/map`, `/visit <island>`, `/fish`, `/boat`, `/stargaze`.
+
+## Hobbies and things to do
+🛍️ Shop → 🎨 Hobbies has objects that give friends something to do: an easel (paintings you can hang on the cottage walls), a kite post (it flies only when it's windy), a journal desk and a typewriter (poems and stories), a sewing table (accessories for each other), a baking oven (burnt, perfect or "creative" depending on who bakes), a music corner (they practise for days, then give a concert), a pet bed and a bird feeder (a critter may move in for good), and a snow globe, music box and lava lamp to gaze at. Each friend picks one or two hobbies and levels them up. `/hobbies` and `/gallery` show what they've made.
+
+## Idle life
+The hollow keeps going while you watch:
+- **Chores**: tidy friends sweep and stack loose things into a pile, messy friends leave socks about, and someone waters the garden (it grows faster).
+- **Routines**: morning stretches, afternoon tea, a story by the fire at night, and a morning trip to the mailbox.
+- 📮 **Mailbox**: letters to you (from real memories), notes to each other, and postcards from the travelling witch.
+- 💭 **Daydreams**: a thought bubble shows something a friend wants. Spawn it and her wish comes true.
+- 📒 **Collections**: each friend collects something (shiny things, pressed leaves, pebbles, feathers, buttons or shells). See them with `/scrapbook`.
+- **Group activities** start by themselves: picnics, a campfire with marshmallows, a conga line, and a nap pile when it rains. Start one yourself with `/picnic`, `/campfire`, `/conga` or `/nappile`.
+
+## Cosiness, stories and seasons
+- 🏡 The chip on the left shows the **hollow's cosiness level**. It rises as you place things, open islands, and keep everyone happy, and it never goes down. Levels give ✦, unlock special decor (fairy lights, a hammock, a wishing well, a gazebo, firefly jars, a star arch) and open islands for free. `/cozy`
+- 📖 **Friend storylines**: the Hedgewitch, the Alchemist and the Star seer each have a four-chapter story. The last chapter builds her own room by the cottage (a greenhouse, a little lab, a star loft). `/stories`
+- 🍂 **Seasonal things** are in the shop only in their season (a snow pal and an ice lantern in winter, a blossom arch and tulips in spring, sunflowers and a paddling pool in summer, pumpkins and a leaf pile in autumn). Once they're yours, they stay forever. `/seasons`
+- ❔ **Hidden awards** show in the Book as silhouettes with a hint until you find them.
+
+## Visitors
+`/visitors` (or 🧺 Do → Islands → 🎈 visitors) shows who might come and how.
+- Build the 🛩️ **airship dock** (after the home bridge) for Captain Marigold, a sky trader with things the normal shop doesn't have.
+- Build the 🌀 **star portal** (after 10 spells) for Professor Hootsworth (rare spells), Jinx the jester (special games: find the star under the cups, higher or lower) and Madame Fortuna (fortunes and a lucky charm, in the evenings).
+- Others come when something calls them:
+  - 📦 Pip the post-mole: a mailbox.
+  - 🐢 Old Tortuga: the lily pond (she tells stories).
+  - 🐑 Nimbus: rainy days (weather in jars).
+  - 🦋 Lady Lumen: dark nights (a lantern festival).
+  - 🦊 Bramble the bard: the bridge (songs and dancing).
+  - 🦔 Grandma Truffle: baking (pies for everyone).
+  - 🌟 Stella, a fallen star: after a meteor shower (she grants one wish).
+- Visitors stay a few minutes, chat with your friends and wave goodbye. There are no timers: if you miss someone, they'll come back another day. Tap the visitor or the "Visit…" pill to see what they've brought.
+
+## Star portals and Gloomlings
+
+Open a portal from the 🌀 **Portal** tab (or `/portal`) and little Gloomlings tumble out to make mischief. Your witches shoo them home with magic: they burst into confetti and star shards. Nobody ever gets hurt.
+
+- **Portal Mode**: endless waves that grow a little each time. Pick who comes through (squishy, flappy, sneaky, sturdy, zappy or a bit of everything), the wave size, how tricky it is (Easy Cozy, Gentle, Normal, Spicy) and which edge the portal opens on. Every 5th wave brings a mini-boss and every 10th a boss. Stop whenever you like.
+- **Story Trials**: 32 hand-made levels with goals (shoo them all, protect the flower, hold on, calm the boss, get the stolen thing back) and up to three stars.
+- **24 Gloomlings, 4 mini-bosses, 6 bosses**, each with its own trick: Puddle Pips split, Boop Bats flutter about, Sock Sprites pinch things (you always get them back), Fizz Wisps pop like sparklers and love lamps, Mimic Mugs copy spells, Snooze Slugs make witches drowsy, Chill Chums leave frosty patches, Bubble Blobs float witches away until you tap them free. Bosses have telegraphed attacks (glowing circles, arrows and rings), get dizzy after three attacks, and change pattern as they tire.
+- **Elements**: the six schools of magic go round in a circle, each beating the next (Nature → Tinker → Dream → Mischief → Star → Sparkle → Nature). Your witches learn weaknesses by trying things, call them out, and remember them. Each element has a shape as well as a colour.
+- **Witch styles**: bold witches stand up front and use big spells, shy ones heal, shield and wake friends from the back, playful ones lay rune traps, tinkerers build little gadget turrets. They call out targets, combo spells with each other, step out of glowing danger zones, and step back to catch their breath when their mana runs low.
+- **Dizzy, not hurt**: at 0 puff a witch curls up seeing stars. A friend, a healing spell or a tap from you wakes her. A cushion nearby wakes her by itself. If everyone gets dizzy, the Gloomlings get sleepy and go home, and you still get some shards.
+- **You are the Star Keeper**: tap a Gloomling to point everyone at it (Tab cycles), fill the ⭐ Star Meter and spend it on a shield bubble, healing rain, lightning glow or a freeze (keys 1–4). Spawn things to help: lamps lure Fizz Wisps, mirrors bounce shots back, bouncy things bounce Gloomlings away, big things block them, snacks distract Crumb Crabs. Or just type: "heal Isla", "everyone attack the rock", "shield!", "fall back".
+- Telegraphed hits only, short rounds, reduced-motion and calm mode respected, at most 25 Gloomlings at once. Hit-stop, screen shake, combo counter, shape-coded damage numbers, and music that builds as the wave goes on.
+
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.
 

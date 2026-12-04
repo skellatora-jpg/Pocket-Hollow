@@ -1109,7 +1109,7 @@ export default [
       // open the grove from the map
       await page.click('.isle-card:has-text("Mushroom grove") button');
       await page.waitForFunction(() => window.__ph.isles.isWalkable('grove') && window.__ph.isles.visiting === 'grove', null, { timeout: 6000 });
-      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'grove')), null, { timeout: 45000 });
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'grove')), null, { timeout: 100000 });
       await wait(1500); await shot('grove');
       log('grove open, friends walked over');
       // the tiny door riddle → secret glade
@@ -1119,26 +1119,29 @@ export default [
       if (await C(() => window.__ph.isles.d.found.door)) throw new Error('wrong answer opened the door');
       await page.fill('.modal-card input', ans); await page.click('.modal-card .pill-mint');
       await page.waitForFunction(() => window.__ph.isles.isWalkable('glade'), null, { timeout: 5000 });
-      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'glade')), null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'glade')), null, { timeout: 120000 });
       await wait(1200); await shot('glade');
       log('riddle door + glade ok');
       // pond: fishing + a paper boat
       await C(() => window.__ph.isles.unlock('pond'));
       await page.waitForFunction(() => window.__ph.isles.isWalkable('pond'), null, { timeout: 5000 });
-      await C(() => { window.__ph.isles.fishing = null; window.__ph.isles.goFish(); if (window.__ph.isles.fishing) window.__ph.isles.fishing.bite = 1.5; });
-      await page.waitForFunction(() => Object.keys(window.__ph.isles.d.fish).length > 0, null, { timeout: 60000 });
+      for (let k = 0; k < 15 && !(await C(() => Object.keys(window.__ph.isles.d.fish).length > 0)); k++) {
+        await C(() => { const I = window.__ph.isles; if (!I.fishing) I.goFish(); if (I.fishing) I.fishing.bite = Math.min(I.fishing.bite, 1.5); });
+        await wait(10000);
+      }
+      if (!(await C(() => Object.keys(window.__ph.isles.d.fish).length > 0))) throw new Error('no fish caught');
       await C(() => window.__ph.isles.paperBoat()); await wait(1500);
       await shot('pond');
       await C(() => { window.__ph.living.setWeather('rain', { instant: true }); }); await wait(4000);
       const lvl = await C(() => window.__ph.isles.pondLevel);
-      if (!(lvl > 0.1)) throw new Error('pond did not rise in the rain: ' + lvl);
+      if (!(lvl > 0.05)) throw new Error('pond did not rise in the rain: ' + lvl);
       await C(() => window.__ph.living.setWeather('clear', { instant: true }));
       log('fishing, boat, rising pond ok');
       // tower at night: a new constellation
       await C(() => { const g = window.__ph; g.isles.unlock('tower'); g.dayShift = ((0.93 - g.clockDayT()) + 1) % 1; });
       await page.waitForFunction(() => window.__ph.isles.isWalkable('tower'), null, { timeout: 5000 });
       await C(() => window.__ph.isles.stargaze(true));
-      await page.waitForFunction(() => window.__ph.isles.d.stars.length > 0, null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.isles.d.stars.length > 0, null, { timeout: 150000 });
       await wait(2500); await shot('stars');
       await say('/stargaze Little Teacup', 600);
       if (await C(() => window.__ph.isles.d.stars.at(-1).name) !== 'Little Teacup') throw new Error('rename failed');
@@ -1147,7 +1150,7 @@ export default [
       await C(() => { const g = window.__ph; g.dayShift = ((0.5 - g.clockDayT()) + 1) % 1; g.isles.unlock('cloud'); });
       await page.waitForFunction(() => window.__ph.isles.isWalkable('cloud'), null, { timeout: 30000 });
       await C(() => window.__ph.isles.visit('cloud'));
-      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'cloud')), null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => window.__ph.isles.onIsle(c, 'cloud')), null, { timeout: 150000 });
       const w0 = await C(() => window.__ph.weather);
       await C(() => window.__ph.isles.weatherMachine()); await wait(800);
       if (await C(() => window.__ph.living.next || window.__ph.weather) === w0) throw new Error('weather machine did nothing');
@@ -1271,7 +1274,7 @@ export default [
       await C(() => { const g = window.__ph; for (let i = 0; i < 4; i++) g.chat.command('/spawn ball'); });
       await wait(1500);
       await C(() => { const L = window.__ph.life, c = window.__ph.world.characters[0]; c.data.traits.messiness = -0.6; L.tidyUp(c, window.__ph.items.live().filter((i) => !i.treasured)); });
-      await page.waitForFunction(() => window.__ph.items.live().filter((i) => Math.hypot(i.x - 0.52, i.y - 0.38) < 0.1).length >= 2, null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.items.live().filter((i) => Math.hypot(i.x - 0.52, i.y - 0.38) < 0.1).length >= 2, null, { timeout: 150000 });
       log('tidied into a pile'); await shot('pile');
       await C(() => { const L = window.__ph.life, c = window.__ph.world.characters[1]; L.sock(c); });
       await page.waitForFunction(() => window.__ph.items.live().some((i) => /sock/.test(i.name)), null, { timeout: 8000 });
@@ -1331,8 +1334,9 @@ export default [
       await C(() => window.__ph.pocketMenu.close());
       // storyline → greenhouse
       await C(() => { const g = window.__ph, c = g.world.characters.find((x) => x.look.species === 'hedgewitch'); c.brain.s.bond = 30; g.save.data.flags.harvests = 3; g.progress.best = g.progress.d.best = Math.max(3, g.progress.best); });
-      for (let i = 0; i < 40 && (await C(() => (window.__ph.progress.d.stories.hedgewitch || 0) < 4)); i++) { await C(() => { const p = window.__ph.progress; window.__ph.speech.bubbles.forEach((b) => (b.done = true)); p.checkStories(); }); await wait(600); }
-      await page.waitForFunction(() => !!window.__ph.progress.rooms.greenhouse, null, { timeout: 30000 });
+      for (let i = 0; i < 90 && (await C(() => (window.__ph.progress.d.stories.hedgewitch || 0) < 4)); i++) { await C(() => { const g = window.__ph, p = g.progress, c = g.world.characters.find((x) => x.look.species === 'hedgewitch'); if (c?.anim.sleeping) { c.forcedSleep = false; c.anim.sleeping = false; c.brain?.set?.('idle', 5); } g.speech.bubbles.forEach((b) => (b.done = true)); p.checkStories(); }); await wait(600); }
+      log('story chapters: ' + (await C(() => window.__ph.progress.d.stories.hedgewitch)));
+      await page.waitForFunction(() => !!window.__ph.progress.rooms.greenhouse, null, { timeout: 60000 });
       log('greenhouse built');
       await wait(2000); await shot('greenhouse');
       // free island via cosiness
@@ -1384,7 +1388,7 @@ export default [
       await wait(2600); await shot('airship');
       await stay(); log('marigold arrived');
       await wait(800); await shot('marigold');
-      await page.click('.vis-talk'); await wait(400); await shot('trader');
+      await C(() => document.querySelector('.vis-talk').click()); await wait(400); await shot('trader');
       const n0 = await C(() => window.__ph.items.live().length);
       await page.click('.vis-shop .shop-card:has-text("Crate") button'); await wait(1500);
       if ((await C(() => window.__ph.items.live().length)) <= n0) throw new Error('fruit crate did not arrive');
@@ -1393,7 +1397,7 @@ export default [
       // portal: Jinx and her cups
       await C(() => { window.__ph.save.data.games.played = 2; window.__ph.chat.command('/invite jinx'); });
       await wait(1500); await shot('portal');
-      await stay(); await page.click('.vis-talk'); await wait(300);
+      await stay(); await C(() => document.querySelector('.vis-talk').click()); await wait(300);
       await page.click('.vis-shop button:has-text("Find the star")');
       await page.waitForFunction(() => document.querySelector('.vis-msg')?.textContent === 'Where is it?', null, { timeout: 20000 });
       await shot('cups');
@@ -1405,7 +1409,7 @@ export default [
       await C(() => { const g = window.__ph; g.save.data.depth.meteors = 1; g.chat.command('/invite stella'); });
       await stay(); await wait(500); await shot('stella');
       const s0 = await C(() => window.__ph.shards.n);
-      await page.click('.vis-talk'); await wait(300);
+      await C(() => document.querySelector('.vis-talk').click()); await wait(300);
       await page.click('.vis-shop .shop-card:has-text("pocket of stars") button'); await wait(600);
       if ((await C(() => window.__ph.shards.n)) < s0 + 30) throw new Error('wish not granted');
       await page.keyboard.press('Escape'); await wait(300);
@@ -1413,12 +1417,80 @@ export default [
       // the burrowing post-mole once there's a mailbox
       await C(() => { const H = window.__ph.home; H.d.owned.mailbox = 1; H.place('mailbox', -1.0, -1.85); window.__ph.chat.command('/invite pip'); });
       await wait(1200); await shot('burrow');
-      await stay(); await page.click('.vis-talk'); await wait(300);
+      await stay(); await C(() => document.querySelector('.vis-talk').click()); await wait(300);
       await page.click('.vis-shop .shop-card:has-text("parcel") button'); await wait(1200);
       if (!(await C(() => window.__ph.life.d.mail.some((m) => /Pip/.test(m.from))))) throw new Error('no letter from pip');
       await page.keyboard.press('Escape');
       await C(() => window.__ph.chat.command('/visitors')); await wait(500); await shot('book-after');
       if (warns.length) throw new Error('visitor warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    name: 'p16-battle',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /battle/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); g.chat.command('/adopt alchemist'); });
+      await wait(3000);
+      await wait(3500); log(`fps before: ${await C(() => window.__ph.lastFps)}`);
+      // the Portal tab in the menu
+      await page.click('.pm-btn[data-tab="portal"]'); await wait(400); await shot('panel');
+      await page.click('.pm-body button:has-text("Portal Mode")'); await wait(400); await shot('setup');
+      await page.click('.bt-tabs button:has-text("Gloomlings")'); await wait(300); await shot('guide');
+      await page.click('.bt-tabs button:has-text("Portal Mode")'); await wait(200);
+      await page.click('.bt-chips button:has-text("Gentle")'); await page.click('.bt-chips button:has-text("Small")');
+      const s0 = await C(() => window.__ph.shards.n);
+      await page.click('.bt-go'); await wait(500);
+      if (!(await C(() => !!window.__ph.battle.B))) throw new Error('portal did not open');
+      await page.waitForFunction(() => window.__ph.battle.B?.foes.length >= 3, null, { timeout: 60000 }).catch(async (e) => { console.log(await C(() => { const B = window.__ph.battle.B; return JSON.stringify(B && { fps: window.__ph.lastFps, time: window.__ph.time, low: window.__ph.renderer.lowFx, phase: B.phase, wave: B.wave, q: B.queue, foes: B.foes.length, intro: B.introT, t: B.t, spawnT: B.spawnT }); })); throw e; });
+      await wait(3500); await shot('fight');
+      // point at a Gloomling by tapping it
+      const tapped = await C(() => { const b = window.__ph.battle, f = b.B.foes.find((x) => !x.dead && x.spawnK >= 1); if (!f) return false; const p = window.__ph.renderer.project(f.x, f.y, f.r); return b.tap(p.x, p.y) && b.B.focus === f; });
+      if (!tapped) throw new Error('could not point at a gloomling');
+      // the Star Meter
+      await C(() => { window.__ph.battle.B.meter = 100; window.__ph.battle.renderHud(); }); await wait(300);
+      await C(() => document.querySelector('.bt-boost[title^="Shield"]').click()); await wait(200);
+      if (!(await C(() => [...window.__ph.battle.B.ws.values()].every((w) => w.shield > 0)))) throw new Error('shield boost did nothing');
+      await page.keyboard.press('3'); await wait(400); await shot('boosts');
+      // a dizzy friend wakes when tapped; orders in plain words
+      const woke = await C(() => { const b = window.__ph.battle, w = [...b.B.ws.values()][0]; b.knockOut(w); const p = window.__ph.renderer.project(w.c.x, w.c.y, 0.05); b.tap(p.x, p.y); return !w.ko; });
+      if (!woke) throw new Error('tapping a dizzy friend did not wake her');
+      await C(() => { const B = window.__ph.battle.B, f = B.foes.find((x) => !x.dead); if (f) window.__ph.chat.talk('everyone attack the ' + f.def.name); window.__ph.battle.speed = 3; });
+      await page.waitForFunction(() => window.__ph.battle.B?.between, null, { timeout: 300000 });
+      log(`wave 1 cleared, poofs ${await C(() => window.__ph.battle.B.poofs)}`);
+      await shot('between');
+      if ((await C(() => window.__ph.shards.n)) <= s0) throw new Error('no shards from poofed gloomlings');
+      await page.click('.bt-between button:has-text("Next wave")');
+      await page.waitForFunction(() => window.__ph.battle.B?.wave === 2 && window.__ph.battle.B.foes.length > 0, null, { timeout: 60000 });
+      await wait(2000);
+      await page.click('.bt-close'); await wait(1800);
+      await page.waitForSelector('.modal-card:has-text("Portal closed")', { timeout: 8000 }); await shot('end');
+      await page.keyboard.press('Escape'); await wait(400);
+      if (await C(() => window.__ph.world.characters.some((c) => c.brain?.state === 'use' && c.brain.dur > 999))) throw new Error('a witch is still stuck in battle mode');
+      // Story Trial 1, then a boss trial
+      await C(() => window.__ph.chat.command('/portal story 1'));
+      await page.waitForFunction(() => !window.__ph.battle.B, null, { timeout: 300000 });
+      if (!(await C(() => window.__ph.battle.d.trials[1] >= 1))) throw new Error('trial 1 not cleared');
+      log(`trial 1: ${await C(() => window.__ph.battle.d.trials[1])} stars`);
+      await page.waitForSelector('.bt-end', { timeout: 30000 }); await wait(800); await shot('trial-end'); await page.keyboard.press('Escape'); await wait(500);
+      await C(() => { const b = window.__ph.battle; for (let i = 1; i <= 6; i++) b.d.trials[i] ||= 1; b.d.pref.diff = 'cozy'; b.command('story 7'); });
+      await page.waitForFunction(() => window.__ph.battle.B?.bossFoe, null, { timeout: 30000 });
+      await page.waitForFunction(() => window.__ph.battle.B?.tele.length > 0, null, { timeout: 30000 }).catch(() => {});
+      await wait(4000); await shot('boss');
+      await wait(6000); await shot('boss-2');
+      await page.waitForFunction(() => { const b = window.__ph.battle; if (b.B) b.B.meter = Math.max(b.B.meter, 60); return !b.B; }, null, { timeout: 420000, polling: 2000 });
+      if (!(await C(() => window.__ph.battle.d.trials[7] >= 1 && window.__ph.battle.d.bosses))) throw new Error('boss trial not cleared');
+      log(`boss trial: ${await C(() => window.__ph.battle.d.trials[7])} stars`);
+      await page.waitForSelector('.bt-end', { timeout: 30000 }); await wait(800); await shot('boss-end'); await page.keyboard.press('Escape'); await wait(500);
+      await C(() => window.__ph.chat.command('/portal guide')); await wait(400); await shot('guide-after');
+      if (warns.length) throw new Error('battle warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },
 ];

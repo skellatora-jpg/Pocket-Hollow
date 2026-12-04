@@ -144,7 +144,7 @@ export class SpeechSystem {
   }
   sayingFor(char) { return this.bubbles.find((b) => b.char === char && !b.done); }
   clear() { this.bubbles = []; }
-  update(dt) { for (const b of this.bubbles) b.update(dt, this.game.audio); this.bubbles = this.bubbles.filter((b) => !b.done && this.game.world.characters.includes(b.char)); }
+  update(dt) { for (const b of this.bubbles) b.update(dt, this.game.audio); this.bubbles = this.bubbles.filter((b) => !b.done && (b.char.visitor || this.game.world.characters.includes(b.char))); }
   /** Several characters talking at once: older bubbles keep their spot, newer ones slide aside or up. */
   draw(ctx, r) {
     const ts = this.game.settings?.textSize || 1;

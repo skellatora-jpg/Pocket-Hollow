@@ -29,13 +29,13 @@ const list = want.length ? scenarios.filter((s) => want.includes(s.name)) : scen
 let failures = 0;
 const browser = await chromium.launch();
 for (const sc of list) {
-  for (const view of sc.views || ['desktop', 'phone']) {
+  for (const view of (sc.views || ['desktop', 'phone']).filter((v) => !process.env.E2E_VIEW || v === process.env.E2E_VIEW)) {
     const ctxOpts = view === 'phone' ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 };
     const context = await browser.newContext(ctxOpts);
     const page = await context.newPage();
     await page.addInitScript(() => { window.__phE2E = 1; });
     const errors = [];
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); else if (process.env.E2E_DEBUG && m.type() === 'warning') console.log('    warn: ' + m.text().slice(0, 300)); });
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message + ' @ ' + String(e.stack || '').split('\n').slice(1, 3).join(' | ').replace(/http:\/\/[^/]+/g, '')));
     try {
       await page.goto(BASE + (sc.url || '/'), { waitUntil: 'load' });

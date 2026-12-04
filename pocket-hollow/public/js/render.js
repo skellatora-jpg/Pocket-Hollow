@@ -244,7 +244,7 @@ export class Renderer {
     // rim stones
     const rng = mulberry32(5);
     const stoneN = 74;
-    const stones = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), toon('#ffffff', { flatShading: true }), stoneN);
+    const stones = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), toon('#ffffff'), stoneN);
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), Sc = new THREE.Vector3(), C = new THREE.Color();
     for (let i = 0; i < stoneN; i++) {
       const a = (i / stoneN) * TAU + rng() * 0.04, r = W + 0.15 + rng() * 0.25;

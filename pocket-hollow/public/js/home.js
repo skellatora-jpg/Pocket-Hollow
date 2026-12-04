@@ -99,6 +99,8 @@ export const HOUSE_EXTRAS = [
 const PARTS = [['wall', 'Outside walls'], ['roof', 'Roof'], ['door', 'Door & trim'], ['inner', 'Inside walls'], ['floor', 'Floor']];
 const HOUSE_DEFAULT = { wall: '#fff1dc', roof: '#7a3f62', door: '#9fe3c8', inner: '#ffe39b', floor: '#8a5f4e' };
 
+/** Builders for decor added by other modules (hobby objects…): (group, u, rec) => void. */
+export const DECOR_BUILDERS = {};
 function buildDecor(id, rec = {}) {
   const g = new THREE.Group(); const u = { glow: [], spin: [], sway: [] };
   switch (id) {
@@ -387,7 +389,7 @@ function buildDecor(id, rec = {}) {
       g.add(at(box(0.4, 0.14, 0.4, '#ffe39b', 0.015), 0.05, 0.26, -0.25)).rotation.y = 0.6;
       break;
     }
-    default: return null;
+    default: { const b = DECOR_BUILDERS[id]; if (!b) return null; b(g, u, rec); }
   }
   g.userData.u = u;
   return g;
@@ -461,7 +463,7 @@ export class Home {
     g.add(M(new THREE.LatheGeometry(prof, 48), '#6f4a6e', 0.04));
     const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.07, 6, 96), new THREE.MeshBasicMaterial({ color: '#8fcbb3', fog: false })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.05; g.add(rim);
     this.rimGlow = new THREE.Mesh(new THREE.TorusGeometry(R, 0.4, 8, 96), new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); this.rimGlow.rotation.x = Math.PI / 2; this.rimGlow.position.y = 0.08; g.add(this.rimGlow);
-    for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU + rand(-0.04, 0.04); const s = rand(0.25, 0.45); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025, { flatShading: true }); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(3), rand(3), rand(3)); g.add(st); }
+    for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU + rand(-0.04, 0.04); const s = rand(0.25, 0.45); const st = M(new THREE.IcosahedronGeometry(s, 0), '#d8cfe6', 0.025); st.position.set(Math.cos(a) * R, s * 0.3, Math.sin(a) * R); st.rotation.set(rand(3), rand(3), rand(3)); g.add(st); }
     // wild flowers around the edge (kept clear of where the cottage stands)
     for (let i = 0; i < 26; i++) { const a = rand(TAU), r = R * (0.7 + rand(0.22)), x = Math.cos(a) * r, z = Math.sin(a) * r; if (nearRect(HOME.x + x / W, HOME.y + z / W, 0.08)) continue; g.add(at(cyl(0.02, 0.02, 0.35, '#5f9a83', 5, 0), x, 0.17, z)); g.add(at(ball(0.1, pick(['#ffc3a0', '#ffb3c7', '#fff1dc', '#ffe39b', '#e6c9ff']), 0.012), x, 0.36, z)); }
     // before the bridge: a little signpost on the near edge so you wonder what's there
@@ -657,6 +659,7 @@ export class Home {
     const def = defOf(id), s = this.snap(def, x, y);
     const rec = { id, x: +s.x.toFixed(3), y: +s.y.toFixed(3), rot: +s.rot.toFixed(3) };
     if (id === 'plot') rec.plant = { seed: pick(SEEDS), t0: Date.now() };
+    try { def.onPlace?.(rec, this); } catch (e) { console.warn('decor', e); }
     this.d.placed.push(rec);
     const m = this.addDecorMesh(rec);
     const g = this.g;
@@ -991,15 +994,16 @@ export class Home {
           el('button', { class: 'pill ' + (n >= BRIDGE_COST ? 'pill-mint' : 'pill-cream'), onclick: () => { if (this.buildBridgeNow()) menu.close(); } }, `Build it · ${BRIDGE_COST} ✦`)),
         earn);
     }
-    const tabs = [['decor', '🪴 Garden'], ['indoor', '🛋️ Furniture'], ['house', '🏡 Cottage'], ['bag', '🎒 Your things']];
+    const tabs = [['decor', '🪴 Garden'], ['indoor', '🛋️ Furniture'], ['hobby', '🎨 Hobbies'], ['house', '🏡 Cottage'], ['bag', '🎒 Your things']];
     const chips = el('div', { class: 'pm-chips', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'pm-chip' + (k === this.tab ? ' on' : ''), role: 'tab', onclick: () => { this.tab = k; menu.render(); } }, t)));
     const card = (d) => { const o = this.owned(d.id);
       return el('div', { class: 'shop-card' }, el('span', { class: 'shop-ico', 'aria-hidden': 'true' }, d.icon), el('b', {}, d.name), el('small', {}, d.desc + (d.where === 'both' ? ' (indoors or out)' : '')),
         el('div', { class: 'shop-row' }, el('button', { class: 'pm-chip ' + (n >= d.cost ? 'mint' : 'dim'), 'aria-label': `Buy ${d.name} for ${d.cost} shards`, onclick: () => { this.buy(d.id); } }, `${d.cost} ✦`),
           o.free > 0 ? el('button', { class: 'pm-chip', onclick: () => this.startPlacing(d.id) }, `place (${o.free})`) : o.total ? el('small', { class: 'shop-own' }, `✓ ${o.total}`) : null)); };
     let body;
-    if (this.tab === 'decor') body = el('div', { class: 'shop-grid' }, ...DECOR.filter((d) => d.where === 'out' || (d.where === 'both' && !d.seats && d.id !== 'cauldron' && d.id !== 'table')).map(card));
-    else if (this.tab === 'indoor') body = el('div', { class: 'pm-col' }, el('p', { class: 'pm-hint' }, '🛏️ Friends nap in beds and sit on sofas and chairs. Tap a seat to send someone to it. Use 🛋️ (top left) to peek inside.'), el('div', { class: 'shop-grid' }, ...DECOR.filter((d) => d.where !== 'out').map(card)));
+    if (this.tab === 'decor') body = el('div', { class: 'shop-grid' }, ...DECOR.filter((d) => !d.hobby && !d.hidden && this.g.progress?.shows?.(d) !== false && (d.where === 'out' || (d.where === 'both' && !d.seats && d.id !== 'cauldron' && d.id !== 'table'))).map(card));
+    else if (this.tab === 'hobby') body = this.g.hobbies ? this.g.hobbies.panel(menu) : el('p', { class: 'pm-hint' }, 'Coming soon.');
+    else if (this.tab === 'indoor') body = el('div', { class: 'pm-col' }, el('p', { class: 'pm-hint' }, '🛏️ Friends nap in beds and sit on sofas and chairs. Tap a seat to send someone to it. Use 🛋️ (top left) to peek inside.'), el('div', { class: 'shop-grid' }, ...DECOR.filter((d) => d.where !== 'out' && !d.hobby && !d.hidden && this.g.progress?.shows?.(d) !== false).map(card)));
     else if (this.tab === 'house') {
       const h = this.d.house;
       const sw = (part, label) => el('div', { class: 'pm-sec' }, el('h3', {}, label), el('div', { class: 'st-swatches' }, ...PAINTS.map((col) => { const own = this.d.paints.includes(col);

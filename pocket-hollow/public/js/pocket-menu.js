@@ -19,6 +19,7 @@ const TABS = [
   { id: 'book', icon: '📖', label: 'Book' },
   { id: 'games', icon: '🎮', label: 'Games', soon: 'The Games Shelf is on its way' },
   { id: 'magic', icon: '🪄', label: 'Magic', soon: 'Magic is stirring' },
+  { id: 'portal', icon: '🌀', label: 'Portal', soon: 'The star portal is still closed' },
   { id: 'style', icon: '🎨', label: 'Style', soon: 'Dress-up is waking up' },
   { id: 'shop', icon: '🛍️', label: 'Shop', soon: 'The star-shard market is opening' },
 ];
@@ -159,6 +160,7 @@ export class PocketMenu {
         this.btn('↩️ tidy it', () => thing && this.cmd(`/remove ${thing}`, { keep: true })))
         : sec('With a thing', el('span', { class: 'pm-hint' }, 'spawn something first, then they can wear it, sit on it, play it…'), this.btn('🎁 spawn', () => this.show('spawn'), 'mint')),
       sec('Sky', ...[...WEATHERS, 'auto'].map((w) => this.btn(`${WX_ICON[w]} ${w}`, () => this.cmd(`/weather ${w}`), this.g.weather === w ? 'on' : ''))),
+      sec('Islands', this.btn('🗺️ island map', () => this.g.isles ? this.g.isles.openMap() : this.cmd('/islands'), 'mint'), this.btn('🏡 cosiness & stories', () => this.cmd('/cozy')), this.btn('🎈 visitors', () => this.cmd('/visitors')), this.btn('📮 mailbox', () => this.cmd('/mail')), this.btn('📒 scrapbook', () => this.cmd('/scrapbook'))),
       sec('Friends', this.btn('👭 who might come?', () => this.g.friends ? this.g.friends.open() : this.cmd('/adopt'), 'mint'), ...[...FRIEND_SPECIES, 'familiar'].map((s) => this.btn((this.g.friends && s !== 'familiar' && !this.g.friends.isUnlocked(s) ? '🔒 ' : '') + (SPECIES_LABEL[s] || s), () => this.cmd(`/adopt ${s}`), have.has(s) ? 'dim' : ''))),
     );
   }
@@ -230,7 +232,7 @@ export class PocketMenu {
     return el('div', { class: 'pm-col' },
       el('p', { class: 'pm-hint' }, `${n} of ${ACHIEVEMENTS.length} little milestones`),
       el('div', { class: 'pm-awards' }, ...ACHIEVEMENTS.map((a) => el('div', { class: 'pm-award' + (got[a.id] ? ' got' : '') },
-        el('span', { class: 'pm-award-ico', 'aria-hidden': 'true' }, got[a.id] ? a.icon : '🔒'), el('b', {}, a.name), el('small', {}, a.desc),
+        el('span', { class: 'pm-award-ico', 'aria-hidden': 'true' }, got[a.id] ? a.icon : a.hidden ? '❔' : '🔒'), el('b', {}, a.hidden && !got[a.id] ? '???' : a.name), el('small', {}, a.hidden && !got[a.id] ? '💡 ' + a.hint : a.desc),
         a.unlock && COSMETICS[a.unlock] ? el('small', { class: 'pm-unlock' }, `${got[a.id] ? '🎁' : '→'} ${COSMETICS[a.unlock].icon} ${COSMETICS[a.unlock].name}`) : null))),
       unlocks.length ? el('div', { class: 'pm-sec' }, el('h3', {}, '🎀 Unlocked goodies'), el('div', { class: 'pm-chips' }, ...unlocks.map((u) => COSMETICS[u] ? el('span', { class: 'pm-chip static' }, `${COSMETICS[u].icon} ${COSMETICS[u].name}`) : null)),
         el('p', { class: 'pm-hint' }, 'Try them on in 🎨 Style.')) : null);

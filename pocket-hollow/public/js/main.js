@@ -31,6 +31,12 @@ import { Depth } from './depth.js';
 import { Minigames } from './minigames.js';
 import { GameShelf } from './games/shelf.js';
 import { Friends } from './friends.js';
+import { Isles } from './isles/isles.js';
+import { Hobbies } from './hobbies/hobbies.js';
+import { IdleLife } from './life/idle.js';
+import { Progress } from './life/progress.js';
+import { Visitors } from './life/visitors.js';
+import { Battle } from './battle/battle.js';
 import { Magic } from './magic/magic.js';
 
 const params = new URLSearchParams(location.search);
@@ -82,6 +88,12 @@ class Game {
     try { new GameShelf(this); } catch (e) { console.error('games', e); }
     try { new Magic(this); } catch (e) { console.error('magic', e); }
     try { new Friends(this); } catch (e) { console.error('friends', e); }
+    try { new Isles(this); const pd = this.onDrawOverlay; this.onDrawOverlay = (ctx) => { pd?.(ctx); try { this.isles?.draw(ctx); } catch (e) { console.warn(e); } }; } catch (e) { console.error('isles', e); }
+    try { new Hobbies(this); } catch (e) { console.error('hobbies', e); }
+    try { new IdleLife(this); } catch (e) { console.error('life', e); }
+    try { new Progress(this); } catch (e) { console.error('progress', e); }
+    try { new Visitors(this); } catch (e) { console.error('visitors', e); }
+    try { new Battle(this); } catch (e) { console.error('battle', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
@@ -616,6 +628,12 @@ class Game {
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
       try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
+      try { this.isles?.update(dt); } catch (e) { console.warn('isles', e); }
+      try { this.hobbies?.update(dt); } catch (e) { console.warn('hobbies', e); }
+      try { this.life?.update(dt); } catch (e) { console.warn('life', e); }
+      try { this.progress?.update(dt); } catch (e) { console.warn('progress', e); }
+      try { this.visitors?.update(dt); } catch (e) { console.warn('visitors', e); }
+      try { this.battle?.update(dt); } catch (e) { console.warn('battle', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);
