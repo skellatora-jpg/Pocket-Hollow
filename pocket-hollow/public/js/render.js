@@ -387,6 +387,47 @@ export class Renderer {
     if (skin === this.skin) return;
     this.skin = skin;
     this.topMat.map.dispose(); this.topMat.map = canvasTex(this.arenaCanvas(skin)); this.topMat.needsUpdate = true;
+    const sk = ARENA_SKINS[skin] || ARENA_SKINS.moss;
+    try {
+      // grass tint
+      const rng = mulberry32(9), C = new THREE.Color();
+      for (let i = 0; i < this.grassFull; i++) this.grass.setColorAt(i, C.set(mixHex(sk.grass[0], sk.grass[1], rng())));
+      this.grass.instanceColor.needsUpdate = true;
+      this.rimGlowMat.color.set(sk.rim); this.rimGlow2.material.color.set(sk.rim);
+      // little set-dressing per style
+      if (this.skinExtras) { this.island.remove(this.skinExtras); this.skinExtras.traverse((o) => o.geometry?.dispose?.()); this.skinExtras = null; }
+      const ex = this.buildSkinExtras(skin); if (ex) { this.skinExtras = ex; this.island.add(ex); }
+    } catch (e) { console.warn('skin', e); }
+  }
+  buildSkinExtras(skin) {
+    const g = new THREE.Group(), rng = mulberry32(77);
+    const ring = (n, rMin, rMax, fn) => { for (let i = 0; i < n; i++) { const a = rng() * TAU, r = rMin + rng() * (rMax - rMin); fn(Math.cos(a) * r, Math.sin(a) * r, i); } };
+    const add = (m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m; };
+    if (skin === 'snow') {
+      const pile = new THREE.SphereGeometry(0.5, 12, 8, 0, TAU, 0, Math.PI / 2);
+      ring(14, W - 1.4, W - 0.5, (x, z) => { const m = add(new THREE.Mesh(pile, toon('#ffffff')), x, 0, z); m.scale.set(1 + rng(), 0.45 + rng() * 0.3, 1 + rng()); });
+      const tree = new THREE.ConeGeometry(0.5, 1.6, 7);
+      ring(5, W - 1.2, W - 0.6, (x, z) => { const t = add(new THREE.Mesh(tree, toon('#6f9e8a')), x, 0.8, z); outline(t, 0.03); const cap = add(new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.6, 7), toon('#ffffff')), x, 1.35, z); cap.scale.setScalar(1); });
+    } else if (skin === 'candy') {
+      const stick = new THREE.CylinderGeometry(0.04, 0.04, 1.2, 6), disc = new THREE.CylinderGeometry(0.42, 0.42, 0.1, 20), drop = new THREE.SphereGeometry(0.3, 12, 8, 0, TAU, 0, Math.PI / 2);
+      const cols = ['#ff9fb5', '#9fe3c8', '#ffe39b', '#c9b0f0', '#ffc3a0'];
+      ring(7, W - 1.3, W - 0.6, (x, z, i) => { add(new THREE.Mesh(stick, toon('#fff6ea')), x, 0.6, z); const d = add(new THREE.Mesh(disc, toon(cols[i % cols.length])), x, 1.3, z); d.rotation.x = Math.PI / 2; d.rotation.z = rng() * TAU; outline(d, 0.03); const sw = add(new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 6, 20), toon('#fff6ea')), x, 1.3, z); sw.position.z += 0.06 * Math.sign(z || 1); });
+      ring(12, W - 2.2, W - 0.4, (x, z, i) => { const m = add(new THREE.Mesh(drop, toon(cols[(i + 2) % cols.length])), x, 0, z); m.scale.set(1, 1.3, 1); outline(m, 0.03); });
+    } else if (skin === 'pond') {
+      const water = add(new THREE.Mesh(new THREE.CircleGeometry(1.9, 40), new THREE.MeshToonMaterial({ color: '#6fa8c8', transparent: true, opacity: 0.85, gradientMap: toonGradient() })), -5.2, 0.025, 4.2);
+      water.rotation.x = -Math.PI / 2; water.scale.set(1.3, 0.85, 1);
+      const pad = new THREE.CircleGeometry(0.32, 14, 0.4, TAU - 0.4);
+      ring(5, 0, 1.4, (x, z) => { const p = add(new THREE.Mesh(pad, toon('#7fbf9a')), -5.2 + x, 0.04, 4.2 + z * 0.6); p.rotation.x = -Math.PI / 2; });
+      const reed = new THREE.CylinderGeometry(0.03, 0.04, 1.1, 5), tip = new THREE.CapsuleGeometry(0.07, 0.25, 3, 6);
+      for (let i = 0; i < 6; i++) { const a = 2.2 + i * 0.32; const x = -5.2 + Math.cos(a) * 2.5, z = 4.2 + Math.sin(a) * 1.7; add(new THREE.Mesh(reed, toon('#5f9a83')), x, 0.55, z); add(new THREE.Mesh(tip, toon('#8a5f4e')), x, 1.1, z); }
+    } else if (skin === 'garden') {
+      const cols = ['#ffb3c7', '#ffe39b', '#c9b0f0', '#ffc3a0', '#fff1dc'];
+      const bush = new THREE.SphereGeometry(0.55, 12, 9);
+      ring(8, W - 1.3, W - 0.6, (x, z, i) => { const b = add(new THREE.Mesh(bush, toon(i % 2 ? '#7cc08a' : '#6aa878')), x, 0.35, z); b.scale.set(1, 0.75, 1); outline(b, 0.03); for (let k = 0; k < 4; k++) { const f = add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), toon(cols[(i + k) % cols.length])), x + (rng() - 0.5) * 0.7, 0.62 + rng() * 0.12, z + (rng() - 0.5) * 0.7); f.scale.y = 0.7; } });
+      const arch = add(new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.08, 8, 24, Math.PI), toon('#8a6a7e')), 0, 0, -(W - 0.7)); outline(arch, 0.03);
+      for (let k = 0; k < 9; k++) { const a = (k / 8) * Math.PI; add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), toon(cols[k % cols.length])), Math.cos(a) * 1.1, Math.sin(a) * 1.1, -(W - 0.7)); }
+    } else return null;
+    return g;
   }
 
   setCamera(name, dur = 0) {
@@ -584,8 +625,9 @@ export class Renderer {
 }
 
 export const ARENA_SKINS = {
-  moss: { center: '#a7dcb8', mid: '#86c2a0', edge: '#6aa58c', patchA: '#6fae8e', patchB: '#b9e6c4', dotA: '#5f9a83', dotB: '#d7f3dc' },
-  snow: { center: '#f4f0fb', mid: '#e2dcf2', edge: '#c9c0e4', patchA: '#d9d2ee', patchB: '#ffffff', dotA: '#bfb3dc', dotB: '#ffffff' },
-  candy: { center: '#ffd6e4', mid: '#f9b9cf', edge: '#ea9fbd', patchA: '#ffc3a0', patchB: '#fff1dc', dotA: '#c9b0f0', dotB: '#9fe3c8' },
-  pond: { center: '#8fbfb4', mid: '#6f9fa6', edge: '#5a7f96', patchA: '#4f7491', patchB: '#a8d8c8', dotA: '#3f6280', dotB: '#cfeee2' },
+  moss: { center: '#a7dcb8', mid: '#86c2a0', edge: '#6aa58c', patchA: '#6fae8e', patchB: '#b9e6c4', dotA: '#5f9a83', dotB: '#d7f3dc', grass: ['#5f9a83', '#8fcfa8'], rim: '#9fe3c8' },
+  snow: { center: '#f4f0fb', mid: '#e2dcf2', edge: '#c9c0e4', patchA: '#d9d2ee', patchB: '#ffffff', dotA: '#bfb3dc', dotB: '#ffffff', grass: ['#b9c6d8', '#f4f0fb'], rim: '#cfe8ff' },
+  candy: { center: '#ffd6e4', mid: '#f9b9cf', edge: '#ea9fbd', patchA: '#ffc3a0', patchB: '#fff1dc', dotA: '#c9b0f0', dotB: '#9fe3c8', grass: ['#e98fb4', '#ffd6e4'], rim: '#ffd6e4' },
+  garden: { center: '#b4e6a8', mid: '#93d090', edge: '#73b07e', patchA: '#7cc08a', patchB: '#d8f5c0', dotA: '#ffb3c7', dotB: '#fff1dc', grass: ['#5fa070', '#a8e08a'], rim: '#b8f0a0' },
+  pond: { center: '#8fbfb4', mid: '#6f9fa6', edge: '#5a7f96', patchA: '#4f7491', patchB: '#a8d8c8', dotA: '#3f6280', dotB: '#cfeee2', grass: ['#4f8a86', '#86c4b0'], rim: '#b8e0f0' },
 };

@@ -52,12 +52,12 @@ function faceTexture(look, a, style) {
   const eyes = a.sleeping ? 'closed' : a.eyes || 'normal', mouth = a.sleeping ? 'sleep' : a.mouth || 'smile';
   const blushStep = Math.round(clamp(a.blush ?? 0.3) * 3);
   const munch = mouth === 'munch' ? Math.round(Math.abs(Math.sin((a.munch || 0) * 12)) * 2) : 0;
-  const key = `${style}|${look.eyeColor}|${look.skin}|${eyes}|${mouth}|${blinkStep}|${lx}|${ly}|${blushStep}|${munch}`;
+  const key = `${style}|${look.eyeStyle || ''}|${look.eyeColor}|${look.skin}|${eyes}|${mouth}|${blinkStep}|${lx}|${ly}|${blushStep}|${munch}`;
   let tex = faceCache.get(key);
   if (tex) { faceCache.delete(key); faceCache.set(key, tex); return tex; }
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d');
-  paintFace(g, { eyes, mouth, blink: [0, 0.55, 1][blinkStep], lx: lx / 2, ly, blush: blushStep / 3, munch: munch / 2, eyeColor: look.eyeColor || '#e0913a', skin: look.skin || '#ffe4d6', style });
+  paintFace(g, { eyes, mouth, blink: [0, 0.55, 1][blinkStep], lx: lx / 2, ly, blush: blushStep / 3, munch: munch / 2, eyeColor: look.eyeColor || '#e0913a', skin: look.skin || '#ffe4d6', style, estyle: look.eyeStyle || 'classic' });
   tex = canvasTex(c);
   faceCache.set(key, tex);
   if (faceCache.size > 160) { const k = faceCache.keys().next().value; faceCache.get(k).dispose(); faceCache.delete(k); }
@@ -116,6 +116,10 @@ function paintFace(g, f) {
   }
 }
 function eyeShape(g, x, y, rx, ry, f, s, anime, wide) {
+  const es = f.estyle || 'classic';
+  if (es === 'dot' || (!anime && es === 'classic')) anime = false;
+  if (anime && es === 'gentle') { ry *= 0.78; y += ry * 0.18; }
+  if (!anime && es === 'dot' && f.style === 'witch') { rx *= 0.62; ry *= 0.62; }
   if (anime) {
     // iris with vertical gradient (dark top -> warm bottom), pupil, big sparkles, thick upper lash
     const gr = g.createLinearGradient(x, y - ry, x, y + ry);
@@ -130,12 +134,17 @@ function eyeShape(g, x, y, rx, ry, f, s, anime, wide) {
     g.beginPath(); g.ellipse(x, y + 2, rx * 1.08, ry * 1.02, 0, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
     g.lineWidth = 6; g.beginPath(); g.moveTo(x + s * rx * 0.95, y - ry * 0.55); g.lineTo(x + s * rx * 1.3, y - ry * 0.78); g.stroke();
     g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, rx * 0.95, ry * 0.98, 0, Math.PI * 0.3, Math.PI * 0.7); g.stroke();
+    if (es === 'starry') { g.fillStyle = '#fff6c8'; starPath(g, x + f.lx * 4, y + ry * 0.05, rx * 0.42, rx * 0.18); g.fill(); }
+    if (es === 'heart') heart(g, x + rx * 0.3, y + ry * 0.3, rx * 0.5, '#ffd6e4');
+    if (es === 'gentle') { g.lineWidth = 4; g.beginPath(); g.moveTo(x - rx * 0.8, y + ry * 1.25); g.quadraticCurveTo(x, y + ry * 1.45, x + rx * 0.8, y + ry * 1.25); g.stroke(); }
+    if (es === 'lashes') { g.lineWidth = 5; for (const k of [0.55, 0.85]) { g.beginPath(); g.moveTo(x + s * rx * k, y - ry * (1.05 - k * 0.3)); g.lineTo(x + s * rx * (k + 0.3), y - ry * (1.3 - k * 0.3)); g.stroke(); } }
   } else {
     g.fillStyle = INK; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x - rx * 0.3, y - ry * 0.4, rx * 0.38, ry * 0.36, 0, 0, TAU); g.fill();
     g.beginPath(); g.arc(x + rx * 0.35, y + ry * 0.4, rx * 0.16, 0, TAU); g.fill();
   }
 }
+function starPath(g, x, y, r1, r2, n = 5) { g.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? r2 : r1, a = -Math.PI / 2 + (i / (n * 2)) * TAU; i ? g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : g.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); }
 function heart(g, x, y, s, color) {
   g.fillStyle = color; g.beginPath();
   g.moveTo(x, y + s * 0.35);
@@ -427,6 +436,58 @@ function buildFamiliar(look) {
   return { root, body, parts };
 }
 
+
+// ---------------------------------------------------------------- accessories (unlocked cosmetics)
+// Built in "unit head" space: head centre at the origin, radius 1, +z = face. Placed per body type below.
+export const ACCESSORIES = ['acc_bow', 'acc_flowercrown', 'acc_starclip', 'acc_leafcape', 'acc_moonpin', 'acc_heartglasses', 'acc_bell', 'acc_mushroomcap'];
+function buildAccessory(id, look) {
+  const g = new THREE.Group();
+  const ol = 0.03;
+  switch (id) {
+    case 'acc_bow': {
+      const col = look.bowColor || '#ffb3c7';
+      for (const s of [-1, 1]) { const loop = mesh(new THREE.SphereGeometry(0.22, 12, 10), col, ol); loop.scale.set(1.25, 0.8, 0.45); loop.position.set(s * 0.24, 0, 0); loop.rotation.z = s * 0.35; g.add(loop); }
+      const knot = mesh(new THREE.SphereGeometry(0.1, 10, 8), col, ol); g.add(knot);
+      g.position.set(1.0, 0.62, 0.25); g.rotation.set(0, 0.9, -0.45); g.scale.setScalar(1.35); break;
+    }
+    case 'acc_flowercrown': {
+      const cols = ['#ffc3a0', '#ffb3c7', '#fff1dc', '#ffe39b', '#c9b0f0'];
+      for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; const f = flower(cols[i % cols.length], 0.11); f.position.set(Math.sin(a) * 0.98, 0.5 + Math.cos(a * 2) * 0.03, Math.cos(a) * 0.98); f.lookAt(Math.sin(a) * 3, 1.2, Math.cos(a) * 3); f.rotateX(Math.PI / 2); g.add(f); const lf = leaf('#7fbf9a', 1.1); lf.position.set(Math.sin(a + 0.35) * 0.98, 0.48, Math.cos(a + 0.35) * 0.98); lf.rotation.y = a + Math.PI / 2; g.add(lf); }
+      break;
+    }
+    case 'acc_starclip': {
+      const st = mesh(new THREE.ExtrudeGeometry(starShape(0.2, 0.09), { depth: 0.06, bevelEnabled: false }), '#ffe39b', ol, { emissive: '#7a5a10', emissiveIntensity: 0.3 });
+      st.position.set(-0.92, 0.5, 0.62); st.rotation.set(0, -0.7, 0.3); st.scale.setScalar(1.5); g.add(st); break;
+    }
+    case 'acc_leafcape': {
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; const lf = leaf(i % 2 ? '#7fbf9a' : '#a9d98a', 1.6); lf.position.set(Math.sin(a) * 0.72, -1.02, Math.cos(a) * 0.72); lf.rotation.set(0.5, a, 0); g.add(lf); }
+      const tail = leaf('#7fbf9a', 2.2); tail.position.set(0.35, -1.25, 0.7); tail.rotation.set(1.2, 0.4, 0.3); g.add(tail); break;
+    }
+    case 'acc_moonpin': {
+      const shape = new THREE.Shape(); shape.absarc(0, 0, 0.2, 0.6, TAU - 0.6, false); shape.absarc(0.1, 0, 0.15, TAU - 0.9, 0.9, true);
+      const m = mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false }), '#fff6c8', ol, { emissive: '#8a7a30', emissiveIntensity: 0.3 });
+      m.position.set(0.95, 0.45, 0.6); m.rotation.set(0, 0.8, 0.6); m.scale.setScalar(1.5); g.add(m); break;
+    }
+    case 'acc_heartglasses': {
+      const hs = new THREE.Shape(); hs.moveTo(0, -0.17); hs.bezierCurveTo(-0.3, 0.02, -0.17, 0.24, 0, 0.1); hs.bezierCurveTo(0.17, 0.24, 0.3, 0.02, 0, -0.17);
+      for (const sx of [-1, 1]) { const lens = new THREE.Mesh(new THREE.ExtrudeGeometry(hs, { depth: 0.03, bevelEnabled: false }), toon('#ff7fa2', { transparent: true, opacity: 0.75 })); outline(lens, 0.02); lens.position.set(sx * 0.34, -0.12, 1.02); lens.scale.setScalar(1.15); g.add(lens); }
+      const bridge = mesh(new THREE.BoxGeometry(0.16, 0.035, 0.03), '#e0607f', 0); bridge.position.set(0, -0.08, 1.04); g.add(bridge); break;
+    }
+    case 'acc_bell': {
+      const ribbon = mesh(new THREE.TorusGeometry(0.62, 0.05, 6, 28), '#ffb3c7', 0.015); ribbon.rotation.x = Math.PI / 2; ribbon.position.y = -1.0; g.add(ribbon);
+      const bell = mesh(new THREE.SphereGeometry(0.13, 12, 10), '#ffe39b', ol, { emissive: '#7a5a10', emissiveIntensity: 0.2 }); bell.position.set(0, -1.12, 0.62); g.add(bell); break;
+    }
+    case 'acc_mushroomcap': {
+      const cap = mesh(new THREE.SphereGeometry(0.3, 14, 10, 0, TAU, 0, Math.PI / 2), '#ff7f8f', ol); cap.scale.y = 0.7;
+      for (let i = 0; i < 4; i++) { const d = mesh(new THREE.SphereGeometry(0.05, 6, 5), '#fff6ea', 0); const a = i * 1.6; d.position.set(Math.cos(a) * 0.18, 0.16, Math.sin(a) * 0.18); cap.add(d); }
+      const stalk = mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.16, 8), '#fff1dc', ol); stalk.position.y = -0.06; cap.add(stalk);
+      cap.position.set(-0.85, 1.0, 0.2); cap.rotation.z = 0.5; cap.scale.setScalar(1.5); g.add(cap); break;
+    }
+    default: return null;
+  }
+  return g;
+}
+
 // ---------------------------------------------------------------- public model API
 export class CharacterModel {
   constructor(look, scene) {
@@ -435,12 +496,24 @@ export class CharacterModel {
     this.isWitch = this.humanoid; // anime face style + bubble placement
     const built = this.humanoid ? buildHumanoid(look) : buildFamiliar(look);
     Object.assign(this, built);
+    this.setAccessory(look.acc);
     this.shadow = shadowMesh();
     this.scale = this.humanoid ? 1.25 : 1.0;
     this.shadowSize = this.humanoid ? 1.6 : 1.4;
     scene.add(this.root); scene.add(this.shadow);
     this.yaw = 0; this.t = Math.random() * 10; this.sitK = 0;
     this.root.traverse((o) => { o.userData.charModel = this; });
+  }
+  setAccessory(id) {
+    if (this.accGroup) { this.accGroup.parent?.remove(this.accGroup); this.accGroup = null; }
+    if (!id || !this.parts.head) return;
+    let g; try { g = buildAccessory(id, this.look); } catch (e) { console.warn('accessory', e); return; }
+    if (!g) return;
+    // humanoid head: skull centre (0, 0.52, 0), radius 0.6. familiar "top" sits 0.4 above the blob centre, radius 0.5.
+    const holder = new THREE.Group(); holder.add(g);
+    if (this.humanoid) { holder.position.y = 0.52; holder.scale.setScalar(0.62); }
+    else { holder.position.y = -0.4; holder.scale.setScalar(0.52); } this.parts.head.add(holder); this.accGroup = holder;
+    holder.traverse((o) => { o.userData.charModel = this; });
   }
   get height() { return (this.root.userData.height || 2) * this.scale * (1 - this.sitK * 0.14) / W; } // in world units
 

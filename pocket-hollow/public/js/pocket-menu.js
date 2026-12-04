@@ -18,7 +18,7 @@ const TABS = [
   { id: 'mix', icon: '🧪', label: 'Mix' },
   { id: 'book', icon: '📖', label: 'Book' },
   { id: 'games', icon: '🎮', label: 'Games', soon: 'The Games Shelf is on its way' },
-  { id: 'style', icon: '🎨', label: 'Style', soon: 'Dress-up and hollow styles are on their way' },
+  { id: 'style', icon: '🎨', label: 'Style', soon: 'Dress-up is waking up' },
   { id: 'shop', icon: '🛍️', label: 'Shop', soon: 'The star-shard market is on its way' },
 ];
 
@@ -65,7 +65,7 @@ export class PocketMenu {
   }
   render() {
     const id = this.open; if (!id) return;
-    const body = { spawn: () => this.spawnPanel(), do: () => this.doPanel(), mix: () => this.mixPanel(), book: () => this.bookPanel() }[id] || (() => this.g.panels?.[id]?.(this) || el('p', {}, 'Coming soon!'));
+    const body = { spawn: () => this.spawnPanel(), do: () => this.doPanel(), mix: () => this.mixPanel(), book: () => this.bookPanel() }[id] || (() => { try { return this.g.panels?.[id]?.(this) || el('p', {}, 'Coming soon!'); } catch (e) { console.warn(e); return el('p', {}, 'That page is a bit crumpled. Try again?'); } });
     const t = TABS.find((x) => x.id === id);
     this.sheet.replaceChildren(
       el('div', { class: 'pm-head' }, el('span', { class: 'pm-title' }, `${t.icon} ${t.label}`), el('button', { class: 'icon-btn pm-x', 'aria-label': 'Close', onclick: () => this.close() }, '✕')),

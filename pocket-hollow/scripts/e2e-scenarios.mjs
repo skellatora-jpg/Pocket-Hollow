@@ -1,4 +1,5 @@
 // Scenarios for scripts/e2e.mjs — each phase adds to this list.
+import fs from 'node:fs';
 export default [
   {
     name: 'p1-arena',
@@ -522,6 +523,66 @@ export default [
       // locked tabs just toast
       await page.click('.pm-btn[data-tab="shop"]');
       await page.keyboard.press('Escape');
+    },
+  },
+  {
+    name: 'p12-style',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, view, wait, shot }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999;
+        g.save.data.unlocks.push('acc_flowercrown', 'acc_heartglasses', 'skin_snowy', 'skin_candy', 'col_sunset'); g.styleSys.noDownload = true; });
+      await C(() => window.__ph.chat.command('/adopt hedgewitch'));
+      await page.waitForFunction(() => window.__ph.world.characters.length === 2, null, { timeout: 20000 });
+      await wait(2500);
+      // style panel is unlocked now
+      await page.click('.pm-btn[data-tab="style"]');
+      await page.waitForSelector('.pm-sheet .st-sw');
+      await page.click('.pm-chip:has-text("Flower crown")');
+      await page.waitForFunction(() => window.__ph.world.characters[0].data.look.acc === 'acc_flowercrown');
+      await page.click('.pm-chip:has-text("starry")');
+      await page.locator('.st-sw').nth(3).click();
+      await page.waitForFunction(() => window.__ph.world.characters[0].data.look.eyeStyle === 'starry');
+      await shot('panel');
+      // a locked accessory only explains itself
+      await page.click('.pm-chip:has-text("Moon pin")');
+      if (await C(() => window.__ph.world.characters[0].data.look.acc) !== 'acc_flowercrown') throw new Error('locked accessory applied');
+      // second friend: heart glasses
+      await page.selectOption('.pm-sheet select', { index: 1 });
+      await page.click('.pm-chip:has-text("Heart glasses")');
+      await page.waitForFunction(() => window.__ph.world.characters[1].data.look.acc === 'acc_heartglasses');
+      // hollow style
+      await page.click('.pm-chip:has-text("Snowy hill")');
+      await page.waitForFunction(() => window.__ph.arenaSkin === 'snow' && window.__ph.save.data.arenaSkin === 'snow');
+      await page.click('.pm-x');
+      await wait(2500);
+      await shot('snowy');
+      // saved looks survive a reload of the model
+      if (!(await C(() => !!window.__ph.world.characters[0].model.accGroup))) throw new Error('accessory not on model');
+      // photo mode
+      await page.click('.hud-photo');
+      await page.waitForSelector('.photo-ui');
+      await page.click('.photo-ui .pm-chip:has-text("storybook")');
+      await wait(800);
+      await shot('photo-mode');
+      const n0 = await C(() => (JSON.parse(localStorage.getItem('pockethollow.photos') || '[]')).length);
+      await page.click('.photo-shutter');
+      await page.waitForFunction((n0) => (JSON.parse(localStorage.getItem('pockethollow.photos') || '[]')).length > n0, n0, { timeout: 20000 });
+      const src = await C(() => { const l = JSON.parse(localStorage.getItem('pockethollow.photos')); return l[l.length - 1].src; });
+      fs.writeFileSync(`shots/p12-style-${view}-photo.jpg`, Buffer.from(src.split(',')[1], 'base64'));
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('.photo-ui'));
+      // adaptive music follows the weather
+      await C(() => { const g = window.__ph; g.living.setWeather('rain', { instant: true }); g.styleSys.musicT = 0; });
+      await wait(600);
+      const ad = await C(() => window.__ph.audio.adapt);
+      console.log('      adapt:', JSON.stringify(ad));
+      if (!ad || !(ad.drops > 0)) throw new Error('music did not adapt to rain');
+      await page.waitForFunction(() => window.__ph.save.data.achievements.photo && window.__ph.save.data.achievements.stylist, null, { timeout: 10000 });
     },
   },
 ];

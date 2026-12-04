@@ -24,6 +24,7 @@ import { Interact } from './interact.js';
 import { Uses } from './uses.js';
 import { Goals } from './goals.js';
 import { PocketMenu } from './pocket-menu.js';
+import { Style } from './style.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -66,6 +67,7 @@ class Game {
     try { this.interact = new Interact(this); } catch (e) { console.error('interact', e); }
     try { new Uses(this); } catch (e) { console.error('uses', e); }
     try { this.goals = new Goals(this); } catch (e) { console.error('goals', e); }
+    try { new Style(this); } catch (e) { console.error('style', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
@@ -118,6 +120,7 @@ class Game {
     this.muteBtn = el('button', { class: 'icon-btn corner-mute', 'aria-label': 'Mute', onclick: () => { this.setSetting('muted', !this.settings.muted); this.audio.sfx('tap'); } }, '🔊');
     this.hud = el('div', { id: 'hud', class: 'hidden' },
       el('button', { class: 'icon-btn hud-menu', 'aria-label': 'Back to the menu', onclick: () => this.backToMenu() }, '☰'),
+      el('button', { class: 'icon-btn hud-photo', 'aria-label': 'Photo mode', onclick: () => this.styleSys?.openPhoto() }, '📷'),
       this.statusEl = el('button', { class: 'status-pill', 'aria-expanded': 'false', onclick: () => this.toggleStatus() }),
       this.statusCard = el('div', { class: 'status-card hidden', role: 'region', 'aria-label': 'How your friend is doing' }));
     this.wakeEl = el('button', { id: 'wake', class: 'wake-screen hidden', 'aria-label': 'Tap to wake up the hollow', onclick: () => this.wake() },
@@ -566,6 +569,7 @@ class Game {
       try { this.uses?.update(dt); } catch (e) { console.warn('uses', e); }
       try { this.goals?.update(dt); } catch (e) { console.warn('goals', e); }
       try { this.pocketMenu?.update(dt); } catch (e) { console.warn('menu', e); }
+      try { this.styleSys?.update(dt); } catch (e) { console.warn('style', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

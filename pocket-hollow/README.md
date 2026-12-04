@@ -18,7 +18,7 @@ npm run dist:linux   # .AppImage
 Every push builds the .exe on GitHub Actions (Actions tab → latest run → Artifacts), and pushing a tag like `v0.2.0` attaches it to a release (`.github/workflows/pocket-hollow-desktop.yml`). Optional AI chat in the desktop app: put a `.env` file containing `ANTHROPIC_API_KEY=...` next to the .exe.
 
 ## Controls
-- The button row above the chat does everything without typing: 🎁 **Spawn** (browse every item by category, search, pick how many and a colour, or type anything and tap *Make it*), ✨ **Do** (hug, dance, nap, party, tricks and teaching, use or give a thing, weather, invite friends), 🧪 **Mix** (combine two things, with ideas to try), 📖 **Book** (wishes, diary, collection, awards). 🎮 Games, 🎨 Style and 🛍️ Shop light up as those updates land.
+- The button row above the chat does everything without typing: 🎁 **Spawn** (browse every item by category, search, pick how many and a colour, or type anything and tap *Make it*), ✨ **Do** (hug, dance, nap, party, tricks and teaching, use or give a thing, weather, invite friends), 🧪 **Mix** (combine two things, with ideas to try), 📖 **Book** (wishes, diary, collection, awards). 🎨 **Style** (restyle each friend, change the hollow, photo mode). 🎮 Games and 🛍️ Shop light up as those updates land.
 - Type to chat; `/help` lists commands. `/adopt hedgewitch` (or `alchemist`, `starseer`) invites a friend.
 - Tap a witch to pet her, tap the moss to get her attention, hold to have her follow you.
 - Drag the moss or sky to rotate the camera, scroll or pinch to zoom, Q/E or arrow keys to rotate and tilt, R or double-click to reset.
@@ -54,8 +54,14 @@ Weather follows the season and changes every few minutes; `/weather rain` (or sn
 - **Wishes:** every so often a friend asks for something small (a picnic, a dance party, a new trick, snow). The 📖 button gets a dot; the Book says how to help and has a *Help* button. Nothing is timed and nothing fails: an old wish just fades with a "never mind!".
 - **Diary:** each friend writes a daily entry in their own voice from what really happened that day.
 - **Collection:** every catalogue item as a silhouette until you spawn it, with how often and how your friends felt.
-- **Awards:** 31 little milestones; many unlock cosmetics (accessories, hat colours, hollow styles) used by the Style panel.
+- **Awards:** 34 little milestones; many unlock cosmetics (accessories, hat colours, hollow styles) used by the Style panel.
 - Neglect never hurts anyone: time away only makes them sleepy, peckish and a little lonely.
+
+## Style, photos and music
+- **🎨 Style:** pick a friend, then choose hair, hat, ribbon, cloak, dress and eye colours, an eye style (sparkly, gentle, starry, heart glint, lashes, button), and any accessory you've unlocked (ribbon bow, flower crown, star clip, leaf scarf, moon pin, heart glasses, little bell, mushroom cap). *Surprise me* rolls a random look, *Original look* puts it back. Friends react to their new look and notice each other's.
+- **Hollow styles:** Mossy hollow, plus Mossy garden, Snowy hill, Candy meadow and Moonlit pond as you earn them. Each one recolours the ground, grass and rim glow and adds its own little decorations.
+- **📷 Photo mode** (camera button at the top left, or `/photo`): the menus hide, friends pose, and you choose a frame (polaroid, storybook, starry, plain), a filter (warm, dreamy, night glow, soft mono) and a caption. The shutter saves a full-size PNG and keeps a thumbnail in the main menu's Photo Gallery (last 12).
+- **Music** follows the hollow: it gets livelier when your friends are happy, slower and softer when they're sleepy or sad, adds soft raindrop plucks in rain and high sparkles in snow and petals, and switches to the night tune after dark.
 
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.

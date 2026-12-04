@@ -87,6 +87,11 @@ export class AudioEngine {
     } catch (e) { console.warn(e); }
   }
   setMood(m) { for (const p of Object.values(this.players)) p.mood = m; }
+  /** Adaptive music: gently steer tempo, busyness, brightness and colour from mood, weather and time. */
+  setAdaptive(a) {
+    const cur = this.adapt || (this.adapt = { tempo: 1, density: 1, bright: 0, sparkle: 0, drops: 0, soft: 1 });
+    for (const k of Object.keys(a)) cur[k] = a[k];
+  }
 
   // ---------------- ambience ----------------
   startAmbienceNodes() {
@@ -240,7 +245,8 @@ class MusicBox {
     this.alive = true;
     this.timer = setInterval(() => this.schedule(), 60);
   }
-  newMotif() { return Array.from({ length: 8 }, () => (chance(this.s.density) ? Math.floor(rand(-2, 3)) : null)); }
+  dens() { const A = this.s === STYLES.menu ? null : this.e.adapt; return clamp(this.s.density * (A?.density || 1), 0.15, 0.9); }
+  newMotif() { return Array.from({ length: 8 }, () => (chance(this.dens()) ? Math.floor(rand(-2, 3)) : null)); }
   fadeIn(d) { const t = this.c.currentTime; this.out.gain.cancelScheduledValues(t); this.out.gain.setValueAtTime(Math.max(0.0001, this.out.gain.value), t); this.out.gain.exponentialRampToValueAtTime(1, t + d); this.alive = true; clearTimeout(this.killT); }
   fadeOut(d) {
     const t = this.c.currentTime; this.out.gain.cancelScheduledValues(t); this.out.gain.setValueAtTime(Math.max(0.0001, this.out.gain.value), t); this.out.gain.exponentialRampToValueAtTime(0.0001, t + d);
@@ -250,7 +256,8 @@ class MusicBox {
   schedule() {
     try {
       if (this.c.state !== 'running') { this.nextTime = this.c.currentTime + 0.1; return; }
-      const spb = 60 / this.s.bpm / 2; // eighth notes
+      const A = this.e.adapt || {};
+      const spb = 60 / (this.s.bpm * (this.s === STYLES.menu ? 1 : (A.tempo || 1))) / 2; // eighth notes
       while (this.nextTime < this.c.currentTime + 0.25) {
         this.playStep(this.nextTime, spb);
         const sw = (this.step % 2 === 0 ? 1 + this.s.swing : 1 - this.s.swing);
@@ -262,7 +269,7 @@ class MusicBox {
   mutate() {
     // evolve the motif rather than looping it: change 2-3 notes, sometimes start fresh
     if (chance(0.2)) { this.motif = this.newMotif(); return; }
-    for (let i = 0; i < 3; i++) { const k = Math.floor(rand(0, 8)); this.motif[k] = chance(this.s.density) ? Math.floor(rand(-3, 4)) : null; }
+    for (let i = 0; i < 3; i++) { const k = Math.floor(rand(0, 8)); this.motif[k] = chance(this.dens()) ? Math.floor(rand(-3, 4)) : null; }
   }
   playStep(t, spb) {
     const s = this.s, chord = s.prog[this.bar % s.prog.length];
@@ -275,6 +282,7 @@ class MusicBox {
     }
     if (stepInBar === 4 && chance(0.6)) this.bass(MIDI(root - 24 + chord[chance(0.5) ? 1 : 2]), t, spb * 2.5, s.bassVol * 0.8);
     // melody: walk the pentatonic scale guided by the motif
+    const A0 = s === STYLES.menu ? null : this.e.adapt;
     const m = this.motif[stepInBar];
     if (m !== null && m !== undefined) {
       this.lastNote = clamp(this.lastNote + m, -2, 9);
@@ -283,8 +291,16 @@ class MusicBox {
       const oct = Math.floor(deg / 5), idx = ((deg % 5) + 5) % 5;
       let note = root + s.melodyOct * 12 + oct * 12 + PENTA[idx];
       if (stepInBar % 4 === 0) { const ct = chord.map((c) => root + s.melodyOct * 12 + c); note = ct.reduce((a, b) => (Math.abs(b - note) < Math.abs(a - note) ? b : a)); }
-      this.e.bell(MIDI(note), t - this.e.ctx.currentTime, s.bellVol * rand(0.75, 1.05), 1.8, this.out);
+      this.e.bell(MIDI(note), t - this.e.ctx.currentTime, s.bellVol * rand(0.75, 1.05) * (A0?.soft ?? 1), 1.8, this.out);
       if (chance(0.12)) this.e.bell(MIDI(note + 12), t - this.e.ctx.currentTime + spb * 0.5, s.bellVol * 0.35, 1.2, this.out);
+    }
+    // adaptive colour: high sparkles (snow, joy), soft raindrop plucks, brighter octave when happy
+    const A = s === STYLES.menu ? null : this.e.adapt;
+    if (A) {
+      const now = t - this.e.ctx.currentTime;
+      if (A.sparkle > 0 && chance(A.sparkle * 0.18)) this.e.bell(MIDI(root + 48 + pick(PENTA)), now + rand(0, spb), 0.018, 1.6, this.out);
+      if (A.drops > 0 && chance(A.drops * 0.35)) this.e.tone({ f: MIDI(root + 24 + pick(PENTA)), type: 'sine', dur: 0.12, vol: 0.022, when: now + rand(0, spb), rev: 0.4, bus: this.out });
+      if (A.bright > 0 && m !== null && m !== undefined && stepInBar % 2 === 1 && chance(A.bright * 0.25)) this.e.bell(MIDI(root + s.melodyOct * 12 + 12 + pick(PENTA)), now + spb * 0.5, s.bellVol * 0.3, 1.0, this.out);
     }
     // random chimes
     if (chance(s.chimeRate / 2)) this.e.bell(MIDI(root + 36 + pick(PENTA)), t - this.e.ctx.currentTime + rand(0, spb), 0.025, 2.4, this.out);

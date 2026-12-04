@@ -340,3 +340,47 @@ button { font-family: inherit; }
   .pm-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
 }
 .chat-wrap.pm-open .chat-log { display: none; }
+
+/* ---------- style panel (style.js) ---------- */
+.st-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-sw { appearance: none; border: 0; cursor: pointer; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,241,220,0.25), 0 2px 6px rgba(0,0,0,0.3); transition: transform 0.15s cubic-bezier(.34,1.56,.64,1); font-size: 14px; }
+.st-sw:hover { transform: scale(1.12); }
+.st-sw.on { box-shadow: 0 0 0 3px var(--plum), 0 0 0 6px var(--butter); }
+.st-sw.locked { opacity: 0.55; }
+
+/* ---------- photo mode ---------- */
+body.photo-mode #hud, body.photo-mode .chat-wrap, body.photo-mode .pm-sheet, body.photo-mode .corner-mute, body.photo-mode .hint { display: none !important; }
+.photo-frame { position: fixed; inset: 0; pointer-events: none !important; z-index: 5; }
+.photo-frame.f-polaroid { box-shadow: inset 0 0 0 14px #fff6ea; }
+.photo-frame.f-polaroid.cap { box-shadow: inset 0 0 0 14px #fff6ea, inset 0 -64px 0 0 #fff6ea; }
+.photo-frame.f-storybook { box-shadow: inset 0 0 0 18px #3d2652, inset 0 0 0 21px #ffe39b; }
+.photo-frame.f-stars { box-shadow: inset 0 0 0 16px #2a1838, inset 0 0 0 18px rgba(201,176,240,0.6); }
+.photo-frame.filt-warm { background: rgba(255,176,112,0.12); }
+.photo-frame.filt-dreamy { background: radial-gradient(circle, rgba(255,240,250,0) 40%, rgba(255,214,236,0.3)); }
+.photo-frame.filt-night { background: rgba(90,74,168,0.18); }
+.photo-frame.filt-mono { backdrop-filter: grayscale(0.85) sepia(0.15); -webkit-backdrop-filter: grayscale(0.85) sepia(0.15); }
+.photo-ui { position: fixed; inset: 0; pointer-events: none !important; z-index: 40; display: flex; flex-direction: column; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(12px + var(--safe-b)); }
+.photo-ui > * { pointer-events: auto; }
+.photo-ui.snapping { visibility: hidden; }
+.photo-top { display: flex; align-items: center; gap: 10px; }
+.photo-title { flex: 1; text-align: center; font-weight: 600; color: var(--butter); text-shadow: 0 2px 8px rgba(10,2,20,0.7); }
+.photo-bottom { align-self: center; width: min(96vw, 640px); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 22px; background: rgba(36,20,50,0.82); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(10,2,20,0.5); }
+.photo-bottom .pm-chips { justify-content: center; }
+.photo-bottom .pm-chip { min-height: 36px; padding: 6px 12px; font-size: calc(13px * var(--text-scale)); }
+.photo-row { justify-content: space-between; }
+.photo-cap, .photo-hint { font-size: calc(13px * var(--text-scale)); opacity: 0.85; flex: 1; }
+.photo-hint { text-align: right; }
+.photo-cap input { accent-color: var(--mint); width: 18px; height: 18px; vertical-align: middle; }
+.photo-shutter { appearance: none; border: 0; cursor: pointer; width: 68px; height: 68px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 4px rgba(255,241,220,0.35), 0 6px 18px rgba(10,2,20,0.5); display: grid; place-items: center; transition: transform 0.12s ease; }
+.photo-shutter span { width: 52px; height: 52px; border-radius: 50%; background: var(--rose); box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1); }
+.photo-shutter:active { transform: scale(0.9); }
+.photo-flash { position: fixed; inset: 0; background: #fff; z-index: 100; pointer-events: none; animation: photo-flash 0.55s ease-out forwards; }
+@keyframes photo-flash { from { opacity: 0.9; } to { opacity: 0; } }
+@media (max-width: 480px) { .photo-hint { display: none; } }
+.hud-photo { position: absolute; top: calc(70px + env(safe-area-inset-top, 0px)); left: 12px; }
+@media (max-width: 560px) {
+  .photo-bottom .pm-chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; }
+  .photo-bottom .pm-chips::-webkit-scrollbar { display: none; }
+  .photo-bottom .pm-chip { flex: 0 0 auto; }
+  .photo-shutter { width: 60px; height: 60px; } .photo-shutter span { width: 46px; height: 46px; }
+}

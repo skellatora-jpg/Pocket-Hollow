@@ -113,6 +113,9 @@ export const ACHIEVEMENTS = [
   { id: 'nest5', icon: '🪺', name: 'Cozy nest', desc: 'Keep 5 treasures in the nest', test: (g) => (S(g).nest || []).length >= 5 },
   { id: 'answers', icon: '📝', name: 'Getting to know you', desc: 'Answer 5 questions from your friends', test: (g) => (S(g).player.facts || []).filter((f) => f.type.startsWith('q_')).length >= 5 },
   { id: 'diary', icon: '📔', name: 'Dear diary', desc: 'Read a diary entry', test: (g) => !!S(g).flags.readDiary },
+  { id: 'stylist', icon: '🎨', name: 'Little stylist', desc: 'Give a friend a new look', test: (g) => (S(g).flags.restyled || 0) >= 1, unlock: 'acc_flowercrown' },
+  { id: 'photo', icon: '📷', name: 'Say cheese', desc: 'Take a photo in photo mode', test: (g) => (S(g).flags.photos || 0) >= 1, unlock: 'acc_heartglasses' },
+  { id: 'album', icon: '🖼️', name: 'Photo album', desc: 'Take 10 photos', test: (g) => (S(g).flags.photos || 0) >= 10, unlock: 'skin_pond' },
 ];
 
 export class Goals {
