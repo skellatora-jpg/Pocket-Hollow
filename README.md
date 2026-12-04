@@ -2,9 +2,10 @@ Pocket Hollow
 
 You run it on your own computer. You need Node.js 18 or newer (from nodejs.org) and Git.
 
-Get the code (first time only):
+
 
 Paste folliwung into GitBASH:
+
 
 "git clone https://github.com/skellatora-jpg/aetherfall-shattered-meridian.git
 
@@ -12,12 +13,16 @@ cd aetherfall-shattered-meridian
 
 git checkout claude/pocket-hollow-game-eigp7a"
 
+
 If you've cloned it before, just type "git pull" inside GitBASH
 
+
 Start the game from GitBASH:
+
 "cd pocket-hollow
 
 npm start"
+
 
 Then open "http://localhost:5173" in your browser. Tap the screen to wake the hollow; this also turns on the sound. No API key is needed, since everything works offline.
 
