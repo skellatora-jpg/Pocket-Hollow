@@ -1,6 +1,6 @@
 {
  "v": 1,
- "built": "2026-12-04T17:48:25.104Z",
+ "built": "2026-12-04T17:56:47.023Z",
  "packs": [
   {
    "id": "idle-a",
@@ -12,7 +12,7 @@
    "id": "idle-b",
    "file": "idle-b.json",
    "count": 593,
-   "bytes": 60849
+   "bytes": 60949
   },
   {
    "id": "voice-bold",
@@ -73,7 +73,31 @@
    "file": "voice-sleepy.json",
    "count": 1505,
    "bytes": 138560
+  },
+  {
+   "id": "wisdom-fortunes",
+   "file": "wisdom-fortunes.json",
+   "count": 462,
+   "bytes": 44049
+  },
+  {
+   "id": "wisdom-musings",
+   "file": "wisdom-musings.json",
+   "count": 364,
+   "bytes": 37394
+  },
+  {
+   "id": "wisdom-poems",
+   "file": "wisdom-poems.json",
+   "count": 267,
+   "bytes": 41945
+  },
+  {
+   "id": "wisdom-proverbs",
+   "file": "wisdom-proverbs.json",
+   "count": 485,
+   "bytes": 62092
   }
  ],
- "total": 16285
+ "total": 17863
 }

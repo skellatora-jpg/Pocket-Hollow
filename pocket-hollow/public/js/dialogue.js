@@ -16,6 +16,8 @@ export const TAG_CATS = {
   time: ['morning', 'day', 'evening', 'night'],
   weather: ['clear', 'rain', 'snow', 'mist', 'petals', 'leaves'],
   season: ['spring', 'summer', 'autumn', 'winter'],
+  // themes only narrow a pick when the caller asks for one (env.theme); otherwise every themed line fits
+  theme: ['friendship', 'kindness', 'nature', 'courage', 'rest', 'home', 'change', 'stars', 'food', 'growing', 'joy', 'comfort', 'seasons', 'silly'],
   energy: ['tired', 'energetic'],
   species: ['witch', 'critter'],
 };
@@ -157,6 +159,7 @@ export function buildContext(c, env = {}) {
     time: env.time || 'day',
     weather: env.weather || 'clear',
     season: env.season || null,
+    theme: env.theme || null,
     energy: (env.energyValue ?? 70) < 35 ? 'tired' : (env.energyValue ?? 70) > 70 ? 'energetic' : null,
     species: ['witch', 'hedgewitch', 'alchemist', 'starseer'].includes(d.look?.species || d.species || 'witch') ? 'witch' : 'critter',
   };
@@ -193,12 +196,13 @@ function topLearned(s) {
 // ------------------------------------------------------------------ scoring
 function fits(t, ctx) {
   for (const [cat, set] of Object.entries(t.tags)) {
+    if (cat === 'theme' && !ctx.theme) continue;
     const v = cat === 'trait' ? ctx.traits : [ctx[cat]];
     if (!v.some((x) => x && set.has(x))) return false;
   }
   return true;
 }
-const CAT_W = { mood: 1.7, trait: 1.1, bond: 1.1, time: 1.0, weather: 1.0, energy: 1.2, species: 0.4, season: 0.8 };
+const CAT_W = { mood: 1.7, trait: 1.1, bond: 1.1, time: 1.0, weather: 1.0, energy: 1.2, species: 0.4, season: 0.8, theme: 0.5 };
 function tagScore(t) { let s = 0; for (const [cat, set] of Object.entries(t.tags)) s += (CAT_W[cat] || 1) / Math.sqrt(set.size); return s; }
 function words(text) { return new Set(text.toLowerCase().replace(/\{\w+\}/g, '').replace(/[^a-z' ]/g, ' ').split(/\s+/).filter((w) => w.length > 3)); }
 export function similarity(a, b) {

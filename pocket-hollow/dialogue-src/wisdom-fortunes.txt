@@ -1,0 +1,470 @@
+# pack: wisdom-fortunes
+// Fortune-cookie lines: little cozy predictions. Used by friends unprompted ("i read your fortune in the tea leaves…")
+// and by the fortune-telling visitor.
+
+## @proverb
+// a few more proverbs, so the pool clears its 500
+the hollow remembers every kindness, even the small ones.
+when the bridge creaks, it's only saying hello.
+every pocket has room for one more acorn.
+the tea leaves can't tell the future, but they're nice to look at.
+a quiet friend is still a friend.
+some flowers only open when nobody's looking.
+the softest landing is a pile of leaves you raked yourself.
+trust the frog: if it's croaking, rain is coming.
+the best stories are told twice.
+you can't fold a cloud, but you can lie under one.
+plant the seed even if you won't see the tree.
+a good hat keeps the rain off and the ideas in.
+the moon doesn't light the whole path, just the next step.
+there's a nap-shaped hole in most afternoons.
+when the bees are busy, the honey is coming.
+an open window lets in the birdsong.
+a broom sweeps best when it's sung to.
+a little rain never melted a witch.
+
+## @fortune min=440
+a happy surprise is hiding under a mushroom.
+someone is thinking of you right now and smiling.
+you will find a perfectly round pebble very soon.
+a new friend is closer than you think.
+your next cup of tea will be exactly the right temperature.
+expect a visit from a curious butterfly.
+a lucky breeze will carry good news your way.
+you will laugh so hard today that you snort a little.
+the next cookie you eat will be the best one yet.
+a forgotten treasure is waiting in your pocket.
+soon you'll hear a song that makes you want to dance.
+you will be very good at something you haven't tried yet.
+a small act of kindness will come back to you twice.
+tomorrow's weather: mostly hugs, with a chance of cake.
+the stars are lining up in your favour. slowly. they're very far away.
+your shoelaces will stay tied all day.
+a cat will choose you as its favourite. briefly.
+you'll find the exact word you've been looking for.
+an old friend will remember something lovely about you.
+your garden will surprise you this week.
+a dream tonight will make you giggle in your sleep.
+the frog in the pond believes in you.
+your next wish has a very good chance.
+something you lost will turn up in a silly place.
+you will make someone's day without even knowing it.
+a cozy evening is coming your way.
+your kindness is about to bloom.
+you'll get the last slice and it'll be the biggest.
+expect a rainbow when you least expect it.
+the next path you choose will have flowers along it.
+a bird will sing just for you this morning.
+your hat will be extra pointy today, in a good way.
+something sweet is in your near future. possibly jam.
+your laugh will be the best sound someone hears today.
+a shy creature will come closer when you sit still.
+you will soon learn a secret the moss has been keeping.
+a warm drink and a good story are on their way.
+you're about to have a very good idea in the bath.
+your next spell will sparkle a little more than usual.
+someone will save you a seat by the fire.
+an adventure is waiting just past the bridge.
+the next puddle you jump in will be the perfect size.
+you will be brave about something small today.
+a letter with kind words is on its way to you.
+you'll find a four-leaf clover. or at least a three-and-a-half.
+good news travels by snail; it's coming, slowly.
+your patience will be rewarded with pancakes.
+a sunny spot will appear exactly where you want to sit.
+you'll hum a tune all day and not mind at all.
+the stars will twinkle extra hard for you tonight.
+someone new will think you're wonderful.
+you will finish something you started a long time ago.
+a hug is heading your way at a steady pace.
+your favourite blanket will be warm when you get to it.
+you will make a new friend who loves the same snack.
+the breeze will bring you a petal for your hair.
+an unexpected nap will be just what you needed.
+you will soon discover a new favourite colour.
+the next riddle you hear, you'll solve.
+a gentle rain will bring you a calm afternoon.
+you'll get a compliment that sticks with you all week.
+something you planted will finally sprout.
+a cheerful critter will follow you for a while.
+you'll be in exactly the right place at the right time.
+a pocket of happiness is waiting in tomorrow.
+your boots will find the softest moss.
+an old worry will float away like a dandelion seed.
+a pleasant surprise awaits in the cupboard.
+you will be asked to share your best story.
+the moon will look especially lovely tonight. you'll notice.
+your next attempt will go better than your last.
+someone will thank you for something you forgot you did.
+a beautiful sunset is scheduled just for you.
+you'll find a feather that matches your mood.
+a cosy friendship is about to get cosier.
+the kettle will sing just as you need it.
+you'll spot a shooting star and forget to wish. then wish anyway.
+an apple will fall right where you can reach it.
+a mystery will be solved by a snack.
+you will soon be giggling with someone about nothing.
+your path will cross with someone who needs a smile.
+a lost button will find its way home.
+you'll find the comfiest chair in the room.
+you're about to receive a very small but very good gift.
+the bees will leave you alone today. they've been told.
+you will learn something delightful from a child, or a frog.
+your bravery will surprise even you.
+a game will end in your favour, or in a lot of laughing.
+you'll wake up refreshed and ready for jam.
+a quiet afternoon will turn into a lovely memory.
+the clouds will make a shape that looks like your friend.
+an old song will come back to you at the perfect moment.
+the hollow will be extra sparkly when you walk through it.
+someone will call you clever and mean it.
+you'll find the end of the rainbow. it's a puddle. a lovely puddle.
+a kind stranger will hold the door.
+your next sneeze will be a cute one.
+a small mistake will turn into a happy accident.
+your favourite food will be on the table soon.
+you will help someone find their way.
+the next book you open will be just right.
+you will hear the frogs sing at exactly the right moment.
+a dandelion wish you made long ago is still on its way.
+a small creature will trust you today.
+you'll get your second wind just when you need it.
+the cat in your future is fluffy.
+your words will comfort someone today.
+you'll find the warm side of the pillow.
+someone will draw a picture of you. it will be flattering.
+a gust of wind will bring you exactly the right leaf.
+you'll be the first to notice something beautiful.
+a picnic will happen and the weather will cooperate.
+someone will share their umbrella with you.
+the next door you knock on will open with a smile.
+you'll catch a snowflake on your tongue this winter.
+a good friend will make you tea without asking.
+you'll find out that you were right all along.
+your plants will grow a little taller while you sleep.
+you'll get a letter with a pressed flower inside.
+your hard work is about to pay off in biscuits.
+a tune you hum will get stuck in someone else's head.
+you'll find a coin in your boot. or a pebble. both are lucky.
+a story you tell will be remembered for years.
+a calm will settle over your week like a warm quilt.
+you will soon say "oh!" in a very happy voice.
+someone will want to hear about your day.
+your next walk will be full of small wonders.
+the honey jar is fuller than you think.
+you'll find out a squirrel likes you.
+a gentle surprise will knock at the door.
+a cozy rainy day is coming. stock up on cocoa.
+you'll have a dream about flying, and it'll be wonderful.
+your laughter will chase away someone's clouds.
+the next pie you bake will be perfect. the one after, less so.
+you'll get the window seat.
+you'll make a decision that you'll be proud of.
+a friend will need you and you'll be there.
+something that seemed hard will turn out to be easy.
+you will have the courage to ask for help, and help will come.
+your name will be said kindly in a room you're not in.
+a quiet moment will bring you a big idea.
+you'll learn a new word and use it all day.
+you'll be rewarded for being patient with a slow kettle.
+your smile will be returned at least three times today.
+something bright will catch your eye and make you smile.
+a moth will mistake you for the moon. that's a compliment.
+you'll find a new path to an old favourite place.
+the frog will sing a song in your honour.
+you'll win a game you thought you'd lose.
+an old photo will make you smile.
+the soup tonight will be extra good.
+a breeze will tidy your hair. or untidy it. charmingly.
+your next spell will be remembered fondly.
+a lucky star has your name on it.
+you'll be invited somewhere lovely.
+your heart will feel lighter by evening.
+a gift you give will be treasured.
+you'll find something you didn't know you were looking for.
+an owl will hoot just as you need reassurance.
+you'll have the perfect comeback. a kind one.
+a snowflake will land on your nose and not melt for a whole second.
+somebody will want to be like you when they grow up.
+the moon will follow you home tonight.
+a warm sock will appear when your feet are cold.
+you'll catch the scent of fresh bread on the wind.
+your plans will go just well enough to be fun.
+you'll share a laugh that lasts all week.
+a quiet friend will open up to you.
+your next adventure will need sturdy boots and a snack.
+an apology you've been waiting for is on its way.
+you'll be the reason someone believes in magic.
+the next bench you sit on will have a nice view.
+something you made will make someone happy.
+you'll find a ladybird on your hand and it'll stay a while.
+the next cloud you see will look like a teapot.
+a sleepy afternoon will be exactly what you deserve.
+your hope will be rewarded.
+a big worry will turn out to be a small one.
+someone will give you the good spoon.
+you will soon have a story worth telling.
+the stars will spell something nice tonight. you'll have to squint.
+a sweet smell will lead you somewhere good.
+you'll meet someone who laughs at your jokes.
+a door that was stuck will open easily.
+the weekend will be full of little delights.
+you'll find a book with a bookmark already in the best part.
+a breeze will carry away a bad mood.
+you'll get a hiccup at a funny moment.
+a friend will make you a crown of daisies.
+your garden will attract a very polite bee.
+an unexpected compliment will make you blush.
+your tea will be the right colour.
+a mystery parcel will be just what you wanted.
+you'll find your favourite mug clean and waiting.
+your next idea will be a good one. the one after, a great one.
+a small bird will land near you and look you in the eye.
+you'll discover a new favourite spot.
+your voice will be heard and appreciated.
+you'll have a day where everything is just a bit nicer.
+the kettle is already on, somewhere, for you.
+you'll find out you're braver than you thought.
+someone will save you a cookie with your name on it.
+a tiny adventure will turn into a big memory.
+an old friend will send you a funny drawing.
+you'll stumble upon a field of wildflowers.
+your heart will feel full today.
+a gentle surprise will make you laugh out loud.
+you'll be wrapped in a blanket before the day is done.
+someone will teach you a trick, and you'll get it first try.
+you'll be lucky in small ways all day long.
+the next breeze will smell like spring.
+a friendly face is waiting around the next corner.
+you'll finally remember the name of that song.
+your next walk will end with a snack.
+the night will be kind to you.
+your future holds many cozy evenings.
+a sparkly thing will catch your eye and you'll keep it.
+a cheerful letter will arrive when you need it most.
+you'll find the missing piece of the puzzle.
+the sun will come out just for your picnic.
+someone will play a song you love.
+you'll learn something wonderful about the stars.
+you'll be gifted something handmade.
+your wish will come true in an unexpected way.
+the next frog you see will be very handsome.
+a friend will need a hug and you'll be the hug.
+your mood will lift like a balloon.
+you'll find a smooth stone perfect for skipping.
+your next nap will be uninterrupted.
+good luck is following you around like a puppy.
+you'll be the first to see the first star.
+a quiet evening will feel like a gift.
+a sweet dream is scheduled for tonight.
+you'll find the perfect stick.
+someone will be proud of you today.
+you'll get extra marshmallows.
+a little rain will make everything fresh and new.
+you'll be delighted by a very small thing.
+a happy coincidence is waiting for you.
+someone will tell you a secret, and it'll be a nice one.
+the moss will be extra soft where you sit.
+you'll help a lost critter find home.
+you're due for a very good day.
+an old dream will come back, dressed in new clothes.
+you'll see a rainbow and point it out to someone.
+the stars approve of your recent choices.
+your next spell will make someone giggle.
+you'll discover that you're excellent at hide and seek.
+you will taste something delicious and new.
+someone will draw you a map to a good place.
+your morning will start with a smile.
+a forgotten song will make you dance.
+you will soon be very cosy indeed.
+a bright idea will come to you in the shower. or the rain.
+you'll find a heart-shaped leaf.
+a friend will say "i was just thinking about you!"
+your next riddle will stump everyone. in a fun way.
+something soft is in your future.
+a tiny victory is about to happen.
+you will be lucky with weather this week.
+you'll make the perfect cup of cocoa.
+your cheerful spirit will spread like jam.
+someone will want to be your partner in a game.
+you will win the staring contest with the frog.
+a warm breeze will bring good news.
+you'll hear a joke so silly you'll remember it forever.
+the next star you wish on will be listening.
+a kind word will find you just in time.
+something you've been waiting for is on the bridge right now.
+you'll find a dry spot in the rain.
+the birds will gossip about how nice you are.
+your next creation will be your best yet.
+a long walk will clear your head and fill your heart.
+you'll trip, and someone will catch you.
+your quiet efforts are being noticed.
+a happy noise will wake you tomorrow.
+you'll find a new friend in an unlikely place.
+an extra hour of sunshine is coming your way.
+the snack you want will be in the cupboard.
+you'll smile at a stranger and they'll smile back.
+your sense of adventure will be rewarded.
+an owl will share a secret with you. in owl.
+your dreams will be full of soft colours.
+you'll be the one who remembers everyone's birthday.
+a sweet surprise will arrive by post.
+you'll get a little better at something you love.
+you will look up at just the right moment.
+the next morning will be bright and kind.
+your heart's wish is closer than it seems.
+someone will knit you something lumpy and lovely.
+you'll find a penny for your thoughts. keep the thoughts.
+a happy accident will lead to a new hobby.
+your table will be full of friends.
+you'll make a wish that the stars will enjoy.
+your next cake will rise beautifully.
+someone will brighten your afternoon.
+your feet will find the way home.
+a comforting smell will remind you of somewhere happy.
+you'll be told you're good company.
+a beautiful thought will arrive before bedtime.
+the moon is rooting for you.
+an old toy will bring back a lovely memory.
+you'll catch a firefly and set it free.
+you'll be first in line for something good.
+a cheerful song will drift through your window.
+your kindness will be the talk of the hollow.
+a long-awaited spring is just around the corner.
+you'll find warmth in an unexpected place.
+someone will offer you the comfy cushion.
+your laughter will echo across the pond.
+a sleepy kitten will choose your lap.
+you'll find a note that says "you're doing great".
+the fog will lift just in time.
+you're going to have the best idea for a game.
+a new skill will come easier than you think.
+something sweet is simmering in your future.
+a lucky sock will reveal itself.
+someone will hold your hand when it counts.
+you'll say exactly the right thing.
+the next door will open onto a garden.
+your wish is being wrapped as we speak.
+you'll be invited to a tea party. bring biscuits.
+an old riddle will finally make sense.
+you'll discover a hidden path in the hollow.
+your courage will light the way for someone else.
+your evening will smell of something baking.
+you'll be in a photo that becomes a favourite.
+a soft rain will sing you to sleep.
+someone will make you a cup of tea just how you like it.
+you'll receive a hug that lasts the perfect amount of time.
+the stars will put on a show tonight.
+a playful breeze will steal your hat and bring it back.
+you'll see a squirrel do something heroic.
+your next meal will be shared with someone dear.
+a gentle day is ahead.
+you'll laugh at something you were worried about.
+your next guess will be right.
+a small flower will push through the stones for you.
+you'll get a high five from someone you admire.
+your humming will make a friend hum too.
+you'll be warm, fed, and fond of someone. what more could you want?
+a little magic will happen when you least expect it.
+you'll find a seat in the sun.
+someone will share their secret recipe with you.
+the frogs are planning a concert in your honour.
+your future has fewer puddles and more cocoa.
+a wonderful smell will greet you tomorrow morning.
+a lost friend will find their way back.
+someone will call you "dear" and mean it.
+a cheerful critter will steal your heart.
+you'll have a lovely chat with someone unexpected.
+the blossom will come early this year.
+your efforts will grow like moss: quietly, everywhere.
+you'll find yourself humming a happy tune.
+a stray thought will become a great plan.
+someone will remember your favourite colour.
+the hollow will feel extra like home today.
+you'll find the perfect conker.
+your next adventure starts with a yawn and a stretch.
+something you say today will be quoted fondly.
+you'll find a warm cup waiting.
+a smile will find you on a grey day.
+your next drawing will be framed.
+you'll win the race, or at least the hat.
+a soft surprise will land in your lap.
+the next hill you climb will have a nice view.
+you will be very well rested tomorrow.
+a shiny thing will be shinier than usual.
+someone will give you a nickname, and you'll love it.
+a sweet song will come from somewhere nearby.
+you'll be the champion of a game nobody else has heard of.
+a gentle light will guide you home.
+a good friend will laugh at your oldest joke.
+your mailbox will hold something delightful.
+you will find calm in a cup of tea.
+someone will dance with you, badly and happily.
+an old wish will come true.
+you'll have a very good hair day. or a very good hat day.
+someone will share their sunny spot.
+you'll find out why the frog looks so pleased.
+your path will be lit by fireflies.
+you'll hear a laugh that warms your whole day.
+a moment of peace will find you this afternoon.
+you will soon be wrapped in friendship and blankets.
+a small thank-you will mean a lot to someone.
+your favourite season is on its way.
+a starry night will make you feel tiny in a nice way.
+your next wish should be a big one. the stars are in a good mood.
+a happy tune will be stuck in your head all week.
+you will enjoy a long, lazy breakfast.
+the clouds will part right on time.
+you'll be first to spot the spring buds.
+someone will tuck you in, even if it's just the wind.
+your cheeks will hurt from smiling.
+a funny story is on its way to you.
+you'll catch a glimpse of something magical.
+someone will light a candle and think of you.
+your favourite mug will be waiting at breakfast.
+you'll find a shell that sings when you hold it up.
+a sweet smell of rain will make you happy.
+your next idea will have sparkles in it.
+someone will want to sit next to you.
+your patience will grow a beautiful thing.
+the hollow will hum your favourite tune.
+a cosy surprise is waiting under your pillow.
+you'll find a word to describe exactly how you feel.
+you will make a new tradition.
+the next snowfall will be the prettiest.
+your heart will lead you somewhere warm.
+a smile will be your best spell today.
+you'll find a dandelion clock and make the best wish.
+a good mood will follow you around like a puppy.
+the stars say: have a biscuit.
+you're going to be okay. better than okay.
+a beautiful morning will make up for a grey evening.
+you'll be given a lovely nickname by a friend.
+your next guess at a riddle will be brilliant.
+a new hobby will make you very happy.
+the wind will carry your wish exactly where it needs to go.
+someone will thank you for being you.
+your next adventure will be a cosy one.
+morning|this morning holds a little gift. look for it.
+morning|the first thing you see today will make you smile.
+evening|tonight's dreams will be extra soft.
+evening|the evening will end with something warm.
+night|a star is watching over you tonight.
+night|tonight, the moon will keep your secrets safe.
+rain|the rain will bring you a calm and cosy day.
+rain|after this rain, a rainbow will find you.
+snow|the snow will bring you a quiet, magical day.
+petals|a petal will land on you, and that means luck.
+mist|the mist hides a happy surprise.
+sad|(sad)the sad cloud over you will pass by sunset.
+sad|(sad)someone will notice you need a hug, and give one.
+happy|(happy)your happiness today will be catching.
+anxious|the thing you're nervous about will go better than you think.
+sleepy|(sleepy)a long and lovely sleep is in your near future.
+grumpy|(grumpy)your grumble will be cured by a warm scone.
+witch|your next potion will bubble just right.
+witch|a new spell will come to you in a dream.
+critter|a nice scratch behind the ears is coming your way.
+friend+|the friendship you have now will last a very long time.
+best+|you and i have many more adventures ahead.
+devoted|{playerName}, your fortune is that you're loved. that's all it says. that's enough.

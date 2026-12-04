@@ -1,0 +1,272 @@
+# pack: wisdom-poems
+// Tiny original poems (lines separated by " / "). Friends recite one now and then, write them at the journal desk,
+// or share one at the campfire.
+
+## @poem min=260
+nature|the moss is soft, / the moon is round, / the hollow hums / without a sound.
+nature|a little seed / beneath the ground / dreamed of the sky / and then was found.
+nature|the frog sat still / upon the stone / and sang a song / that was his own.
+nature|leaf by leaf / the tree lets go, / and waits all winter / for the snow.
+nature|a puddle holds / a piece of sky; / i hop right in / and wave hello-bye.
+nature|the bee goes buzz / from bloom to bloom, / and hums her thanks / to every room.
+nature|tall grass bends / when the breeze comes through; / it doesn't mind. / it bends back too.
+nature|beneath the fern, / a beetle naps; / the world goes on / without its maps.
+nature|the mushroom wore / a spotty hat / and nobody / could argue that.
+nature|petals fall / like pink confetti; / the spring is here, / and i am ready.
+nature|the pond is still, / the pond is deep, / it holds the moon / and lets it sleep.
+nature|a snail goes slow / and doesn't care; / it's got its house / and gets there.
+nature|the willow weeps / into the stream, / then dries its eyes / and starts to dream.
+nature|a single dandelion, / a single breath, / a hundred wishes / floating west.
+nature|the acorn said, / "i'll take my time." / and now it's tall / and hard to climb.
+nature|the wind came by / and stole my hat, / then brought it back. / imagine that.
+nature|the river runs / and never stops / to count the stones / or rocks.
+nature|the robin hops / across the lawn / and sings the sun / up every dawn.
+nature|a ladybird / upon my knee / has seven spots / and smiles at me.
+nature|the oak has seen / a thousand rains, / and still it grows / and still remains.
+nature|the clover grows / in threes and fours; / i count them all / on hands and floors.
+nature|soft green moss / on an old grey stone / means even rocks / aren't alone.
+nature|the blossom says / "i won't stay long," / then fills the air / with pink and song.
+nature|the hedgehog rolls / into a ball, / and dreams of beetles / through the fall.
+nature|a butterfly / landed on my sleeve, / then thought it over, / and chose to leave.
+nature|the tallest pine / has the smallest cones; / the softest moss / has the hardest stones.
+nature|the bramble's sharp / but the berries sweet; / we pick with care / and then we eat.
+nature|the brook goes babble, / the brook goes splash; / it's in no hurry / but it's in a dash.
+nature|beneath the leaves / the earth is warm; / the worms are cozy / in the storm.
+nature|the daisy wakes / and opens wide, / then shuts at night / with the moon outside.
+stars|twinkle, little lantern / hanging in the night, / i'll keep my window open / to borrow your light.
+stars|the stars came out / one by one, / like friends arriving / when day is done.
+stars|i wished upon / a falling star; / it winked at me / from very far.
+stars|the moon is round, / the moon is bright, / the moon says "hush" / and "sleep tight".
+stars|a hundred stars, / a thousand more; / i'll count them all / and then i'll snore.
+stars|the night sky is / a velvet hat / with sparkles sewn / on top of that.
+stars|the moon looked down / upon the sea / and saw a moon / looking back at me.
+stars|between two stars / a comet flew, / and left a trail / of silver dew.
+stars|the north star stays / where it should be, / so all the lost / can find their way to tea.
+stars|i drew the stars / with dot-to-dot, / and found a bunny / i forgot.
+stars|the stars are old / and very wise, / and still they twinkle / like surprise.
+stars|the moon is a boat / on a sea of night; / it sails so slow / and holds so tight.
+stars|a meteor / went zooming past; / i made my wish, / but not too fast.
+stars|the sky at night / is full of eyes; / they're only stars / in kind disguise.
+stars|the crescent moon / is a smiling face; / it grins all night / in outer space.
+stars|the stars are seeds / the night has sown; / by morning they / have all gone home.
+stars|look up, look up, / the sky's alight; / the stars are holding / hands tonight.
+stars|i keep a star / inside my chest; / it glows the brightest / when i rest.
+stars|the moon and i / went for a walk; / it didn't say much. / i did the talk.
+stars|so many stars / i can't see one / without another / joining on.
+rain|pitter, patter, / on the roof; / the rain is soft, / and that's the proof.
+rain|the clouds got full / and had to cry; / the flowers said / "oh thank you, sky."
+rain|my boots are wet, / my hat is too; / the puddles called / and i went through.
+rain|the rain came down / on the old stone wall, / and the moss stood up / to drink it all.
+rain|a rainy day / is a cozy day; / the world slows down / and wants to stay.
+rain|drip from the eaves, / drip from the trees, / the hollow is singing / in raindrop keys.
+rain|the window's wet, / the tea is hot, / i'm in the best / and driest spot.
+rain|the frogs rejoice, / the snails come out; / the rain is what / it's all about.
+rain|after the rain / the world is new, / and every leaf / is dripping dew.
+rain|i caught a raindrop / on my tongue; / it tasted like / the sky when young.
+rain|grey clouds roll / and thunder grumbles, / but i'm inside / with tea and crumbles.
+rain|the rain is a drum, / the roof is a band, / the wind is the singer / across the land.
+rain|a rainbow came / and arched so wide; / i tried to climb, / but slid outside.
+rain|the gutters gurgle, / the drainpipes hum; / the rain is busy, / the rain has come.
+rain|umbrella up / and boots on tight, / i'll splash my way / to the other side.
+snow|the snow came down / without a sound, / and laid a quilt / upon the ground.
+snow|a snowflake fell / upon my nose; / it stayed a while, / then off it goes.
+snow|i built a snowman / small and round; / he waved goodbye / and melted down.
+snow|the world is white, / the world is still; / there's footprints only / up the hill.
+snow|snow on the roof / and smoke from the stack; / the kettle's on / for when you're back.
+snow|each snowflake is / a tiny star / that fell to see / just where we are.
+snow|the snow says "shh" / to all the trees; / they bow their heads / and hold their breeze.
+snow|cold little fingers, / cold little toes, / warm little cocoa, / and off the chill goes.
+snow|snow angels laid / across the lawn; / they'll fly away / when snow is gone.
+snow|the pond froze over, / smooth as glass; / the ducks went skating / round the grass.
+seasons|spring comes tiptoe / in green socks, / and knocks on all / the flower box.
+seasons|summer is long / and summer is gold; / i'll keep some sunshine / for when it's cold.
+seasons|autumn leaves / come tumbling down; / they paint in red / and gold and brown.
+seasons|winter whispers, / "time to rest"; / the world tucks in / and does its best.
+seasons|the year goes round / like a spinning top, / and every season / has its stop.
+seasons|in spring i plant, / in summer i play, / in autumn i rake, / in winter i stay.
+seasons|the first warm day / of all the year / makes every flower / reappear.
+seasons|the summer sun / is lazy and slow; / it lingers late / so we can glow.
+seasons|crunch, crunch, crunch / go autumn feet; / the leaves are crisp / and smell so sweet.
+seasons|when winter comes, / i'll light a fire / and sing until / my voice gets tired.
+home|a little house / with a little door, / and a little rug / on the little floor.
+home|the kettle sings, / the fire glows, / and home is where / the warm wind blows.
+home|my chair is soft, / my cup is full; / my blanket's made / of cozy wool.
+home|the lamp is lit / in the window pane, / to guide you home / through the dark and rain.
+home|home is a nest / of twigs and string, / and someone there / to hear you sing.
+home|i kick my boots / off by the door; / the house says "welcome / back once more."
+home|the bread is rising, / the soup is hot, / and home is the best / and warmest spot.
+home|the floorboards creak / a friendly tune; / they sing me up / to bed at noon.
+home|a pot of tea, / a slice of cake, / a home is all / the love you make.
+home|my bed is small / but my dreams are wide; / they roam the world, / then come inside.
+home|the hollow's round / like a cupped-up hand; / it holds us close / and understands.
+home|the door is open, / the path is clear; / i'm glad you came, / i'm glad you're here.
+home|by the fireside / the stories grow; / the shadows dance, / the embers glow.
+home|a quilt of patches, / old and new; / each square a memory / of you.
+home|the windows glow / at the end of the lane; / i'm nearly home / and out of the rain.
+friendship|you and me / and a pot of tea, / that's all the world / i'll ever need.
+friendship|a friend is a bridge / from me to you; / we cross it often, / and it holds true.
+friendship|we share a biscuit, / we share a laugh, / we share the rain / and the sunny half.
+friendship|my friend is quiet, / my friend is kind; / my friend's the best / that i could find.
+friendship|we sat on the log / and said nothing at all, / and that was the nicest / chat of the fall.
+friendship|two little birds / upon a wire, / they keep each other / warm as fire.
+friendship|you held my hand / when i was scared; / you didn't say much. / you just were there.
+friendship|friends are like stars, / you know it's true: / you can't always see them, / but they see you.
+friendship|we made a wish / on the same star; / now wherever we are, / we're not far.
+friendship|the best of days / are the ones we share; / the pond, the moss, / and you right there.
+friendship|we laughed so hard / we fell in the hay; / that's how i know / you're here to stay.
+friendship|old friends are like / the softest shoe; / they know the shape / of the road with you.
+friendship|i saved a seat, / i saved a smile, / i saved some cake / for you a while.
+friendship|a friend will come / when the night is long, / and hum along / to your favourite song.
+friendship|together we're braver, / together we're bright; / together we're two / little lanterns of light.
+friendship|you're my sunshine / on a cloudy day, / my umbrella / when the skies are grey.
+friendship|we built a fort / with blankets and chairs; / we were the queens / of the cushion stairs.
+friendship|my friend and i / are very small, / but together we're / the tallest of all.
+friendship|i'll be your pillow, / you be my tea; / we'll make a cozy / pair, you'll see.
+friendship|a friendship grows / like a creeping vine; / it's slow, it's green, / it's yours and mine.
+kindness|a kind word / is a little bird; / it flies away / and makes your day.
+kindness|be gentle, be kind, / be soft as the moss; / there's nothing to win / and nothing to lose.
+kindness|i gave a smile / to a passing bee; / it buzzed on by / and smiled at me.
+kindness|a helping hand / is a magic thing; / it makes the grumpiest / heart sing.
+kindness|share your bread / with the little wren; / she'll sing for you / and come again.
+kindness|kindness is quiet, / kindness is small; / kindness is the biggest / magic of all.
+kindness|if someone's sad, / sit down beside; / you don't need words / to be their guide.
+kindness|plant a smile / in every place, / and watch it grow / on every face.
+kindness|the gentlest hand / can calm a storm; / the softest word / can keep you warm.
+kindness|i held the door / for a passing breeze; / it thanked me with / a scent of trees.
+courage|i'm small, i know, / but i can try; / even a sparrow / can touch the sky.
+courage|the dark was big, / the dark was wide, / but i took a lantern / and went outside.
+courage|my knees were shaking, / my hat was too, / but i crossed the bridge / and so can you.
+courage|a little brave / is still a brave; / a little wave / is still a wave.
+courage|i tried the spell / and it went fizz; / i'll try again. / that's how it is.
+courage|i jumped the puddle, / i landed wet; / i'll jump again, / i'm not done yet.
+courage|the mountain's high, / the path is steep, / but one more step / is all i keep.
+courage|brave is not / never being scared; / brave is going / when you're unprepared.
+courage|the wobbly bird / on the wobbly branch / took a wobbly leap / and took a chance.
+courage|i said hello / with a tiny voice, / and made a friend. / i'm glad of my choice.
+rest|hush now, rest now, / the day is done; / the moon is up / to replace the sun.
+rest|the pillow's plump, / the blanket's warm; / i'm safe in here / from any storm.
+rest|sleepy eyes / and sleepy head; / it's time for dreams / and time for bed.
+rest|a little nap / in a sunny spot / is better than / a lot a lot.
+rest|close your eyes / and count the sheep; / they'll jump you off / to dreamy sleep.
+rest|the candle's low, / the fire's red; / the cat's already / on the bed.
+rest|lullaby, lullaby, / the stars are near; / lullaby, lullaby, / i'm right here.
+rest|i'll rest my head / on the mossy ground, / and the hollow's heartbeat / is the only sound.
+rest|the busy day / has gone away; / tomorrow's soon, / so sleep, i say.
+rest|yawn, stretch, / snuggle, sigh; / the moon is singing / a lullaby.
+rest|the hammock swings / so slow, so slow; / i'll stay right here / and won't let go.
+rest|take a rest, / the world can wait; / the stars won't mind / if you're a bit late.
+rest|the sleepy owl / says "who, who, who / is ready for bed?" / and i say "you."
+rest|the blanket fort / is very small, / but it's the coziest / place of all.
+rest|a cup of cocoa, / a cozy chair, / a quiet evening, / without a care.
+food|warm bread, / sweet jam, / i'm as happy / as a clam.
+food|the pie is cooling / on the sill; / i'm watching it / and keeping still.
+food|soup in a bowl / and a spoon in my hand; / it's the coziest thing / in the land.
+food|a muffin, a scone, / a biscuit or two; / i'll save the best / of them for you.
+food|honey on toast / on a rainy day / makes all the clouds / just float away.
+food|the cake went wonky, / the icing slid, / but we ate it all, / and so we did.
+food|carrots and peas / and potatoes too; / the garden grew / a stew for you.
+food|apple, apple, / round and red; / i'll eat you up / before bed.
+food|cocoa's warm / and marshmallows float; / i'll drink it up / in my winter coat.
+food|the picnic basket / is very full; / of sandwiches, / and cake, and wool. (the wool was a mistake.)
+joy|i skipped today / and the sun skipped too; / we skipped together / the whole day through.
+joy|a giggle here, / a giggle there, / and giggles floating / everywhere.
+joy|the world is wide / and full of fun; / there's room for me / and everyone.
+joy|i danced with a leaf / in the autumn breeze; / it twirled and swirled / around the trees.
+joy|happy is a pocket / full of sun; / you share it out / with everyone.
+joy|the bubbles float, / the bubbles pop, / i laugh so hard / i cannot stop.
+joy|roll down the hill, / spin round and round, / land in a heap / upon the ground.
+joy|a happy song / from a happy heart / makes a happy day / right from the start.
+joy|my hat is crooked, / my boots don't match, / but i'm as happy / as a new-hatched batch.
+joy|i found a pebble / smooth and round; / it's the best treasure / i've ever found.
+comfort|it's alright / to feel a little low; / the clouds come in, / but then they go.
+comfort|the tears will dry, / the sun will rise, / and you'll see colour / in the skies.
+comfort|wrap up warm / in a soft old shawl; / tomorrow's here / to help you all.
+comfort|a heavy heart / is a heart that cares; / come sit with me / on the garden stairs.
+comfort|the storm will pass, / it always does; / the hollow's still / just as it was.
+comfort|i'll hold your hand / and hum a tune / till you feel better / by the moon.
+comfort|rain on the window, / tea in a cup, / a friend to sit with / until you're up.
+comfort|it's okay / to need a hug; / come here, come here, / it's warm and snug.
+comfort|the night is long, / but the dawn is true; / it always comes / to the likes of you.
+comfort|when the world is loud / and the day is grey, / find a quiet nook / and rest a day.
+growing|i planted a bean / and watched it grow; / it took its time, / and that was so.
+growing|yesterday small, / today a bit more; / tomorrow i'll reach / the top of the door.
+growing|the caterpillar / ate and ate, / then slept a while / and woke up great.
+growing|a little better / every day; / that's the slow / and steady way.
+growing|i learned to whistle, / i learned to knit; / i'm learning still, / bit by bit.
+growing|the sapling bent / in the summer storm, / and grew up strong / and grew up warm.
+growing|the first pancake's / always flat; / the second's better, / and that is that.
+growing|i made a mistake, / then made it right; / that's how i learned / to fly my kite.
+growing|from a tiny seed / to a towering tree, / it's patience that / makes you who you'll be.
+growing|my spell went fizz, / my spell went pop; / i'm getting better, / i won't stop.
+change|the tadpole swam / and grew some legs, / then hopped away / on frog-y pegs.
+change|the leaves turn gold, / the leaves turn red; / it's just the tree / getting ready for bed.
+change|the moon gets thin, / the moon gets round; / it changes, but / it's always found.
+change|today's a new / and different day; / i'll try a new / and different way.
+change|the river bends / around the hill; / it changes course, / but it's river still.
+change|the egg went crack, / the chick went peep; / a whole new world / to see and keep.
+change|my boots got small, / my feet got big; / i'll give them to / a little twig.
+change|the clouds move on, / the sun comes through; / the sky is always / something new.
+change|goodbye, old year, / hello, new one; / let's see what we / can make of fun.
+change|the snow will melt / and the grass will grow; / that's the way / the seasons go.
+witch|a pointy hat / and a crooked broom; / i'll sweep the stars / around the room.
+witch|bubble, bubble, / cocoa trouble, / stir it slow / and make it double.
+witch|a spell for warmth, / a spell for cheer, / a spell to keep / my friends all near.
+witch|my wand is twig, / my cloak is wool, / my cauldron's always / bubbling full.
+witch|i cast a spell / to make it snow; / it rained instead. / oh well, oh no.
+witch|the witch's cat / sat on the hat, / and that was the end / of that.
+witch|a pinch of stars, / a dash of moon, / a sprinkle of / a sleepy tune.
+witch|the broom went zoom / across the sky; / i held on tight / and waved goodbye.
+witch|my potion's purple, / my potion's pink, / my potion's sparkly— / what do you think?
+witch|abracadabra, / hocus pocus, / i lost my wand / and lost my focus.
+critter|the bunny hops / and the bunny thumps, / and naps all day / in grassy clumps.
+critter|the little mouse / in the little hole / has a little crumb / in a little bowl.
+critter|the fox curled up / with his tail on his nose, / and dreamed of places / nobody knows.
+critter|the squirrel hides / his nuts away, / then forgets them all / by the end of day.
+critter|the owl blinked once, / the owl blinked twice, / and said the night / was very nice.
+critter|the duck went waddle / down to the pond, / and made some friends / in the reeds beyond.
+critter|the kitten chased / a ball of yarn, / and tangled up / the whole old barn.
+critter|the bird built a nest / with string and moss; / it took all spring, / and never lost.
+critter|the frog said "ribbit" / to the moon; / the moon said nothing, / but listened soon.
+critter|the tortoise strolls, / the tortoise naps; / he's in no rush / to read the maps.
+silly|i had a sock, / i had a shoe; / i lost them both, / now what to do?
+silly|the cat wore a crown, / the dog wore a gown, / and they danced together / all over town.
+silly|my teacup's chipped, / my spoon is bent; / i drank it all, / and off i went.
+silly|a mushroom said / to a passing slug, / "you're very slow." / the slug just shrugged.
+silly|i tried to fly / by flapping my arms; / i flew right into / the duck's pond farms.
+silly|the pancake flipped / and stuck to the ceiling; / i'll eat it later, / when i've got the feeling.
+silly|there once was a frog / who loved to dance; / he wore a bow tie / and fancy pants.
+silly|my hat blew off / and landed on a cow; / she wears it better / than i do now.
+silly|a hiccup came / and wouldn't go; / i hiccupped "yes," / i hiccupped "no."
+silly|i baked a cake / as tall as me; / it fell right over / onto the tree.
+silly|i counted sheep / to fall asleep; / they all got bored / and went to the beach.
+silly|the moon is cheese, / or so they say; / i'd like a slice / with my tea today.
+silly|the goose went honk, / the goose went hiss; / i think she wanted / a little kiss.
+silly|i wore my boots / upon my hands; / it's very hard / to clap with bands.
+silly|the bees all danced / the buzzy jig; / the flowers swayed / and the pigs went big.
+silly|a pickle walked / into a jar, / and said, "well, here / we are, ha ha."
+silly|i built a boat / of an old shoe; / it sank at once. / now what to do?
+silly|the snowman sneezed / and lost his nose; / a rabbit took it, / so it goes.
+silly|i made a sandwich / ten feet high; / i'll eat it up / by the by.
+silly|my shadow danced / while i stood still; / i think it's training / for a thrill.
+morning|good morning, sun, / good morning, dew, / good morning, world, / and morning, you.
+morning|the rooster crows, / the sun climbs high, / i rub my eyes / and wave hello to the sky.
+morning|toast and tea / and a sunny spot; / the morning's here, / and i like it a lot.
+morning|the dew is diamonds / on the grass; / i walk on tiptoe / as i pass.
+morning|a brand new day, / unwrapped and bright; / i'll fill it up / from morn till night.
+evening|the sky turns pink, / the sky turns gold, / the evening comes / and the air turns cold.
+evening|the sun says "bye," / the moon says "hi," / and all the birds / fly home to the sky.
+evening|the shadows stretch, / the lamps are lit; / the day is done, / let's rest a bit.
+evening|the fireflies / come out to play; / they light the end / of the sleepy day.
+evening|the sunset spills / like orange juice / across the hills / and over the spruce.
+night|the night is soft, / the night is deep; / the hollow's curled / up fast asleep.
+night|the owl's awake, / the fox is too; / they're keeping watch / all night for you.
+night|in the quiet dark / the crickets sing; / a lullaby / of everything.
+night|the night has a blanket / of velvet blue; / it tucks the world in, / and you too.
+night|the moon is a lamp / on the bedside of night; / it never goes out, / it's always just right.
+happy|(happy)my heart is full, / my cup is too; / it's a happy day / because of you.
+sad|(sad)a little rain / falls in my heart, / but sun will come / to play its part.
+sleepy|(sleepy)my eyes are heavy, / my yawns are wide; / i'll curl up here / with you beside.
+anxious|breathe in the moss, / breathe out the rain; / the hollow's here / to hold you again.
+friend+|i wrote this poem / just for you: / you're lovely, kind, / and funny too.
+best+|of all the friends / in all the land, / you're the one / who holds my hand.
+devoted|{playerName}, {playerName}, / what can i say? / you make the sun / come out each day.

@@ -1,0 +1,490 @@
+# pack: wisdom-proverbs
+// Original hollow proverbs, tagged by theme (and mood where it matters). Said unprompted, in philosophy chats,
+// and used as few-shot flavour for Smart Mode.
+
+## @proverb min=480
+friendship|a friend is a warm stone in a cold pocket.
+friendship|share your umbrella and the rain gets smaller.
+friendship|two lanterns make one path bright.
+friendship|the best seat on the log is the one next to someone.
+friendship|a friend remembers the song you hummed once.
+friendship|you can't hug the moon, but you can hug the one who points at it with you.
+friendship|friends are the moss that makes a rock comfortable.
+friendship|split a biscuit and you get two smiles.
+friendship|an old friend is a path your feet already know.
+friendship|laughter carried by two is never heavy.
+friendship|the slowest walk is the best one, if you walk it together.
+friendship|a friend is someone who saves you the last strawberry and pretends they didn't want it.
+friendship|you find out who your friends are when your boots get stuck in the mud.
+friendship|friendship grows like ivy: slowly, then everywhere.
+friendship|two quiet friends can say a whole book without a word.
+friendship|a good friend tells you there's jam on your nose.
+friendship|nobody is lost who has someone looking for them.
+friendship|you don't need a reason to visit a friend. the visit is the reason.
+friendship|friends are the stitches that hold the quilt together.
+friendship|a friend's porch is always the right size.
+friendship|the best gifts are the ones with fingerprints on them.
+friendship|you can borrow a friend's courage and give it back later.
+friendship|a heart shared is a heart doubled.
+friendship|the warmest fire is the one you sit at with others.
+friendship|even the moon needs the stars for company.
+friendship|a true friend knows your silly voice and loves it anyway.
+friendship|friends are the people who make ordinary days feel like holidays.
+friendship|a friend's "are you alright?" is worth a hundred cushions.
+friendship|you can't plant a friendship and pull it up to check the roots.
+friendship|a little kindness at the gate makes the whole garden friendly.
+friendship|the best maps have friends' houses marked on them.
+friendship|old friends and old boots get softer with time.
+friendship|sit beside someone sad and the bench gets warmer for both.
+friendship|friends don't fix your clouds. they stand in the rain with you.
+friendship|a friend is a nest made of words.
+friendship|the closest friends can argue about pudding and still share the spoon.
+friendship|it's never too late to wave back.
+friendship|a friendship is a garden: weed it with patience, water it with time.
+friendship|one hello can be the first step of a thousand walks.
+friendship|you're richest when your name is said kindly in someone else's house.
+friendship|a friend will fetch your hat from the pond.
+friendship|true friends laugh at your jokes and fix the punchline.
+friendship|the one who holds the ladder is just as brave as the one who climbs.
+friendship|friends are the shelter you didn't have to build alone.
+friendship|good friends leave the door open a crack.
+kindness|a kind word costs nothing and buys the whole morning.
+kindness|be the reason someone's tea stays warm.
+kindness|small kindnesses make big ripples.
+kindness|you can't be too gentle with a seedling or a heart.
+kindness|kindness is a lantern you never have to refill.
+kindness|the soft answer finds the hard heart.
+kindness|a crumb shared with a sparrow is a feast to the sparrow.
+kindness|be gentle with yourself. you're the only you there is.
+kindness|kind hands make light work.
+kindness|a thank-you is a little seed. plant it everywhere.
+kindness|leave every place a little cosier than you found it.
+kindness|the gentlest rain grows the greenest moss.
+kindness|smiles are the only thing that grow when you give them away.
+kindness|holding the door is a small spell anyone can cast.
+kindness|kindness is never wasted, even on a pebble.
+kindness|you can't sweeten the tea by shouting at it.
+kindness|being nice to the grumpy one is how the grumpy one gets less grumpy.
+kindness|a compliment is a flower you can carry in your pocket.
+kindness|patience with others is a present for yourself.
+kindness|you never know how heavy someone's basket is.
+kindness|the warmest blanket is woven out of kindnesses.
+kindness|treat the shy ones like snowflakes: gently, and with wonder.
+kindness|a soft voice carries further than you think.
+kindness|the smallest helper can lift the biggest mood.
+kindness|forgive quickly; grudges are heavy to carry.
+kindness|being kind is just being brave in a soft way.
+kindness|when in doubt, offer a biscuit.
+kindness|listen twice as much as you talk. you have two ears for a reason.
+kindness|nobody ever regretted being gentle.
+kindness|a kind act is a candle in someone else's window.
+kindness|share the good spot in the sunbeam.
+kindness|leave a note. leave a flower. leave a little light.
+kindness|everyone's carrying something. offer to hold a corner.
+kindness|kindness is the only magic that never runs out of mana.
+kindness|you can't always fix it, but you can always be kind about it.
+kindness|it costs nothing to say "take your time".
+kindness|be the moss, not the thorn.
+kindness|sweetness offered freely always tastes better.
+kindness|warm words thaw frosty mornings.
+kindness|the kindest thing is sometimes just to stay.
+kindness|kindness is a path that walks both ways.
+kindness|gentle people are strong in a way you can't see.
+kindness|a hug is a sentence with no words in it.
+kindness|help the snail across the path. it'll never forget. probably.
+kindness|the world softens wherever you're soft.
+kindness|kind is cool.
+nature|the tree doesn't hurry and it still reaches the sky.
+nature|every acorn has a forest folded up inside.
+nature|the river never argues with the rocks; it just goes around.
+nature|even the moss started as a single green thought.
+nature|the bee visits a thousand flowers and thanks each one.
+nature|a puddle holds the whole sky if you look.
+nature|the frog sings loudest after the rain.
+nature|leaves fall so the tree can rest.
+nature|the mushroom grows in the dark and is no less lovely.
+nature|follow the butterfly; it knows where the flowers are.
+nature|a pond is only still if you don't throw pebbles.
+nature|the wind doesn't need to be seen to move everything.
+nature|the slowest snail still leaves a shining trail.
+nature|wild flowers grow where nobody planted them. so can you.
+nature|every season is somebody's favourite.
+nature|the earth keeps everything you give it and gives it back as flowers.
+nature|the oak was once a nut that held its ground.
+nature|clouds are just the sky having thoughts.
+nature|a dandelion is a wish waiting for a breeze.
+nature|the bird doesn't worry about the branch; it trusts its wings.
+nature|weeds are just flowers nobody has introduced yet.
+nature|the moon is patient. it's full again soon.
+nature|watch the ants and you'll learn about teamwork.
+nature|the sun doesn't skip a day just because it's cloudy.
+nature|rain is the sky's way of saying the garden matters.
+nature|a tree with deep roots isn't scared of the wind.
+nature|a bee never wastes a flower.
+nature|the pond reflects whatever you bring to it.
+nature|even the snow has to melt to become a river.
+nature|the leaf floats because it doesn't fight the water.
+nature|every hill was once a hopeful bump.
+nature|the forest is made of trees that grew at their own pace.
+nature|the crickets don't need an audience to sing.
+nature|a single seed can start a meadow.
+nature|stones get smooth by sitting in the stream for a long, long time.
+nature|the willow bends and the storm passes.
+nature|look at the moss: small, soft, and everywhere.
+nature|the robin doesn't plan the spring; it just sings when it comes.
+nature|water finds a way. so will you.
+nature|the cherry blossom isn't sad to fall. it had a lovely time.
+nature|every puddle is a pond to a beetle.
+nature|the tallest sunflower turns toward the light.
+nature|a garden is never finished, and that's the fun of it.
+nature|flowers don't compete; they just bloom.
+nature|the forest whispers to those who stand still.
+nature|the hedgehog has spikes and still likes a cuddle.
+nature|every snowflake falls exactly where it's meant to.
+nature|the owl sees best in the dark. so can you, given time.
+courage|brave isn't loud. brave is going anyway.
+courage|the first step is the hardest and the shortest.
+courage|small hearts can hold big courage.
+courage|you'll never know if the pond is warm unless you dip a toe.
+courage|the shy flower blooms too, just later.
+courage|a wobble is not a fall.
+courage|being scared and doing it anyway is the bravest spell.
+courage|the bridge looks longer from this side.
+courage|the mouse who asks for cheese gets the cheese.
+courage|you don't need to climb the whole mountain today, just the next rock.
+courage|fear is a cloud: big, dark, and full of nothing but water.
+courage|every hero was once a beginner with wobbly knees.
+courage|try the new soup. what's the worst that happens? more soup.
+courage|your voice matters, even when it's small.
+courage|courage is a muscle; use it on little things first.
+courage|the dark is only the light taking a nap.
+courage|it's okay to be scared of the storm. it's braver to watch it with a friend.
+courage|the bravest thing you can say is "i don't know, can you help me?"
+courage|you can always come back across the bridge.
+courage|stumbling forward is still forward.
+courage|the kite flies because it faces the wind.
+courage|fortune favours the witch who tries the spell.
+courage|nobody is born knowing how to whistle.
+courage|a fizzle is just a spell that's still learning.
+courage|ask the question. the worst answer is still an answer.
+courage|you don't have to be fearless, just a tiny bit brave.
+courage|the egg must crack for the chick to see the sun.
+courage|even the sun has to rise every single morning.
+courage|you can be shaking and still be brave.
+courage|stand tall, even if tall is not very tall.
+courage|your boots were made for puddles. go on.
+courage|the unknown is just the known that hasn't said hello yet.
+courage|mistakes are footprints on the way to getting it right.
+courage|the frog who never jumps never finds the lily pad.
+courage|say sorry first; it's the braver hello.
+courage|the hardest door to open is often the lightest.
+courage|it's not about being the loudest; it's about not giving up.
+courage|be brave enough to be gentle.
+courage|you're stronger than the thing that scared you.
+courage|start before you're ready. ready rarely comes.
+courage|courage is just love with its boots on.
+rest|rest is not doing nothing; it's doing healing.
+rest|even the moon takes a few nights off.
+rest|a nap is a little holiday you can take anywhere.
+rest|you can't pour tea from an empty pot.
+rest|the field that rests grows the sweetest crop.
+rest|sit down. the world will still be here after a biscuit.
+rest|tired is a feeling, not a failure.
+rest|sleep on it; the morning has better ideas.
+rest|a slow day is still a day well spent.
+rest|the candle burns longer when it isn't rushed.
+rest|your blanket misses you. go and visit it.
+rest|the best thinking happens in the bath.
+rest|cats know the secret: nap in the sun whenever possible.
+rest|rest is a gift you're allowed to give yourself.
+rest|there's no prize for the most tired witch.
+rest|the river rests in the pond before it runs again.
+rest|a quiet hour is never wasted.
+rest|the bed is the best spellbook: everything looks better after it.
+rest|it's fine to stop and catch your breath. the path will wait.
+rest|even the busiest bee sits in a flower sometimes.
+rest|when the world is loud, a cup of tea is a castle.
+rest|lie in the grass and the grass holds you.
+rest|the bird sleeps with its head tucked in. so should you.
+rest|rest your eyes and your heart will thank you.
+rest|a pillow fort is a fine place to be a general of naps.
+rest|don't count the hours, count the cushions.
+rest|the hammock is the slowest boat and the best one.
+rest|a cozy evening is a tiny victory.
+rest|there's always time for one more yawn.
+rest|the stars wait all day just to shine. there's no rush.
+rest|the lazy cloud drifts and still sees the world.
+rest|nothing blooms all year round.
+rest|let the soup simmer. let yourself simmer too.
+rest|bedtime is the hollow's way of saying "well done".
+rest|you're allowed to be a bit soft today.
+home|home is where your slippers are waiting.
+home|the smallest cottage can hold the biggest welcome.
+home|a home is made of the people in it, and a kettle.
+home|you can carry home in your pocket if it's a pebble from the right place.
+home|the warmest window is the one you're walking towards.
+home|home smells like bread and stories.
+home|wherever you hang your hat is home, if the hook is friendly.
+home|a lamp in the window says "you're expected".
+home|home is the place where your laugh echoes the loudest.
+home|the doormat knows all your comings and goings.
+home|a nest is built one twig at a time.
+home|you don't have to go far to find wonder; check under your own bed.
+home|home is where someone saves you the crusty end.
+home|the kettle sings the same welcome every time.
+home|a house becomes a home the first time someone laughs in it.
+home|home is a hug that has walls.
+home|cozy isn't a size; it's a feeling.
+home|the best view is the one from your own doorstep.
+home|a fireplace is a little sun you can keep indoors.
+home|there's no place like a blanket with a friend under it.
+home|home is wherever the cat decides to sit.
+home|your chair remembers your shape.
+home|the path home is always shorter than the path away.
+home|a full pantry and an empty worry jar make a happy house.
+home|home is where you can wear your silliest socks.
+home|the hollow holds you like a cupped hand.
+home|a house with a garden is a house with a heartbeat.
+home|leave the light on for whoever's late.
+home|the corner where you read is a kingdom.
+home|home isn't a place; it's when everyone's back.
+change|caterpillars don't know they'll fly. they just keep eating leaves.
+change|every ending is a door with a beginning on the other side.
+change|the river is never the same river twice, and it's still lovely.
+change|you can't stop the seasons, but you can choose your scarf.
+change|growing up is just growing, with more hats.
+change|leaves change colour and nobody calls them wrong.
+change|even the mountain was once a different shape.
+change|new paths are just old paths nobody has walked yet.
+change|the moon changes every night and is still the moon.
+change|a little change is like a new spice: try it in the soup.
+change|tomorrow is a blank page. bring crayons.
+change|what fits today might not fit tomorrow, and that's fine.
+change|the tadpole doesn't mourn its tail.
+change|the snow melts, but the spring remembers it.
+change|you're allowed to become someone new every morning.
+change|changing your mind is a sign you were listening.
+change|the old boot makes a good flowerpot.
+change|nothing stays the same except the important things.
+change|every butterfly was a bit of a mess first.
+change|the clouds change shape, and the sky doesn't mind.
+change|a new friend doesn't replace an old one; it adds a chair.
+change|seasons turn so we can miss things and find them again.
+change|the dough must be kneaded to become bread.
+change|sometimes the wrong path leads to the right meadow.
+change|let go of the branch; you might find you can float.
+change|change is just the world rearranging the furniture.
+change|the tide always comes back.
+change|a broken pot can still hold flowers.
+change|every grown tree remembers being a sapling.
+change|today's puddle is tomorrow's cloud.
+stars|the stars were here before us and they're still glad we came.
+stars|every star is somebody's nightlight.
+stars|look up; it makes your worries smaller.
+stars|even the faintest star is shining with all its might.
+stars|wishes travel faster at night.
+stars|the moon doesn't compare itself to the sun.
+stars|a shooting star is the sky being generous.
+stars|count the stars and you'll fall asleep before you finish.
+stars|the darker the night, the more stars you can see.
+stars|every constellation is just dots that decided to be friends.
+stars|you're made of the same stuff as the stars. act like it.
+stars|the moon has seen everything and still comes back.
+stars|stars don't shine to be noticed; they shine because they're stars.
+stars|the north star never moves, so you always know where you are.
+stars|the night sky is a letter written to everyone.
+stars|you can't catch a star, but you can catch its reflection in a bucket.
+stars|a meteor is a star that couldn't wait to say hello.
+stars|stargazing is just dreaming with your eyes open.
+stars|the stars look small because they're very far, not because they're little.
+stars|the moon is a lantern somebody left on for us.
+stars|between two stars there's always room for one more.
+stars|if you're feeling small, remember the stars are lonely too.
+stars|wish on a star, then do your part.
+stars|the sky is full of things that waited a very long time to be seen.
+stars|even the moon has a dark side, and it's still beautiful.
+food|warm soup cures most things and improves the rest.
+food|bread shared is bread doubled.
+food|a burnt cookie is still a cookie.
+food|never trust a pie that cools too quickly.
+food|the best spice is being hungry.
+food|tea first. then the big decisions.
+food|nobody can be sad holding a warm bun. it's the law.
+food|a good meal is a hug for your tummy.
+food|it's never too early for honey.
+food|leave room for pudding. always leave room for pudding.
+food|the recipe is a suggestion; the love is the instruction.
+food|an apple a day keeps the grumbles away.
+food|the slowest stew is the tastiest.
+food|a picnic is just lunch that's gone on an adventure.
+food|you can't make jam without a little mess.
+food|the crust holds the pie together, and so does patience.
+food|share your sandwich and you'll never eat alone.
+food|bake more than you need; someone always shows up.
+food|biscuits are a love language.
+food|a cup of cocoa is a blanket you can drink.
+food|the bottom of the pot has the best bits.
+food|the kitchen is the heart of the house, and also where the snacks are.
+food|a lumpy cake still tastes like celebration.
+food|carrots are cheerful. eat more carrots.
+food|soup tastes better when you blow on it together.
+growing|you don't see the grass grow, but it does.
+growing|every expert was once a person who kept trying.
+growing|a little better every day adds up to a lot better.
+growing|you can't rush the bread to rise.
+growing|growing is uncomfortable; ask any shoe.
+growing|the seed doesn't know it's a flower yet. neither do you.
+growing|practice makes progress, not perfect.
+growing|the first pancake is always the funny one.
+growing|you're allowed to be a work in progress.
+growing|a sapling bends so it can become an oak.
+growing|learning is like knitting: drop a stitch, pick it up, keep going.
+growing|the moss doesn't grow overnight. well, it does, but very slowly.
+growing|a hundred small steps make one long walk.
+growing|wise owls were once confused owlets.
+growing|ask questions until the questions have questions.
+growing|you grow most in the seasons nobody's watching.
+growing|every mistake is a teacher with a funny hat.
+growing|today's struggle is tomorrow's story.
+growing|the garden doesn't bloom all at once.
+growing|you won't remember the falls, only the dancing.
+growing|keep your roots deep and your branches curious.
+growing|nobody becomes a great baker without a few burnt trays.
+growing|the more you read, the more doors you find.
+growing|a small skill practised daily beats a big skill never tried.
+growing|grow at your own speed; snails get there too.
+joy|dance like the grass in the breeze.
+joy|happiness is a sunbeam you can sit in.
+joy|joy is found in small spoons.
+joy|laugh until your hat falls off.
+joy|a puddle is an invitation.
+joy|sing, even if the birds wince.
+joy|find the funny in the fizzle.
+joy|the best days are made of tiny good things.
+joy|giggles are contagious; spread them.
+joy|wear the bright socks.
+joy|skip sometimes. nobody can be grumpy while skipping.
+joy|celebrate the little wins; they're the ones that add up.
+joy|a happy heart makes the porridge taste better.
+joy|joy is noticing the ladybird on your sleeve.
+joy|blow the dandelion. make the wish. both are good.
+joy|happiness is homemade.
+joy|the world is full of things that want to make you smile.
+joy|roll down the hill. you'll remember it forever.
+joy|play is serious business.
+joy|count your blessings and then count your biscuits.
+joy|a smile is the shortest bridge between two hearts.
+joy|keep a pebble that makes you happy and check on it often.
+joy|be silly. it's good for the soul.
+joy|there's always something to look forward to: usually lunch.
+joy|cheerfulness is a candle that lights other candles.
+comfort|this too shall pass, like weather.
+comfort|after the storm, the frogs throw a party.
+comfort|you are allowed to have a soggy day.
+comfort|tears water the garden of the heart.
+comfort|it's okay not to be okay; it's not okay to be alone with it.
+comfort|the night is darkest just before the cocoa.
+comfort|a heavy heart gets lighter in company.
+comfort|you've survived every hard day so far.
+comfort|grey skies make the blue ones sweeter.
+comfort|the sad days are part of the quilt too.
+comfort|breathe in, breathe out, put the kettle on.
+comfort|there's no rush to feel better.
+comfort|you don't have to carry it all today.
+comfort|even the bravest witch needs a hug sometimes.
+comfort|the sun is always behind the clouds, waiting its turn.
+comfort|crying is just your heart doing the washing up.
+comfort|one small thing at a time.
+comfort|the moss doesn't mind if you sit and cry on it.
+comfort|you are more loved than you know.
+comfort|tomorrow is a soft new pillow.
+comfort|worries look smaller in the morning light.
+comfort|you're doing better than you think.
+comfort|rest your head; the stars will keep watch.
+comfort|feelings are visitors; let them in, let them go.
+comfort|be patient with your heart; it's doing its best.
+sad|(sad)even the willow weeps and still grows.
+sad|(sad)the rain falls on everyone; you're not alone in it.
+sad|(sad)a sad heart is still a good heart.
+happy|(happy)a happy day is a gift to share.
+happy|(happy)when you're happy, tell the trees. they like to know.
+sleepy|(sleepy)the pillow knows all the answers. ask it in the morning.
+sleepy|(sleepy)yawns are just the body saying "thank you for today".
+grumpy|(grumpy)even grumpy clouds give rain to the flowers.
+grumpy|(grumpy)a grumble shared is a grumble halved.
+anxious|one breath at a time; the hollow isn't going anywhere.
+anxious|worry is a rocking chair: it gives you something to do but gets you nowhere.
+excited|(excited)excitement is just joy on its tiptoes!
+curious|curiosity is the key to every locked garden.
+curious|ask the question; the answer has been waiting for you.
+calm|still water shows the clearest sky.
+calm|calm is a lake inside you; visit it often.
+morning|the morning sun forgives the night.
+morning|the early dew is the day's first present.
+evening|evening is the day's way of tucking you in.
+evening|the sunset is the sky saying "good job, everyone".
+night|night is just the day closing its eyes.
+night|the owl knows: some of the best things happen after dark.
+rain|rain is just the garden having a drink.
+rain|puddles are the sky's way of coming down to visit.
+snow|snow makes every footprint matter.
+snow|the snow covers everything gently, like a promise.
+petals|petals fall so the fruit can grow.
+mist|the mist hides the path so you'll notice each step.
+witch|a witch's hat is a pointy reminder to keep looking up.
+witch|the best spells are the ones that make someone smile.
+witch|a wand is only as kind as the hand that holds it.
+witch|every fizzle teaches the next spark.
+witch|never brew a potion when you're hungry; it'll taste of biscuits.
+critter|a small paw can leave a big footprint on a heart.
+critter|curl up when you need to; uncurl when you're ready.
+a full heart sleeps soundly.
+there's no such thing as a wasted walk.
+the hollow is big enough for everyone.
+it's never too late to start a garden.
+a tidy shelf is nice; a loved shelf is nicer.
+keep a little wonder in your pocket.
+patience is a seed that grows sweet fruit.
+the right word at the right time is a small sunrise.
+don't count the petals; enjoy the flower.
+everyone is the hero of a very small story.
+the quietest corner has the best secrets.
+a question is the start of an adventure.
+the world is round so we can always come back.
+some days are for doing, some for being.
+if you can't be bright, be warm.
+good things come to those who water them.
+a hat full of hope is never empty.
+there's always another sunrise.
+the longest journey starts with putting on your boots.
+you can't hold water in your hands, but you can share it.
+a little sparkle goes a long way.
+the best time to hug someone is now.
+a song in your head is company on a lonely road.
+look for the helpers; they're everywhere.
+a gentle word opens the stubbornest door.
+nothing is too small to be grateful for.
+make the bed; it's a tiny promise to yourself.
+the smallest light still chases the dark.
+your best is enough, and it changes every day.
+you are someone's favourite thing about today.
+there's magic in ordinary mornings.
+always carry a spare biscuit, for emergencies.
+a shared joke is a secret handshake.
+listen to the old ones; they've seen a lot of weather.
+a sock without its pair is just waiting to be found.
+when in doubt, look at the sky.
+the best adventures start with "what if?"
+a crooked path still gets you home.
+treat every guest like they might be a wizard in disguise.
+mud washes off; memories don't.
+every hello is a door; every goodbye is a window.
+find something to look forward to every day.
+the sky is the same sky everywhere you go.
+your shadow follows you because it likes you.
+it's alright to start small. everything does.
+the kettle never boils when watched. so look at the garden.
+if the shoe doesn't fit, wear it as a hat.
+the tortoise wins because it never stops.
+spread joy like butter: right to the edges.
+a pocket full of pebbles is a pocket full of stories.

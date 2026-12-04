@@ -62,6 +62,8 @@ export function readPack(file) {
     if (list('weather')) e.weather = list('weather');
     if (list('energy')) e.energy = list('energy')[0];
     if (list('species')) e.species = list('species');
+    if (list('season')) e.season = list('season');
+    if (list('theme')) e.theme = list('theme');
     if (t.slots.length) e.slots = t.slots;
     if (weight !== 1) e.weight = weight;
     if (t.emotion) e.emotion = t.emotion;
