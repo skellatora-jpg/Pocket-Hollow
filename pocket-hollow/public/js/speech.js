@@ -37,8 +37,8 @@ export class Bubble {
 
   draw(ctx, r, textScale = 1) {
     const c = this.char;
-    const p = r.project(c.x, c.y, c.anim.z);
-    const headY = p.y - p.s * 0.1 * 2.25 * (c.anim.scale || 1) * r.charScale;
+    const p = r.project(c.x, c.y, c.headHeight);
+    const headY = p.y;
     const fs = Math.round(clamp(r.R * 0.04, 14, 19) * textScale);
     ctx.font = `600 ${fs}px Fredoka, Nunito, ui-rounded, system-ui, sans-serif`;
     const maxW = Math.min(r.w * 0.7, fs * 15);

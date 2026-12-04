@@ -1,25 +1,17 @@
 // World: arena entities (characters, items, egg), physics-ish motion, depth-sorted drawing.
 import { clamp, lerp, damp, rand, chance, TAU, dist, uid, pick, angleLerp } from './util.js';
-import { drawCharacter, drawEgg, SPECIES, BODY_COLORS } from './character-art.js';
+import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultWitchLook } from './character-art.js';
 
 export const ARENA_LIMIT = 0.84;
 
 export function makeCharacterData(opts = {}) {
-  const species = opts.species || pick(SPECIES);
-  return {
-    id: opts.id || uid(),
-    name: opts.name || pick(NAMES),
-    born: Date.now(),
-    look: {
-      species, color: opts.color || pick(BODY_COLORS),
-      pattern: chance(0.3) ? 'spots' : 'plain',
-      accessory: opts.accessory ?? (chance(0.35) ? pick(['bow', 'flower', 'scarf']) : null),
-      eyeSize: 0.16 + Math.random() * 0.03,
-      voice: 0.85 + Math.random() * 0.4,
-    },
-    ...opts.extra,
-  };
+  const species = opts.species || 'witch';
+  const look = species === 'witch'
+    ? { ...defaultWitchLook(), ...(opts.look || {}) }
+    : { species, color: opts.color || pick(BODY_COLORS), accessory: null, voice: 0.85 + Math.random() * 0.4, eyeColor: '#2b1d33', skin: '#ffffff', ...(opts.look || {}) };
+  return { id: opts.id || uid(), name: opts.name || pick(species === 'witch' ? WITCH_NAMES : NAMES), born: Date.now(), look, ...opts.extra };
 }
+export const WITCH_NAMES = ['Wren', 'Tansy', 'Juniper', 'Marigold', 'Hazel', 'Posy', 'Willa', 'Bramble', 'Clementine', 'Elowen', 'Fern', 'Isla', 'Luna', 'Nell', 'Pip', 'Sorrel'];
 
 export const NAMES = ['Mochi', 'Pip', 'Bramble', 'Tofu', 'Clover', 'Puddle', 'Biscuit', 'Fennel', 'Nib', 'Dumpling', 'Wisp', 'Pebble', 'Marzi', 'Sprig', 'Toffee', 'Juniper', 'Bun', 'Mallow', 'Sorrel', 'Kip', 'Nutmeg', 'Dewdrop', 'Fig', 'Pudding'];
 
@@ -52,7 +44,7 @@ export class Character {
   yawn() { if (this.action || this.anim.sleeping) return; this.action = { type: 'yawn', t: 0, dur: 1.8 }; this.setEmotion('yawn', 1.8); this.stop(); this.world.audio?.sfx('yawn', { pitch: this.look.voice }); }
   dance(dur = 5) { this.forcedSleep = false; this.anim.sleeping = false; this.brain?.set('idle', 2); this.action = { type: 'dance', t: 0, dur, beat: 0 }; this.setEmotion('joy', dur); this.stop(); }
   cheer() { this.forcedSleep = false; this.anim.sleeping = false; this.brain?.set('idle', 2); this.action = { type: 'cheer', t: 0, dur: 1.4 }; this.setEmotion('joy', 1.6); this.jump(0.6); }
-  emote(sym, color = '#fff1dc') { this.world.particles?.spawn('note', this.x + 0.03, this.y, 0.32 * (this.anim.scale || 1), { text: sym, vz: 0.12, vx: 0, vy: 0, life: 1.3, color, size: 0.05 }); }
+  emote(sym, color = '#fff1dc') { this.world.particles?.spawn('note', this.x + 0.03, this.y, this.headHeight + 0.02, { text: sym, vz: 0.12, vx: 0, vy: 0, life: 1.3, color, size: 0.05 }); }
   updateAction(dt) {
     const A = this.action; A.t += dt;
     if (A.type === 'dance') {
@@ -151,7 +143,7 @@ export class Character {
     // --- behaviour ---
     if (this.forcedSleep) {
       a.sleeping = true; this.stop();
-      this.zzzT -= dt; if (this.zzzT <= 0) { this.zzzT = 1.1; this.world.particles?.spawn('zzz', this.x + 0.04, this.y, 0.2, { vz: 0.1, vx: 0.03, vy: 0, life: 2.2, size: 0.035 }); }
+      this.zzzT -= dt; if (this.zzzT <= 0) { this.zzzT = 1.1; this.world.particles?.spawn('zzz', this.x + 0.04, this.y, this.headHeight * 0.8, { vz: 0.1, vx: 0.03, vy: 0, life: 2.2, size: 0.035 }); }
       return;
     }
     if (this.action) { this.updateAction(dt); return; }
@@ -179,15 +171,12 @@ export class Character {
     a.eyes = map.eyes; a.mouth = map.mouth; a.blush = map.blush; this.armTarget = map.arm || 0;
   }
 
+  get headHeight() { return this.anim.z + (this.model ? this.model.height : 0.2) * (this.anim.scale || 1); }
   containsScreen(px, py, renderer) {
-    const p = renderer.project(this.x, this.y, this.anim.z);
-    const S = p.s * 0.1 * (this.anim.scale || 1) * renderer.charScale;
-    return Math.hypot(px - p.x, (py - (p.y - S)) * 0.9) < S * 1.35;
-  }
-
-  draw(ctx, renderer) {
-    const p = renderer.project(this.x, this.y);
-    drawCharacter(ctx, this.look, this.anim, p, { charScale: renderer.charScale });
+    const H = this.model ? this.model.height : 0.2;
+    const p = renderer.project(this.x, this.y, this.anim.z + H * 0.45);
+    const r = p.s * H * 0.42;
+    return Math.abs(px - p.x) < r * 0.85 && Math.abs(py - p.y) < r * 1.15;
   }
 }
 
@@ -220,8 +209,13 @@ export class World {
     this.wind = 0.2;
     this.drawList = [];
   }
-  addCharacter(data) { const c = new Character(data, this); this.characters.push(c); this.game?.attachBrain?.(c); return c; }
-  removeCharacter(id) { this.characters = this.characters.filter((c) => c.id !== id); }
+  addCharacter(data) {
+    const c = new Character(data, this);
+    c.model = new CharacterModel(data.look, this.r.world3d);
+    this.characters.push(c); this.game?.attachBrain?.(c); return c;
+  }
+  removeCharacter(id) { for (const c of this.characters) if (c.id === id) c.model?.dispose(this.r.world3d); this.characters = this.characters.filter((c) => c.id !== id); }
+  clearCharacters() { for (const c of this.characters) c.model?.dispose(this.r.world3d); this.characters = []; }
   onStep(c) { if (chance(0.5)) this.audio?.sfx('step'); }
 
   update(dt) {
@@ -241,25 +235,15 @@ export class World {
     }
   }
 
-  draw(ctx) {
-    const r = this.r;
-    const list = this.drawList; list.length = 0;
-    for (const t of r.tufts) list.push(t);
-    for (const c of this.characters) list.push(c);
-    for (const it of this.items) list.push(it);
-    if (this.egg) list.push(this.egg);
-    list.sort((a, b) => a.y - b.y);
-    // shadows first (so they never overlap bodies)
-    for (const c of this.characters) r.drawShadow(c.x, c.y, 0.1 * (c.anim.scale || 1) * r.charScale, 0.32, c.anim.z * 3);
-    for (const it of this.items) it.drawShadow?.(r);
-    if (this.egg) r.drawShadow(this.egg.x, this.egg.y, 0.06, 0.3);
-    const pushers = this.characters;
-    for (const o of list) {
-      if (o.kind === 'tuft') r.drawTuft(o, this.wind, pushers);
-      else if (o === this.egg) drawEgg(ctx, r.project(o.x, o.y), o.t, { ...o, charScale: r.charScale });
-      else o.draw(ctx, r);
-    }
-    r.drawRimDecor(false);
+  /** Push simulation state into the 3D scene. */
+  sync(dt) {
+    const r = this.r, cam = r.camera;
+    for (const c of this.characters) { try { c.model?.update(c, dt, cam); } catch (e) { console.warn('model', e); } }
+    for (const it of this.items) { try { it.sync?.(dt, cam); } catch (e) { console.warn(e); } }
+    if (this.egg) { if (!this.eggModel) this.eggModel = new EggModel(r.world3d); this.eggModel.update(this.egg, this.egg.t, cam); }
+    else if (this.eggModel) { this.eggModel.dispose(r.world3d); this.eggModel = null; }
+    r.setPushers(this.characters);
+    r.grassUniforms.uWind.value = this.wind;
   }
 
   characterAt(px, py) {

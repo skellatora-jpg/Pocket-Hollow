@@ -17,14 +17,15 @@ export default [
       await wait(2800); await shot('intro-early');
       await wait(4500); await shot('intro-title');
       await page.keyboard.press('Escape');
-      await wait(2200); await shot('menu');
+      await page.waitForFunction(() => window.__ph.scene === 'menu', null, { timeout: 30000 });
+      await wait(1500); await shot('menu');
       await page.hover('.menu-btn.big'); await wait(500);
       await page.click('text=Settings'); await wait(700); await shot('settings');
       await page.keyboard.press('Escape'); await wait(500);
       for (let i = 0; i < 5; i++) await page.click('.title .ltr >> nth=0', { force: true });
       await page.keyboard.type('moonbeam'); await wait(900); await shot('easter');
       await page.click('.menu-btn.big'); await wait(800); await shot('play-transition');
-      await wait(5500); await shot('hatched');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0, null, { timeout: 60000 }); await wait(2500); await shot('hatched');
       await page.click('.hud-menu'); await wait(2400); await shot('back-to-menu');
       await page.click('text=New Game'); await wait(700); await shot('newgame-confirm');
     },
@@ -34,8 +35,10 @@ export default [
     url: '/?t=0.6&weather=clear&nointro',
     async run({ page, wait, shot }) {
       await page.mouse.click(300, 400); await wait(2600);
-      await page.click('.menu-btn.big'); await wait(7500);
-      const pos = await page.evaluate(() => { const g = window.__ph, c = g.world.characters[0]; const p = g.renderer.project(c.x, c.y); return { x: p.x, y: p.y - p.s * 0.1 * g.renderer.charScale }; });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await wait(3000);
+      const pos = await page.evaluate(() => { const g = window.__ph, c = g.world.characters[0]; const p = g.renderer.project(c.x, c.y, c.headHeight * 0.5); return { x: p.x, y: p.y }; });
       for (let i = 0; i < 4; i++) { await page.mouse.click(pos.x, pos.y); await wait(150); }
       await wait(300); await shot('petting');
       await page.click('.status-pill'); await wait(500); await shot('status');

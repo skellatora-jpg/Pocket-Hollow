@@ -92,7 +92,7 @@ export class Brain {
     const spam = this.petStreak.length;
     const shy = this.traits.boldness < -0.3 && this.s.trust < 25;
     if (c.anim.sleeping) {
-      if (this.s.energy < 30 || spam < 3) { c.kick(0.9); this.game.particles.spawn('heart', c.x, c.y, 0.18, { vz: 0.15, life: 1.4, size: 0.025 }); this.add('bond', 0.3); this.game.audio.sfx('purr'); return 'sleepy-pet'; }
+      if (this.s.energy < 30 || spam < 3) { c.kick(0.9); this.game.particles.spawn('heart', c.x, c.y, c.headHeight * 0.8, { vz: 0.15, life: 1.4, size: 0.025 }); this.add('bond', 0.3); this.game.audio.sfx('purr'); return 'sleepy-pet'; }
       this.wake(); c.setEmotion('sleepy', 1.5); this.game.audio.sfx('yawn', { pitch: c.look.voice }); return 'woken';
     }
     this.add('mood', spam > 8 ? 0.5 : 3); this.add('trust', shy ? 0.6 : 1.5); this.add('bond', spam > 8 ? 0.1 : 0.7);
@@ -104,7 +104,7 @@ export class Brain {
     c.lookAt(c.x, c.y + 1, 1.5);
     this.game.audio.sfx(stroke ? 'purr' : (spam > 6 ? 'giggle' : 'squeak'), { pitch: c.look.voice });
     const n = stroke ? 1 : 2 + Math.min(3, spam);
-    for (let i = 0; i < n; i++) this.game.particles.spawn('heart', c.x + rand(-0.05, 0.05), c.y + rand(-0.02, 0.02), 0.2 + rand(0, 0.06), { vz: rand(0.2, 0.3), life: rand(1.2, 1.7), size: rand(0.022, 0.035), color: pick(['#ffb3c7', '#ff8fae', '#ffc3a0']) });
+    for (let i = 0; i < n; i++) this.game.particles.spawn('heart', c.x + rand(-0.05, 0.05), c.y + rand(-0.02, 0.02), c.headHeight * 0.85 + rand(0, 0.04), { vz: rand(0.2, 0.3), life: rand(1.2, 1.7), size: rand(0.022, 0.035), color: pick(['#ffb3c7', '#ff8fae', '#ffc3a0']) });
     if (!stroke && spam >= 6 && chance(0.4)) c.jump(0.4);
     if (this.state === 'idle' || this.state === 'wander') { this.set('idle', rand(1.5, 3)); c.stop(); }
     return emo;
@@ -147,7 +147,7 @@ export class Brain {
     this.fear = 1; this.add('mood', -4); c.data.counters.scares++;
     c.setEmotion('scared', 2.2); c.emote('!'); c.jump(0.5);
     this.game.audio.sfx('gasp', { pitch: c.look.voice });
-    for (let i = 0; i < 3; i++) this.game.particles.spawn('sweat', c.x + rand(-0.03, 0.03), c.y, 0.25, { vz: 0.12, vx: rand(-0.1, 0.1), life: 0.9, size: 0.03, gravity: 0.5 });
+    for (let i = 0; i < 3; i++) this.game.particles.spawn('sweat', c.x + rand(-0.03, 0.03), c.y, c.headHeight * 0.85, { vz: 0.12, vx: rand(-0.1, 0.1), life: 0.9, size: 0.03, gravity: 0.5 });
     let ax = c.x - fx, ay = c.y - fy; const L = Math.hypot(ax, ay) || 1;
     this.set('flee', 3.5, { x: c.x + (ax / L) * 0.7, y: c.y + (ay / L) * 0.7 });
   }
@@ -300,7 +300,7 @@ export class Brain {
     if (this.t < 1.2) return;   // yawn first
     c.anim.sleeping = true; c.stop();
     this.zzz = (this.zzz || 0) - dt;
-    if (this.zzz <= 0) { this.zzz = 1.3; this.game.particles.spawn('zzz', c.x + 0.05, c.y, 0.18, { vz: 0.09, vx: 0.03, vy: 0, life: 2.4, size: 0.034 }); }
+    if (this.zzz <= 0) { this.zzz = 1.3; this.game.particles.spawn('zzz', c.x + 0.05, c.y, c.headHeight * 0.8, { vz: 0.09, vx: 0.03, vy: 0, life: 2.4, size: 0.034 }); }
     if (Math.random() < dt * 0.02) this.game.onDream?.(c);
     const night = nightness(this.game.dayT || 0.5);
     if ((this.s.energy > 95 && night < 0.7) || (this.s.energy > 99) || (this.t > this.dur && this.s.energy > 60 && night < 0.5)) {

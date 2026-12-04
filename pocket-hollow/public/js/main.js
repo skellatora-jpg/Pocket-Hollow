@@ -9,7 +9,7 @@ import { SaveManager, loadSettings, saveSettings } from './save.js';
 import { Transitions } from './transitions.js';
 import { Menu } from './menu.js';
 import { rand, pick, clamp, chance, ease } from './util.js';
-import { drawEgg } from './character-art.js';
+import { drawEgg } from './art2d.js';
 import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
 
 const params = new URLSearchParams(location.search);
@@ -50,13 +50,24 @@ class Game {
     requestAnimationFrame((t) => this.frame(t));
     fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});
     this.enterWake();
+    if (params.get('scene') === 'game') this.debugEnterGame();
     window.__phBooted = true;
     window.__phOnRuntimeError = (e) => console.warn('[runtime]', e);
   }
 
+  /** Test/dev shortcut: ?scene=game[&cam=closeup] jumps straight into the garden. */
+  debugEnterGame() {
+    this.wakeEl.classList.add('hidden');
+    if (!this.world.characters.length) { this.world.egg = null; this.world.addCharacter(makeCharacterData()); }
+    for (const c of this.world.characters) { c.forcedSleep = false; c.anim.sleeping = false; c.x = 0; c.y = 0.1; }
+    this.scene = 'game'; this.dayT = this.clockDayT();
+    this.renderer.setCamera(params.get('cam') || 'game');
+    this.hud.classList.remove('hidden');
+  }
+
   // ---------- world population ----------
   populateWorld() {
-    this.world.characters = [];
+    this.world.clearCharacters();
     const chars = this.save.data.characters || [];
     for (const d of chars) this.world.addCharacter(d);
     this.world.egg = chars.length ? null : this.makeEgg();
@@ -301,8 +312,8 @@ class Game {
     if (this.scene === 'intro') return;
     const egg = this.world.egg;
     if (egg) {
-      const p = this.renderer.project(egg.x, egg.y);
-      if (Math.hypot(x - p.x, y - (p.y - p.s * 0.085)) < p.s * 0.11) {
+      const p = this.renderer.project(egg.x, egg.y, 0.09);
+      if (Math.hypot(x - p.x, y - p.y) < p.s * 0.12) {
         egg.wobble = 1.2; this.audio.sfx('squeak', { pitch: rand(0.9, 1.3) }); this.particles.burst('sparkle', egg.x, egg.y, 0.15, 6, { color: '#fff1dc' });
         return;
       }
@@ -352,7 +363,7 @@ class Game {
   simplePet(c) {
     c.setEmotion('love', 1.4); c.kick(0.82);
     this.audio.sfx('squeak', { pitch: c.look.voice });
-    for (let i = 0; i < 3; i++) this.particles.spawn('heart', c.x + rand(-0.04, 0.04), c.y, 0.2, { vz: 0.25, life: 1.4, size: 0.03 });
+    for (let i = 0; i < 3; i++) this.particles.spawn('heart', c.x + rand(-0.04, 0.04), c.y, c.headHeight * 0.85, { vz: 0.25, life: 1.4, size: 0.03 });
   }
 
   // ---------- time / ambience ----------
@@ -406,10 +417,10 @@ class Game {
     const r = this.renderer, ctx = r.ctx;
     r.drawSky(this.dayT, this.weather);
     r.drawArena(this.dayT, this.arenaSkin || 'moss');
-    this.world.draw(ctx);
-    this.particles.draw();
-    r.drawTint(this.dayT);
+    this.world.sync(dt);
     r.drawFireflies(this.dayT);
+    r.render3D();
+    this.particles.draw();
     r.drawWeather(dt, this.weather, this.settings.calm ? 0.5 : 1);
     this.speech.draw(ctx, r);
     this.onDrawOverlay?.(ctx);
