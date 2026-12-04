@@ -574,18 +574,60 @@ export class Magic {
   }
 
   // ---------------------------------------------------------------- familiars: tiny companions that bob along
+  // Phase 17: each familiar has a tiny brain of its own: follow its witch, wander off to sniff things, nap when she
+  // naps, play chase with another familiar, and give a Gloomling a little zap during portal fights.
   updateFamiliars(dt) {
     const g = this.g, W = 10;
+    const fams = [];
     for (const c of this.chars()) {
       const id = this.md(c).equip.familiar, o = OBJECT[id];
       let F = this.familiars.get(c.id);
       if (!o) { if (F) { g.renderer.world3d.remove(F.mesh); this.familiars.delete(c.id); } continue; }
-      if (!F || F.id !== id) { if (F) g.renderer.world3d.remove(F.mesh); F = { id, mesh: this.familiarMesh(o), x: c.x, y: c.y, ph: rand(TAU) }; g.renderer.world3d.add(F.mesh); this.familiars.set(c.id, F); }
-      const side = c.facing || 1, tx = c.x - side * 0.07, ty = c.y - 0.03;
-      F.x += (tx - F.x) * Math.min(1, dt * 3); F.y += (ty - F.y) * Math.min(1, dt * 3); F.ph += dt;
-      F.mesh.position.set(F.x * W, (c.headHeight * 0.9 + Math.sin(F.ph * 2.4) * 0.02) * W, F.y * W);
-      F.mesh.rotation.y = Math.atan2(c.x - F.x, c.y - F.y);
-      if (o.bonus.glow && Math.random() < dt * 2) g.particles.spawn('sparkle', F.x, F.y, c.headHeight * 0.9, { life: 0.7, color: o.bonus.glow, size: 0.014 });
+      if (!F || F.id !== id) { if (F) g.renderer.world3d.remove(F.mesh); F = { id, o, c, mesh: this.familiarMesh(o), x: c.x, y: c.y, z: c.headHeight * 0.9, ph: rand(TAU), st: 'follow', stT: rand(6, 12), tx: c.x, ty: c.y }; g.renderer.world3d.add(F.mesh); this.familiars.set(c.id, F); }
+      F.c = c; fams.push(F);
+    }
+    for (const F of fams) {
+      const c = F.c, B = g.battle?.B;
+      F.ph += dt; F.stT -= dt;
+      // choose what to do next
+      if (B && !B.ended && F.st !== 'zap') { F.st = 'zap'; F.stT = rand(2, 4); }
+      else if (!B && F.st === 'zap') F.st = 'follow';
+      if (c.anim.sleeping && F.st !== 'nap' && !B) { F.st = 'nap'; F.stT = 9999; }
+      else if (F.st === 'nap' && !c.anim.sleeping) { F.st = 'follow'; F.stT = rand(5, 10); }
+      if (F.stT <= 0 && F.st !== 'nap') {
+        const other = fams.find((x) => x !== F && x.st !== 'nap' && Math.hypot(x.x - F.x, x.y - F.y) < 0.6);
+        const items = (g.world.items || []).filter((it) => !it.held && Math.hypot(it.x - c.x, it.y - c.y) < 0.35);
+        if (B) { F.st = 'zap'; F.stT = rand(2.5, 4); }
+        else if (other && chance(0.35)) { F.st = 'play'; F.mate = other; F.stT = rand(4, 7); if (other.st !== 'nap') { other.st = 'play'; other.mate = F; other.stT = F.stT; } }
+        else if (items.length && chance(0.5)) { const it = pick(items); F.st = 'explore'; F.tx = it.x; F.ty = it.y; F.stT = rand(3, 6); }
+        else if (chance(0.3)) { F.st = 'explore'; F.tx = c.x + rand(-0.15, 0.15); F.ty = c.y + rand(-0.12, 0.12); F.stT = rand(3, 5); }
+        else { F.st = 'follow'; F.stT = rand(6, 12); }
+      }
+      // where to go
+      let tx, ty, tz = c.headHeight * 0.9 + Math.sin(F.ph * 2.4) * 0.02, sp = 3;
+      if (F.st === 'follow') { const side = c.facing || 1; tx = c.x - side * 0.07; ty = c.y - 0.03; }
+      else if (F.st === 'explore') { tx = F.tx; ty = F.ty; tz = 0.05 + Math.abs(Math.sin(F.ph * 5)) * 0.03; sp = 1.6; if (Math.hypot(F.x - tx, F.y - ty) < 0.02 && chance(dt * 1.5)) g.particles.burst('sparkle', F.x, F.y, 0.04, 2, { color: F.o.col }); }
+      else if (F.st === 'nap') { tx = c.x + 0.05; ty = c.y + 0.03; tz = 0.03; sp = 2; if (chance(dt * 0.6)) g.particles.spawn('zzz', F.x, F.y, 0.08, { life: 1.6, size: 0.018 }); }
+      else if (F.st === 'play' && F.mate) { const a = F.ph * 3 + (F.id < F.mate.id ? 0 : Math.PI); const cx = (F.x + F.mate.x) / 2, cy = (F.y + F.mate.y) / 2; tx = cx + Math.cos(a) * 0.06; ty = cy + Math.sin(a) * 0.04; tz = 0.1 + Math.abs(Math.sin(F.ph * 6)) * 0.05; sp = 4; if (chance(dt * 0.5)) g.particles.burst('heart', F.x, F.y, tz + 0.04, 1); }
+      else if (F.st === 'zap') {
+        const foes = (B?.foes || []).filter((f) => !f.dead && (f.spawnK ?? 1) > 0.5);
+        const f = foes.sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y))[0];
+        tx = c.x + (c.facing || 1) * 0.05; ty = c.y - 0.04; tz = c.headHeight * 1.1;
+        if (f && F.stT <= 0.05 && Math.hypot(f.x - c.x, f.y - c.y) < 0.45) {
+          F.stT = rand(3, 5);
+          const el = this.md(c).aff ? Object.entries(this.md(c).aff).sort((a, b) => b[1] - a[1])[0]?.[0] : 'sparkle';
+          try { g.battle.damage(f, 3, el || 'sparkle', null); } catch { /* */ }
+          for (let i = 0; i < 6; i++) { const k = i / 5; g.particles.spawn('sparkle', F.x + (f.x - F.x) * k, F.y + (f.y - F.y) * k, tz + (f.r * 1.5 - tz) * k, { life: 0.4, size: 0.016, color: F.o.col, vx: 0, vy: 0, vz: 0 }); }
+          g.audio.sfx('tap', { pitch: 1.8 });
+        } else if (F.stT <= 0) F.stT = rand(1, 2);
+      }
+      const k = Math.min(1, dt * sp);
+      F.x += (tx - F.x) * k; F.y += (ty - F.y) * k; F.z += (tz - F.z) * Math.min(1, dt * 3);
+      F.mesh.position.set(F.x * W, F.z * W, F.y * W);
+      const lx = F.st === 'follow' || F.st === 'nap' ? c.x : tx, ly = F.st === 'follow' || F.st === 'nap' ? c.y : ty;
+      if (Math.hypot(lx - F.x, ly - F.y) > 0.005) F.mesh.rotation.y = Math.atan2(lx - F.x, ly - F.y);
+      F.mesh.scale.y = F.st === 'nap' ? 0.75 : 1;
+      if (F.o.bonus.glow && Math.random() < dt * 2) g.particles.spawn('sparkle', F.x, F.y, F.z, { life: 0.7, color: F.o.bonus.glow, size: 0.014 });
     }
   }
   familiarMesh(o) {

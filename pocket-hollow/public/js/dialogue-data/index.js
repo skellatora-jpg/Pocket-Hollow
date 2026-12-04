@@ -48,6 +48,7 @@ import isleLines from './isle-lines.js';
 import hobbyLines from './hobby-lines.js';
 import lifeLines from './life-lines.js';
 import battleLines from './battle-lines.js';
+import marketLines from './market-lines.js';
 import fragments from './fragments.js';
 import special from './special.js';
 
@@ -56,7 +57,7 @@ export function splitLines(s) {
 }
 
 const MODULES = [greeting, howareyou, compliment, insult, thanks, love, goodbye, catchall, question, item_praise, play, food, sleep, ask_name,
-  feelings, feelings2, self, talk, requests, social, short, items, reactionsA, reactionsB, reactionsC, chatter, worldLines, interactLines, useLines, styleLines, homeLines, depthLines, gamesLines, magicLines, isleLines, hobbyLines, lifeLines, battleLines];
+  feelings, feelings2, self, talk, requests, social, short, items, reactionsA, reactionsB, reactionsC, chatter, worldLines, interactLines, useLines, styleLines, homeLines, depthLines, gamesLines, magicLines, isleLines, hobbyLines, lifeLines, battleLines, marketLines];
 
 export const DATA = {};
 for (const m of MODULES) {

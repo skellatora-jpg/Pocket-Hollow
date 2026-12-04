@@ -156,6 +156,20 @@ Open a portal from the 🌀 **Portal** tab (or `/portal`) and little Gloomlings 
 - **You are the Star Keeper**: tap a Gloomling to point everyone at it (Tab cycles), fill the ⭐ Star Meter and spend it on a shield bubble, healing rain, lightning glow or a freeze (keys 1–4). Spawn things to help: lamps lure Fizz Wisps, mirrors bounce shots back, bouncy things bounce Gloomlings away, big things block them, snacks distract Crumb Crabs. Or just type: "heal Isla", "everyone attack the rock", "shield!", "fall back".
 - Telegraphed hits only, short rounds, reduced-motion and calm mode respected, at most 25 Gloomlings at once. Hit-stop, screen shake, combo counter, shape-coded damage numbers, and music that builds as the wave goes on.
 
+## Nutmeg's Star Market
+
+Nutmeg the squirrel keeps a striped market stall at the front-left edge of the hollow. Tap the stall, use the 🏪 sign at the top of the Shop tab, or type `/market`.
+
+- **Tabs:** Today (fresh stock every morning plus Nutmeg's pick at 20% off), Magic, Wardrobe, Portal, Friends, Games, Home, Wishlist, Recent and Your things.
+- **What she sells:** spell pages, wands, hats, charms, familiars, tomes and potions; accessories and hollow styles; portal themes, Gloomling lures (they unlock the flappy, sneaky, sturdy and zappy families in Portal Mode) and star boosts; new friends; game-table cloths; and decor, including two pieces only she sells (the Lantern tree and the 750 ✦ Wishing Star).
+- **Rarities:** each has a shape as well as a colour: ● common, ♥ sweet, ◆ shiny, ★ legendary.
+- **Wishlist:** tap 🤍 to add something. You get a gentle note when you can afford it.
+- **Gifts:** give magical things to your friends from *Your things* or with `/gift <name> <thing>`. Everyone has a favourite kind of thing and a favourite rarity.
+- **Familiars:** they have little brains of their own. They follow their witch, sniff around nearby things, nap when she naps, play chase with other familiars and zap Gloomlings in fights.
+- **Shard drops:** Gloomlings drop shards of different sizes, with the odd rare coloured one, that hop out and fly to your wallet.
+- **The star jar:** shards past the wallet's 9999 cap go into the jar and pour back in when there's room.
+- **Fair play:** nothing costs real money, nothing is random-for-a-price, and nothing has a timer.
+
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.
 

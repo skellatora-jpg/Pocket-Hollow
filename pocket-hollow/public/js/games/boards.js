@@ -10,12 +10,24 @@ export function boardRect(W, H, aspect = 1, pad = 0.06) {
 }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 /** The table under every game: a soft rounded slab with a stitched border. */
+// Phase 17: a table cloth bought at the Star Market covers every game table
+let CLOTH = null;
+export function setCloth(c) { CLOTH = c || null; }
 export function table(ctx, b, top = '#f6e2c4', edge = '#d9b48c') {
+  if (CLOTH) { top = CLOTH.top; edge = CLOTH.edge; }
   ctx.save();
   ctx.shadowColor = 'rgba(20,6,30,0.45)'; ctx.shadowBlur = b.w * 0.05; ctx.shadowOffsetY = b.w * 0.02;
   const g = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h); g.addColorStop(0, top); g.addColorStop(1, edge);
   ctx.fillStyle = g; rr(ctx, b.x, b.y, b.w, b.h, b.w * 0.05); ctx.fill();
   ctx.shadowColor = 'transparent';
+  if (CLOTH?.pattern) {
+    ctx.save(); rr(ctx, b.x, b.y, b.w, b.h, b.w * 0.05); ctx.clip();
+    const u = b.w / 14; ctx.fillStyle = CLOTH.pattern === 'stars' ? 'rgba(255,240,180,0.55)' : 'rgba(255,255,255,0.28)';
+    if (CLOTH.pattern === 'check') { for (let i = 0; i * u < b.w; i++) for (let j = 0; j * u < b.h; j++) if ((i + j) % 2) ctx.fillRect(b.x + i * u, b.y + j * u, u, u); }
+    else if (CLOTH.pattern === 'stripes') { for (let i = 0; i * u < b.w; i += 2) ctx.fillRect(b.x + i * u, b.y, u, b.h); }
+    else { for (let i = 0; i * u < b.w; i++) for (let j = 0; j * u < b.h; j++) { const x = b.x + (i + 0.5 + (j % 2) * 0.5) * u, y = b.y + (j + 0.5) * u; ctx.beginPath(); if (CLOTH.pattern === 'stars') { const r = u * 0.12 * (1 + ((i * 7 + j * 3) % 3) * 0.4); ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.3, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r * 0.3, y); } else ctx.arc(x, y, u * 0.12, 0, TAU); ctx.fill(); } }
+    ctx.restore();
+  }
   ctx.setLineDash([b.w * 0.012, b.w * 0.012]); ctx.strokeStyle = 'rgba(122,90,142,0.35)'; ctx.lineWidth = Math.max(1, b.w * 0.005);
   rr(ctx, b.x + b.w * 0.02, b.y + b.w * 0.02, b.w - b.w * 0.04, b.h - b.w * 0.04, b.w * 0.035); ctx.stroke();
   ctx.restore();

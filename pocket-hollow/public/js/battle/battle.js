@@ -81,12 +81,12 @@ export function buildFoe(def) {
   sh2.rotation.x = -Math.PI / 2; sh2.position.y = 0.02; g.add(sh2); u.shadow = sh2;
   return { g, u };
 }
-function buildPortalRing() {
+function buildPortalRing(T = {}) {
   const g = new THREE.Group();
-  const ring = MK(new THREE.TorusGeometry(1.1, 0.16, 10, 36), '#c9b0f0', 0.04); ring.position.y = 1.3; g.add(ring);
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; ring.add(at(MK(new THREE.OctahedronGeometry(0.14, 0), i % 2 ? '#ffe39b' : '#9fe3c8', 0.02), Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0.1)); }
-  const sw = at(new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), new THREE.MeshBasicMaterial({ color: '#7a5fb0', transparent: true, opacity: 0.85, side: THREE.DoubleSide })), 0, 1.3, 0); g.add(sw);
-  const inn = at(new THREE.Mesh(new THREE.RingGeometry(0.2, 0.85, 5, 1), new THREE.MeshBasicMaterial({ color: '#ffb3c7', transparent: true, opacity: 0.6, side: THREE.DoubleSide })), 0, 1.3, 0.02); g.add(inn);
+  const ring = MK(new THREE.TorusGeometry(1.1, 0.16, 10, 36), T.ring || '#c9b0f0', 0.04); ring.position.y = 1.3; g.add(ring);
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; ring.add(at(MK(new THREE.OctahedronGeometry(0.14, 0), (T.gems || ['#9fe3c8', '#ffe39b'])[i % 2], 0.02), Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0.1)); }
+  const sw = at(new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), new THREE.MeshBasicMaterial({ color: T.swirl || '#7a5fb0', transparent: true, opacity: 0.85, side: THREE.DoubleSide })), 0, 1.3, 0); g.add(sw);
+  const inn = at(new THREE.Mesh(new THREE.RingGeometry(0.2, 0.85, 5, 1), new THREE.MeshBasicMaterial({ color: T.inner || '#ffb3c7', transparent: true, opacity: 0.6, side: THREE.DoubleSide })), 0, 1.3, 0.02); g.add(inn);
   for (const s of [-1, 1]) g.add(at(MK(new THREE.CylinderGeometry(0.14, 0.2, 1.4, 8), '#8a7fb0', 0.03), s * 1.05, 0.2, 0));
   g.userData = { sw, inn, ring };
   return g;
@@ -173,10 +173,12 @@ export class Battle {
       if (tab === 'endless') {
         inner = el('div', { class: 'pm-col' },
           el('p', { class: 'pm-hint' }, 'Endless waves, a little bigger each time. Every 5th wave brings a mini-boss, every 10th a boss. Stop whenever you like.'),
-          el('h4', {}, 'Who comes through'), chips(Object.entries(FAMILIES).map(([id, f]) => ({ id, ...f })), 'family', 'Gloomling family'),
+          el('h4', {}, 'Who comes through'), chips(Object.entries(FAMILIES).filter(([id]) => g.market?.familyOpen?.(id) ?? true).map(([id, f]) => ({ id, ...f })), 'family', 'Gloomling family'),
+          g.market?.lockedFamilies?.().length ? el('p', { class: 'pm-hint' }, `🔒 ${g.market.lockedFamilies().map((f) => f.icon + ' ' + f.name).join(', ')}: lures at Nutmeg's Star Market`) : null,
           el('h4', {}, 'Wave size'), chips(SIZES, 'size', 'Wave size'),
           el('h4', {}, 'How tricky'), chips(DIFFS, 'diff', 'Difficulty'),
           el('h4', {}, 'Where the portal opens'), chips([{ id: 'back', name: 'Far side', icon: '⬆️' }, { id: 'left', name: 'Left', icon: '⬅️' }, { id: 'right', name: 'Right', icon: '➡️' }, { id: 'front', name: 'Near side', icon: '⬇️' }], 'edge', 'Portal position'),
+          g.market?.boostPicker?.() || null,
           el('p', { class: 'pm-hint' }, `Best wave so far: ${d.best || '—'}`),
           el('button', { class: 'pill pill-mint bt-go', onclick: () => { m.close(); this.start({ mode: 'endless' }); } }, '🌀 Open the portal'));
       } else if (tab === 'trials') {
@@ -228,14 +230,14 @@ export class Battle {
     const ang = EDGES[opts.edge || P.edge] ?? EDGES.back;
     const portal = { x: Math.cos(ang) * 0.72, y: Math.sin(ang) * 0.72, ang };
     const B = this.B = {
-      mode, trial, diff: effDiff, family: opts.family || P.family, sizeN: (SIZES.find((s) => s.id === (opts.size || P.size)) || SIZES[0]).n,
+      mode, trial, diff: effDiff, family: (g.market?.familyOpen?.(opts.family || P.family) ?? true) ? (opts.family || P.family) : 'mixed', sizeN: (SIZES.find((s) => s.id === (opts.size || P.size)) || SIZES[0]).n,
       portal, wave: 0, foes: [], proj: [], floats: [], zones: [], traps: [], turrets: [], tele: [], queue: [], spawnT: 0,
       ws: new Map(), t: 0, waveT: 0, phase: 'intro', introT: 2.6, between: false, meter: 20, glowT: 0, freezeT: 0,
       focus: null, focusT: 0, call: null, callT: 0, combo: 0, comboT: 0, bestCombo: 0, poofs: 0, shards: 0, kos: 0, chatT: rand(6, 10),
       hitStop: 0, flower: null, treasure: null, items: new Map(), musicT: 0, bossDown: false, ended: false,
     };
     // the portal
-    const pm = buildPortalRing(); pm.position.set(portal.x * W, 0, portal.y * W); pm.rotation.y = Math.atan2(-portal.x, -portal.y); pm.scale.setScalar(0.01);
+    const pm = buildPortalRing(g.market?.theme?.() || {}); pm.position.set(portal.x * W, 0, portal.y * W); pm.rotation.y = Math.atan2(-portal.x, -portal.y); pm.scale.setScalar(0.01);
     g.renderer.scene.add(pm); B.portalMesh = pm;
     // witches: stop what they're doing and gather on the main island
     const back = { x: -portal.x * 0.4, y: -portal.y * 0.4 };
@@ -254,6 +256,7 @@ export class Battle {
     this.d.rounds++;
     g.renderer.setView?.(0, -0.04, true, 1.0);   // a steady wide view: no pushing in on whoever is talking
     this.buildHud();
+    try { g.market?.useBoosts?.(B); } catch (e) { console.warn('star boosts', e); }
     this.say(pick(cs), 'battle_start', {}, 'proud');
     g.audio.sfx('whoosh'); g.audio.sfx('charge', { dur: 2 });
     if (trial) this.toast(`${trial.id}. ${trial.name} — ${trial.tip}`, '📜');
@@ -796,6 +799,7 @@ export class Battle {
   knockOut(w) {
     const g = this.g, c = w.c, B = this.B;
     w.ko = true; w.koT = 0; w.hp = 0; w.reviving = null; c.stop(); c.anim.sleeping = true;
+    if (B.bell) { B.bell = 0; this.toast(`🔔 The wake-up bell rings for ${c.name}!`, '🔔'); this.g.after(1.2, () => { if (this.B === B && w.ko) this.revive(w, null); }); }
     B.kos++;
     const bd = (c.data.battle ||= { known: {} }); bd.ko = (bd.ko || 0) + 1;
     g.particles.burst('confetti', c.x, c.y, c.headHeight, 12, { color: '#c9b0f0' });
@@ -1123,7 +1127,7 @@ export class Battle {
     g.particles.burst('sparkle', f.x, f.y, f.r * 1.5, big ? 20 : 6, { color: f.def.col });
     g.audio.sfx(big ? 'hatch' : 'poof', { pitch: rand(0.9, 1.2) });
     const n = Math.round((f.def.boss ? 22 : f.def.mini ? 10 : f.small ? 0.5 : f.def.id === 'gnat' ? 0.4 : 1.3) * B.diff.shards * (chance(0.5) ? 1 : 0.7));
-    if (n > 0) { B.shards += n; g.shards?.add(n, 'battle', { x: f.x, y: f.y, z: f.r * 2 }); }
+    if (n > 0) { B.shards += n; if (g.market?.drop) g.market.drop(f.x, f.y, f.r * 2, n, { boss: !!f.def.boss }); else g.shards?.add(n, 'battle', { x: f.x, y: f.y, z: f.r * 2 }); }
     if (big) {
       if (!this.reduced) { B.hitStop = 0.45; this.shake(3); }
       if (f.def.boss) { this.d.bosses[f.def.id] = (this.d.bosses[f.def.id] || 0) + 1; B.bossDown = true; }

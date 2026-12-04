@@ -37,6 +37,7 @@ import { IdleLife } from './life/idle.js';
 import { Progress } from './life/progress.js';
 import { Visitors } from './life/visitors.js';
 import { Battle } from './battle/battle.js';
+import { Market } from './life/market.js';
 import { Magic } from './magic/magic.js';
 
 const params = new URLSearchParams(location.search);
@@ -94,6 +95,7 @@ class Game {
     try { new Progress(this); } catch (e) { console.error('progress', e); }
     try { new Visitors(this); } catch (e) { console.error('visitors', e); }
     try { new Battle(this); } catch (e) { console.error('battle', e); }
+    try { new Market(this); } catch (e) { console.error('market', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
@@ -634,6 +636,7 @@ class Game {
       try { this.progress?.update(dt); } catch (e) { console.warn('progress', e); }
       try { this.visitors?.update(dt); } catch (e) { console.warn('visitors', e); }
       try { this.battle?.update(dt); } catch (e) { console.warn('battle', e); }
+      try { this.market?.update(dt); } catch (e) { console.warn('market', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

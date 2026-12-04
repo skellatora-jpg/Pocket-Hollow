@@ -607,7 +607,7 @@ export default [
       await page.click('.menu-btn.big');
       await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
       await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
-      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.styleSys.noDownload = true; });
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.styleSys.noDownload = true; if (g.isles) g.isles.autoT = 9999; if (g.hobbies) g.hobbies.nextT = 9999; if (g.games) g.games.inviteT = 9999; const L = g.life; if (L) L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; if (g.progress) g.progress.storyT = g.progress.roomT = 9999; if (g.visitors) g.visitors.checkT = 9999; });
       await page.waitForSelector('.shard-pill');
       // the shop starts with the bridge
       await C(() => window.__ph.shards.add(200, 'test'));
@@ -638,7 +638,7 @@ export default [
         }
       };
       await buyAt('Fountain', H - 0.4, V + 0.55);
-      await buyAt('Garden plot', H - 0.7, V + 0.1);
+      await buyAt('Garden plot', H - 0.58, V + 0.12);
       await buyAt('Lamp post', H + 0.3, V + 0.38);
       await buyAt('Garden bench', H + 0.68, V + 0.1);
       await buyAt('Blossom tree', H + 0.62, V - 0.5);
@@ -1491,6 +1491,95 @@ export default [
       await page.waitForSelector('.bt-end', { timeout: 30000 }); await wait(800); await shot('boss-end'); await page.keyboard.press('Escape'); await wait(500);
       await C(() => window.__ph.chat.command('/portal guide')); await wait(400); await shot('guide-after');
       if (warns.length) throw new Error('battle warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    name: 'p17-market',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /market|battle/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); g.shards.add(400, 'test'); });
+      await wait(2500); await shot('stall');
+      // the Shop tab has the market sign
+      await page.click('.pm-btn[data-tab="shop"]'); await page.waitForSelector('.mk-sign'); await wait(300); await shot('shop-sign');
+      await page.click('.mk-sign .pill'); await page.waitForSelector('.mk-grid'); await wait(500); await shot('today');
+      // every tab renders
+      for (const t of ['Magic', 'Wardrobe', 'Portal', 'Friends', 'Games', 'Home', 'Wishlist', 'Recent', 'Your things']) {
+        await C((t) => [...document.querySelectorAll('.mk-tabs .pm-chip')].find((b) => b.textContent.includes(t)).click(), t); await wait(250);
+        if (t === 'Magic' || t === 'Portal') await shot('tab-' + t.toLowerCase());
+      }
+      // wishlist a wand, look at its detail, buy it
+      await C(() => [...document.querySelectorAll('.mk-tabs .pm-chip')].find((b) => b.textContent.includes('Magic')).click()); await wait(250);
+      const key = await C(() => document.querySelector('.mk-card[data-key^="obj:wand_"]')?.dataset.key);
+      if (!key) throw new Error('no wand in the market');
+      await C((k) => document.querySelector(`.mk-card[data-key="${k}"] .mk-heart`).click(), key); await wait(250);
+      if (!(await C((k) => window.__ph.save.data.market.wish.includes(k), key))) throw new Error('wishlist did not save');
+      await C((k) => document.querySelector(`.mk-card[data-key="${k}"] .mk-open`).click(), key); await wait(400); await shot('detail');
+      const before = await C(() => window.__ph.shards.n);
+      await C(() => [...document.querySelectorAll('.mk-detail .pill')].find((b) => /Buy/.test(b.textContent)).click()); await wait(400); await shot('confirm');
+      await C(() => [...document.querySelectorAll('.modal-actions .pill')].find((b) => /Yes/.test(b.textContent)).click()); await wait(300); await shot('stamp');
+      const after = await C(() => window.__ph.shards.n);
+      if (!(after < before)) throw new Error('buying did not cost shards');
+      const owned = await C((k) => window.__ph.magic.owned(k.slice(4)), key);
+      if (!owned) throw new Error('bought wand not owned');
+      if (await C((k) => window.__ph.save.data.market.wish.includes(k), key)) throw new Error('bought thing still on wishlist');
+      await wait(800);
+      await C(() => [...document.querySelectorAll('.mk-tabs .pm-chip')].find((b) => b.textContent.includes('Recent')).click()); await wait(250); await shot('recent');
+      // give it to a friend
+      await C(() => [...document.querySelectorAll('.mk-tabs .pm-chip')].find((b) => b.textContent.includes('Your things')).click()); await wait(250);
+      await C(() => [...document.querySelectorAll('.mk-card .pm-chip')].find((b) => /give/.test(b.textContent)).click()); await wait(400);
+      await C(() => document.querySelectorAll('.modal-wrap')[document.querySelectorAll('.modal-wrap').length - 1].querySelector('.pm-chip').click()); await wait(1500);
+      if (!(await C(() => window.__ph.save.data.market.gifts >= 1))) throw new Error('gift not given');
+      // portal things: a lure, a theme and a star boost
+      await C(() => [...document.querySelectorAll('.mk-tabs .pm-chip')].find((b) => b.textContent.includes('Portal')).click()); await wait(250);
+      for (const k of ['lure:zappy', 'theme:moon', 'boost:bubble']) {
+        await C((k) => document.querySelector(`.mk-card[data-key="${k}"] .mk-row .pm-chip`).click(), k); await wait(300);
+        await C(() => [...document.querySelectorAll('.modal-actions .pill')].find((b) => /Yes/.test(b.textContent)).click()); await wait(700);
+      }
+      const M = await C(() => { const M = window.__ph.save.data.market; return { lures: M.lures, theme: M.theme, boosts: M.boosts }; });
+      log(JSON.stringify(M));
+      if (!M.lures.includes('zappy') || M.theme !== 'moon' || !(M.boosts.bubble > 0)) throw new Error('portal purchases failed');
+      // a table cloth
+      await C(() => [...document.querySelectorAll('.mk-tabs .pm-chip')].find((b) => b.textContent.includes('Games')).click()); await wait(250);
+      await C(() => document.querySelector('.mk-card[data-key="cloth:starry"] .mk-row .pm-chip').click()); await wait(300);
+      await C(() => [...document.querySelectorAll('.modal-actions .pill')].find((b) => /Yes/.test(b.textContent)).click()); await wait(700); await shot('games-tab');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      // the star jar catches overflow
+      await C(() => { const g = window.__ph; g.shards.d.n = 9990; g.shards.add(30, 'test'); });
+      const jar = await C(() => window.__ph.save.data.market.jar);
+      if (jar !== 21) throw new Error('star jar should hold 21, has ' + jar);
+      await C(() => { const g = window.__ph; g.shards.d.n = 100; g.market.jarT = 0; }); await wait(1500);
+      if (await C(() => window.__ph.save.data.market.jar) !== 0) throw new Error('star jar did not pour back');
+      // a fight: boosts used, zappy family offered, shards drop and fly to the wallet
+      await C(() => { const g = window.__ph; g.save.data.market.carry = ['bubble']; g.battle.d.pref.family = 'zappy'; g.battle.d.pref.size = 'small'; g.battle.d.pref.diff = 'cozy'; g.chat.command('/portal'); });
+      await wait(500); await shot('setup');
+      await C(() => [...document.querySelectorAll('.bt-go')][0].click());
+      await page.waitForFunction(() => window.__ph.battle.B, null, { timeout: 10000 });
+      if (await C(() => window.__ph.save.data.market.boosts.bubble) !== 0) throw new Error('boost not used');
+      await C(() => { window.__ph.battle.speed = 3; });
+      await page.waitForFunction(() => window.__ph.market.drops.length > 0 || window.__ph.battle.B?.between, null, { timeout: 240000 });
+      await shot('drops');
+      const n0 = await C(() => window.__ph.shards.n);
+      await page.waitForFunction(() => window.__ph.battle.B?.between || !window.__ph.battle.B, null, { timeout: 300000 });
+      await wait(3000);
+      const n1 = await C(() => window.__ph.shards.n);
+      log(`shards ${n0} -> ${n1}, theme ${await C(() => window.__ph.market.theme().id)}`);
+      await C(() => window.__ph.battle.B && window.__ph.battle.end('closed')); await wait(2500);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(300);
+      // tapping the stall opens the market
+      const p = await C(() => window.__ph.renderer.project(-0.6, 0.24, 0.08));
+      await page.mouse.click(p.x, p.y); await wait(600);
+      const open = await C(() => !!document.querySelector('.mk-grid'));
+      log(`stall tap opened the market: ${open}`);
+      await shot('end');
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },
 ];
