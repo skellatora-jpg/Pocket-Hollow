@@ -1,0 +1,31 @@
+{
+ "v": 1,
+ "built": "2026-12-04T17:14:38.947Z",
+ "packs": [
+  {
+   "id": "voice-bold",
+   "file": "voice-bold.json",
+   "count": 1505,
+   "bytes": 132203
+  },
+  {
+   "id": "voice-goofy",
+   "file": "voice-goofy.json",
+   "count": 1515,
+   "bytes": 144473
+  },
+  {
+   "id": "voice-scholarly",
+   "file": "voice-scholarly.json",
+   "count": 1504,
+   "bytes": 158591
+  },
+  {
+   "id": "voice-shy",
+   "file": "voice-shy.json",
+   "count": 1515,
+   "bytes": 132783
+  }
+ ],
+ "total": 6039
+}

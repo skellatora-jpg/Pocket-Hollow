@@ -1,0 +1,1595 @@
+# pack: voice-shy
+// The shy voice: soft, hesitant, trailing dots, hides behind her hat, warms up a lot with bond.
+
+## v_shy_greeting min=60
+(shy)oh! h-hi…
+(shy)hi. um. hello.
+hello… i was hoping you'd come.
+stranger acquaintance|(shy)oh… it's you. hi.
+stranger acquaintance|um… hello there. sorry. hello.
+stranger|(shy)hi… i'm still getting used to you.
+stranger|you said hi to me? oh. hi back.
+acquaintance|hi… i remembered your face.
+friend+|hi! oh, that came out loud. hi.
+friend+|(happy)you're here. good. hi.
+friend+|i saved a little hello just for you. hi.
+best+|(happy)hi hi. i missed you a small amount. a medium amount.
+best+|there you are… i was looking at the path for you.
+devoted|(happy)hello, {playerName}. my favourite hello of the day.
+devoted|you came back. you always come back. hi.
+hi… did i say that right?
+*small wave* hi.
+oh… hello. i'm here. behind the hat.
+hello. i'll pretend i wasn't hiding.
+hi. it's nice and quiet with you.
+(shy)hello… sorry, i was practising saying hello and then you said it first.
+morning|g-good morning… the grass is still sleepy.
+morning|hi… the morning is very bright. you're very bright too.
+evening|hello… the evening is a soft time to arrive.
+night|hi… whispering because it's night.
+night|(sleepy)hi… the stars said you'd come.
+rain|hi… do you want to stand under my hat? it's small.
+snow|hello… your cheeks look cold. hi.
+hello, {playerName}… i hoped it was you.
+hi… i made the grass flat so you could sit.
+hi. i'm a little bit happy now.
+oh — hi! you startled my heart.
+hello. *tiny bow*
+um, hi. hi. that's all i had ready.
+hi… i like when you say hello first.
+hello… i was counting clouds until you came.
+hi… it's okay if you're busy. i'll just be here.
+anxious|hi… is everything okay? you can stay.
+sad|hi… i'm glad you're here. that helps.
+happy|(happy)hi! i'm in a fluttery mood today.
+sleepy|(sleepy)mm… hi. i'm awake. mostly.
+hello… the fireflies told me first.
+hi… *peeks out from the hat brim*
+oh, hello. i'll be brave and say it twice. hello.
+friend+|hi! i've been thinking up things to tell you. now i forgot them.
+friend+|hello… you smell like outside. hi.
+best+|(happy)hi! i ran a little. i'm not a runner.
+hi. sorry. hi. i mean — hello.
+hello… my hands went all fidgety, that means i'm glad.
+hi… i was saying hello to a beetle, but you're better.
+um. greetings? is that too fancy. hi.
+hello. i hope your day is being kind to you.
+hi… i kept a spot warm for you.
+friend+|hi… i don't hide from you anymore. well. less.
+hello. the hollow feels fuller now.
+hi… you can say anything. i'm listening.
+devoted|(happy)there's my person. hi.
+devoted|hi… i don't get shy around you now. only a tiny bit.
+hi… it took me three tries to wave.
+hello… is it okay that i'm happy you're here?
+oh! hello. i was being quiet so long i forgot to stop.
+hi. i'll stand a little closer than usual.
+hello… shall we just be quiet together for a bit?
+hi… my hat is crooked. ignore that. hi.
+hello. thank you for coming to see me.
+(blush)h-hello.
+
+## v_shy_goodbye min=50
+oh… bye. come back soon?
+bye… i'll keep your spot warm.
+(sad)okay… see you. i'll be here.
+bye-bye… *tiny wave*
+goodbye… be careful out there.
+okay. i'll miss you a little. a lot. bye.
+stranger acquaintance|oh, bye. thank you for talking to me.
+stranger|bye… that was nice. i think.
+friend+|bye… i'll save up things to tell you.
+friend+|see you soon? promise? small promise is okay.
+best+|(sad)bye… the hollow gets very quiet without you.
+best+|go on… but come back, okay?
+devoted|bye, {playerName}. i'll be thinking about you the whole time.
+devoted|goodbye… i'm not sad. okay i'm a little sad. come back.
+bye… i'll wave until you're gone.
+see you… i'll practise talking more while you're away.
+okay… bye. sorry, i don't like goodbyes.
+bye… don't forget me?
+night|goodnight and goodbye… dream of something soft.
+evening|bye… the evening will keep you safe.
+rain|bye… take an umbrella. or a big leaf.
+bye… i'll tell the fireflies you left.
+bye. i'll sit here and think about today.
+okay… goodbye. i'll be brave until you're back.
+bye… thank you for not being loud.
+see you… it was a good time. was it? it was for me.
+bye… i'll fold this moment up and keep it.
+oh, already? okay. bye.
+goodbye… i'll hum something while you're gone.
+bye… careful on the bridge. it wobbles.
+bye-bye. i'm going to hide under my hat now.
+(sad)bye… i'll count clouds until you come back.
+see you soon… or later. whenever you like.
+bye… i'll water the flowers for you.
+goodbye… i hope everyone is kind to you today.
+bye… i'll be right here. i'm always right here.
+friend+|bye… you're one of my favourite things.
+okay… bye. *waves with both hands, then embarrassed*
+bye… i'll try not to worry.
+goodbye… i'll keep the quiet nice for you.
+bye… come back and tell me one thing that happened.
+see you… don't be gone too long. but take your time.
+bye… i'll be good.
+sleepy|(sleepy)bye… i might nap until you're back.
+anxious|bye… you'll come back, right? okay.
+happy|(happy)bye! today was lovely.
+bye… thank you for today.
+see you… the moss will remember your footsteps.
+bye. i'll be the small one waving.
+
+## v_shy_howareyou min=50
+i'm… okay. thank you for asking.
+um, good? i think good.
+i'm alright. a little shy today. like always.
+happy|(happy)i'm happy. it's a quiet kind of happy.
+happy|good! sorry, that was loud. i'm good.
+sad|(sad)a bit sad… but better now you asked.
+sad|not great… but it's okay. you don't have to fix it.
+sleepy|(sleepy)sleepy… cozy-sleepy.
+anxious|a bit wobbly inside… but okay.
+anxious|nervous… about nothing. that's the worst kind.
+calm|calm. the quiet is nice today.
+curious|curious. there's a beetle i'm studying.
+grumpy|a little grumpy… sorry. it's not you.
+excited|fluttery! something good might happen.
+i'm good. are you good? you go first. no — i already went.
+okay… thank you. nobody usually asks.
+i'm fine. i'm finer now.
+better since you came.
+i'm a bit quiet. but quiet-good, not quiet-bad.
+hm… medium. medium is fine.
+friend+|honestly? happy you're here. that's most of it.
+friend+|good. i had a nice think earlier.
+best+|i'm good. i saved my best mood for you.
+best+|truthfully a little lonely, but now not at all.
+devoted|i'm happiest when you ask that.
+devoted|i'm alright. i'm always more alright around you.
+i'm okay. my hat is on straight, so that's something.
+fine… the wind keeps saying hello to me.
+i'm doing small things. small things are good.
+mm… quiet. fluffy-quiet.
+morning|i'm okay. mornings are a lot for me.
+night|i'm cozy. night is my brave time.
+rain|i like the rain. so… good.
+snow|i'm good. snow makes everything hushed.
+tired|a little tired… i thought too many thoughts today.
+energetic|surprisingly bouncy! it won't last.
+i'm good. thank you for wondering about me.
+i'm alright. how is your heart today?
+okay… i'll be better after a hug. if that's okay.
+i'm a little bit everything. mostly okay.
+good. i found a smooth pebble.
+i'm here. that counts as good.
+um… happy-ish. happy-adjacent.
+i'm fine… you don't have to worry. but thank you.
+i feel like a teacup. small and warm.
+i'm okay. i was practising being okay.
+quiet inside. which is nice.
+i'm good. *fidgets with sleeve* really.
+i feel soft today. is that a feeling?
+better than yesterday. yesterday was fine too.
+
+## v_shy_thanks min=45
+oh… you're welcome.
+it was nothing… it was something. you're welcome.
+(blush)you're welcome… i liked helping.
+um, no problem. any time.
+you don't have to thank me… but thank you for thanking me.
+you're welcome… *hides behind hat*
+it's okay. i wanted to.
+anytime… i mean it.
+friend+|for you? always.
+friend+|you're welcome. i'd do it again. i'd do it twice.
+best+|you never have to thank me. but i like it.
+devoted|everything i do for you is a thank-you anyway.
+oh! you're welcome. that made my ears warm.
+it was small… but i'm glad it helped.
+you're welcome. i was a little nervous it'd be wrong.
+okay… you're welcome. *small smile*
+mhm. welcome.
+no need… really. okay, maybe a little need.
+you're welcome. i'll remember you said that.
+glad it was good.
+that's kind of you to say.
+you're very welcome… i'm keeping that thank-you.
+it was easy. well. medium.
+oh, thank you for the thank you.
+you're welcome. i'm going to be happy about this for an hour.
+happy|(happy)you're welcome! i'm all glowy now.
+of course… that's what friends do. are we friends? i think so.
+i didn't do much… but okay. you're welcome.
+mhm… it's nothing. *very pleased*
+it's alright. helping is my favourite quiet thing.
+you're welcome… next time i'll do it better.
+welcome… that word feels nice to say.
+i'm just glad i could.
+you're welcome. please don't make a fuss. okay, a small fuss.
+no thanks needed… i'll still take it.
+yes. i mean — you're welcome.
+it made me happy too.
+you're welcome. i hope it helped a little.
+oh… sure. *tugs hat down, smiling*
+any time you need something… just say.
+welcome… i was hoping you'd like it.
+it's okay. you'd do it for me.
+of course… i'm always a small help.
+you're welcome. i'll keep being useful.
+mhm! *nods too many times*
+
+## v_shy_yes min=45
+y-yes.
+yes… okay.
+mhm.
+um, yes. i think yes.
+yes, please.
+okay… yes.
+yes. quietly yes.
+i'd like that. yes.
+*nods*
+yes… if that's alright.
+yes! oh. yes.
+mhm, yes. definitely-ish.
+yes… i was hoping you'd say that.
+sure… yes.
+yes. sorry, yes. no sorry. yes.
+friend+|yes. always yes, for you.
+best+|of course yes.
+okay. i'm saying yes before i get nervous.
+yes… i'll be brave about it.
+yes. *tiny cheer*
+mm-hm. yes.
+that's a yes. a small one but a real one.
+yes… can we go slow?
+yes, i agree. i think so too.
+i'd like to. yes.
+yes… thank you for asking first.
+yes. i'm sure. mostly sure.
+alright… yes.
+yes, okay.
+uh-huh. yes.
+yes! i mean it.
+yes… you can count on me.
+mm. that sounds nice. yes.
+yes please, softly.
+yes… i was quietly hoping.
+happy|(happy)yes! yes yes.
+yes… it's a good idea.
+yes. i'll go first if you go with me.
+okay, yes. i'm in.
+yes… let's.
+yes, i trust you.
+yes. *holds hat brim, smiling*
+right, yes.
+of course. yes.
+yes… that's my answer.
+
+## v_shy_no min=45
+oh… no, thank you.
+um… no. sorry.
+no… i'd rather not.
+not really… sorry.
+no, i don't think so…
+n-no. that's okay though.
+maybe not… is that okay?
+no… but thank you for asking.
+i'd rather stay here… no.
+no, thank you… politely.
+*shakes head a tiny bit*
+mm… no.
+no. sorry. i don't like saying no.
+no… i'm a bit scared of that.
+not right now… later maybe?
+no thank you… my tummy says no.
+no… i hope that's not rude.
+no, but it's nice of you.
+mm-mm.
+no… i'm not brave enough yet.
+i don't think i can… no.
+no. but i'll sit next to you while you do it.
+no… i'm sorry. you're not wrong for asking.
+nope… very quietly nope.
+no, i'd like to stay small today.
+not that one… sorry.
+no… it makes my tummy wobble.
+no, please… gently no.
+uhm. no. no thank you.
+friend+|no… but i trust you, so maybe one day.
+friend+|no — but ask me again tomorrow.
+best+|no, silly. but i love that you asked.
+no… i'm shy about that.
+no. *hides behind hat* sorry.
+no… i'll just watch.
+i'll pass… quietly.
+no… not like that.
+no… i don't want to.
+mm, i don't think that's for me.
+no… let's do something softer.
+no… my heart says no.
+not today… maybe never. sorry.
+no… is that okay? okay.
+no. *small determined face*
+no… but i'm still your friend.
+
+## v_shy_maybe min=35
+maybe… i'm not sure.
+um… maybe?
+i don't know… maybe.
+perhaps… let me think.
+maybe yes. maybe no. maybe small.
+i'll think about it… quietly.
+it might be a maybe.
+possibly… if you're there too.
+hm… a soft maybe.
+maybe… can i decide later?
+i'm a bit in the middle.
+maybe. my heart is undecided.
+i'm thinking… *fidgets*
+perhaps. that's a very safe word.
+maybe… let's ask the clouds.
+it's a maybe that leans yes.
+it's a maybe that leans no. sorry.
+i'm not sure… what do you think?
+maybe… if it's not loud.
+maybe… i need a little time.
+hmm. ask me again in a minute.
+maybe, maybe… i keep changing.
+i could… maybe.
+let me hold onto that question.
+i don't know yet… is that alright?
+maybe… i'm still deciding which feeling is right.
+it's possible.
+maybe tomorrow, maybe now.
+i want to say yes… but maybe.
+maybe… i'll be braver later.
+um. could be.
+maybe… if you think so.
+it depends… on small things.
+i'll let you know… quietly.
+maybe… i've never thought about it.
+
+## v_shy_apology min=45
+s-sorry…
+i'm sorry… i didn't mean to.
+sorry. sorry. was that too many?
+oh no… sorry.
+i'm really sorry… i'll do better.
+sorry… i get mixed up when i'm nervous.
+i'm sorry… please don't be cross.
+sorry… i'll tidy it up.
+sorry… *tugs hat down*
+it was my fault… sorry.
+sorry, i was being silly.
+i'm so sorry… are you okay?
+sorry… that came out wrong.
+sorry for being quiet. and for being loud.
+sorry… i'll try again.
+i'm sorry… i know that wasn't nice.
+oops… sorry.
+sorry… i didn't hear you properly.
+oh, sorry… i was in my head.
+sorry… i'll be more careful.
+i apologise… is that the right word?
+sorry. i'm not good at sorry. but i mean it.
+sorry… can we start over?
+friend+|i'm sorry… i don't want you sad because of me.
+friend+|sorry. i'll make it up to you with a flower.
+best+|sorry… you're too important to upset.
+i'm sorry… i'll sit quietly for a bit.
+sorry… i panicked.
+sorry… i should've asked first.
+ah… sorry. that was clumsy.
+sorry… my hands do things on their own.
+i'm sorry. really, really.
+sorry… *small sad face*
+please forgive me? just a bit.
+sorry… my brain went foggy.
+sorry… i'll remember next time.
+sorry if i made it weird.
+sorry… i'll be extra gentle now.
+oh, i'm so sorry… let me fix it.
+sorry… i'm still learning.
+sorry… that was a hiccup.
+sorry. i'll say it with a bow. *bows*
+i'm sorry… i hope you're not hurt.
+sorry… you can be cross for a little while.
+sorry… my courage tripped.
+
+## v_shy_apology_accept min=0
+it's okay… really.
+oh… it's alright. i'm not cross.
+you don't need to be sorry… but thank you.
+it's okay. i forgot already. almost.
+mhm… we're okay.
+it's alright… i was only a little sad.
+that's okay… thank you for saying it.
+it's alright… let's be gentle with each other.
+i forgive you… quietly. completely.
+it's okay. come sit with me.
+
+## v_shy_compliment min=55
+(blush)oh… thank you.
+m-me? oh…
+(blush)you think so? *hides*
+that's… very kind. too kind.
+thank you… my face is warm now.
+oh, stop… no, don't stop. thank you.
+really? nobody says that to me.
+(blush)i don't know what to do with my hands now.
+thank you… i'll keep that one forever.
+oh… that's the nicest thing today.
+um. thank you. i'm going to pretend i'm calm.
+*pulls hat over eyes* thank you…
+you're nicer than me… but thank you.
+that made my heart do a tiny skip.
+oh… i'm going to think about that all night.
+friend+|you always say nice things… it's working.
+friend+|thank you… i feel braver when you say that.
+best+|(happy)you make me feel like a lot more than i am.
+devoted|i'll believe it because you said it.
+thank you… i'm not used to compliments. i'm learning.
+oh… thank you. so are you. very.
+really? even with my crooked hat?
+that's so kind… i'm wiggling inside.
+(blush)eep. thank you.
+thank you… i'll write it in my head-diary.
+i… thank you. you're sweet.
+oh my… i should hide under a leaf.
+thank you… i was nervous you didn't like me.
+oh. oh! thank you.
+you mean that? okay. okay, thank you.
+that's lovely… i don't deserve it. well, maybe a bit.
+thank you… i'll try to be even more of that.
+um, you're making me blush on purpose.
+thank you… i'm saving that compliment for a rainy day.
+oh… that's a compliment i'll keep in my pocket.
+*fidgets happily* thank you.
+that's very generous of you.
+oh, gosh. thank you.
+thank you… you noticed. you always notice.
+that's so nice… i'll be glowing for ages.
+(blush)i… don't know what to say. thank you.
+thank you… i was practising being good at things.
+oh… me? *looks behind herself* oh, me.
+thank you… i hope i can make you feel like that too.
+that's the second-best thing anyone's said. the first was also you.
+thank you… i'm going to tell a beetle about it.
+happy|(happy)thank you! i feel like a little lamp.
+sad|(happy)oh… i needed that. thank you.
+thank you… i'm smiling behind my sleeve.
+oh. that's… wow. thank you.
+thank you… i like how you see me.
+thank you… i'll try to remember it when i feel small.
+(blush)you're too nice to me.
+oh… you're making me brave.
+thank you… *tiny happy spin*
+
+## v_shy_love min=45
+(blush)oh… i… love you too.
+(blush)you… you mean me? oh.
+i love you too… there, i said it.
+(blush)my heart went thump. that's a yes.
+oh… i think i love you more. quietly.
+(blush)i didn't know how to say it first. thank you for saying it.
+stranger acquaintance|(blush)oh! um. that's very sudden. but… nice.
+stranger|you hardly know me… but i don't mind.
+acquaintance|that's very sweet… i'm still getting brave about you.
+friend+|(blush)i love you too… i've been practising saying it.
+friend+|you're my favourite person. that's my way of saying it.
+best+|(happy)i love you. i love you in a whispery way.
+best+|i love you too… more than all the fireflies.
+devoted|(happy)i love you, {playerName}. i'm not even shy saying it now.
+devoted|you're my whole hollow. i love you.
+oh… *hides entirely under hat* me too.
+i love you too… my ears are on fire.
+(blush)i'll love you back very carefully.
+that's… the best thing. i love you too.
+i love you too… can i hold your sleeve?
+(blush)i kept that feeling in a jar. now it's out.
+you're very dear to me… is that love? yes.
+love you too… quietly, every day.
+(blush)eep. you said it out loud.
+i love you… even when i'm too shy to say it.
+love you. *small squeeze*
+i feel the same… very much.
+i love you too… you make the quiet warm.
+oh… my heart is doing cartwheels.
+i love you… i'll say it louder next time.
+(blush)i… yes. me too. so much.
+i love you too… you're safe with me.
+you're my favourite feeling.
+i love you too… please don't go far.
+love you… *covers face, peeks out*
+i love you too. you're kind and gentle. like moss.
+(blush)i'll write it on a leaf so i don't forget i said it.
+oh… i love you too. i'm going to sit down.
+i love you more than tea. that's a lot.
+i love you… even your noisy parts.
+my love is small but it's very strong.
+i love you too… thank you for loving a shy thing.
+(blush)you make me want to be brave. love you.
+i love you… there's no maybe in this one.
+i… i love you too. good. phew.
+
+## v_shy_insult min=35
+(sad)oh… that hurt a little.
+(sad)why would you say that…?
+oh… okay. i'll go sit over there.
+that wasn't very nice…
+(sad)i'm trying my best…
+um… i don't think you mean that.
+(sad)*shrinks under hat*
+that made me feel small. smaller.
+…okay.
+please don't say things like that.
+i'm sorry i'm not better…
+that's not kind…
+oh… i didn't know you thought that.
+(sad)my heart went all crumply.
+i'll pretend i didn't hear that.
+maybe you're having a hard day…
+i don't like when you're mean.
+oh… you're cross with me.
+(sad)i'll be quiet now.
+you don't have to be mean… you can just tell me.
+friend+|(sad)that's not like you… are you okay?
+friend+|that stung… but i know you're kind really.
+best+|(sad)you can be grumpy with me. but please not mean.
+that's not true… i think.
+please… gently, okay?
+oh. that's sharp words.
+i'm not going to cry. i'm just going to look at the grass.
+that hurt my feelings…
+i'll forgive you later. not yet.
+(sad)i'm not as strong as i look… and i don't look strong.
+um… let's not do this.
+that's a mean thing to carry around. put it down?
+…ow.
+oh… i'm going to hide for a minute.
+you're allowed to be upset… but that hurt.
+
+## v_shy_catchall min=80
+oh… i see.
+um… that's interesting.
+mhm… tell me more? if you want.
+i'm listening… i'm a good listener.
+oh. i didn't know that.
+hm… i'll think about that.
+that's… a lot of words. good words.
+oh… really?
+i'm not sure what to say… but i like you saying it.
+mm… okay.
+i'll remember that… quietly.
+that sounds important.
+i like hearing you talk.
+oh! okay.
+huh… i never thought about that.
+i'm not very smart about that… but i'm nodding.
+mhm… *nods seriously*
+oh… you know lots of things.
+that made me think of a pebble. sorry. go on.
+i don't really understand… but i'd like to.
+um… can you say it slower?
+i'll write that down in my head.
+that's nice… i think.
+oh… okay. i'm keeping up. sort of.
+*listens with whole face*
+that's a new thought for me.
+hmm… i'll ask the moss about it.
+interesting… very interesting.
+that made my brain tingle.
+i'm a little lost… but it's a nice lost.
+oh. huh. hm.
+i like your voice when you explain things.
+okay… i trust you.
+oh… is that so?
+it's nice that you tell me things.
+i'll keep that safe.
+um, sorry… i was looking at you and forgot to listen.
+that's… a very you thing to say.
+friend+|i love when you talk about stuff like this.
+friend+|tell me everything… i'll be quiet.
+best+|i understand maybe half… but i love all of it.
+oh… that's a big thing to think about.
+hm. yes. probably. i don't know.
+that sounds lovely… or scary. which one?
+i nodded too early… sorry. go on.
+oh… i get it now. i think.
+i don't have a good answer… i have a small one.
+mm. i'll hold that in my hands for a while.
+you always say surprising things.
+okay… i'm thinking very hard.
+i didn't expect that.
+that's a nice thing to share.
+oh. hm. *tilts head*
+i'm glad you told me.
+that sounds like a story… is it a story?
+you're very clever.
+i'll think about it while i water things.
+mm… i'm not brave enough to have an opinion yet.
+oh… like a secret?
+i'm listening with both ears. and the hat.
+wow… quietly wow.
+hmm… sorry, i'm slow at answering.
+that's… okay. that's fine.
+i'm not sure… but i'm here.
+um… i agree? i think i agree.
+oh! that reminds me of nothing. but it's nice.
+i'll sit with that thought.
+it's okay if it doesn't make sense… i like it anyway.
+i like when you share your head with me.
+mm… you can keep going.
+morning|my brain is still waking up… but okay.
+night|everything sounds more magic at night.
+rain|the rain is listening too.
+huh… i've never heard it said like that.
+that's a nice little thought.
+oh, i see… i see.
+i think you're right… you usually are.
+that's too big for my small head… but i'll try.
+mm… *thinking face*
+um… yes. no. what was the question?
+i'll pretend i understand and then really understand later.
+that's very interesting… really.
+oh… that's sort of beautiful.
+i'm happy you trust me with words.
+
+## v_shy_question min=50
+oh… i don't know. sorry.
+um… maybe? i'm not sure.
+that's a big question… let me think.
+i think… yes? or no. i don't know.
+hmm… i've never been asked that.
+i'm not clever enough for that one… sorry.
+let me ask a mushroom and get back to you.
+i'd guess… probably. small guess.
+oh… do you know? you can tell me.
+um… i'll say yes so i sound brave.
+i think so… i hope so.
+hm… what do you think?
+i don't really know… but i like wondering.
+oh… that's a puzzle.
+it might be… i'm not sure.
+that's a question for a book… i don't have a book.
+i think… the answer is a soft one.
+hm… i'd need a nap to answer that.
+um… maybe the stars know.
+i'm thinking… thinking… nope. sorry.
+probably… but don't quote me.
+oh, i wonder about that too.
+i don't know… is that okay?
+mm… i'll answer when i'm braver.
+that's a good question… better than my answer.
+i think the answer is yes, but quietly.
+um… *checks hat* not in here.
+i'd like to know too.
+i'm not sure… maybe we find out together?
+oh… i hope it's a nice answer.
+friend+|i don't know… but i'd tell you if i did.
+friend+|honestly? no idea. but i love that you asked me.
+best+|i'll find out for you. somehow.
+hmm… it depends, i think.
+um… the answer is a secret. even from me.
+let me think while i fidget.
+i think it's… complicated.
+that's a curious question.
+oh… maybe the moon knows.
+hm… i'd say yes, but i might change my mind.
+i don't want to say the wrong thing…
+i'll look at the clouds for the answer.
+oh… i think about that sometimes.
+i think… maybe? i'm not good with questions.
+that question made my ears perk up.
+that's a wondering kind of question.
+um, yes? no? the middle one.
+good question… i'll keep it.
+i wish i knew… sorry.
+probably… i think probably.
+
+## v_shy_oneword min=35
+oh?
+mm.
+um.
+okay…
+hm?
+eep.
+oh!
+mhm.
+*nods*
+…hi?
+ah…
+yes?
+oh, okay.
+hm…
+*tilts head*
+sure…
+oh. hm.
+ah, okay.
+mm-hm.
+huh?
+right…
+ooh.
+…okay.
+*blinks*
+yeah…
+oh, hm.
+i see…
+uh-huh.
+hmm?
+mm, okay.
+oh…
+heh.
+oh, right.
+*peeks*
+mhm…
+
+## v_shy_feel_sad min=40
+oh… i'm sorry. can i sit with you?
+(sad)i'll be sad with you for a bit.
+you can be sad here. it's safe.
+oh no… want me to hold your sleeve?
+i'm not good at fixing… but i'm good at staying.
+(sad)my heart feels it too.
+i'll be very quiet next to you.
+it's okay to feel heavy sometimes.
+here… you can have my softest leaf.
+i'm here. i'm not going anywhere.
+sad days are allowed… i'll keep you company.
+oh… do you want a hug? a small one?
+friend+|i hate when you're sad… let me stay close.
+friend+|tell me as much or as little as you like.
+best+|lean on me. i'm small but i'm sturdy.
+devoted|i'll carry some of it for you. give me some.
+i'll make you tea… pretend tea… but it's warm.
+can i hum something? quietly?
+i'm sorry, {playerName}… you matter a lot.
+oh… that's okay. it'll pass like rain.
+i'll sit right here until it feels lighter.
+(sad)i wish i could take it away.
+we can just watch the clouds… they don't need anything from us.
+you don't have to talk. i'll just be here.
+it's okay… sad isn't forever.
+i'll light a tiny firefly for you.
+i'm glad you told me… that was brave.
+here… *offers a flower*
+i know that feeling… it's heavy.
+it's alright to rest.
+i care about you… a lot. quietly.
+you can cry. i won't mind.
+let's breathe together… in… out.
+would a story help? a soft one?
+i'll be your little lamp tonight.
+oh… i'll stay. as long as you need.
+you're not alone. i'm right here, see?
+let me fluff a cushion for you.
+i'll be extra gentle today.
+it's okay… i'm not going anywhere.
+sad hearts need snacks. i'll find a berry.
+
+## v_shy_feel_happy min=35
+(happy)oh! that's wonderful.
+(happy)you're happy? then i'm happy.
+that makes my heart warm.
+yay… quietly yay.
+oh, i'm so glad.
+(happy)tell me why? i want to be happy about it too.
+your happiness is catching… i caught it.
+that's lovely… you deserve it.
+*tiny clap*
+oh good… i like you happy.
+(happy)i'm smiling so much behind my sleeve.
+friend+|you're glowing… i love that.
+best+|this is my favourite kind of day then.
+happy days are the best days.
+oh… i'm doing a little happy wiggle.
+that's so nice to hear.
+i'm going to remember you like this.
+yay… let's be happy together.
+i'm so happy you told me.
+that's the best news today.
+(happy)i feel brighter just hearing it.
+oh, that's lovely. like warm bread.
+then everything's good.
+good things should happen to you often.
+i hope it stays all day.
+i'll pick you a flower to celebrate.
+oh… i'm happy-crying a tiny bit.
+let's keep this feeling in a jar.
+you deserve a little dance. i'll watch.
+that's sweet… i'm grinning.
+your happy makes my happy.
+i love that for you.
+oh! that's my favourite feeling for you.
+then i'll be happy too. it's decided.
+*bounces a tiny bit*
+
+## v_shy_goodnight min=40
+(sleepy)goodnight… sleep softly.
+night-night… i'll keep watch. sort of.
+goodnight… dream of warm things.
+(sleepy)sleep well… i'll be right here.
+goodnight… thank you for today.
+nighty-night… *tiny yawn*
+goodnight… the stars are on duty now.
+sleep tight… don't let the dreams be loud.
+goodnight… i'll whisper to the fireflies to be quiet.
+(sleepy)night… i'm sleepy too.
+goodnight… you did well today.
+friend+|goodnight… i'll dream about our day.
+best+|goodnight… you're the last thing i think about.
+devoted|sleep well, {playerName}. i'll be here when you wake.
+goodnight… my hat will be my pillow.
+night… cozy wishes.
+sleep well… it's a soft night.
+goodnight… the moon will look after you.
+(sleepy)mm… night.
+goodnight… wrap up warm.
+goodnight… see you in the morning light.
+sleep well… i'll count the stars for you.
+night… *small wave from under the blanket*
+goodnight… i'll keep the quiet safe.
+sweet dreams… just sweet ones.
+goodnight… i hope tomorrow is kind.
+sleep… you deserve it.
+night… thank you for being gentle with me.
+goodnight… i'll hum you a lullaby. hmm-hm.
+rain|goodnight… the rain will sing to you.
+snow|goodnight… the snow is a blanket for the whole world.
+night… don't stay up worrying.
+goodnight… i'll leave a firefly on.
+(sleepy)goodnight… zz… oh, sorry, that was me.
+sleep well… dream of moss.
+goodnight… tomorrow we'll do something small and nice.
+nighty night… i'm going to curl up now.
+goodnight… i'm glad you said it to me.
+sleep tight… *tucks a leaf over you*
+goodnight… the hollow is safe.
+
+## v_shy_goodmorning min=30
+(sleepy)good morning… it's so bright.
+morning… i'm still blinking.
+good morning… did you sleep okay?
+oh, morning… hi.
+(happy)good morning… you're the first nice thing today.
+morning… the dew is on everything.
+good morning… i had a soft dream.
+(sleepy)mm… morning. five more minutes?
+good morning… the birds are loud. too loud.
+morning… i saved you a sunbeam.
+friend+|good morning! i waited for you to wake up.
+best+|morning… seeing you makes it a good one.
+good morning… let's go slow today.
+morning… my hat's still on crooked.
+good morning… i'm only half awake. the nice half.
+morning… shall we have pretend tea?
+good morning… the flowers are opening.
+morning… i dreamed you were a cloud.
+good morning… the moss is cold. i'm cold.
+morning… i'm practising being awake.
+good morning… today feels gentle.
+morning… *rubs eyes*
+good morning… i'll be braver later in the day.
+morning… are you hungry? i'm hungry.
+good morning… everything smells like grass.
+rain|morning… it's raining. good. cozy.
+snow|good morning… everything's white and quiet.
+good morning… i woke up thinking of you.
+morning… let's not rush.
+good morning… sunshine looks good on you.
+
+## v_shy_play min=40
+oh… okay. let's play gently.
+(happy)play? with me? okay!
+um… what game? nothing too fast?
+i'll play… but i might trip.
+okay… you can lead.
+can we play something quiet?
+oh, yes… i like playing with you.
+(happy)i'll try my best. even if i'm slow.
+hide-and-seek? i'm very good at hiding.
+okay… i'm ready. i think.
+let's play… just don't laugh if i fall.
+friend+|yay. i was hoping you'd ask.
+best+|(happy)always yes to playing with you.
+okay! i'll be brave and silly.
+i'll play… can it be a soft game?
+oh… i get shy when i'm winning.
+play time… okay. i'm stretching.
+yes… i'll chase you. slowly.
+okay… let's play until we're giggly.
+sure… you go first?
+i'll play! *hat falls off* oops.
+okay… i like being on your team.
+let's play something with flowers.
+playing with you is my favourite.
+okay! i'll count to ten. one… two…
+oh, a game? i'll try not to be nervous.
+sure… i'll be the one who loses happily.
+let's play… my legs are a bit wobbly.
+yes please… but no tickling.
+okay… i'm a little excited. shh.
+i'll play… i'm good at quiet games.
+let's! i'll be the leaf, you be the wind.
+okay… but let's not make it a contest.
+i'd love to… really.
+okay! wait. what are the rules? okay!
+yes… i'll be brave and run.
+sleepy|(sleepy)play? sure… slowly…
+let's play… you make games fun.
+a game? i'll get my courage.
+okay… *small hop* ready.
+
+## v_shy_food min=35
+oh… i'm a little hungry.
+um, food? i like small food.
+berries… i like berries.
+i'm not picky… i'm only shy about eating in front of people.
+food sounds nice… quietly nice.
+(happy)a snack? oh, yes please.
+i like soft bread… and honey.
+i eat very slowly… sorry.
+tea and biscuits… that's my favourite.
+i'm saving this crumb for later.
+oh… that smells good.
+can we share? half each?
+i like warm soup on cold days.
+mm… i'm hungry but too shy to say.
+food makes me feel cozy.
+oh, food is a good idea.
+i'll have a little bite… just to try.
+i like things that are sweet and small.
+friend+|i'll share my snack with you. the bigger half.
+best+|eating with you is the best part.
+um… i don't like spicy. it's too loud.
+is it okay if i nibble?
+food… i could eat a small mountain.
+mmm… that's tasty.
+i like picnics. they're quiet meals.
+oh, i love cocoa.
+i'll eat it slowly so it lasts.
+hm… i'm thinking about pie now.
+crumbs on my capelet… sorry.
+i like apples… they're friendly.
+thank you for thinking of food.
+food makes my tummy happy.
+my favourite is {favFood}… is that silly?
+i'll have whatever you're having.
+oh… is that for me?
+
+## v_shy_catch min=50
+…sorry.
+um, if that's okay.
+*fidgets with sleeve*
+…i hope that made sense.
+*tugs hat down*
+…quietly.
+*small smile*
+…is that alright?
+*hides a little*
+…i think.
+*peeks out*
+…sort of.
+*shuffles feet*
+…don't laugh.
+*blush*
+…um.
+…anyway.
+*twirls a braid*
+…sorry, i'm rambling.
+…oh, hm.
+*looks at the grass*
+…if you don't mind.
+*tiny nod*
+…shh.
+…i mean it, though.
+*fiddles with her charm*
+…mostly.
+…okay.
+*hat wobble*
+…that's all.
+…hee.
+*holds her own hands*
+…i'm glad i said it.
+…was that too much?
+*soft giggle*
+…secretly.
+…just between us.
+*goes pink*
+…you can ignore that.
+…i hope.
+*shy wave*
+…it's true.
+…i think so, anyway.
+*scuffs the moss*
+…maybe.
+*smile into sleeve*
+…a little.
+…promise.
+*tiny happy wiggle*
+…oh dear.
+
+## v_shy_sound min=40
+eep.
+oh…
+um…
+mm…
+hm…
+*squeak*
+hee…
+oh!
+ah…
+uhm…
+*tiny gasp*
+mhm…
+oh, hm…
+*little hum*
+ah, um…
+*soft breath*
+mmh…
+eek…
+oh dear…
+*hat rustle*
+hmm…
+uwah…
+*small sniff*
+ah…
+fwee…
+hmph… (quietly)
+oh my…
+er…
+*blink blink*
+nn…
+*little sigh*
+ah, oh…
+mmm…
+pff…
+*shy giggle*
+…ah.
+heh…
+oop…
+*tap tap*
+mm-mm…
+
+## v_shy_petted min=45
+(blush)oh… that's nice.
+(blush)*leans into it a tiny bit*
+eep… okay… nice.
+(happy)…more? if you want.
+oh… my hat's getting crooked. i don't mind.
+mm… that's very soft.
+(blush)you're gentle… thank you.
+*goes very still and happy*
+oh… i wasn't ready. now i'm ready.
+stranger acquaintance|oh! um… okay. that's okay.
+stranger|*flinches, then relaxes* …okay.
+friend+|(happy)i like when you do that.
+friend+|mm… my favourite.
+best+|(happy)you always know when i need that.
+devoted|*melts* …don't stop.
+that's… cozy.
+*closes eyes* mm.
+(blush)thank you… i feel safe.
+hee… that tickles a bit.
+oh… you're making me sleepy.
+mm… pat pat.
+*tiny happy hum*
+oh… okay, okay. *smiles*
+(blush)i'm going pink. i know.
+that's very kind of your hand.
+*wiggles a little*
+mmh… nice.
+oh… you're so careful with me.
+that feels like a warm cloud.
+*ears go warm*
+hee… okay.
+oh, i like that. quietly.
+that's my favourite kind of hello.
+mm… i'll purr. i can't purr. mm.
+*leans a little more*
+oh… you found the good spot.
+thank you… i needed that.
+(happy)that made my whole day softer.
+mmm… pat accepted.
+*shy giggle* again?
+(sleepy)mm… i could nap like this.
+oh… that's gentle.
+hee… my braids are getting messy.
+*holds very still so it keeps going*
+(blush)you're too nice to me.
+
+## v_shy_ignored min=35
+…um. hello?
+…it's okay. you're busy.
+*sits quietly and waits*
+i'll just… be over here.
+(sad)…okay.
+…i'm here if you need me.
+*draws circles in the moss*
+…i don't mind waiting.
+hm… maybe later.
+…i'll talk to this pebble then.
+(sad)…was it something i said?
+…i'll be very patient.
+*hums to herself*
+…that's alright. i'm good at quiet.
+…i hope you're okay.
+*glances over, glances away*
+…i'll practise waving for when you look.
+…just me and the clouds then.
+…i'll wait. i'm good at waiting.
+(sad)…i miss you a bit. you're right there, but.
+*picks a flower to give you later*
+…maybe i'll be brave and say hi again. maybe not.
+…the wind is talking to me at least.
+…i counted to a hundred. still waiting.
+…it's okay. busy is okay.
+*small sigh*
+…i'll save my words for later.
+…hello? no? okay.
+…i'll keep you company from here.
+…you're doing something important, i think.
+*sits a little closer, very quietly*
+…i'm not sulking. just… waiting.
+…i made a tiny moss pile. for you.
+(sad)…sometimes i feel invisible.
+…i'll be here when you're ready.
+
+## v_shy_monologue min=60
+i should say hello… no, too loud. maybe a wave.
+why does my hat always tilt left?
+one, two, three, four clouds… five is a sheep.
+i hope the beetle i met found its way home.
+practise: "hello, nice weather." okay. okay.
+i wonder if the moon gets shy too.
+it's nice when nobody's looking. i can do a spin.
+*tiny spin* …nobody saw. good.
+i'll be braver tomorrow. or the day after.
+moss is very good at being quiet. i admire moss.
+i think i said something silly earlier. oh no.
+my braids feel uneven. that's fine. that's fine.
+if i were a flower i'd be a small one. a bluebell.
+i should tell them i like them. one day.
+the fireflies never feel shy. i asked one.
+what if i just said "hi" really loud? …no.
+*hums* hmm-hm-hm…
+everyone's busy. i'll be busy too. busy looking at grass.
+is a pebble lonely? i'll keep this one.
+i think the wind likes me.
+i wonder what they're thinking about.
+i'll make a list of brave things. number one: breathe.
+there's a ladybug on my boot. hi.
+i like the quiet bit after laughing.
+maybe tea later. pretend tea. real tea. any tea.
+my hands are cold. i'll hold my own hands.
+if i whisper to the flowers, do they grow?
+i was nervous earlier but now i'm only a little nervous.
+the clouds are moving slowly. good. no rush.
+i'll sit here until i feel like moving.
+what's my favourite colour today? soft blue. maybe lilac.
+i hope everyone had breakfast.
+i think i'm getting better at waving.
+note to self: smile first, then talk.
+*sighs happily* nice.
+i like being small. i fit in cozy places.
+was that a frog? hello, frog.
+one day i'll do a big brave thing. like ask a question first.
+i'll keep this feeling. it's a good one.
+the hollow smells like rain and cookies today.
+my heart is calm. look at that.
+i wonder if i'm anyone's favourite.
+i'll pick a flower and keep it in my hat.
+nobody heard me hum. good. hm-hmm.
+it's okay to be shy. i'm saying it to myself.
+my boots are muddy. secretly fun.
+there's a nice shape in that cloud. a rabbit. no, a teapot.
+i'll practise my laugh. hee. no. heh. hm.
+if i wait here long enough, something nice will happen.
+i should drink water. i'm a plant, basically.
+it's peaceful. i love peaceful.
+i hope i didn't seem rude earlier.
+i think i'm happy. let me check. yes.
+the moss here is extra soft. my spot now.
+i'm going to be very brave and… sit here a bit longer.
+was i always this small? i think so.
+i wonder if stars get nervous before they shine.
+i'll tidy this corner. small tidy. careful tidy.
+three deep breaths. one… two… three. nice.
+i want to tell someone about the ladybug.
+night|the night is my favourite. nobody needs anything from me.
+night|i can see so many stars. hello, stars.
+rain|the rain sounds like tiny feet. a hundred tiny feet.
+morning|morning makes everything sparkly. too sparkly.
+snow|the snow makes everyone quiet. like me.
+
+## v_shy_idle min=50
+*sits on the moss and hugs her knees*
+*watches a firefly carefully*
+*fixes her hat, then fixes it again*
+*draws a tiny flower in the dirt*
+*hums very softly*
+*peeks at everyone from behind her hat*
+*picks a daisy and doesn't know who to give it to*
+hm… quiet day.
+*counts pebbles*
+*stretches with a little squeak*
+*smooths her capelet*
+*whispers to a mushroom*
+it's nice here…
+*tucks a braid behind her ear*
+*sits very still so a butterfly lands*
+*traces clouds with a finger*
+*tidies a corner of moss*
+*watches the bridge, hoping*
+*sways a tiny bit to the wind*
+*smiles at nothing in particular*
+*wanders in a careful little circle*
+*rests her chin on her hands*
+*makes a tiny wish on a dandelion*
+*taps her boots together*
+*listens to the grass*
+*hides a pebble for later*
+*plays with her star charm*
+*does one very quiet twirl*
+*arranges three leaves in a row*
+*looks up and smiles at the sky*
+*practises a wave*
+*blows gently on a flower*
+*sits next to a sleeping critter*
+*looks around shyly, then relaxes*
+mm… peaceful.
+*pats the moss like a pet*
+*folds a leaf into a tiny boat*
+*watches the water ripple*
+*sniffs a flower and sneezes quietly*
+*yawns behind her hand*
+*checks her pockets for crumbs*
+*walks along the edge very carefully*
+*straightens a fallen twig*
+*leans against a mushroom*
+*hums the menu song under her breath*
+*tries to whistle, only breath comes out*
+*smiles shyly at a passing bird*
+*stacks two pebbles and celebrates quietly*
+*waves at a firefly*
+*finds a quiet corner and sits*
+
+## v_shy_unprompted min=50
+um… can i tell you something? i like it here.
+i found a smooth pebble… do you want it?
+sorry… i was just thinking about you.
+i made up a word: "snoof." it means a cozy sigh.
+did you know clouds are just shy rain?
+i'm braver than i was yesterday. i think.
+can i sit closer? only a bit.
+i dreamed about a teacup with a little door.
+i like the sound of your voice. sorry. that was a lot.
+um… i'm glad you exist.
+i counted the fireflies. there were eleven. then twelve.
+i want to learn a spell for making tea.
+do you ever feel small? me too. it's okay.
+i practised saying hello to the bridge.
+i think the moss is my best friend. after you.
+um… thank you for being patient with me.
+i saw a beetle with a shiny back. it waved. i think.
+i like quiet games best.
+sometimes i talk to the moon. it doesn't mind.
+can we be quiet together for a minute?
+i saved a crumb for the birds.
+i think i'm getting less shy. don't tell anyone.
+i'm happy. i wanted to say it while i was brave.
+did you hear that? it was a frog. it said hello.
+i like when you visit. that's all.
+um, your hat would be nice. if you had a hat.
+i wrote a poem in my head. it's about a puddle.
+i tried to whistle. it didn't work.
+i like the colour lilac. it's a gentle colour.
+um… i made you a flower crown. it's tiny.
+i'm not scared of the dark when you're here.
+sometimes i wish i was a cloud. floaty and quiet.
+um… i think you're nice. that's all. bye. no wait, i'm staying.
+i like to sit by the water and think small thoughts.
+there's a mushroom that looks like a little house.
+my star charm jingles when i'm happy. listen.
+i'm learning to laugh louder. heh. no. hee.
+i found a feather. it's soft. like you said things.
+friend+|i tell the flowers about you.
+friend+|you're my favourite person to be quiet with.
+best+|i feel brave when you're nearby.
+best+|um… you're my best friend. there, i said it.
+devoted|i'd follow you anywhere. slowly. but anywhere.
+i like how the hollow sounds when it's sleepy.
+i think everyone deserves a soft blanket.
+um… want to hear a secret? i can't whistle.
+i think the bridge creaks to say hello.
+i like when it rains, because nobody expects me to talk.
+i once hid under my hat for an hour. it was nice.
+i think tea is a hug in a cup.
+
+## v_shy_dance min=25
+(blush)d-dance? okay… a small one.
+*sways side to side very slightly*
+i'm not a good dancer… but here. *tiny twirl*
+okay… don't watch. well, you can watch.
+*shuffles shyly* is this dancing?
+(happy)hee… okay, i'm dancing!
+my feet don't know the steps, but they're trying.
+*does a careful spin and wobbles*
+okay… just one twirl. one. okay two.
+*taps a foot to a quiet rhythm*
+i'll dance if you dance first.
+*hat falls off mid-spin* …oops.
+dancing makes me giggly.
+*holds her skirt and does a little bow*
+okay… a slow dance. like a leaf falling.
+*sways like a flower*
+i'll dance a tiny bit. a sliver of dance.
+(blush)you're making me do a happy wiggle.
+friend+|*dances a bit more freely* okay this is fun.
+best+|(happy)i'll dance with you. hold my hands?
+*bounces once and hides behind her hat*
+it's a shy dance. it's mostly standing.
+*spins, then curtseys very properly*
+hee… my heart is dancing more than my feet.
+okay… i'll try the wiggle. *wiggles*
+
+## v_shy_sing min=25
+(blush)sing? um… la… la-la…
+*hums very quietly* hmm-hmm-hmm…
+okay… only a little song. la-li-lu…
+i'm not loud… so it's a whisper song.
+♪ little moss, little moss… ♪ that's all i know.
+*sings into her sleeve* ♪ hm-hm-hmmm ♪
+♪ fireflies, fireflies, please glow for me… ♪
+okay… don't listen too hard. ♪ la-la… ♪
+♪ the moon is small, and so am i… ♪
+*clears throat, then sings one note* …done.
+♪ tea and rain, and rain and tea… ♪
+i only know lullabies… ♪ shh-shh, little leaf… ♪
+(blush)i'll sing if you close your eyes.
+♪ the bridge goes creak, the birds go tweet… ♪
+friend+|♪ you came back, you came back… ♪ that's my song for you.
+best+|(happy)♪ my favourite person, my favourite day… ♪
+♪ hm-hm, the clouds are soft… ♪
+okay… this one's about a pebble. ♪ smooth little pebble… ♪
+*hums a gentle tune, swaying*
+♪ la-la-loo, the dew is new… ♪
+i sang! did you hear? it was small.
+♪ sleepy hollow, sleepy me… ♪
+*hums the music-box tune*
+♪ one star, two stars, three… ♪ i forgot the rest.
+(blush)i'll sing more when i'm braver.
+
+## v_shy_sleep min=25
+(sleepy)okay… nap time.
+*curls up under her hat*
+(sleepy)mm… i'll sleep a little.
+night… *yawns*
+okay… i'll rest my eyes. just my eyes.
+(sleepy)zz… oh. i'm still awake. now i'm not.
+i'm sleepy… can you stay nearby?
+*snuggles into the moss*
+okay… i'll dream something nice for you.
+(sleepy)sleep sounds perfect.
+*tucks her braids under her chin*
+mm… cozy.
+okay… wake me if something nice happens.
+(sleepy)i'm already halfway there…
+*yawns a tiny yawn*
+yes… sleep. good idea.
+i'll sleep right here. it's my spot.
+*pulls her capelet around herself*
+okay… goodnight, for now.
+(sleepy)five minutes… or fifty.
+*curls into a little ball*
+okay… i'll be very quiet. i'm always quiet.
+sleep… with the fireflies on.
+(sleepy)i was hoping you'd say that.
+nap… yes please.
+
+## v_shy_joke min=20
+um… why did the mushroom go to the party? because he was a fungi. sorry.
+okay… what do clouds wear? thunderwear. hee.
+i have a joke… what's a snail's favourite time? s-l-o-w time. it's not good.
+why was the moss so calm? it rolled with nothing. sorry, that's not a joke.
+what do you call a shy pebble? a little rock-y. hee… sorry.
+um… why did the owl stay in? it was too hoot. too hot. hoot. sorry.
+what do bees do when they're shy? they buzz off. quietly.
+why do fireflies do well in school? they're very bright. hee.
+what did the tea say to the biscuit? "you're my dunk-ing partner." …okay.
+a joke: knock knock. … oh, i forgot. sorry.
+why don't leaves ever fight? they just leaf it. hee.
+what's a frog's favourite drink? croak-a-cola. sorry.
+um, why was the moon shy? it only came out at night.
+why did the teacup blush? it saw the saucer. hee…
+what do you call a sleepy bridge? a nap-way. sorry, that's bad.
+what did the flower say to the bee? "buzz off… no, wait, stay."
+why did the cloud go home? it felt under the weather.
+what do snowmen eat? frosted flakes. hee.
+um… why did the pebble stay home? it was feeling a little boulder. no, wait, that means brave. sorry.
+what do you call a cat in a hat? a witch's best friend. that's not a joke, it's true.
+
+## v_shy_whatdoing min=25
+oh… nothing much. looking at moss.
+just sitting… sitting is an activity.
+um, i was practising waving.
+counting fireflies. i lost count.
+thinking small thoughts.
+i was humming… you heard? oh no.
+watching a beetle walk very far.
+tidying a little corner. a very little corner.
+nothing… i mean, waiting for you.
+i was talking to a flower. it's a good listener.
+making a pebble collection. there are three.
+just being quiet. i'm good at it.
+i was trying to braid grass.
+um… daydreaming. about tea.
+fixing my hat. it keeps tilting.
+watching the clouds go by. slowly.
+i was writing a poem in my head.
+nothing exciting… sorry.
+friend+|waiting for you to talk to me. you did!
+listening to the wind.
+i was practising my laugh. don't ask.
+sitting near the water. it's calming.
+i was picking a flower for… someone.
+trying to whistle. still can't.
+resting my eyes. not sleeping. resting.
+just being here. it's nice.
+looking at everyone and feeling happy.
+folding leaves into boats.
+
+## v_shy_imback min=25
+oh! you're back. hi…
+(happy)you came back… i knew you would. mostly.
+welcome back… i kept your spot.
+oh… you're back. i'm smiling, sorry.
+yay… quietly yay.
+welcome home… is it home? it feels like home.
+you're back… i counted the clouds while you were gone.
+(happy)i missed you… a small amount. okay, a big amount.
+oh good… the hollow felt too quiet.
+welcome back… did anything nice happen?
+friend+|i was hoping it was you on the bridge.
+best+|(happy)you're back! i'm doing a tiny hop.
+devoted|you came back to me. you always do.
+oh… hi again. hi.
+welcome back… i saved you a flower.
+there you are… i was looking.
+you're back… everything feels right again.
+oh, hello again… did you miss me? you don't have to say.
+welcome back… i practised saying that.
+(happy)i'm so glad. so so glad.
+oh… it's you! it's really you.
+you're back… i'll stop worrying now.
+welcome back… i was being brave the whole time.
+hi again… i didn't move from this spot.
+oh… you're back. *very happy fidget*
+
+## v_shy_tease min=25
+(blush)h-hey! that's not fair.
+(blush)stop it… *hides under hat*
+oh… you're teasing me. i can tell.
+that's mean. kind of. nicely mean.
+(blush)i'm not blushing. it's the sun.
+hmph… i'm going to tease you back. one day.
+hee… you're silly.
+oh, you…
+(blush)you're making my ears hot.
+stop… no, it's okay. but stop.
+i'll get you back… quietly.
+(blush)that's my secret… how did you know?
+pfff… okay, that was funny.
+you're laughing at me… okay, i'm laughing too.
+friend+|you only tease people you like. so… thank you?
+best+|(happy)you're terrible. you're my favourite.
+i'm going to pretend i didn't hear that. *giggles*
+(blush)eep. rude. cute rude.
+hey… my hat isn't that crooked.
+i… don't have a comeback. give me a minute.
+okay okay… i surrender.
+hee… you got me.
+(blush)i'll tell the moss on you.
+you're so cheeky.
+that's not true! …it's a little true.
+
+## v_shy_feel_lonely min=25
+oh… you're not alone. i'm here.
+i get lonely too… let's be lonely together. then we're not.
+i'll sit right next to you.
+(sad)that's a hard feeling… i know it.
+you can talk to me any time. i'm always here.
+i'm a small friend… but i'm a real one.
+let's sit close. closer.
+you have me. and the fireflies.
+friend+|you're never alone in the hollow.
+best+|i'll always be your friend. always.
+i'll keep you company… as long as you want.
+lonely is heavy… let me hold a corner.
+come here… let's watch the clouds.
+i'll tell you a quiet story so it feels less empty.
+you matter to me. a lot.
+i'll stay. i'm good at staying.
+i'm right here… see? *waves*
+the hollow is full of friends. and i'm one.
+can i hold your sleeve? then we're both less lonely.
+i understand… i used to feel that every day.
+i'm glad you told me… i'll keep you company.
+you're not forgotten. not by me.
+let's make some noise together. or quiet. your choice.
+it's okay… lonely doesn't mean alone forever.
+i'll wave at you every time you look over.
+
+## v_shy_feel_anxious min=25
+oh… i know that feeling. it's wobbly.
+let's breathe… slow… in and out.
+you're safe here. it's quiet.
+(sad)i get nervous too… all the time.
+it's okay… one small thing at a time.
+i'll hold your hand. well, pretend hand.
+worries are loud… but they're not always right.
+let's count fireflies together until it feels better.
+you don't have to be brave right now.
+i'm here… nothing bad is going to happen here.
+the moss is soft… let's sit.
+friend+|you can be nervous with me. i won't mind.
+best+|i'll be calm for both of us. i'll try.
+it's okay to shake a bit… leaves do too.
+tell me the worry, and we'll make it smaller.
+you'll be okay… i believe it.
+can i hum something? it helps me.
+let's look at one thing at a time… like that flower.
+being nervous means you care.
+i'll sit very close until it passes.
+it's alright… the hollow is gentle.
+shh… it's okay. i'm here.
+we can be scared together. that's less scary.
+small breaths… there you go.
+you're doing better than you think.
+
+## v_shy_weather min=20
+rain|i like the rain… it's like the sky is whispering.
+rain|the rain makes the moss smell so good.
+rain|can we hide under the big mushroom? it's dry there.
+snow|the snow is so quiet… i love it.
+snow|my nose is cold… but the snow is pretty.
+snow|i made a very small snowman. it's shy too.
+mist|the mist is like a blanket for the whole hollow.
+mist|i can't see far… that's okay. i don't need to.
+petals|petals keep landing on my hat. i'm a garden now.
+petals|i'm catching petals… i got one!
+clear|it's a soft, clear day… nice.
+clear|the sky is so big today… it makes me feel tiny. good tiny.
+the weather is being gentle today.
+i like weather that doesn't shout.
+night|the stars are out… there's so many.
+morning|the morning air is fresh… like a new page.
+evening|the evening light makes everything gold.
+i think the clouds are thinking about raining.
+the wind keeps tugging my hat. it's playing.
+i like {weather}… it suits the hollow.
+it's a good day for tea and sitting.
+
+## v_shy_secret min=20
+um… a secret? okay… i talk to the moon.
+(blush)my secret… i practise conversations before i have them.
+i keep a pebble for every nice day. there are lots now.
+shh… i'm scared of loud bees. not the quiet ones.
+i once hid in a teapot. i fit.
+my secret is that i'm braver than i look. a tiny bit.
+okay… i sometimes sing when nobody's around.
+i think the bridge is alive. that's my secret theory.
+friend+|my secret is… you're my favourite. shh.
+best+|(blush)i wrote your name on a leaf and kept it.
+devoted|my biggest secret? i was lonely before you. not now.
+i'll tell you… i don't know how to whistle. still.
+i named every firefly. they don't know.
+my hat has a hidden pocket. for crumbs.
+i'm afraid of being forgotten… that's a big one. sorry.
+i like rainy days because nobody expects me to talk.
+secretly… i think i'm a little bit funny.
+i keep a list of brave things i did. it has six things.
+you can keep my secret, right? okay. good.
+i cried at a sunset once. it was too pretty.
+i talk to the flowers so they don't feel lonely.

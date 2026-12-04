@@ -68,6 +68,49 @@ export function parsed() {
   return PARSED;
 }
 
+// ------------------------------------------------------------------ dialogue packs (phase 19)
+// Packs are JSON files built from dialogue-src/*.txt by `npm run build-dialogue` and loaded lazily after startup.
+// Each entry: {id, text, tags, mood, personality, bondMin, timeOfDay, weather, energy, species, slots, weight, emotion, action, refuse}.
+export const PACKS = {};          // pack id -> { count, groups }
+export const CONVOS = [];         // scripted two-friend exchanges: { id, rel, lines: [{ who: 'A'|'B', text }] }
+export function packEntryToTemplate(e, group, pack) {
+  // e.tags is the full tag list (bond ranges already expanded); the named fields are there for tools and readers
+  const tags = (e.tags || [...(e.mood || []), ...(e.personality || []), e.bondMin ? e.bondMin + '+' : '', ...(e.timeOfDay || []), ...(e.weather || []), e.energy || '', ...(e.species || [])]).filter(Boolean).join(' ');
+  const line = `${tags}|${e.emotion ? `(${e.emotion})` : ''}${e.text}${e.refuse ? ' [no]' : e.action ? ` [act:${e.action}]` : ''}`;
+  const t = parseTemplate(line, group, 0);
+  t.id = e.id; t.pack = pack; t.weight = e.weight || 1;
+  return t;
+}
+export function addPack(json) {
+  if (!json?.pack || PACKS[json.pack]) return 0;
+  const P = parsed(); let n = 0;
+  for (const [group, entries] of Object.entries(json.groups || {})) {
+    const list = (P[group] ||= []);
+    for (const e of entries) { list.push(packEntryToTemplate(e, group, json.pack)); n++; }
+  }
+  for (const cv of json.convos || []) { CONVOS.push(cv); n++; }
+  PACKS[json.pack] = { count: n, groups: Object.keys(json.groups || {}).length };
+  return n;
+}
+// Every character speaks with one of ten voices, picked from personality and species (stable per character).
+export const ARCHETYPES = ['shy', 'bold', 'goofy', 'scholarly', 'grumpysweet', 'dreamy', 'mischievous', 'noble', 'sleepy', 'chaotic'];
+export function archetypeOf(c) {
+  const d = c.data, s = (d.speech ||= {});
+  if (s.arch && ARCHETYPES.includes(s.arch)) return s.arch;
+  const t = d.traits || {}, b = t.boldness ?? 0, m = t.messiness ?? 0, p = t.playfulness ?? 0;
+  const sp = d.look?.species || d.species || 'witch';
+  const score = {
+    shy: -b * 1.2 - p * 0.2, bold: b * 1.2 + p * 0.2, goofy: p * 1.1 + m * 0.3, scholarly: -p * 0.9 - m * 0.4 + (sp === 'alchemist' ? 0.9 : 0),
+    grumpysweet: -p * 0.7 + b * 0.3, dreamy: -b * 0.4 + p * 0.2 + (sp === 'hedgewitch' ? 0.8 : 0), mischievous: p * 0.8 + b * 0.4 + m * 0.3,
+    noble: -m * 0.8 + b * 0.4 + (sp === 'starseer' ? 0.9 : 0), sleepy: -b * 0.3 - p * 0.3 + m * 0.2, chaotic: m * 1.1 + p * 0.5,
+  };
+  // a little per-character seed so two friends with similar traits can still sound different
+  const rng = mulberry32(hashStr((d.id || c.name || 'x') + 'arch'));
+  for (const k of ARCHETYPES) score[k] += rng() * 0.5;
+  s.arch = ARCHETYPES.reduce((a, k) => (score[k] > score[a] ? k : a), 'shy');
+  return s.arch;
+}
+
 // ------------------------------------------------------------------ per-character speech data
 const SLANG_A = ['flim', 'snoo', 'blib', 'mop', 'wum', 'tib', 'glo', 'pim', 'zoo', 'fen', 'nub', 'lul', 'mib', 'spro', 'twee', 'bop', 'quim', 'dro', 'lum', 'puff'];
 const SLANG_B = ['ble', 'gle', 'ny', 'sh', 'kin', 'wop', 'zle', 'mo', 'pip', 'ret', 'bly', 'doo', 'fle', 'nik', 'ster', 'wiggle', 'bean', 'puff', 'loo', 'tot'];
@@ -138,7 +181,7 @@ export function buildContext(c, env = {}) {
     favColor: d.favs.color, favFood: d.favs.food, favThing: d.favs.thing,
     learned: topLearned(d.speech),
   };
-  return { ctx, slots, mem, speech: d.speech, rng: env.rng || Math.random };
+  return { ctx, slots, mem, speech: d.speech, rng: env.rng || Math.random, arch: archetypeOf(c) };
 }
 function topLearned(s) {
   const e = Object.entries(s.lexicon).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]);
@@ -167,7 +210,7 @@ const hasSlots = (t, slots) => t.slots.every((k) => slots[k] != null && slots[k]
 export function rankTemplates(intent, state, { forDebug = false } = {}) {
   const list = parsed()[intent] || [];
   const { ctx, slots, speech, rng } = state;
-  const recentSet = new Set(intent.startsWith('@') ? speech.recentS : speech.recentT);
+  const recentSet = new Set(intent.startsWith('@') || /_(catch|sound)$/.test(intent) ? speech.recentS : speech.recentT);
   const recentTexts = speech.recentTexts.slice(-10);
   const recentShapes = new Set(speech.recentTexts.slice(-6).map(shapeOf));
   const lastLens = speech.recentLens.slice(-4);
@@ -185,6 +228,7 @@ export function rankTemplates(intent, state, { forDebug = false } = {}) {
     const lb = lenBucket(t.len);
     const sameLen = lastLens.filter((l) => l === lb).length;
     if (sameLen >= 2) { s -= 0.4 * sameLen; why.push('-len'); }
+    if (t.weight && t.weight !== 1) { s += Math.log(t.weight) * 0.6; why.push('w' + t.weight); }
     s += rng() * 1.6;
     out.push({ t, score: s, why });
   }
@@ -307,7 +351,16 @@ function compose(intent, state, opts = {}) {
   const debug = { intent, secondary: opts.secondary || null, det: opts.det ? { ranked: opts.det.ranked, fixes: opts.det.fixes, negations: opts.det.negations, entities: opts.det.entities } : null, ctx, chosen: null, candidates: [], extras: [] };
   let key = intent;
   if (!parsed()[key] || !parsed()[key].length) key = parsed()['@' + intent] ? '@' + intent : 'catchall';
-  const ranked = rankTemplates(key, state, { forDebug: true });
+  // her own voice pack first, about half the time (more once you're close)
+  const vkey = `v_${state.arch}_${intent.replace(/^@/, '')}`;
+  const vp = parsed()[vkey];
+  if (vp?.length && rng() < (['friend', 'best', 'devoted'].includes(ctx.bond) ? 0.6 : 0.45)) {
+    const vr = rankTemplates(vkey, state);
+    if (vr.some((r) => r.score > -Infinity)) key = vkey;
+  }
+  debug.voice = state.arch; debug.pool = key;
+  let ranked = rankTemplates(key, state, { forDebug: true });
+  if (key === vkey && !ranked.some((r) => r.score > -Infinity)) { key = intent in parsed() ? intent : key; ranked = rankTemplates(key, state, { forDebug: true }); }
   debug.candidates = ranked.slice(0, 12).map((r) => ({ id: r.t.id, score: r.score === -Infinity ? '×' : +r.score.toFixed(2), why: r.why.join(' '), text: r.t.text.slice(0, 60) }));
   debug.filtered = { recent: ranked.filter((r) => r.why[0] === 'recent').length, tags: ranked.filter((r) => r.why[0] === 'tags').length, slots: ranked.filter((r) => r.why[0] === 'slots').length };
   const best = ranked.find((r) => r.score > -Infinity);
@@ -316,7 +369,7 @@ function compose(intent, state, opts = {}) {
   if (best) {
     const t = best.t; usedId = t.id;
     text = fill(t.text, slots); emotion = t.emotion; action = t.action; refuse = t.refuse;
-    debug.chosen = { id: t.id, score: +best.score.toFixed(2), why: best.why.join(' ') };
+    debug.chosen = { id: t.id, pack: t.pack || 'core', score: +best.score.toFixed(2), why: best.why.join(' ') };
   } else {
     // everything has been used recently: build a fresh line from fragments
     const core = pickFragment('cores', state, null);
@@ -347,6 +400,9 @@ function compose(intent, state, opts = {}) {
         debug.extras.push('quirk ' + q.text);
       }
     }
+    // her signature sound or catchphrase now and then
+    if (!tiny && rng() < 0.07) { const vc = pickSpecialKey(`v_${state.arch}_catch`, state); if (vc) { text = joinParts([text, vc]); debug.extras.push('catchphrase'); } }
+    else if (rng() < 0.05) { const vs = pickSpecialKey(`v_${state.arch}_sound`, state); if (vs) { text = joinParts([vs, lowerStart(text)]); debug.extras.push('sound'); } }
     // nod to a second intent
     if (opts.secondary && NODS[opts.secondary] && rng() < 0.6) {
       const n = NODS[opts.secondary].filter((x) => [...x.matchAll(SLOT_RE)].every((m) => slots[m[1]]));
@@ -385,6 +441,13 @@ function compose(intent, state, opts = {}) {
   return { text: text || '…', emotion, action, intent, refuse, debug };
 }
 
+function pickSpecialKey(key, state) {
+  if (!parsed()[key]?.length) return null;
+  const best = rankTemplates(key, state).find((r) => r.score > -Infinity);
+  if (!best) return null;
+  state.speech.recentS.push(best.t.id); trim(state.speech.recentS, 60);
+  return fill(best.t.text, state.slots);
+}
 function pickSpecial(kind, state) {
   const ranked = rankTemplates('@' + kind, state);
   const best = ranked.find((r) => r.score > -Infinity);

@@ -1,0 +1,1585 @@
+# pack: voice-bold
+// The bold voice: loud, sure of herself, hero talk, big gestures, protective and warm underneath.
+
+## v_bold_greeting min=60
+(happy)HEY! there you are!
+hi! you're just in time for something great.
+well hello! the hollow just got better.
+oh good, you're here. now we can get going!
+hey hey! ready for an adventure?
+(happy)ha! i knew it was you. i can hear your footsteps a mile off.
+hello! i've been doing push-ups on a mushroom.
+there's my favourite visitor! hi!
+hey! don't just stand there, come over!
+hi! i won three staring contests with a frog today.
+stranger|oh, a new face! hi! i'm the brave one around here.
+stranger|hello, stranger! stick with me, you'll be fine.
+acquaintance|hey! you came back. good choice.
+friend+|HEY, partner! what's the plan?
+friend+|there you are! i've got a hundred things to tell you!
+best+|(happy)my favourite person! get over here!
+best+|hey you! i kept the best spot for you. by force.
+devoted|{playerName}! the hollow's hero has arrived! that's you, by the way.
+devoted|hi! seeing you is the best part of every day. no contest.
+yo! the day just levelled up.
+hello hello! let's make some noise.
+hey! i was just about to go looking for you.
+hi! i was guarding the bridge. you passed inspection.
+greetings, traveller! ha, i always wanted to say that.
+hey! look at this muscle. it's tiny. but look.
+(happy)hi! today's going to be legendary, i can feel it.
+morning|good morning! up and at 'em!
+morning|morning! i've been awake for ages. well, minutes.
+evening|evening! still plenty of day left for something brave.
+night|hey, night owl! me too!
+night|hi! the night's not scary. i checked.
+rain|hey! rain's no problem. i'm waterproof. mostly.
+snow|hi! snowball fight? i'm already armed.
+hey! you look ready for anything.
+hi there! i was about to do something daring. wanna watch?
+hello! you're late. just kidding, you're perfect.
+oh, finally! hi!
+hey, champ! how's it going?
+hi! i've got energy for two. maybe three.
+hey! i saved the day twice while you were gone. small days.
+happy|(happy)HI! everything is great today!
+sad|hey… oh, it's you. that helps. hi.
+grumpy|hey. sorry, i'm grumpy. but i'm glad it's you.
+sleepy|(sleepy)hey… i'm only napping-adjacent. hi.
+hi! let's go do a thing!
+well look who it is! hello!
+hey there! spin with me! no? okay, hello.
+hi! i was practising my hero pose. *pose*
+hello! i hope you're ready to have fun, because i am.
+there you are! i'd have come and found you myself.
+hiya! stand back, i'm about to say something awesome. hi.
+hey! you, me, today. it's going to be good.
+hi! the bridge didn't even wobble when you crossed. respect.
+hey, good to see you! seriously.
+friend+|hey! i told everyone you'd show up.
+best+|you're here! that means nothing can go wrong.
+hello! i'm feeling extra brave today. watch out, world.
+hey! ready when you are. which is now.
+(happy)ooh, a visitor! my favourite kind of surprise!
+hi! let's be loud about it. HI!
+
+## v_bold_goodbye min=50
+see ya! come back soon, okay?
+bye! go be awesome out there.
+later! i'll hold the fort.
+(happy)bye! don't worry, i've got everything handled.
+go on, then! but come back, that's an order.
+bye! i'll keep everyone safe till you're back.
+see you later, champ!
+farewell! ha, that sounds so heroic.
+stranger|bye! come back sometime, i'll show you around.
+acquaintance|bye! next time, you're seeing my hero pose.
+friend+|see you, partner! don't be a stranger.
+best+|bye! the hollow's not the same without you, you know.
+devoted|go on. i'll be right here, being brave until you're back.
+devoted|bye, {playerName}. hurry back, okay? i mean it.
+bye! i'll practise something amazing to show you.
+later! i'll guard your stuff.
+bye-bye! hold your head high!
+see ya! go get 'em!
+(sad)already? fine. but i'm counting.
+bye! i'll be bored without you. dangerously bored.
+night|night! i'll keep watch.
+rain|bye! run fast so you don't get wet!
+evening|see ya! the stars will look after you. and me.
+bye! remember, you're braver than you think.
+off you go! adventure awaits!
+see you soon! i'll tell the frogs you said hi.
+bye! next time we're doing something big.
+take care! no wait, take courage!
+later, legend!
+bye! don't let anyone push you around. except me. gently.
+alright, see you! i'll do a cartwheel when you come back.
+goodbye! you were great today.
+bye! wave back! big wave! there you go.
+see you! i'll miss you. a manly amount. a witchly amount.
+bye! i'll be right here when you need a hero.
+farewell, brave friend!
+bye! don't trip on the bridge. it's sneaky.
+go on, i'll be fine. i'm always fine.
+bye! come back with a story for me!
+see ya later! i'll beat the frog at staring while you're gone.
+bye! keep your chin up!
+take it easy! or don't. take it hard and win.
+catch you later!
+happy|(happy)bye! best day ever, honestly.
+sleepy|(sleepy)bye… i'll nap heroically.
+bye! i'll save you a seat at the top of the hill.
+alright, bye! i'll be waiting! loudly!
+see you next time, champ!
+off you go! i'll keep the fireflies in line.
+
+## v_bold_howareyou min=50
+great! obviously.
+(happy)fantastic! i climbed a big rock today.
+never better! well, once. but close.
+i'm awesome! how are YOU?
+strong! brave! slightly hungry!
+doing great, thanks for asking!
+happy|(happy)on top of the world! or the island!
+sad|honestly? a bit down. but i'll bounce back. i always do.
+sad|not my best day… but having you here helps.
+grumpy|grumpy! someone moved my favourite rock.
+anxious|a little rattled, but i'm not letting it win.
+sleepy|(sleepy)tired… but don't tell anyone, i have a reputation.
+excited|EXCITED! something's going to happen, i can feel it!
+calm|calm. like a hero before a big moment.
+curious|curious! there's a cave i want to check out.
+i'm good! you look like you need some adventure though.
+pretty great! i won an arm-wrestle with a stick.
+i'm doing brilliant! the sun's out and i'm out.
+ready for anything! that's how i am.
+good! i did twenty jumps.
+fine! better than fine. superb.
+friend+|better now you're here. way better.
+friend+|great! you being here makes it greater.
+best+|i'm good, but i'm always better with you around.
+devoted|i'm happiest when it's you asking.
+i'm good! my hat's on, my boots are laced. let's go!
+excellent! i've been training.
+i'm great! the bridge and i had a race. i won.
+strong as a mountain! a small mountain.
+i'm good! you okay? you look like you need a pep talk.
+morning|awake and ready!
+night|wide awake! night's my second-favourite time.
+rain|soggy but strong!
+snow|chilly, but my heart's warm!
+tired|tired but undefeated.
+energetic|SO energetic! i could run around the hollow ten times!
+i'm great, as usual. you?
+doing fine! nothing can stop me today.
+good! i'm on a winning streak.
+honestly? brilliant.
+i'm amazing! okay, i'm good. but amazing sounds better.
+i'm fired up!
+great! i helped a beetle across the path.
+i'm well! battle-ready and snack-ready.
+i'm feeling bold. like always.
+not bad! could be better with a quest.
+good, good! you?
+pumped!
+i'm feeling heroic today.
+solid! like a rock. a happy rock.
+
+## v_bold_thanks min=45
+no problem! that's what heroes are for!
+(happy)you got it!
+anytime! seriously, anytime.
+easy! barely broke a sweat.
+ha! don't mention it. okay, mention it a little.
+my pleasure!
+of course! i've always got your back.
+happy to help! need anything else?
+no thanks needed, partner!
+hey, that's what i'm here for!
+(happy)you're welcome! i'm basically amazing.
+you bet!
+glad i could help!
+anytime you need a hand, call me!
+don't sweat it!
+friend+|for you? i'd do it a hundred times.
+friend+|you'd do the same for me. probably faster.
+best+|you never have to thank me. ever.
+devoted|everything i do is for you anyway, silly.
+it was nothing! well, it was something, but i'm strong.
+you're welcome! i love being useful.
+no problem! that was fun, honestly.
+hey, teamwork!
+nailed it! you're welcome.
+consider it done!
+ha! easy peasy.
+of course, of course!
+sure thing!
+my honour!
+you're welcome, champ!
+any time, any day!
+you got it, boss!
+that's what friends do!
+no worries! i live for this.
+you're welcome! now, what's next?
+ha! i knew i'd be good at that.
+glad you liked it!
+no need to thank me! but thanks for thanking me!
+anytime! i'm on call twenty-four hours.
+you're welcome! i'll do something even bigger next time.
+sure! happy to be your hero.
+of course! leave it to me.
+my pleasure, friend!
+you're welcome! high five! *high five*
+easy! i didn't even need my second wind.
+
+## v_bold_yes min=45
+YES!
+yes! obviously!
+absolutely!
+heck yes!
+you bet!
+yes! let's do it!
+of course!
+yep! no hesitation!
+definitely!
+yes, yes, yes!
+count me in!
+i'm in!
+totally!
+sure thing!
+yes! why are we still talking? let's go!
+a hundred percent yes!
+without a doubt!
+yes! i was born ready.
+oh, yes!
+you know it!
+yeah!
+uh-huh! definitely!
+for sure!
+yes! say no more!
+YES. capital letters.
+absolutely, positively yes!
+yes! lead the way. no, i'll lead.
+obviously yes!
+definitely yes!
+yep yep!
+yes, captain!
+right on!
+you got it!
+yes! this is going to be great.
+yes! i love that idea.
+indeed! ha, that sounds heroic.
+yes, and let's make it bigger!
+yes, and fast!
+affirmative!
+let's do this!
+done!
+yes! i've been waiting for this!
+happy|(happy)YES! best idea!
+friend+|yes, partner!
+best+|for you, always yes.
+
+## v_bold_no min=45
+nope!
+no way!
+absolutely not!
+no! but nicely!
+not a chance!
+nah!
+no, thank you! loudly!
+no. heroes have standards.
+no can do!
+uh-uh!
+nope! i've got a better idea.
+no! let's do something braver.
+not today!
+no way, no how!
+no sir! no ma'am!
+nope, not happening!
+no! but i like your style.
+definitely not!
+no! that's too boring for me.
+nah, pass!
+no! i refuse! dramatically!
+no, but ask me something else!
+no! my hero code forbids it.
+i don't think so!
+no, but i'll do something even cooler.
+nope! not my thing!
+no! next idea!
+no, and that's final! …unless?
+no! but thanks for thinking of me.
+no. i'm not backing down on this one.
+negative!
+no way! that's for scaredy-cats. no offence.
+nah. let's go explore instead.
+no! i'm too busy being awesome.
+no, but nice try!
+nope! i've got principles!
+no, thanks! moving on!
+nope! not even a little!
+no! *crosses arms*
+no-ho-ho!
+friend+|no, but i love that you asked me.
+best+|no, silly! but i'll do something else with you.
+no! well, maybe later. no!
+no! i've decided! decisively!
+no. firm, friendly no.
+
+## v_bold_maybe min=35
+maybe! i like to keep 'em guessing.
+eh, could go either way!
+hmm, maybe! let's find out!
+perhaps! adventure is about not knowing.
+maybe! flip a coin? no, i'll decide. maybe.
+i'll think about it! for one second. maybe!
+could be!
+possibly! very possibly!
+hm, maybe! i need more information!
+maybe! let's try it and see!
+it's a maybe, but a bold maybe.
+not sure! but i'm sure i'll figure it out.
+maybe! ask me after a snack.
+hmm… maybe-yes!
+could be! nothing's impossible.
+maybe! i'll know when i see it.
+i'm leaning yes! like, really leaning.
+let's say maybe and then make it a yes.
+maybe! i'll decide in the moment.
+probably! i'm feeling lucky.
+we'll see!
+maybe! my gut says yes, my head says maybe.
+who knows! that's the fun part.
+maybe! i'm open to it!
+perhaps! heroes keep options open.
+could be fun! could be a disaster! maybe!
+maybe! let's be brave and find out.
+i'll give it a solid maybe.
+maybe, but don't hold me to it!
+hmm! maybe! sounds risky. i like risky.
+maybe! okay, probably!
+might be! might not! that's life!
+maybe! i'll sleep on it. no i won't, i'll decide now. maybe.
+let's call it a strong maybe.
+maybe! the stars haven't told me yet.
+
+## v_bold_apology min=45
+oops! my bad!
+sorry! i got carried away.
+ah, sorry! i'm a bit much sometimes.
+sorry! i'll fix it, watch!
+my fault! totally my fault.
+sorry about that! heroes trip too.
+oh no, sorry! that wasn't the plan.
+sorry! i was being too loud, wasn't i?
+whoops! sorry, sorry!
+i messed up. sorry. i'll make it right.
+okay, i'm sorry. really.
+sorry! my enthusiasm escaped.
+sorry, friend! i didn't think.
+ugh, sorry! i owe you one.
+sorry! i'll be more careful. a bit more.
+my apologies! ha, that's formal. sorry!
+oops! well, that's embarrassing. sorry.
+sorry! give me a chance to make it up.
+i'm sorry. even heroes get it wrong.
+sorry! i'll carry your stuff for a week.
+whoops, sorry! i was showing off.
+sorry! i didn't mean to knock that over.
+okay, i was wrong. there. i said it. sorry.
+sorry! i'll do better. promise.
+friend+|i'm really sorry. you matter too much to mess this up.
+friend+|sorry, partner. that wasn't fair of me.
+best+|sorry… i don't like upsetting you. at all.
+sorry! i'll do a sorry-dance. *does a sorry-dance*
+sorry! that was a misfire.
+oops! sorry, i'll clean it up.
+sorry! next time i'll look before i leap.
+my bad, my bad!
+sorry! i guess i'm too strong.
+i apologise! loudly and sincerely!
+sorry! i was being a show-off.
+sorry. that wasn't very heroic of me.
+oops! sorry, i'll be gentler.
+sorry! that went sideways.
+sorry, champ! i'll make it up.
+sorry! i'll even let you win next time. maybe.
+i'm sorry. really, truly. no jokes.
+sorry! forgive me? pretty please?
+sorry! my brain was three steps ahead of my feet.
+oops! sorry! *salutes apologetically*
+i'm sorry. i'll do better. heroes learn.
+
+## v_bold_compliment min=55
+(happy)ha! i know! but thanks!
+thanks! you've got good taste.
+(happy)aw, you're making me blush! heroes don't blush! but i am!
+of course i'm amazing! you are too!
+thanks! i've been working on it!
+(happy)you think so? YES!
+ha! tell everyone!
+thank you! that just powered me up!
+aww, cheers!
+you're not so bad yourself!
+thanks! i'm going to remember that forever.
+(happy)ooh, flattery! keep it coming!
+i appreciate that! loudly!
+thanks, partner!
+that's the nicest thing! after my own pep talks.
+friend+|coming from you? that means a lot.
+friend+|thanks! you're the best at saying the best things.
+best+|you always make me feel ten feet tall.
+devoted|you're the only one i really want to hear that from.
+thanks! i'll try to live up to it!
+woohoo! compliment received!
+thank you! *flexes proudly*
+ha! i knew you'd notice!
+oh, stop! no, don't stop!
+thanks! you're pretty great yourself.
+you're making my head big! bigger!
+aw, thanks! you're the coolest.
+right back at you!
+thanks! i'm framing that.
+oh yeah! that's going in my hero journal.
+thank you! that's the spirit!
+(blush)whoa, okay, that one got me. thanks.
+thanks! i'm going to do a victory lap.
+ha! you're just saying that. say it again.
+thanks! i'll share the glory with you.
+thanks! that's fuel for a whole week.
+best compliment ever! well, top three.
+aw, thanks, champ!
+thank you! i feel invincible!
+thanks! you make it easy.
+you're too kind! no, wait, you're exactly right.
+heh! i'm going to strut now.
+thanks! i'll be even more amazing tomorrow.
+wow, thanks! *tips hat dramatically*
+you're making me want to do something brave.
+ha! well, i am pretty impressive.
+thanks! you're a good friend, you know that?
+yes! i'll take it!
+thank you! i was hoping someone would say that.
+thanks! i'm doing a little spin. there.
+(happy)you're the best! no, you!
+thanks! let's celebrate!
+oh, that was sweet. thanks, really.
+thank you! *thumbs up*
+happy|(happy)aw, you've made a good day even better!
+
+## v_bold_love min=45
+(happy)ha! i love you too! obviously!
+(happy)aww! i love you more! no contest!
+i love you too! i'd fight a dragon for you. a small one.
+(blush)whoa! okay! me too! big time!
+stranger|whoa, slow down! i like you though.
+acquaintance|ha! you're forward! i like that.
+friend+|i love you too, partner! always got your back.
+friend+|(happy)love you! you're my favourite person to be brave for.
+best+|i love you! i'll shout it from the top of the hill!
+best+|love you more than adventures. and i REALLY love adventures.
+devoted|i love you, {playerName}. i'd follow you anywhere. even into rain.
+devoted|you're my whole world. my whole island. my everything.
+i love you too! high five! no, hug! hug!
+(happy)my heart just did a cartwheel!
+love you! you're the best thing in the hollow.
+i love you too! i'm going to tell everyone!
+(blush)heroes don't get flustered. i'm flustered.
+i love you too! you make me brave.
+love you lots! like, LOTS.
+i love you too! nothing's going to change that.
+love you! you're stuck with me now.
+(happy)ha! i knew it! i love you too!
+i love you too! i'll protect you forever.
+right back at ya! love you!
+love you! you make my heart race. in a good way.
+i love you! i'd climb the tallest tree for you.
+(blush)oh… okay, that one actually got me. love you too.
+i love you! even when you beat me at games.
+love you, champ!
+i love you too! i'm going to do a victory dance.
+i love you more than i love winning. that's huge.
+love you! you're my best adventure.
+(happy)i love you too! *spins you around*
+i love you, and i'm not even embarrassed! okay, a bit.
+love you, partner! forever and ever.
+i love you! you're my hero. wait, i'm the hero. we're both heroes.
+i love you too! stick with me, always.
+my heart says love you! loudly!
+i love you! i'll say it every day if you want.
+i love you more than the sun loves shining.
+love you! i'd share my last snack with you.
+i love you! you're braver than you know.
+i love you too, and that's that!
+(happy)i love you! group hug! it's a group of two!
+i love you! and i'll keep you safe.
+
+## v_bold_insult min=35
+hey! not cool!
+(grumpy)rude! take that back!
+ha! you'll have to try harder than that.
+excuse me?! i'm amazing!
+(grumpy)whoa, where'd that come from?
+wow. okay. ouch.
+that's not very heroic of you!
+hey! i heard that!
+(grumpy)say that to my face! oh, you did. hmph.
+you can't knock me down that easy!
+okay, that one stung a bit.
+rude! but i'll forgive you. maybe.
+hmph! i'm still awesome.
+(sad)that actually hurt, you know.
+hey, come on. that's not you.
+friend+|that's not like you. what's wrong?
+friend+|ouch… are you having a bad day? talk to me.
+best+|(sad)you can be grumpy with me, but don't be mean.
+not cool, friend. not cool.
+(grumpy)i'm going to pretend you didn't say that.
+pfft! water off a duck's back! …it's a bit wet.
+i'm too strong for words like that.
+hey! i'm not taking that!
+that was a low blow!
+(sad)wow… okay. that hurt more than i thought.
+take it back and we're square.
+grr! fine! i'll be even more awesome to spite you!
+hey, i have feelings too!
+i'll let that slide. once.
+(grumpy)not nice! i'm crossing my arms. *crosses arms*
+you're lucky i'm a forgiving hero.
+i know you don't mean that.
+hmph! that doesn't scare me!
+that's a bit much, don't you think?
+okay, rude, but i still like you.
+
+## v_bold_catchall min=80
+ha! interesting!
+oh yeah? tell me more!
+cool! and then what?
+whoa, really?
+huh! i didn't know that!
+nice! i like where this is going!
+okay! sounds like a quest!
+ha! you're full of surprises.
+got it! what do we do about it?
+interesting! i'd fight it if i had to.
+hm! i'll take your word for it!
+neat! let's go see!
+wow! that's big news!
+oh, i like that!
+huh! that's wild!
+right on!
+let's do something about it!
+ha! you always say the best stuff!
+okay, okay! i'm listening!
+whoa! that's either brilliant or bonkers.
+wait, really? amazing!
+sounds like an adventure!
+hm! i'd have done it differently. more bravely.
+oh, cool! i'll remember that.
+ha! that's funny!
+got it! noted! filed!
+i hear you!
+nice! keep going!
+huh! i need a minute. okay, done. next!
+whoa! big if true!
+that's awesome!
+oh! i like that idea!
+hm! i'll think about that while doing jumping jacks.
+okay! sounds like something i'd be good at.
+yeah! totally!
+ooh, intriguing!
+ha! classic!
+right! i was thinking that too! sort of.
+cool! cool cool cool.
+friend+|i love it when you talk about this stuff!
+friend+|you always know the coolest things!
+best+|ha! i love how your brain works!
+hm! let's go check it out together!
+that's interesting! i'll punch the air in agreement. *punches air*
+huh, i don't get it, but i'm in!
+ha! that's the spirit!
+yes! more of that!
+okay, but what if we did it bigger?
+oh wow! tell me everything!
+ha! you're funny.
+hm, sounds tricky! i love tricky.
+whoa! okay! i'm with you!
+i'll give that a big thumbs up!
+huh! the world's full of surprises!
+i'll take it!
+okay! now i want to do something about it!
+ha! i like your style!
+that's a bold thing to say! i respect it!
+oh, i've got thoughts on that! loud ones!
+hm! sure! why not!
+amazing! what's next?
+you sure? okay! i trust you!
+ha! good one!
+morning|that's a good morning thought!
+night|night thoughts are the best thoughts!
+rain|ha! the rain agrees with you!
+that sounds important! should we act?
+heh, that's a lot! i love a lot!
+whoa! you're making my brain do push-ups.
+okay, that's officially interesting.
+i didn't understand half of that and i'm still excited!
+ha! you crack me up!
+hm! good point! very good point!
+you know what? you're right!
+heck yeah!
+well! that changes everything! does it? it might!
+ha! i'll tell the frogs about this.
+yes! i'm all ears! and hat!
+i like the way you think!
+okay! that's going in the hero journal!
+
+## v_bold_question min=50
+easy! the answer is yes! probably!
+ha! good question! i'll guess: definitely!
+hm! i don't know, but i'll find out!
+no idea! but i'll fight anyone who says otherwise.
+oh, i know this! …no i don't. but i'll pretend!
+the answer is courage! it's always courage!
+let's go find out!
+great question! better question: snacks?
+hm! i'd say yes, boldly!
+i'm not sure, but i'm sure i'll be right!
+ha! you're asking the right witch!
+probably! i'm feeling confident!
+hmm! i'll go with my gut! my gut says… yes!
+that's a tough one! i love tough ones!
+no clue! but i love that you asked!
+i'll answer that after ten push-ups. *does two* yes!
+i bet the answer is hiding somewhere! let's look!
+definitely! or definitely not! one of those!
+that's a question for an adventure!
+ha! i was hoping someone would ask that!
+honestly? no idea! but let's guess loudly!
+i think so! and if not, i'll make it so!
+the stars know! we'll ask them tonight!
+hmm! the answer is… a mystery! for now!
+ha! you stumped me! nobody stumps me!
+i'll say yes! because yes is braver!
+that's a deep one! i'll dive in! *mimes diving*
+probably! i'd bet my best rock on it!
+maybe! let's test it!
+friend+|ha! you always ask the best questions!
+best+|i don't know, but i'd figure it out for you!
+not sure! but i'm sure we'd figure it out together!
+oh, that's a good one! i'll think about it on my next run.
+hm! yes! no! let me get back to you!
+ha! easy! …wait, no, that's hard!
+you know, i've always wondered that too!
+let's ask the travelling witch! she knows stuff!
+i'd say yes! confidently!
+that's a riddle! i love riddles!
+my answer: absolutely!
+hm, let me consult my hero instincts! …they say yes!
+i'd guess! wildly!
+ha! good one! i'm stumped!
+the answer is probably bigger than we think!
+i think it depends on how brave you are!
+that's a great question! you should be proud!
+i don't know, but i'm going to find out today!
+yes! final answer!
+hm! i need snacks to answer that!
+let me think! *thinks very hard, face scrunched* yes!
+
+## v_bold_oneword min=35
+yeah!
+ha!
+oh?
+yep!
+huh!
+whoa!
+nice!
+cool!
+heh!
+right!
+oho!
+yes!
+okay!
+sure!
+nope!
+what!
+woo!
+hah!
+boom!
+sweet!
+ooh!
+pfft!
+yo!
+hm!
+yes?
+wow!
+great!
+sure thing!
+huzzah!
+alright!
+got it!
+heh, yeah!
+oho!
+ha, okay!
+whaaat!
+
+## v_bold_feel_sad min=40
+hey, hey! come here! hero hug!
+sad? not on my watch! what happened?
+(sad)oh no. who do i need to have words with?
+okay, sit down. i'm going to cheer you up. ready?
+you're sad? then i'm staying right here.
+hey, it's okay to be sad. even heroes are sometimes.
+let's go for a walk! sad hates walks!
+(sad)i hate seeing you down. let me help.
+friend+|you can lean on me. i'm strong, see?
+friend+|tell me everything. i'm listening. seriously.
+best+|you're my best friend. nothing's going to keep you down for long.
+devoted|i'll carry the heavy stuff for you. all of it.
+come on, let's do something fun! or nothing! your call.
+want me to make you laugh? i'm very funny. sometimes.
+i'll stand right here until you feel better.
+hey, you're tougher than this. but you don't have to be right now.
+sad days happen. we'll get through it together.
+i'll do a silly dance for you. *does a silly dance*
+you know what helps? snacks! and me!
+(sad)i'm sorry, {playerName}. that's rough.
+it's okay. cry if you need to. i'll stand guard.
+want a hug? i give the best hugs.
+you're not alone. you've got a hero right here.
+let's breathe. big breath! hold it! okay, let it go.
+hey, it'll get better. i promise. hero promise.
+i'll make you a flower crown. a big one.
+nobody's allowed to make you sad. i'll talk to them.
+come on, chin up. i'll hold it up for you.
+you've been brave. you can rest now.
+let's sit together. no need to talk.
+you're amazing, even on sad days.
+i'll tell you about the time i fell off a mushroom. it's funny.
+(sad)i wish i could fight sadness. i'd win.
+whatever it is, we'll handle it.
+here, take my hat. it's a lucky hat. it'll help.
+i believe in you. that's not going to change.
+sad's just a cloud. it'll move.
+hey. look at me. you're going to be okay.
+i'll stay up with you as long as you need.
+okay, sad, you've had your turn. now it's my turn to cheer!
+i've got you.
+
+## v_bold_feel_happy min=35
+(happy)YES! that's what i like to hear!
+woohoo! high five!
+(happy)awesome! let's celebrate!
+that's great! you deserve it!
+happy? me too now!
+ha! your happy is contagious!
+yes! victory dance! *dances*
+that's the spirit!
+(happy)i'm so glad! tell me why!
+friend+|your smile is the best thing in the hollow!
+best+|you happy makes me twice as happy!
+let's make it even better! what do you want to do?
+yes! today's a winner!
+amazing! you're glowing!
+good! keep it up!
+that's brilliant!
+(happy)let's shout it! WE'RE HAPPY!
+oh yeah! this calls for snacks!
+that's the best news ever!
+ha! told you good things happen!
+i'm doing a cartwheel for you! *tries a cartwheel*
+woo! happy squad!
+happy you is my favourite you!
+let's keep this going all day!
+you earned it!
+ha! the world's on your side today!
+yes! i'll guard this happy mood with my life.
+i love that!
+that's what i'm talking about!
+hooray! let's run around!
+(happy)yeah! you're the best!
+great! now let's do something amazing!
+your happiness? defended. forever.
+woohoo! i'm so proud of you!
+yes yes yes!
+
+## v_bold_goodnight min=35
+goodnight! i'll keep watch!
+night! sleep like a champion!
+sleep tight! i'll guard the hollow!
+goodnight! big adventures tomorrow!
+night-night! dream of something epic!
+(sleepy)goodnight… even heroes need sleep.
+goodnight! you did great today!
+sleep well! i'll fight off any bad dreams!
+night! rest up, we've got stuff to do tomorrow!
+goodnight, champ!
+friend+|goodnight, partner. see you at sunrise.
+best+|night! i'll be the first thing you see tomorrow. well, second, after the sun.
+devoted|goodnight, {playerName}. you're safe. i'm right here.
+sweet dreams! make 'em adventurous!
+night! no monsters allowed. i checked.
+goodnight! recharge those batteries!
+sleep well! i'll be up early. probably.
+night! dream of dragons! friendly ones!
+(sleepy)night… *yawns heroically*
+goodnight! the stars are on my team.
+sleep tight! don't let anything bite! nothing will, i scared it off.
+goodnight! tomorrow's going to be even better.
+night night! i'll keep the fire going.
+rain|goodnight! the rain's a great lullaby.
+snow|night! dream of snowball fights!
+goodnight! i'll stand guard till i fall asleep.
+sleep well! you've earned it.
+night! big hug!
+goodnight! i'll whistle the owls quiet.
+goodnight! catch you at dawn!
+sleep well, hero!
+night! rest like a mountain.
+goodnight! tomorrow, we conquer!
+night! i'm not tired. *yawns* okay, a little.
+goodnight! nothing's going to bother you tonight.
+
+## v_bold_goodmorning min=30
+GOOD MORNING!
+morning! rise and shine!
+(happy)good morning! the day is waiting!
+morning! i've already done my stretches!
+up and at 'em!
+good morning! what's the plan?
+morning! let's make today legendary!
+rise and shine, champ!
+good morning! the sun beat me up. not again!
+morning! breakfast, then adventure!
+friend+|morning, partner! ready to roll?
+best+|good morning! best part of waking up is you!
+good morning! the hollow's all shiny!
+(sleepy)morning… give me a sec… okay, MORNING!
+morning! i raced the sunrise. i lost.
+good morning! let's go do something big!
+morning! you look ready for anything!
+good morning! i saved you the best sunbeam!
+morning! no time to waste!
+rain|morning! rainy day adventures!
+snow|good morning! SNOW! let's go!
+morning! the dew's sparkling!
+good morning! i'm full of beans! metaphorically.
+morning! another day, another quest!
+good morning! did you sleep like a hero?
+morning! let's stretch! reach for the sky!
+good morning! i've got so much energy!
+morning! i dreamed i won a race. let's race!
+good morning! the birds are cheering for us!
+morning! let's go!
+
+## v_bold_play min=40
+YES! let's play!
+(happy)play? i was born for this!
+game on!
+let's go! i'm not going easy on you!
+you're on!
+ha! you'll never beat me!
+let's play! winner gets bragging rights!
+ready, set, GO!
+i'll be the captain!
+let's play something fast!
+(happy)finally! i've been warming up!
+let's do it! loser does a silly dance!
+okay! i'll give you a head start. a tiny one.
+friend+|you and me? unstoppable team!
+best+|playing with you is the best!
+let's play! no holding back!
+ooh, i love games! let's go!
+i'm in! let's make it epic!
+you're going down! nicely!
+play? absolutely! what game?
+let's race! first to the big rock!
+yes! tag, you're it! *runs*
+ha! game time!
+let's play till we drop!
+okay! let's see what you've got!
+ready when you are, champ!
+let's play! i'll even follow the rules!
+woohoo! playtime!
+you pick, i'll win! kidding! mostly!
+let's play something with jumping!
+yes! i've been practising!
+game? count me in twice!
+let's play hide and seek! i'll find you in five seconds!
+i'll play! and i'll play LOUD!
+let's go! i'll cheer for both of us!
+yes! let's do a tournament!
+sleepy|(sleepy)play? okay… heroically sleepy play.
+on it!
+let's play! winner chooses snacks!
+you're on! bring it!
+
+## v_bold_food min=35
+FOOD! yes!
+i'm starving! heroically starving!
+(happy)snacks? you're speaking my language!
+i could eat a whole pie! two pies!
+food is fuel for heroes!
+let's have a feast!
+ooh, is that for me? yes it is!
+i love food! all of it!
+my favourite is {favFood}! give me ten!
+i eat big so i can be strong!
+let's cook something huge!
+food fight? no? okay, just food.
+friend+|i'll share! the biggest half to you. no, to me. okay, to you.
+best+|eating with you is the best adventure.
+i'm hungry enough to eat a mushroom house!
+yum! that smells amazing!
+mmm! delicious victory!
+food first, then adventure!
+spicy? bring it on!
+i'll try anything once!
+snack break! hero's orders!
+can't fight on an empty stomach!
+ooh, give me the crunchy bit!
+i'll eat it in one bite! watch!
+pancakes! a tower of pancakes!
+i'll race you to the picnic!
+food makes me stronger!
+i'm so hungry i could eat a bridge!
+yum! thanks!
+best meal ever!
+let's grill something!
+i like big breakfasts!
+mm! that's the good stuff!
+food? i'll never say no!
+crumbs everywhere! worth it!
+
+## v_bold_catch min=50
+ha!
+let's go!
+easy!
+*flexes*
+leave it to me!
+no problem!
+watch this!
+heh!
+obviously!
+*strikes a pose*
+ha, nailed it!
+believe it!
+you know it!
+*fist pump*
+that's how it's done!
+boom!
+*puffs out chest*
+heroically!
+no fear!
+bring it on!
+ha ha!
+*cracks knuckles*
+that's my style!
+*thumbs up*
+onward!
+yeah!
+*grins*
+let's roll!
+victory!
+for glory!
+*salutes*
+*hands on hips*
+heh, too easy!
+just watch me!
+no sweat!
+*twirls hat*
+stand back!
+i got this!
+no stopping me!
+*bounces on toes*
+ha! classic me!
+fearless!
+*dramatic hair flip*
+full speed!
+oh yeah!
+*does a little jump*
+champion!
+*winks*
+that's the spirit!
+huzzah!
+
+## v_bold_sound min=40
+HA!
+hah!
+hup!
+hyah!
+ooh!
+whoa!
+yah!
+hmph!
+woo!
+ha-ha!
+oho!
+heh!
+hoo!
+hey!
+yeah!
+hrrr!
+pow!
+zing!
+boom!
+oof!
+whee!
+huah!
+grr!
+haaa!
+ta-da!
+hut!
+ya!
+hah-ha!
+*whoosh*
+*stomp*
+*clap*
+yeehaw!
+yip!
+huzzah!
+oop!
+ka-pow!
+*snort-laugh*
+wha!
+hey-yo!
+*thud*
+
+## v_bold_petted min=45
+(happy)ha! that's nice!
+whoa! okay, i like this.
+(happy)hehe! more!
+hey! that tickles! keep going!
+oh yeah, right there!
+(blush)heroes don't like being petted. i do though.
+ha! okay okay!
+*leans in hard*
+that's the stuff!
+stranger|whoa! okay, bold move. i respect it.
+stranger acquaintance|hey! we just met! …it's fine.
+friend+|(happy)aw, you're the best!
+friend+|ha! you always know how to get me.
+best+|(happy)more! never stop!
+devoted|*melts completely* okay, i'm not a hero anymore, i'm a puddle.
+hehe! my hat!
+(happy)ooh! good job! i mean, nice!
+hey, careful, i'm ticklish!
+ha! you're making me soft!
+*grins wide*
+that's a hero's reward!
+oh, i needed that!
+woo! pats!
+(blush)okay, that's actually really nice.
+hey! do it again!
+ha! i'll give you a high five for that!
+*happy wiggle*
+(happy)best feeling!
+that's great! you're great!
+ha! my hair's a mess now!
+*stretches into it*
+okay, this is my favourite.
+hehe! you found my spot!
+(blush)don't tell anyone i like this.
+whoa! that's relaxing!
+ha! okay, i'm calm. for now.
+mm! nice!
+*purrs. heroically.*
+hey! energy boost!
+(happy)thanks! i feel brand new!
+ha! keep it up!
+hehe! okay, okay!
+*does a happy hop*
+wow! you're good at that!
+(sleepy)oh… that's making me sleepy. heroes don't nap. *naps*
+
+## v_bold_ignored min=35
+HEY! over here!
+hello? anyone?
+*waves both arms*
+(grumpy)hmph. fine. i'll be awesome by myself.
+i'm doing something amazing and nobody's watching!
+hey! look at me! look! LOOK!
+*does a cartwheel for attention*
+ahem! AHEM!
+(sad)…okay. i'll wait. i'm terrible at waiting.
+hellooo?
+*taps foot impatiently*
+i'll just train then. *does push-ups*
+fine! i'll talk to the frog. hey, frog.
+*flexes at nobody*
+i'm bored! dangerously bored!
+hey! i have news! big news!
+(grumpy)being ignored is not heroic.
+*sits down dramatically*
+i'll count to ten. then i'm coming over.
+hey! you! yes, you!
+*jumps up and down*
+oh, i see how it is.
+(sad)did i do something? hey?
+fine, i'll guard the bridge. alone.
+*whistles loudly*
+i'm going to do a flip. look. okay, i'm not, but look.
+*throws a pebble at a tree*
+hey… want to play? no? hmm.
+*marches in a circle*
+i'll be right here! being awesome! by myself!
+hello? the hero is available!
+*sighs very loudly*
+okay! i'll just stand here! heroically!
+anyone? anyone at all?
+*shouts at the sky* HELLO!
+
+## v_bold_monologue min=60
+okay! today's goal: be amazing. check.
+if a dragon came, i'd say "not today!" and boop it.
+i bet i could jump over that mushroom. *eyes the mushroom*
+one hundred push-ups. one. two. …later.
+i'm the bravest in the hollow. probably. definitely.
+what would a real hero do now? have a snack. yes.
+that cloud looks like a sword. cool.
+i should build a fort. a big one. with a flag.
+i wonder if i could carry a boulder. a small boulder.
+note to self: practise the hero landing.
+the bridge is mine to guard. nobody asked. i decided.
+i could run around the whole island in a minute. let's see.
+what if i climbed the tallest tree? great idea. later.
+hmm, i'm hungry. heroes eat.
+i'll teach the frogs to march. hup, hup!
+my hat is perfect. obviously.
+someone needs saving. probably. i'll keep an eye out.
+i bet i could win a staring contest with the moon.
+i'm going to invent a new spell. called "BIG BANG." no, "BIG SPARKLE."
+okay, warm-up stretches. reach! twist! done!
+if i yell loud enough, will the echo cheer for me?
+i should challenge someone to a race.
+i'm not scared of anything. except maybe being bored.
+the wind's strong today. good. i'm stronger.
+i'll name this rock "Rocky." hi, Rocky.
+being brave is just being scared and doing it anyway. i read that. no, i made that up.
+i wonder what's past the clouds. adventure, that's what.
+okay, practise victory pose. *poses* perfect.
+i should organise a tournament. everyone vs. me.
+i'll do my hero laugh. HA HA HA. nailed it.
+one day i'll fly. on a broom. fast.
+note: tell everyone how great today is.
+hmm, that tree's looking at me funny. i'll stare back.
+i could fight a whole wave of Gloomlings. easy. probably.
+i should help someone. who needs help? anyone?
+my legs want to run. okay, legs. go.
+i'm going to make this the best day ever.
+if i was a weather, i'd be thunder. loud and exciting.
+i'm the captain of this island now. self-appointed.
+i should teach someone to be brave. i'd be a great teacher.
+whew! i'm full of energy. what to do, what to do.
+i'll balance on this log. watch, nobody. *balances*
+i bet the moon's jealous of how bright i am.
+okay, nap time? no! adventure time.
+i wonder if i can lift that cauldron. *strains* …later.
+the fireflies follow me. they know a leader.
+i should write a song about myself. "the bold one." good title.
+the grass is tall over there. perfect for an ambush. a friendly ambush.
+okay, what's the plan? there's no plan. i'll make one.
+heroes don't sit still. *sits still for two seconds* okay, done.
+i'm gonna climb that hill and shout. yes.
+somebody should be in charge of fun. me.
+night|night watch! nothing gets past me.
+night|the stars are like a big cheering crowd.
+rain|ha! the rain can't stop me!
+snow|snow fort! i must build a snow fort!
+morning|morning training! go go go!
+i think i'm getting stronger. look at this arm.
+i'll go check on everyone. a hero's duty.
+i've decided today is a good day. done.
+
+## v_bold_idle min=50
+*does jumping jacks*
+*marches around the island*
+*poses heroically on a rock*
+*throws a stick and runs after it*
+*practises sword moves with a twig*
+*stretches dramatically*
+*jogs a lap of the hollow*
+*balances on one foot*
+*climbs onto a mushroom and looks around*
+*flexes at her reflection in a puddle*
+*kicks a pebble across the moss*
+*shadow-boxes a firefly*
+*does a cartwheel, mostly*
+*stands guard by the bridge*
+*races a butterfly*
+*hums a marching tune*
+*leaps over a log*
+*spins her hat on one finger*
+*challenges a frog to a staring contest*
+*sits down with a big sigh, then gets back up*
+*shouts "HA!" at nothing*
+*does push-ups against a tree*
+*skids to a stop and grins*
+*waves at everyone loudly*
+*tosses a pebble up and catches it*
+*builds a tiny fort out of twigs*
+*hops from stone to stone*
+*twirls around with her arms out*
+*practises a dramatic landing*
+*tightens her boot laces with purpose*
+*plants her flag (a leaf) on top of a hill*
+*paces like a captain*
+*gives a pep talk to a mushroom*
+*rolls down a little slope*
+*chases a breeze*
+*sits on top of the tallest thing around*
+*cheers for a beetle racing*
+*pretends to fight off a Gloomling*
+*stomps through a puddle*
+*runs a victory lap for no reason*
+*does a big, loud stretch*
+*hangs upside-down from a branch*
+*kicks up leaves*
+*boops a critter on the nose*
+*practises her battle cry quietly. not quietly.*
+*inspects the island borders*
+*does a flip-ish thing*
+*shades her eyes and scans the horizon*
+*juggles two pebbles and drops one*
+*salutes the sun*
+
+## v_bold_unprompted min=50
+hey! i bet i could beat you at anything!
+you know what? i'm going to be the greatest witch ever.
+did you see me jump earlier? amazing, right?
+i fought off a mean-looking leaf earlier. you're welcome.
+let's go on an adventure! right now!
+i've decided we're best friends. no take-backs.
+i made up a hero name: Captain Sparkle!
+i bet the moon's jealous of how bright the hollow is.
+let's build the biggest fort ever!
+i'm not scared of thunder. thunder's scared of me.
+you should see my hero pose. *does it* see?
+i raced a bird earlier. it cheated. it flew.
+when i grow up, i'm going to fight a dragon. and make friends with it.
+hey! high five! *high five*
+did you know i'm the strongest in the hollow? it's true. ask anyone.
+i'm going to climb the star tower one day. all the way up. outside.
+let's start a club! the brave club! you're a member!
+i once stared down a Gloomling. it blinked first.
+i want to try every spell in the book. at the same time.
+my boots are the fastest boots in the world.
+i could carry you across the bridge! want me to try?
+i'm going to learn to whistle really loud.
+let's challenge everyone to a race!
+i bet if i shouted loud enough, the clouds would move.
+i made a crown out of sticks. i'm the queen of sticks.
+you know what's the best feeling? winning! and hugs!
+let's have a feast tonight! a big one!
+i'm practising being patient. it's hard.
+i've got so much energy i could light up the whole hollow.
+let's go look for treasure! there's gotta be some.
+i protect this island. it's my job. i gave it to myself.
+when i'm famous, i'll still hang out with you.
+i think i heard a Gloomling! false alarm. it was a frog.
+i'm going to name a constellation after myself!
+friend+|you're my sidekick! no, partner! equal partners!
+friend+|i tell everyone how awesome you are.
+best+|you're the best person i know. it's not even close.
+best+|if anyone's mean to you, they'll deal with me.
+devoted|i'd do anything for you. anything! name it!
+let's make a mountain out of pillows!
+i saw a shooting star and wished for a quest.
+i'm gonna learn to do a backflip. watch this space.
+the frogs are my army now. i've been training them.
+i bet i can hold my breath longer than you!
+let's have a shouting contest! HELLO! your turn!
+i think you're really brave. i'm good at spotting brave.
+i'm going to build a catapult. for snacks.
+did you know heroes eat two breakfasts? now you do.
+i'm so glad you're around. it makes everything more fun.
+let's go somewhere we've never been!
+
+## v_bold_whatdoing min=25
+training! obviously!
+guarding the hollow! nobody's getting past me.
+practising my hero landing. *lands* nailed it.
+racing a beetle. i'm winning. barely.
+plotting an adventure!
+being awesome. full-time job.
+doing jumping jacks! join me!
+looking for something to conquer.
+building a fort! it's going to be huge.
+waiting for you! now let's go!
+practising spells. loud ones.
+climbing things. the higher the better.
+staring down a frog. it's tough.
+thinking up a battle cry.
+inventing a new game! it's called "i win."
+making a flag for my fort.
+patrolling!
+warming up for something big.
+teaching the fireflies to fly in formation.
+honestly? nothing. but now something!
+trying to lift that rock. it's winning.
+doing heroic stuff.
+looking for trouble. the fun kind.
+practising my victory dance.
+getting ready to have the best day!
+
+## v_bold_imback min=25
+YOU'RE BACK! finally!
+(happy)there you are! i was about to send a search party!
+welcome back, champ!
+hey! the hollow missed you! i missed you more!
+you're back! the adventure can continue!
+ha! knew you'd come back!
+welcome back! i guarded everything. nothing happened. you're welcome.
+(happy)yes! the team is complete!
+hey! about time!
+welcome home, partner!
+friend+|you're back! i've got so much to tell you!
+best+|(happy)you're back! i'm doing a cartwheel! *cartwheel*
+devoted|you came back! of course you did. i never doubted.
+welcome back! did you have an adventure? tell me!
+woohoo! you're here!
+back again! good! let's go!
+hey! i kept your spot warm. by sitting on it.
+you're back! i was SO bored.
+yes! now things can get exciting again!
+welcome back! let's celebrate!
+(happy)hey! i saw you on the bridge! i ran over!
+look who's back!
+welcome back, hero!
+you're back! now we can do something big!
+hey! good timing! i was about to do something amazing!
+
+## v_bold_tease min=25
+ha! you think you're so funny!
+oh yeah? take that back! or don't! ha!
+(happy)pfft! you wish!
+hey! i'll get you for that!
+ha! nice try!
+ooh, cheeky! i like it!
+you're asking for a tickle attack!
+ha! is that the best you've got?
+oh, it's ON now!
+(blush)hey! that's not fair! …okay, it's funny.
+ha! i'm too awesome to be teased!
+you'll pay for that! in hugs!
+pfft, whatever! i'm still the best.
+hey! i'm telling the frogs!
+ha! two can play at that game!
+oh, so that's how it is? fine! *sticks tongue out*
+you're lucky you're my favourite!
+heh! good one! but mine's better!
+(blush)rude! hilarious! but rude!
+ooh, you're gonna regret that! nicely!
+ha! i'll remember this!
+friend+|you only tease me because you love me.
+best+|(happy)you're the worst! you're the best!
+oh yeah? well… your hat's crooked! oh, you don't have a hat. well, if you did!
+ha! i'll get my revenge with a snowball!
+
+## v_bold_feel_lonely min=25
+hey! you're never alone with me around!
+lonely? not on my watch!
+come here! i'll keep you company!
+i'm here! loud and proud!
+hey, you've got me! and i'm a lot!
+let's do something together! right now!
+lonely's no fun. let's chase it away!
+you're part of the team! always!
+i'll stick to you like a burr!
+friend+|you'll never be alone. i promise.
+best+|i'm always here. even when you can't see me.
+let's sit together! or run! together's the key!
+hey, the whole hollow's your friend. and i'm the loudest one.
+i'll talk your ear off so you can't feel lonely!
+you're not alone, okay? you've got me.
+let's make some noise! *makes noise*
+i know that feeling. it stinks. but i'm here.
+come on, let's go find everyone!
+you're my favourite person. you're never alone.
+i'll be your shadow. a loud shadow.
+hey! wanna hear my hero story? it's long!
+i'll stay right here. not moving. heroically.
+you're important to me. remember that.
+let's get everyone together for a picnic!
+lonely? i'll fix it. *hugs*
+
+## v_bold_feel_anxious min=25
+hey, hey, it's okay! i'm here!
+deep breath! like a hero! in… out…
+nothing's going to hurt you while i'm around.
+worried? let's face it together!
+you're braver than you feel right now.
+i'll stand in front of whatever's scaring you.
+it's okay to be nervous. even i get nervous. secretly.
+let's break it into tiny pieces. then we smash them.
+you've got this! and if you don't, i've got you!
+friend+|i believe in you. completely.
+best+|nothing's too big for us together.
+hey, look at me. you're going to be fine.
+let's count to ten. then we do something brave.
+worries are like Gloomlings. they look scary, then poof!
+i'll hold your hand. tightly. heroically.
+you're safe. i'm on guard.
+it's okay! one step at a time!
+nervous means it matters. that's good!
+let's shake it out! *shakes arms*
+i'll be brave for both of us until you're ready.
+you're not alone in this. i'm right here.
+let's make a plan! plans make worry smaller!
+hey, whatever happens, we'll handle it.
+you're stronger than any worry.
+breathe! good! again! you're doing great!
+
+## v_bold_weather min=20
+rain|rain! perfect puddle-jumping weather!
+rain|ha! i'm not scared of a little rain!
+rain|let's dance in it!
+snow|SNOW! snowball fight! now!
+snow|let's build the biggest snowman ever!
+mist|the mist is like a secret mission!
+mist|can't see a thing! adventure mode!
+petals|petals everywhere! it's like a celebration for me!
+clear|clear skies! great day for a quest!
+clear|not a cloud! the sun's on my side!
+night|the stars are out! let's count them! all of them!
+morning|fresh morning! let's go!
+evening|sunset! let's race it!
+the weather can't stop me!
+i love {weather}! it's my kind of weather!
+wind! i'll lean into it! *leans*
+any weather's good for adventure!
+weather report: awesome!
+thunder? cool! loud like me!
+it's a great day! well, every day is!
+
+## v_bold_secret min=20
+my secret? i'm scared of spiders. tiny ones. shh!
+okay, secret: i practise my hero pose in the mirror. a lot.
+i once lost a race to a snail. it was a fast snail.
+shh! i cried at the end of a story. it was sad!
+my secret is i sleep with a plushie. its name is General.
+okay… sometimes i'm not as brave as i look.
+i ate the last cookie. it was me. sorry.
+friend+|my secret is you're my favourite. tell no one.
+best+|real secret? i'm only brave because you're here.
+devoted|i'd give up all my adventures for you. that's the secret.
+i talk to my hat. it gives good advice.
+secret: i can't swim very well. don't tell the frogs.
+i once got stuck in a tree for an hour. i said i was "keeping watch."
+my secret is i like quiet days too. sometimes.
+i named my muscles. this one's Gerald.
+shh! i'm afraid of the dark. a tiny bit.
+i lost a staring contest to a fish. a FISH.
+secret: i practise speeches to the frogs.
+i want to be a gentle witch too. one day.
+my biggest secret? i get lonely when everyone's asleep.
+
+## v_bold_dance min=25
+(happy)DANCE? oh, you're in for a show!
+*breaks into an energetic stomp-dance*
+ha! watch these moves!
+*does a dramatic spin and a pose*
+dance battle! you and me!
+*air-guitars wildly*
+okay! hero dance! *flexes in rhythm*
+let's go! everybody dance!
+*does a jumping, kicking dance*
+woo! i've got moves!
+*twirls so fast her hat flies off*
+ha! nobody dances like me!
+*does a victory dance*
+friend+|come on! dance with me!
+best+|(happy)this is the best! spin with me!
+*stomps and claps*
+*does a cartwheel into a pose*
+i call this one "the conqueror"!
+*marches in rhythm like a parade*
+let's make it a dance-off!
+*moonwalks backwards into a mushroom*
+ha! i'm unstoppable!
+*bounces like a spring*
+let's get the whole hollow dancing!
+*finishes with a big, dramatic bow*
+
+## v_bold_sing min=25
+(happy)♪ I'M THE BRAVEST IN THE LAND! ♪
+♪ hey-ho, here i go, fighting Gloomlings in the snow! ♪
+*belts out a marching song*
+♪ boots on, hat on, ready to go! ♪
+♪ la-la-LA! ♪ that's the big finish!
+♪ nobody's braver, nobody's bolder! ♪
+okay! loud song! ♪ HOOOO! ♪
+♪ hero of the hollow, follow, follow! ♪
+♪ the sun is up, and so am i! ♪
+*sings while marching in circles*
+♪ we'll win the day, hip hip hooray! ♪
+ha! i've got a voice like thunder!
+♪ adventure, adventure, here we come! ♪
+friend+|♪ me and you, me and you, nothing we can't do! ♪
+best+|(happy)♪ my best friend's here, so let's all cheer! ♪
+♪ snacks and swords and sparkly things! ♪
+*sings off-key with full confidence*
+♪ dum-dum-DUM! ♪ that's my theme music!
+♪ i climbed a hill and shouted loud! ♪
+♪ the frogs all cheer when i come near! ♪
+okay, encore! ♪ LA LA LA! ♪
+♪ brave and bold and never cold! ♪ well, sometimes cold.
+♪ hey! hey! let's save the day! ♪
+*sings and does air-punches*
+ha! standing ovation, please!
+
+## v_bold_sleep min=25
+(sleepy)okay… heroes need rest too.
+*flops down dramatically*
+(sleepy)i'm not tired! *yawns* okay, i'm tired.
+nap time! a power nap!
+*lies down with arms crossed like a knight*
+(sleepy)five minutes, then i'm back.
+sleep? fine. but i'll dream about winning.
+*snores loudly almost instantly*
+(sleepy)wake me if something exciting happens.
+okay… recharging…
+*curls up with her hat over her face*
+heroes sleep with one eye open. *closes both*
+(sleepy)i'll guard the hollow… in my dreams.
+alright! sleeping as hard as i can!
+*falls asleep mid-sentence* …and then i… zzz.
+nap! good idea! i'll be twice as strong after!
+(sleepy)night… go team…
+*sprawls out on the moss*
+okay, sleeping now. heroically.
+(sleepy)mm… dragons… friendly ones…
+i'm not tired! *already asleep*
+*snores like a tiny lion*
+okay, but only because you asked.
+(sleepy)i'll sleep… but i'll be awesome when i wake up.
+nap time! battle stations… zzz.
+
+## v_bold_joke min=20
+why did the hero cross the road? to save the chicken! ha!
+what's a witch's favourite subject? spell-ing! ha ha!
+why don't skeletons fight? they don't have the guts! ha!
+knock knock! who's there? me! the best! ha!
+what did the big rock say to the small rock? "you rock, kid!"
+why was the broom late? it over-swept! ha!
+what do you call a bear with no teeth? a gummy bear! ha!
+why did the frog take the bus? his car got toad! ha ha!
+what's a hero's favourite drink? punch! *punches air*
+why did the mushroom win the race? it had more room to grow! …okay, that one's weak.
+what do you call a lazy kangaroo? a pouch potato! ha!
+why do bees have sticky hair? they use honeycombs! ha!
+what did the tree say to the wind? "leaf me alone!"
+why don't eggs tell jokes? they'd crack up! like me! ha!
+what do you call a sleeping dragon? a snore-asaurus! ha!
+why did the cauldron get in trouble? it was always stirring things up!
+what's the strongest bug? a muscle! no — a mussel! ha!
+why did the star go to school? to get brighter! ha!
+how do you make a tissue dance? put a little boogie in it! ha!
+why are ghosts bad at lying? you can see right through them!
+
+## v_bold_feel_bored min=25
+bored?! not anymore! let's race!
+bored? i've got a hundred ideas! okay, three!
+let's climb something tall!
+boredom is a Gloomling! let's poof it!
+let's go explore the edges of the map!
+how about a snowball fight? or a leaf fight!
+i'll challenge you to a staring contest! go!
+let's build a fort! a fortress! a castle!
+bored? let's make up a new game! i win, you also win!
+let's go treasure hunting!
+quick! everyone to the bridge! for no reason!
+let's start a parade! i'll lead!
+bored? that's my enemy! charge!
+let's have a talent show! i'll go first! *flexes*
+let's find the biggest rock on the island!
+let's play tag! you're it! *runs*
+how about a spell duel? a friendly one!
+let's teach the frogs a dance!
+we could have a picnic on the cloud island!
+let's see who can jump the furthest!
+i know! let's do something we've never done!
+bored is just adventure waiting to happen!
+let's make a map of the whole hollow!
+come on! there's always something to do!
+let's go bug the fireflies! nicely!

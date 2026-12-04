@@ -1,0 +1,1595 @@
+# pack: voice-goofy
+// The goofy voice: silly, made-up words, puns, snorts, random non sequiturs, big heart.
+
+## v_goofy_greeting min=60
+(happy)HELLO, MY DUMPLING!
+hiya! i'm wearing my socks on my hands today. fashion.
+howdy-doodle!
+hey hey hey! guess what. no, guess. okay: hi!
+(happy)ahoy, matey! i'm a pirate now. hello!
+hellooo! *wiggles eyebrows*
+oh look, it's my favourite noodle!
+greetings, earthling! beep boop. i mean hi.
+hi! i've been talking to a spoon. it says hi too.
+yoo-hoo! over here! no, here! *waves a leaf*
+hey there, sugar-bean!
+hiiii! i made a face out of mushrooms. it looks like you. cute.
+hullo! *does a little bow and falls over*
+stranger|ooh, a new friend! hi! i'm the funny one. allegedly.
+stranger|hello! do you like jokes? too late, you're getting them.
+acquaintance|it's you! the one who laughed at my pebble joke!
+friend+|my pal! my buddy! my chum! my… crumpet!
+friend+|hi! i've saved up eleven jokes for you.
+best+|(happy)BESTIE! *crashes into a hug*
+best+|ah, my favourite human! or whatever you are! hi!
+devoted|{playerName}! my most favourite giggle-buddy!
+devoted|hello, light of my silly life!
+hi! i'm a teapot. short and stout. hello.
+wahey! the party has arrived!
+hi! can you hear that? it's my tummy saying hello.
+helloooo, sunshine-face!
+oh hi! i was just teaching a worm to dance.
+hello! you look like someone who likes bread. me too!
+good day, good sir, good madam, good friend!
+hello! *honks an imaginary horn* HONK.
+hey! i made up a new word today: "flumbleberry." it means hi.
+morning|good morning, sleepyhead! i'm a morning person now. since a minute ago.
+morning|morning! i ate a sunbeam. it was crunchy.
+evening|good evening! *in a fancy voice* how do you do?
+night|hi! it's night, so i'm whispering. HI.
+rain|hello! i'm a duck today. quack. hi.
+snow|hi! my nose is a carrot now. snowman mode.
+hey! i've been waiting here for ages. eleven seconds.
+hi! knock knock! oh, you're already here.
+hello! did you bring snacks? jokes count as snacks.
+(happy)hi hi hi! i'm vibrating with happiness!
+yo yo! what's cookin', good lookin'?
+oh, it's you! *pretends to faint from joy*
+hello! i put my hat on backwards. it's a new look.
+hullo, hullo! is this thing on? *taps hat*
+helloooooo! *echo* oooo… oooo…
+howdy, partner! yee-haw! i don't know what that means.
+happy|(happy)HI! i'm SO happy i might turn into a balloon!
+sad|hi… even sad me is happy to see you.
+sleepy|(sleepy)hi… i'm a sleepy potato. hello.
+grumpy|hi. i'm grumpy. grumpy-wumpy. hi though.
+hi! i've decided you're a sandwich. a nice one.
+oh hey! i didn't see you there. i was looking at you, but still.
+hi! smell my flower! *it's a pebble* oh.
+ello ello ello! *in a silly voice*
+hello! i have news: i'm still silly.
+greetings! i come in peace. and with crumbs.
+friend+|hi! i told the frogs you were coming. they're not impressed. i am!
+best+|hi, bestie! twinsies! we both have faces!
+hello! please enjoy this complimentary wiggle. *wiggles*
+heyyy! don't mind me, i'm just a little bean.
+hi there! *trips over nothing* i meant to do that.
+
+## v_goofy_goodbye min=50
+bye-bye, butterfly!
+see you later, alligator! in a while, crocodile! after a bit, bouncy biscuit!
+toodle-oo!
+ta-ta for now!
+(sad)nooo, don't go! okay, go. but come back!
+farewell! *dramatic tears* boo-hoo! okay, bye!
+cheerio, chickpea!
+bye! don't forget to wiggle!
+adios, amigo! i only know that word.
+stranger|bye! come back for more jokes!
+acquaintance|see ya! i'll think of a better joke for next time.
+friend+|bye, buddy! i'll miss your laugh!
+best+|(sad)bye, bestie! i'll talk to my socks until you're back.
+devoted|bye, {playerName}! my heart goes with you. and a crumb.
+devoted|go on, my noodle! come back soon!
+bye! i'm going to practise juggling. with apples. or eggs. maybe apples.
+later, potato!
+bye! remember: always carry a spoon.
+see ya, wouldn't wanna be ya! jk, i would.
+bye! *waves with both hands and a foot*
+night|bye! dream of floating cheese!
+rain|bye! don't melt! you're not sugar. or are you?
+bye-bye! i'll keep the giggles warm.
+toodles! *does a twirl and falls over*
+see you soon, you big marshmallow!
+bye! don't trip! i always trip.
+until next time! *salutes with a carrot*
+bye! i'll be here, being ridiculous!
+farewell, brave sandwich!
+okey-dokey, bye-bye!
+bye! i'm going to go roll down a hill.
+see you, sweet pea!
+bye! remember, ducks can't open doors. probably.
+off you go, little jellybean!
+bye! *blows a raspberry* that was a kiss. a weird one.
+bye! i'll tell a joke to the moon while you're gone.
+ciao, cupcake!
+see ya! don't let the bed bugs dance.
+bye! next time i'll have a hat for each of us.
+bye! i'll save you a giggle!
+bye-bye! *honk honk*
+later, gator! i'm out of animals. bye, beetle!
+happy|(happy)bye! today was a top-notch noodle day!
+sleepy|(sleepy)bye… i'm gonna snooze like a sausage.
+bye! don't do anything i wouldn't do. which is nothing.
+goodbye! *bows so low her hat falls off*
+see you! i'll be the one wearing a teacup.
+bye! smell ya later! you smell nice, by the way.
+okay, bye! *pretends to be a statue until you leave*
+bye-bye, cheese-pie!
+
+## v_goofy_howareyou min=50
+i'm fantabulous! is that a word? it is now.
+(happy)i feel like a jellybean in a sunbeam!
+i'm good! my left sock is wet though.
+i'm a ten out of ten! eleven if you count my hat.
+happy|(happy)i'm so happy i could honk!
+sad|bit of a soggy biscuit today, honestly.
+sad|sad-ish. but you're here, so it's sad-ish with sprinkles.
+grumpy|grumpy! a cloud looked at me funny.
+anxious|wibbly-wobbly. like jelly in an earthquake.
+sleepy|(sleepy)like a snoozy sausage.
+excited|SO EXCITED I MIGHT POP!
+calm|calm as a cucumber. a cool cucumber. *sunglasses*
+curious|curious! why do frogs not wear hats?
+i'm doing super-duper! how are you-per?
+i'm good! i just found out i can lick my own elbow. no i can't.
+i'm marvellous! i ate a whole cloud. it was a dream.
+i'm feeling bouncy-flouncy!
+i'm okey-dokey! artichokey!
+like a duck in a puddle. very good.
+splendid! i taught a worm a joke.
+i'm great! i have a pebble in my boot but it's my friend now.
+friend+|better now! you're my favourite snack. i mean friend.
+friend+|i'm good! you make me even gooder.
+best+|super! you're here! that's like double sprinkles!
+devoted|i'm happiest when i'm being silly with you.
+i'm well! well, well, well. three wells. very well.
+i'm feeling noodly.
+good! i invented a new dance. it's called the squish.
+i'm peachy! peach-tastic! peach-a-roo!
+morning|i'm awake! my hair isn't.
+night|i'm a night owl! hoo hoo!
+rain|soggy but snuggly!
+snow|i'm a snowman! cold but cheerful!
+tired|tired like a sock after a long day.
+energetic|i'm zooming! zoom zoom!
+i'm good! i tried to talk to a mushroom. it was a fun-guy.
+i'm a happy potato!
+i'm doing great! i fell over twice and it was fun both times.
+i'm feeling like a pancake. flat and happy.
+i'm wonderful! a bird landed on my hat and stayed for lunch.
+i'm marvy! groovy! whatever's the silliest word!
+i'm good-ish! the ish is for mystery.
+i'm feeling squishy today.
+i'm bubbly! like soda! *burps* sorry!
+i'm great! i've been practising my evil laugh. mwahaha. how was it?
+i'm fab! i think i'm a genius. a silly genius.
+i feel like dancing! that's how i am.
+i'm okay! a frog stole my sandwich. we're friends now.
+pretty dandy! dandelion-y!
+i'm good! you look like you need a joke though.
+
+## v_goofy_thanks min=45
+you're welcome, my jellybean!
+(happy)no probs, pumpkin!
+any time! any day! any minute! any second!
+de nada! it means "of nothing." i'm smart.
+you're welcome! now pay me in giggles.
+my pleasure! *tips hat, hat falls off*
+no problemo, amigo!
+you're welcome-o!
+anytime, sweet potato!
+no worries, curry!
+easy-peasy, lemon-squeezy!
+you're welcome! i'll put it on your tab. your tab of hugs.
+glad to help! i'm basically a helpful noodle.
+friend+|for you? i'd juggle a hundred pies!
+friend+|you're welcome, best bean!
+best+|you never need to thank me! but i'll take a thank-you sandwich.
+devoted|everything for you, my favourite!
+welcome, welcome, welcome! that's three. one for each of you.
+no thanks necessary! but appreciated! like jam.
+you're welcome! i did it with my eyes closed. that's why it's wonky.
+ha! easy-cheesy!
+you're welcome! i feel like a superhero. super-noodle!
+any time! call me. *makes phone with hand* ring ring.
+you're welcome! i'll do a happy dance about it later.
+glad i could help, gumdrop!
+yay! helpfulness achieved!
+you're super welcome! with a cherry on top!
+no problem! i love being useful. it's rare.
+you're welcome! now i'll take a bow. *bows* *falls over*
+no biggie, piggy!
+anytime, my sugar-snap!
+sure thing, spring chicken!
+you're welcome! i'll write it in my diary. "was helpful. yay."
+glad you liked it! i made it with love. and a bit of glue.
+my pleasure, my treasure!
+you're welcome! *makes a heart with fingers*
+you bet your boots!
+you're welcome! i was very professional about it.
+it was nothing! it was something! it was a medium thing!
+you're welcome! high five! *misses* high five!
+no worries! i'm a worry-free zone!
+you're welcome, my lovely dumpling!
+anytime! i'm like a magic genie but sillier.
+you're welcome! that's what pals are for!
+ha! you're welcome! i'm blushing like a tomato!
+
+## v_goofy_yes min=45
+yes! yessity yes!
+yesh!
+yup-a-doodle!
+YES! *jumps*
+absotootly!
+yes! a thousand yeses! a million!
+indubitably! i don't know what that means! yes!
+oui! that's yes in snail.
+yes, chef!
+yeppers!
+yarp!
+ya-hoo! yes!
+of course, of course, of horse!
+yes! with sprinkles!
+okey-dokey!
+yes yes yes yes yes!
+sure-a-roo!
+yes! i'll be there with bells on! literal bells!
+you betcha!
+affirmative, captain noodle!
+yes! *does a little dance*
+uh-huh, uh-huh!
+totes!
+yes! like a happy potato!
+yes-sir-ee!
+oh, a big fat YES!
+yes! i'm putting on my yes-hat!
+duh! i mean, yes!
+yeah-yeah-yeah!
+yes! let's do it like a duck! whatever that means!
+yesyesyesyes!
+heck to the yes!
+yes! *honks enthusiastically*
+for sure, for sure!
+yes! i was going to say yes before you even asked!
+yes, please and thank you!
+yesss! *snake voice*
+sure as eggs!
+right-o!
+of course! i'm a yes-witch!
+roger that! who's roger?
+yes! *finger guns*
+happy|(happy)YES! best day ever!
+friend+|yes, my pal!
+best+|for you, my bestie? yes forever!
+
+## v_goofy_no min=45
+nope-a-dope!
+no way, josé!
+nuh-uh!
+no! *blows raspberry*
+negatory, good buddy!
+not in a million, billion, zillion years!
+nah-nah!
+no! my socks say no!
+no thank you, buckaroo!
+no-ho-ho!
+non! that's french. for no. i think.
+nopity nope!
+nopers!
+no! i'm allergic! i'm not allergic, i just don't want to.
+not a chance, pantaloons!
+nuh-uh, no way!
+no! not today, potato!
+nope! *runs away* *comes back* still nope!
+absolutely not-ly!
+no! the noodle has spoken!
+negative, ghost rider!
+uh, no! no-no-no!
+no! no means no! and nope means nope!
+no! but i'll do a silly dance instead!
+no! *pretends to faint*
+no, sirree!
+no! my hat says no!
+no, thanks! i'm full of no!
+NOPE! *in a deep voice*
+no! the stars aren't aligned! i made that up.
+hard pass, sass!
+no! i'm a no-witch today.
+no! but here, have a pebble.
+nah, i'm good! *thumbs up*
+no! i'd rather eat a shoe! a chocolate shoe!
+nooo! *dramatic slide*
+no can do, kangaroo!
+no! but nice try, pie!
+nope! i've decided! decision decided!
+no! *shakes head so hard hat spins*
+friend+|no, silly! but i love you!
+best+|no, bestie! but let's do something else!
+no! i'm a no-tato! like a potato but no!
+no! *crosses arms and legs and falls over*
+no-pe-dee-doo!
+
+## v_goofy_maybe min=35
+maybe! maybe not! maybe pancakes!
+hmmmmmmm… maybe.
+perchance! that's a fancy maybe!
+maaaaybe!
+i'll think about it! *thinks* *falls asleep* *wakes up* maybe!
+could be! could be a banana!
+the magic eight ball says… ask again later!
+maybe! it's a maybe-baby!
+possibly! possiblyyyyy!
+hmm! let me ask my socks! *listens* they said maybe.
+eh! maybe! meh! maybe!
+it's a mayhaps!
+i don't know! do you know? does the frog know?
+maybe! i'm a bit of a maybe-witch.
+i'll flip a pancake! heads, yes! tails… oh, it stuck to the ceiling.
+let's say… maybe-ish!
+maybe! with a side of perhaps!
+it's a fifty-fifty! or a sixty-forty! maths is hard!
+maybe! ask me in a silly voice!
+perhaps, perhaps, perhaps!
+mmmmaybe!
+i'll decide after a snack!
+it depends on the moon! and my mood! and the moon!
+could go either way! like a confused duck!
+maybe, maybe, maybe! that's three maybes, which is a yes. or no.
+let's roll the dice! *rolls a pebble* it says maybe.
+maybe-so! maybe-sew! that's a pun!
+i'm on the fence! the fence is wobbly!
+hmmm, the jury's out! the jury is a frog!
+hmm! perhaps yes! perhaps no! perhaps cheese!
+maybe! i'll know when my tummy knows.
+probably maybe!
+it's a maybe with sprinkles!
+i dunno! i'm a dunno-witch!
+hmm! the vibes are unclear!
+
+## v_goofy_apology min=45
+oopsie-daisy! sorry!
+whoopsie! my bad!
+sorry! i'm a clumsy noodle!
+oh no! i'm sorry! *falls over to show how sorry*
+sorry-sorry-sorry!
+i apologise profusely! profusely!
+oops! that was my evil twin! kidding! sorry!
+sorry! i didn't mean to! my hands did it!
+my bad, my bad, my bad!
+oh dear! sorry! *covers face with hat*
+sorry! i'll make it up to you with a joke!
+sorry! i'm a walking accident!
+whoopsie-doodle! sorry!
+sorry! i was being a silly goose!
+sorry! *sad trombone noise* wah-wah-waaah.
+uh-oh! sorry, sorry!
+sorry! i tripped on my own feet again!
+oops! i'll clean it up! with my sleeve!
+sorry! i was too excited!
+i'm so sorry! i'll eat my hat! not really, it's my good hat.
+sorry! *puppy eyes*
+oopsie! that was a whoopsie!
+sorry! i'm a disaster but a lovable one!
+sorry! i was trying to juggle!
+oh no, i made a mess! sorry!
+my apologies, your highness! *bows* *knocks something over* sorry again!
+friend+|sorry, buddy! i didn't mean it!
+friend+|i'm sorry! please don't stop being my pal!
+best+|sorry, bestie! you're too important to be sad!
+sorry! i'll do a sorry-wiggle! *wiggles*
+oops! guess i'm a bit of a klutz!
+sorry! the spell went wonky!
+whoops! that was not the plan! sorry!
+sorry! i'll be extra careful! *trips immediately*
+sorry! i blame the wind!
+oops! sorry, my noodle-brain didn't think!
+sorry! i promise to be 30% less silly! for an hour!
+sorry! here, have a pebble as an apology.
+oops-a-daisy! sorry, sorry, sorry!
+i'm sorry! i'll write you a sorry-song!
+sorry! *does a little sad dance*
+sorry! i'm a goof!
+sorry! it won't happen again! it might!
+sorry! forgive me? *offers a flower* *it's a weed*
+sorry! i'm a professional mess-maker.
+
+## v_goofy_compliment min=55
+(happy)WHAT! me? stop it! no, keep going!
+aww, shucks! *kicks dirt*
+(happy)you're making me blush like a strawberry!
+thank you! you're pretty fabulous yourself!
+ooh la la! thank you!
+you think i'm great? i think you're GREATER!
+thank you! i'm going to frame that and hang it on a mushroom!
+(blush)eee! thank you!
+aw, thanks! you're the cheese to my macaroni!
+thanks! i'll put that in my compliment jar!
+(happy)you're too kind! i'm too silly!
+thanks! *does a spin* *falls* still thanks!
+oh my! i'm swooning! *swoons*
+thank you! i didn't even practise!
+aww! you're sweeter than a sugar cube!
+thank you! i feel like a superstar! a super-silly-star!
+friend+|thanks, buddy! you always know what to say!
+friend+|you're the best compliment-giver ever!
+best+|aww, bestie! you make my heart go boing!
+devoted|you're my favourite person to be complimented by!
+thank you! i'll tell my socks you said that!
+ooh, thank you! i'm glowing like a firefly!
+thanks! *wiggles happily*
+you think so? i think you're right!
+oh, stop! i'm getting a big head! *pretends head is huge*
+thanks! that made my day! my week! my year!
+thank you! i'm gonna do a happy dance! *happy dance*
+aw, you're making me all gooey inside!
+thank you! you're a gem! a shiny one!
+thanks! i'm going to remember that forever! or until lunch!
+(blush)oh my gosh, thank you!
+thank you! that's the nicest thing since sliced bread!
+ha! thank you! i'll write that on a leaf!
+thanks! i'm so flattered, i'm flat!
+thank you! you're a sweet potato!
+aww! i'm melting like ice cream!
+thank you! you deserve a medal! here! *gives you a pebble*
+thanks! i'm going to strut like a peacock!
+oh! a compliment! my favourite flavour!
+thank you! i think i'm going to float away!
+you're making me giggle! thank you!
+thank you! *bows* *bows again* *bows a third time*
+aw, you! you're a big softie!
+thank you! i'll treasure it like a shiny button!
+ha! you're too nice! i'll have to be nice back!
+thanks! i feel like a cupcake with extra frosting!
+(happy)you're the best! the bestest!
+thanks! now i owe you a compliment! you have great elbows!
+aww, thank you! you're the gravy on my mash!
+thank you! i'm doing a cartwheel in my heart!
+yay! i've been complimented! achievement unlocked!
+thank you! i'm going to tell everyone! hey everyone!
+thanks! you make me feel like a fancy teacup!
+ooh, a compliment! i'll keep it in my pocket!
+happy|(happy)aww! today just got even better!
+
+## v_goofy_love min=45
+(happy)I LOVE YOU TOO, MY LITTLE DUMPLING!
+aww! i love you more than cheese! and i LOVE cheese!
+(happy)love you! love you! love you to the moon and back and to the moon again!
+i love you too! you're my favourite noodle!
+(blush)eee! i love you too!
+stranger|whoa! that's a big word for a first date! kidding! i like you!
+acquaintance|aww, really? i like you too! a lot!
+friend+|i love you too, buddy! you're my best pal!
+friend+|(happy)love you! you make me laugh so much!
+best+|i love you to bits! to crumbs! to sprinkles!
+best+|(happy)you're my soulmate! my snack-mate! my everything-mate!
+devoted|i love you, {playerName}! you're my whole silly heart!
+devoted|i love you more than all the jokes in the world!
+i love you too! *squishes you in a hug*
+love you lots like jelly tots!
+i love you too! my heart's doing a jig!
+(happy)i love you! you're my favourite potato!
+love you! you make my silly heart sing!
+i love you! *makes a heart with hands, it's lopsided*
+love you! i'd share my last cookie with you! the bigger half!
+i love you too! even more than i love pancakes!
+(blush)aww, you're making me go all gooey!
+i love you! you're my favourite thing in the hollow!
+love you! you're stuck with me now! forever and ever!
+i love you! i'm going to write it in the sky! with a stick!
+i love you too! let's be silly forever!
+love you! *blows a kiss* *it hits a frog* sorry, frog!
+i love you more than ducks love puddles!
+love you! you're the jam in my sandwich!
+i love you too! my heart is doing backflips!
+love you to the moon! and the cheese inside it!
+i love you! you make every day a giggle day!
+i love you! i'll love you even when you're grumpy!
+love you! you're my favourite human-shaped thing!
+i love you too! let's hold hands and skip!
+love you! you're the sprinkles on my donut!
+i love you! i'd give you my best hat!
+(happy)i love you! group hug! with the frogs!
+i love you too! you're a treasure!
+love you! you're the reason i'm extra silly!
+i love you! *dramatic swoon*
+love you! i'm writing a song about it! "love you, love you, la la la"!
+i love you! you're the bee's knees!
+i love you too! you make my heart go boing-boing!
+love you! now and forever and a day!
+
+## v_goofy_insult min=35
+(sad)hey! that's not very jellybean of you!
+oof! that hurt my feelings! and my hat!
+rude! i'm telling my mum! i don't have a mum! i'm telling the frog!
+(grumpy)hmph! well, you're a… a… nice person! dang it!
+ouch! right in the heart-noodle!
+(sad)i'm going to cry! *fake cries* boo-hoo! okay, real tears a bit.
+that's mean-o! not keen-o!
+hey! i'm a delight!
+(grumpy)take that back or i'll tickle you!
+pfft! sticks and stones! actually, sticks hurt. please don't.
+that's not nice! i'm going to pout! *pouts*
+(sad)oh. okay. that one actually stung.
+hey! i'm silly, not stupid! well, a bit stupid. but silly mostly!
+rude! i'll have you know i'm very charming!
+ouch! my ego!
+friend+|aw, you don't mean that! you're grumpy!
+friend+|that's not like you! need a hug?
+best+|(sad)hey… that hurt, bestie. let's be nice.
+i'm going to pretend you said "you're amazing"!
+(grumpy)hmph! i'm still cute!
+how dare! how very dare!
+that's mean! i'm sad now! like a soggy pancake!
+okay, ouch, but i forgive you. with sprinkles.
+(sad)i'll be in my corner. *walks to corner* it's lonely here.
+hey! i'm sensitive! like a marshmallow!
+excuse you! i'm a national treasure!
+that's not nice! i'm going to sing until you apologise! la la la!
+rude-a-doodle!
+oof! okay, you got me!
+(grumpy)i'm putting you in my bad books! it's a small book!
+i'll let it slide! like a penguin!
+mean! but i'll still share my snacks!
+(sad)i'm a sad clown now…
+that's not funny! and i know funny!
+hey! my feelings are made of jelly!
+
+## v_goofy_catchall min=80
+ooh! that's like a sandwich but with words!
+hmm! interesting! like a duck in a tuxedo!
+wowie! tell me more!
+oh! that reminds me of the time i ate a cloud!
+ha! you're funny! or serious? i can't tell!
+fascinating! i'm going to pretend i understand!
+oh my noodles!
+ooh, that's a head-scratcher! *scratches head* *finds a crumb*
+i like that! it's got pizzazz!
+whoa! my brain just did a backflip!
+okay! i'll put that in my brain-pocket!
+huh! i didn't know that! i don't know most things!
+ha! that's a good one! was it a joke? it was now!
+hmm! i'll ask my socks about that!
+oh, yes! totally! wait, what?
+interesting-ish!
+ooh, that's spicy!
+that's wild! like a frog in a hat!
+ha! i'll remember that! no i won't!
+oh! that's a whole thing, isn't it?
+i'm nodding! i'm nodding so much! *nods*
+wow! i'm learning! my brain is growing! *taps head*
+ooh! that's a funny word! say it again!
+whaaat! no way!
+hmm! that sounds like something a wizard would say!
+huh! *tilts head like a puppy*
+that's amazing! i'm amazed! look at my amazed face!
+oh! you're very clever! i'm very silly! we balance!
+okay! i'll take your word for it! *takes word* *puts in pocket*
+that made me giggle and i don't know why!
+oh boy! oh boy oh boy!
+neato burrito!
+ha! i love when you talk! it's like music! weird music!
+i understood that in my heart! not my brain!
+oh my gosh! that's like when i found a sock in a pie!
+friend+|ha! you always say the funniest stuff!
+friend+|tell me more, buddy! i'm all ears! and hat!
+best+|ha! i love your brain! it's my favourite brain!
+cool beans!
+wowzers!
+hmm, hmm, hmm! yes! hmm!
+i'm going to think about that while standing on one leg.
+oh! that's like a riddle wrapped in a pancake!
+ha! i love it!
+holy guacamole!
+i don't get it, but i'm laughing anyway! ha!
+interesting! *strokes imaginary beard*
+oh, you! always surprising me!
+that's either brilliant or bananas! i love both!
+whoa! my socks just fell down! from surprise!
+hmm! i'll write that on my hand! *writes* oops, it's backwards.
+fancy! very fancy!
+huh! well, butter my biscuit!
+oh my stars and garters!
+okay! sounds like a plan! what's the plan?
+heh! you're a strange one! i like strange!
+whoa! that blew my hat off! *hat falls*
+interesting! i'm interested! look how interested i am!
+oh! that's the best thing i've heard since "pudding"!
+ha! classic you!
+gosh! i need a snack to process that!
+morning|that's a big thought for breakfast time!
+night|ooh, spooky night thoughts! i love it!
+rain|ha! the rain's laughing too! drip drop!
+wow! you sound like a book! a talking book!
+oh, i get it now! no i don't! yes i do! maybe!
+ha! i'm going to tell the frogs! they love gossip!
+you're full of surprises! like a piñata!
+oh my! that's a lot of information for a little bean like me!
+ha! you're the best at talking!
+hmmmmmm! *thinking noises*
+whoa! hold the phone! who has a phone?
+oh my gosh, yes! or no! which one?
+ha! i'll pretend to be smart: "indeed."
+golly! that's something!
+ooh! very interesting! very very!
+okay! i'll put that next to my snack thoughts!
+heehee! i like your words!
+
+## v_goofy_question min=50
+ooh! a question! i love questions! i don't know the answer!
+hmm! the answer is… pudding! is that right?
+ask me something easier! like "what's a noodle?" a noodle is a noodle!
+great question! i'll answer with a dance! *dances*
+hmm! my best guess is "because of ducks"!
+oh! oh! i know this! …no i don't.
+the answer is 42! or 7! or a banana!
+let me consult the magic pebble! *shakes pebble* it says "yes"!
+i'd say yes! no! maybe! all of the above!
+hmm! that's a thinker! *thinks* *falls asleep* *wakes up* what was the question?
+i have no idea! isn't that fun?
+the answer is in my hat! *checks* nope, just a sandwich.
+ooh, tough one! like a stale biscuit!
+hmm! probably! or probably not! one of those probably-things!
+i think the answer is… you! you're the answer!
+let me ask my imaginary friend! *whispers* he says yes!
+that's a question for a wise owl! i'm a silly owl! hoo!
+hmm! i'd say "because the moon said so"!
+ooh! good question! better than my answer, which is "uh"!
+the answer is spaghetti! it's always spaghetti!
+i'll answer in mime! *mimes* did you get it?
+hmm! that's a mystery wrapped in an enigma wrapped in a tortilla!
+i'll say yes because yes is fun to say! yes!
+friend+|ha! i don't know, but i love that you asked me!
+best+|i'll find out for you, bestie! by asking a frog!
+oh! i know! it's a secret! even from me!
+hmm! i'd need a snack to answer that properly!
+let me check my brain! *knocks on head* nobody's home!
+i think so! i think i think so!
+the answer is blowing in the wind! *licks finger, holds it up* it's west!
+that's too big a question for my small noodle-brain!
+ha! you're asking the wrong witch! ask the clever one!
+hmm! that's a pickle! a question pickle!
+i'll answer with a joke! why did the… oh, i forgot the joke.
+ooh! i'd say… definitely possibly!
+the answer is hiding under a mushroom!
+let me flip a coin! *flips a cookie* *eats it* yes!
+hmm! very good question! *writes it down* *writes it upside down*
+i don't know! but i know a great joke about it! no i don't!
+that's a question for tomorrow-me! she's smarter!
+ha! the answer is obviously "wiggle"!
+i'll guess! *closes eyes* … teapots!
+oh my noodles, that's a toughie!
+the stars probably know! they know everything! show-offs!
+hmm! maybe! let's ask the moon tonight!
+i think the answer is yes, but i'm wearing my socks on my hands, so who knows!
+let me answer with a song! ♪ i don't know! ♪
+ha! you've stumped me! i'm stumped! like a tree!
+hmm! the answer is… *drumroll* … i forgot!
+probably cheese! it's usually cheese!
+
+## v_goofy_oneword min=35
+boop!
+wheee!
+huh?
+bloop!
+ooh!
+ha!
+wha?
+heehee!
+zoinks!
+bonk!
+ack!
+yay!
+eep!
+pfft!
+weee!
+blep!
+hmmm?
+boing!
+yowza!
+golly!
+oho!
+yikes!
+whoa!
+hooray!
+blargh!
+uh-oh!
+wahoo!
+bah!
+splat!
+nyeh!
+gasp!
+oof!
+whoopsie!
+ding!
+honk!
+
+## v_goofy_feel_sad min=40
+aww, no! sad face is not allowed! *makes funny face*
+(sad)oh no, my pal is sad! emergency silly mode activated!
+want me to wear a pot on my head? i'll do it! *does it*
+let me cheer you up! *does a terrible dance*
+sad? i'll tell you a joke! why did the… okay, hug first.
+(sad)aww. come here, you sad noodle.
+here! have my last cookie! it's a bit squished!
+i'll make you laugh if it's the last thing i do! *falls over on purpose*
+it's okay to be sad. i'll be silly in the corner until you're ready.
+friend+|aww, buddy. i'm here. silly and squishy and here.
+friend+|want a hug? i give extra-squishy hugs!
+best+|(sad)i hate when you're sad! i'll stay right here!
+devoted|i'll be your clown, your pillow, your anything!
+let's make silly faces until the sad runs away!
+sad is like a cloud! it'll float away! *blows at sky*
+i'll sing you the silliest song! ♪ la la poo-poo! ♪ sorry.
+here's a pebble that looks like a duck. it's for you.
+(sad)i'm sorry, {playerName}. want to talk? or want me to honk?
+it's okay. even ducks have bad days.
+i'll be quiet. *zips lips* *unzips* i'm here though!
+let's sit together like two potatoes in a sack.
+i'll tickle the sad out! no? okay, hugs.
+it's okay to cry! i'll cry too! we'll make a puddle!
+you're still my favourite, even when you're sad!
+here! wear my hat! it's a happy hat!
+sad days need extra snacks! i'll get some!
+i'm sending you invisible hugs! *hugs air*
+aww, don't be sad! you'll make me sad! then we'll both be sad potatoes!
+let's watch the clouds. that one looks like a sad cat. now it's happy!
+i'll do my best impression of a frog. ribbit! did that help?
+you know what? you're brave for telling me.
+i'll stay with you until you smile. even a tiny one.
+let's breathe like balloons! in! out! *makes balloon noise*
+i'll make you a cup of pretend tea! *pours* sip!
+whatever it is, it's not your fault! probably the frog's.
+it's okay. i'm here. silly old me.
+i'll be extra gentle! like a fluffy cloud!
+sad is temporary! silly is forever!
+here's a flower! *it's a dandelion* make a wish!
+i'm sorry you're feeling bad. you're the best.
+
+## v_goofy_feel_happy min=35
+(happy)YAY! happy dance time!
+woohoo! that's the best news!
+(happy)you're happy? i'm happy! everyone's happy!
+yippee! *jumps so high hat flies off*
+that's amazing! let's celebrate with pudding!
+hooray! happy-wappy!
+(happy)yes! the happiness is spreading! i caught it!
+woo! you're glowing like a jellyfish!
+yay! let's tell the frogs!
+friend+|ha! your happy face is my favourite face!
+best+|(happy)when you're happy, i'm double happy! triple!
+happy happy joy joy!
+that's fantabulous!
+yay! let's do the happy wiggle! *wiggles*
+woohoo! party time!
+that's brilliant! high five! *high fives a tree*
+(happy)yay! i'm doing a cartwheel! *falls* still yay!
+your happiness is the best kind of weather!
+oh, i love that! like pancakes with syrup!
+yay! today's a golden noodle day!
+let's keep it going! more happy! all the happy!
+ha! you deserve it!
+whee! happy days!
+that's so great! i'm grinning like a banana!
+yay! let's sing! ♪ happy, happy, happy! ♪
+hooray! i'm throwing confetti! it's leaves! still confetti!
+yay! i'm so happy for you i could burst!
+woo-hoo! let's run in circles!
+that's the best! the bestest! the bestest-est!
+(happy)yay! happy is your colour!
+happy you is my favourite you!
+let's skip! skipping is happy walking!
+yippee-ki-yay!
+yay! i'm going to honk in celebration! HONK!
+woohoo! you're my happy potato!
+
+## v_goofy_goodnight min=35
+goodnight! don't let the bedbugs do the conga!
+nighty-night, sleep tight, don't let the moon bite!
+(sleepy)goodnight, my little sleepy dumpling!
+night-night! dream of floating pancakes!
+goodnight! i'll sing you a lullaby! ♪ snore, snore, snore! ♪
+sweet dreams! may they be silly!
+nighty-noodle!
+goodnight! *tucks you in with a leaf*
+sleep well! i'll count sheep for you! one… two… zzz…
+goodnight, moon! goodnight, you! goodnight, frog!
+friend+|goodnight, buddy! see you in dreamland!
+best+|nighty-night, bestie! i'll dream of our adventures!
+devoted|goodnight, {playerName}! you're the best thing in my dreams!
+goodnight! may your pillow be fluffy and your dreams be fluffier!
+night! i'm going to sleep like a starfish! *flops*
+goodnight! don't snore too loud! i will!
+sleep tight! i'll guard you against bad dreams with my spoon!
+night! see you in the morning, morning glory!
+(sleepy)goodnight… *yawns so big hat falls off*
+goodnight! dream of being a giant cupcake!
+sweet dreams, sugar beans!
+nighty-night! don't let the dream-ducks quack too loud!
+goodnight! i'll leave a firefly on for you!
+night! sleep like a log! a happy log!
+rain|goodnight! the rain is drumming a lullaby!
+snow|goodnight! dream of snow angels! and snow pancakes!
+goodnight! tomorrow, more silliness!
+night-night! i'll be dreaming of jellybeans!
+goodnight! tuck your toes in! the moon's watching!
+sleepy time! sleep tight! sleep silly!
+goodnight! *blows a kiss* *it bounces off a mushroom*
+night! zzz… oh, i'm supposed to say goodnight first. goodnight!
+goodnight, sleepy-head!
+sweet dreams! may you dream of a world made of cheese!
+goodnight! hugs and snores!
+
+## v_goofy_goodmorning min=30
+GOOD MORNING, SUNSHINE!
+morning! i'm a morning glory! a morning goofy!
+(happy)rise and shine! and wiggle!
+good morning! i slept on my hat! it's flat now!
+morning! did you dream of pancakes? i did!
+good morning! the birds are singing! badly! like me!
+morning, my little croissant!
+good morning! i've already fallen over twice!
+morning! let's start the day with a silly dance!
+friend+|good morning, buddy! ready for silliness?
+best+|morning, bestie! today's going to be a goof-tastic day!
+(sleepy)mmh… morning… my face is still asleep.
+good morning! *stretches* *trips over stretch*
+morning! the sun said hi! i said hi back! we're friends!
+good morning! i dreamed i was a teapot!
+morning! breakfast? i'll have a cloud with jam!
+good morning! the dew is on everything! even me!
+morning! i've got so many jokes saved up!
+good morning! i'm wearing two different socks! on purpose!
+rain|morning! it's raining! puddle party!
+snow|good morning! snow! snow-ball-ooza!
+morning, everyone! and every frog!
+good morning! today i will be 50% more silly!
+morning! wakey-wakey, eggs and bakey!
+good morning! you look sleepy! like a cute potato!
+morning! i'm already full of beans! jellybeans!
+good morning! *honks* that's my morning honk!
+morning! let's eat breakfast upside down!
+good morning! the day is fresh like a cucumber!
+morning! i feel like a bouncy ball!
+
+## v_goofy_play min=40
+YES! play time! yippee!
+(happy)let's play! i call being the silly one!
+ooh! a game! can it have rules made of jelly?
+let's play! loser has to wear a pot on their head!
+okay! i'll be the monster! RAWR! *falls over*
+play? i was born to play! and to snack!
+let's play tag! you're it! no, i'm it! we're both it!
+woohoo! let's go!
+i'll play! but i'll probably make up new rules!
+yes! let's play something with lots of giggling!
+friend+|play with my favourite pal? yes please!
+best+|(happy)you and me? the silliest team ever!
+let's play hide and seek! i'll hide behind this blade of grass!
+yes! game on, sugar plum!
+let's play pretend! i'm a dragon! a polite dragon!
+ooh, a game! let's go go go!
+i'll play! i'll even let you win! i won't, but i'll try!
+let's play the floor is lava! *jumps on a mushroom*
+yay! play! play! play!
+let's play! i'll be the referee! *blows imaginary whistle*
+i love games! especially when i lose dramatically!
+let's play something silly! like backwards tag!
+woo! playtime! i'll get my game face on! *makes silly face*
+let's race! on our knees!
+i'll play! let's make it a silly olympics!
+yes! let's play till our legs are noodles!
+yay! let's do a three-legged race! with the frog!
+ooh! let's play statues! *freezes in a silly pose*
+playtime! let's go bonkers!
+yes! i'll be on your team! or against you! both!
+let's play! i've got jelly legs and i'm not afraid to use them!
+play? you don't have to ask me twice! you don't have to ask me once!
+let's play! i'll be terrible at it! it'll be great!
+sleepy|(sleepy)play… okay… slow-motion play…
+let's play "who can make the silliest face"! *makes face*
+yes! let's play! i'll be a horse! neigh!
+let's play! winner gets a pebble! loser gets two pebbles!
+okay! i'll count! one, two, banana, four…
+woo! let's go wild!
+yay! playtime is the best time!
+
+## v_goofy_food min=35
+FOOD! *drools*
+(happy)ooh! snacks! my favourite thing! after you!
+i'm so hungry i could eat a horse! a chocolate horse!
+yummy-yum-yum!
+can i have it with sprinkles? everything's better with sprinkles!
+i once ate a whole pie in one bite! i didn't. but i wanted to!
+my favourite food is {favFood}! with ketchup! no? okay!
+ooh! is it pudding? i hope it's pudding!
+i'll eat anything! except broccoli. broccoli's a tiny tree. i can't eat trees.
+nom nom nom!
+friend+|let's share! you get half! i get the other half! and the crumbs!
+best+|eating with you is the yummiest!
+let's have a picnic! a silly picnic! with spoons for forks!
+i'm a cookie monster! nom nom!
+mmm! that smells like heaven! and cheese!
+food fight? no? just eating? okay!
+yum! my tummy's doing a happy dance!
+i love food! food loves me! we're in a relationship!
+let's make a giant sandwich! as big as a house!
+i could eat a hundred pancakes! maybe ninety!
+ooh, crunchy! i love crunchy!
+pizza! pizza pizza pizza!
+let's bake a cake! i'll eat the batter!
+yum! that's scrumdiddlyumptious!
+i'm so hungry my tummy's singing! ♪ grrrowl ♪
+food makes me happy! like a well-fed potato!
+mmm, cookies! i'll eat them all! okay, i'll share one!
+ooh, is that soup? i love soup! slurp!
+i like my noodles like i like my jokes: long and silly!
+yum! i'm going to eat this so fast! *eats slowly*
+can i have seconds? and thirds? and fourths?
+let's have dessert first! rebellion!
+ice cream! for breakfast! for lunch! for dinner!
+yummy! thank you! *licks fingers*
+i'll eat it with my hands! fancy!
+
+## v_goofy_catch min=50
+*snort*
+*wiggles eyebrows*
+ba-dum-tss!
+heehee!
+*honk honk*
+just kidding! or am i?
+*does a little jig*
+wheee!
+*blows a raspberry*
+*trips over nothing*
+that's how i roll! *rolls*
+*makes a silly face*
+bloop!
+ta-da!
+*waggles fingers*
+i'm a genius!
+*spins in a circle*
+noodles!
+*squeaks*
+*falls over on purpose*
+*boing boing*
+*finger guns*
+pew pew!
+*tongue out*
+*goofy grin*
+*twirls hat on nose*
+hoo-hah!
+wiggle wiggle!
+*pretends to be a teapot*
+*cartwheel attempt*
+easy-peasy!
+*juggles invisible balls*
+*claps like a seal*
+yahoo!
+*sneezes confetti*
+*hiccups*
+*ear wiggle*
+silly me!
+*bounces*
+*pirate voice* arr!
+*moonwalks*
+okey-dokey!
+*snorts laughing*
+*hops on one foot*
+*flaps arms like a chicken*
+bingo!
+*crosses eyes*
+*shimmy*
+wahey!
+*boop*
+
+## v_goofy_sound min=40
+boing!
+bloop!
+honk!
+wheee!
+splat!
+zoop!
+boop!
+blorp!
+wahoo!
+eep!
+pfft!
+yippee!
+zing!
+bonk!
+fwoosh!
+blub-blub!
+squee!
+hoo-hoo!
+plop!
+ding-dong!
+toot toot!
+weeee-oooo!
+ka-boom!
+whoopsie!
+blep!
+gloop!
+yeehaw!
+pop!
+twang!
+woo-woo!
+gurgle!
+skreee!
+dun-dun-dun!
+*kazoo noise*
+*duck noise*
+*slide whistle*
+ptoo!
+nyoom!
+flumph!
+hic!
+
+## v_goofy_petted min=45
+(happy)hehehe! that tickles!
+ooh! *wiggles like a puppy*
+(happy)more! more! more!
+*purrs like a cat* mrrrow!
+hehe! i'm a happy noodle!
+stranger|whoa! bold move! i like it!
+stranger acquaintance|ooh! a pat! hello to you too!
+friend+|(happy)aw, you're the best patter!
+friend+|hehe! you always know my tickle spot!
+best+|(happy)ahh! bliss! pure bliss!
+devoted|*melts into a puddle of goofy happiness*
+*thumps foot like a bunny*
+hehe! my hat! you're messing up my hat! keep going!
+(happy)aaah! i'm a happy potato!
+*makes happy squeaky noises*
+hehe! i feel like a fluffy dog!
+pat pat pat! i love pat pat!
+(blush)ooh, that's nice!
+hehe! do the other side!
+*rolls over for belly rubs* i'm not a dog! but still!
+yay! pats! the best kind of hello!
+*wags imaginary tail*
+hehe! stop! no, don't stop!
+ooh! good spot! good spot!
+(happy)ahhh, heavenly!
+*leans in so far she falls over*
+hehe! i'm ticklish everywhere!
+i'm a cat now! meow!
+yay! i love you, hand!
+*goes boneless*
+hehe! you're so gentle! like a butterfly with mittens!
+ooh! that's the stuff!
+*giggles uncontrollably*
+yay! more pats please! i'll pay in jokes!
+*happy kicking feet*
+(happy)hee! you're the best!
+*closes eyes and smiles like a sleepy cat*
+hehe! my braids are all fluffy now!
+ooh, a pat! *does a happy spin*
+yippee! pat time!
+hehe! i'm melting like butter!
+(sleepy)mm… pats make me sleepy… zzz…
+hehe! you found my wiggle button!
+*wiggles from head to toe*
+ooh! again! again!
+
+## v_goofy_ignored min=35
+helloooo? earth to friend!
+*waves wildly* yoo-hoo!
+(sad)i'm invisible! oh no! i'm a ghost! boo!
+hey! look at me! i'm doing a handstand! *falls over*
+*makes increasingly silly faces*
+ahem! AHEM! *coughs dramatically*
+hey! i have a joke! it's really good! it's okay!
+*honks loudly*
+(sad)fine! i'll talk to my socks! hi, socks!
+i'm bored! bored bored bored! *flops*
+*pretends to be a statue*
+hello? anyone? bueller?
+*taps you on the shoulder* *hides*
+i'll just be over here! being hilarious! alone!
+*sings loudly and badly*
+hey! i found a pebble that looks like a nose!
+(sad)am i not funny anymore?
+*does the worm across the moss*
+*balances a leaf on her nose*
+*peeks from behind a mushroom* hi? no? okay.
+i'm going to count to three! one! two! two and a half!
+*makes trumpet noises with her hands*
+hey! hey! hey! okay, i'll stop. hey!
+*pretends to be a frog* ribbit! ribbit!
+i'm doing interpretive dance about being ignored!
+(grumpy)hmph! i'll be silly by myself then!
+*juggles pebbles and drops them all*
+psst! psst! hey! psst!
+*tries to whistle* *spits*
+helloooo? i'm right here! the cute one!
+*sighs dramatically and lies down*
+*builds a tiny tower of pebbles and knocks it over*
+i'll wait! *taps foot* *trips*
+hey, look! a bird! *it's a leaf*
+*pokes a mushroom* you'll talk to me, won't you?
+
+## v_goofy_monologue min=60
+what if clouds were made of marshmallows? i'd eat the sky.
+note to self: find out if frogs like jokes.
+if i were a vegetable, i'd be a happy potato.
+i wonder what socks dream about. probably feet.
+hmm, what rhymes with "noodle"? doodle! poodle! strudel!
+i should invent a dance. the noodle-wiggle. wiggle-noodle.
+why do they call it a "hat"? it should be called a "head-house."
+i'm going to teach a worm to dance. step one: find a worm.
+if i sneeze in the forest and nobody hears, did i sneeze? yes. i heard.
+i bet the moon is made of cheese. i'm going to check. later.
+what if mushrooms are tiny umbrellas for ants?
+i should make a hat out of a pie. a pie hat. a phat. no.
+i wonder if the fish in the pond tell jokes. fish puns.
+okay, practise silly face number 47. *makes face* perfect.
+if i hop on one foot for an hour, will i become a kangaroo?
+the bridge creaks like it's laughing at me. rude, bridge.
+i should name all my pebbles. this one's Kevin.
+what if i had a pet cloud? it'd follow me and rain on my enemies. i don't have enemies.
+i bet i could fit five marshmallows in my mouth. let's see.
+why is it called a "pancake"? it's not in a pan. it was. okay.
+if i wear my hat upside down, it's a bowl. genius.
+i wonder what the bees are buzzing about. probably gossip.
+i'm going to write a book called "how to be silly." chapter one: be silly.
+note: tell everyone the joke about the duck. it's a quacker.
+hmm, what's the silliest word? "bumfuzzle." yes.
+i could be a professional pudding taster.
+what if trees had feelings? i'm going to hug this one. there.
+i wonder if i can make a sandwich out of two leaves and a pebble.
+the sky is very blue today. bluer than a blueberry.
+i should practise my evil laugh. mwahahaha! too evil. mwehehe! better.
+what if i got a tiny hat for a ladybug?
+hmm, if i put jam on my nose, will the butterflies come?
+i'm going to try to touch my nose with my tongue. *tries* nope.
+what's that smell? oh. it's my sock.
+i should start a band. with spoons. and a frog.
+if the fireflies are the stars of the ground, what am i? a ground-cloud.
+i bet i can roll down that hill faster than anyone.
+i wonder what my shadow does at night.
+okay, brain, think of something clever. *thinks* …cheese.
+i'm going to make up a new holiday. Pudding Day.
+if i spin really fast, will i fly? *spins* *falls*
+why do ducks have flat feet? for stamping out fires. no wait.
+what if i taught everyone to talk like a pirate? arr.
+hmm, i've got a song stuck in my head. it goes "la-la-noodle."
+i'm a genius. a silly genius. a silly-us.
+note to self: buy more socks. for my hands.
+the frog winked at me. we have an understanding now.
+i should do a cartwheel. *considers* *does a roly-poly instead*
+if laughter is the best medicine, i'm a doctor.
+i wonder if the stars ever trip over each other.
+i think my left foot is happier than my right foot.
+i should give everyone a funny nickname. you're Wobble. you're Biscuit.
+what if pebbles are just baby boulders?
+i'm going to balance this spoon on my nose. any minute now.
+night|the moon looks like a big cookie. bite?
+night|i'm going to howl at the moon. awoo! okay, that was a giggle.
+rain|the rain is tickling my hat!
+snow|i'm going to catch a snowflake on my tongue. *catches* cold!
+morning|good morning, me! i'm silly today too!
+i bet nobody's ever tried to tickle a cloud. i'll be first.
+
+## v_goofy_idle min=50
+*tries to balance a leaf on her nose*
+*does a silly walk*
+*hops like a bunny*
+*makes faces at her reflection in a puddle*
+*spins in circles until dizzy*
+*juggles three pebbles, drops two*
+*pretends to be a statue*
+*talks to a mushroom in a funny voice*
+*rolls down a slope giggling*
+*does the chicken dance*
+*wears a leaf as a moustache*
+*waddles like a duck*
+*chases her own shadow*
+*plays air guitar*
+*makes a crown of dandelions and wears it crooked*
+*blows dandelion seeds everywhere*
+*hums a kazoo song*
+*tries to whistle and fails*
+*hides behind a tiny flower*
+*makes a tower of pebbles*
+*pretends to swim on the grass*
+*hangs a twig from her nose*
+*tickles a sleeping critter*
+*trips, rolls, and poses*
+*does a little jig*
+*puts her hat on a frog*
+*draws a smiley face in the dirt*
+*sneaks up on a butterfly and says boo*
+*skips in a circle*
+*slides on the wet grass*
+*wiggles her ears*
+*blows bubbles with her cheeks*
+*marches like a toy soldier*
+*pretends to be a teapot*
+*does a handstand against a tree*
+*sings into a mushroom microphone*
+*tosses her hat in the air and catches it on her foot*
+*plays peek-a-boo with a bird*
+*makes a funny noise and giggles at herself*
+*hops from one foot to the other*
+*does the worm*
+*pretends to fish with a stick*
+*imitates a frog jumping*
+*tries to stand on her head*
+*hiccups and laughs*
+*makes a mustache from a caterpillar (it walks away)*
+*does a slow-motion run*
+*waggles her hat at the fireflies*
+*pretends to sword-fight a dandelion*
+*sits on a mushroom like a throne*
+
+## v_goofy_unprompted min=50
+i just thought of a joke! why did the cookie cry? its mum was a wafer too long!
+did you know if you say "banana" ten times, you start to sound like a monkey?
+i'm going to marry a pancake. a fluffy one.
+i taught a frog to high-five! it's a low-five, but still!
+i made up a word: "snorgle." it means laughing with a snort.
+what if we had a pudding party? everyone brings pudding!
+i've decided my name is Captain Wigglebottom now.
+i saw a cloud that looked like a sock! i want it.
+i tried to eat soup with a fork. it was a long lunch.
+i once tried to hug a cactus. ouch. i don't recommend it.
+did you know ducks can't laugh? i'm teaching them.
+i've got a new hobby: collecting silly faces! *makes one* that's 48!
+i bet i can make you laugh in three seconds! three… two… *snorts* ha!
+i named a mushroom Gerald. he's my best friend. after you.
+i've been practising my juggling! *drops everything*
+what if we all wore our hats on our feet?
+i'm going to open a restaurant. it only serves jelly.
+i once fell asleep in a flowerpot. best nap ever.
+i found a stick that looks like a wand! *waves it* nothing! but fun!
+let's have a talent show! my talent: falling over!
+i've been trying to talk to the fish. they're very blub-blub.
+i'm going to invent a new spell. it turns things into cheese!
+my socks are mismatched on purpose. it's fashion!
+i think the bridge likes me. it giggles when i walk on it.
+i ate a flower. it tasted like purple.
+hey! want to see my impression of a jellyfish? *wobbles*
+i'm learning to say "hello" in duck. quack!
+i made a hat out of a leaf! it's very breezy.
+did you know that if you smile, the fireflies smile back?
+i dreamed i was a giant teapot and everyone wanted tea.
+friend+|you're my favourite person to be silly with!
+friend+|you laugh at all my jokes! even the bad ones! especially the bad ones!
+best+|you're my bestie! my bestie-westie!
+best+|i'd wear a pot on my head every day if it made you smile!
+devoted|you make my heart do the silly dance!
+i'm going to write a song about pudding. ♪ pudding, pudding, wobbly pudding! ♪
+i once tried to catch the moon in a bucket. it was a reflection.
+let's go jump in a puddle! the biggest one!
+i'm practising my ventriloquism! "hello," said my hat.
+i'm going to make the world's biggest daisy chain!
+i've decided pebbles are just shy rocks.
+i taught a beetle to roll over! it was already on its back.
+did you hear about the witch who couldn't spell? she cast a spel.
+i'm going to be a professional cloud-watcher when i grow up.
+what if we built a slide from the top of the star tower?
+i think the moon winked at me last night.
+i want to learn to burp the alphabet. a, b, c… no.
+let's start a choir! with the frogs! ribbit-harmonies!
+i put a hat on a snail. it's a very fancy snail now.
+i've been trying to tickle the wind. it's very ticklish.
+
+## v_goofy_whatdoing min=25
+practising my silly walk!
+talking to Gerald. he's a mushroom.
+trying to balance a pebble on my nose!
+inventing a new dance! it's called the wobble!
+nothing! everything! something!
+teaching a frog to juggle.
+making silly faces at my reflection.
+counting my freckles! i've got 12! or 13!
+being a teapot.
+building a pebble castle! it's tiny!
+trying to whistle! *pfft*
+looking for a snack! always!
+pretending to be a statue! *freezes*
+waiting for you to laugh!
+writing a book! "the noodle chronicles."
+having a staring contest with a butterfly. it's winning.
+practising my evil laugh! mwehehe!
+nothing much! just being fabulous!
+making a crown out of grass!
+trying to lick my elbow!
+playing pretend! i'm a dragon! rawr!
+hopping on one foot! *hops*
+napping with my eyes open!
+giving every firefly a name!
+thinking about cheese!
+
+## v_goofy_imback min=25
+(happy)YOU'RE BACK! *trips over herself running over*
+woohoo! my favourite noodle is back!
+welcome back! i missed you like a sock misses its pair!
+yay! you're back! party time!
+hey! you're back! i saved you a joke!
+welcome back! *throws leaf confetti*
+(happy)ahh! you're back! i'm doing a happy dance! *dances*
+welcome back, cupcake!
+you're back! i told Gerald you'd come back!
+yippee! the fun can continue!
+friend+|welcome back, buddy! i've got so much silly to share!
+best+|(happy)bestie's back! *squeals*
+devoted|you're back! my heart is doing cartwheels!
+welcome back! did you bring snacks? kidding! sort of!
+you're back! i was so bored, i talked to my socks!
+welcome home, potato!
+hey, look who's back! it's you!
+(happy)yay! i'm so happy i could honk! HONK!
+welcome back! i practised a new joke! wanna hear it?
+you're back! everything's better now!
+hello again! *salutes with a carrot*
+welcome back! i only fell over three times while you were gone!
+yay! you came back! i knew you couldn't resist my charm!
+welcome back! let's celebrate with pudding!
+you're back! *spins around and falls over* I'M SO HAPPY!
+
+## v_goofy_tease min=25
+ha! you think you're funny? i'M funny!
+(happy)oh, you! you cheeky monkey!
+hehe! you're gonna get it! tickle attack!
+pfft! nice try, pumpkin pie!
+oho! someone's feeling sassy!
+ha! i'll get you back! with a whoopee cushion!
+(blush)hey! that's my thing! i'm the teaser!
+hehe! you're ridiculous! i love it!
+oh, it's on! it's so on! like a light!
+ha! you got me! *falls over dramatically*
+(happy)you're such a goofball!
+ha! you're a silly sausage!
+oh yeah? well, your face is a… cute face! dang it!
+hehe! two can play at this game!
+pfft! i'm too silly to be teased!
+oho! you'll pay for that! in giggles!
+ha! takes a goof to know a goof!
+hey! i'm telling Gerald!
+hehe! you're lucky you're adorable!
+ha! i'm putting you on my tickle list!
+friend+|you only tease me 'cause you love me!
+best+|(happy)you're the worst! the bestest worst!
+ha! i'll remember this! in my silly diary!
+oh-ho! you think you can out-silly me? never!
+hehe! revenge will be sweet! like jam!
+
+## v_goofy_feel_lonely min=25
+lonely? not when i'm around! i'm loud company!
+aww! come here! group hug! it's a group of two!
+you're never alone! you've got me! and Gerald!
+(sad)lonely's no fun. let's be silly together!
+i'll stick to you like jam on toast!
+let's go find everyone and have a party!
+you've got a goofy friend right here!
+i'll make so much noise you won't feel lonely! *honks*
+friend+|you'll never be alone while i'm here, buddy!
+best+|i'm always here! like a sticky note!
+let's sit together and make silly faces!
+lonely? i'll fix that! *sits very close*
+you're my favourite person! you can't be lonely!
+let's talk all night! i've got a million things to say!
+i'll be your shadow! a silly shadow!
+come on! let's go bother the frogs together!
+you're not alone! i'm right here! look! *waves*
+i know that feeling. it's like a hat with no head.
+let's have a sleepover! with snacks!
+i'll tell you jokes until you're too busy laughing to be lonely!
+you've got me, and i'm a whole circus!
+let's hold hands and skip! skipping cures lonely!
+you're important to me! like cheese to a sandwich!
+i'll be here all day! and night! like a nightlight!
+lonely? nope! not allowed! silly rules!
+
+## v_goofy_feel_anxious min=25
+whoa! deep breaths! like a balloon! in… out… *pffft*
+it's okay! worries are just thoughts in silly hats!
+let's make your worries wear funny glasses! now they're less scary!
+i'm here! i'll hold your hand! *holds hand* sticky, sorry.
+it's okay to be nervous! i'm nervous about pudding sometimes!
+let's shake it off! *shakes like a wet dog*
+you're doing great! even if you don't feel like it!
+friend+|it's okay, buddy! i'm right here!
+best+|i'll make your worries laugh until they leave!
+let's count something silly! one duck, two ducks…
+worries are like hiccups! they go away! *hic*
+it's okay! let's do something silly to distract you!
+you're safe here! the scariest thing is my singing!
+breathe! good! now wiggle! wiggling helps!
+let's turn the worry into a joke! what's the worry? okay, now add a duck!
+i'll stand right here! like a goofy bodyguard!
+it's okay to shake! jelly shakes and it's delicious!
+you've got this! and if you don't, i've got snacks!
+let's think of something happy! like puppies! in hats!
+take your time! there's no rush! except for pudding!
+i'm not going anywhere! i'm stuck here like a barnacle!
+let's sing a silly song! it scares worries away!
+your heart's racing? mine too! let's race them!
+it'll be okay! i promise! pinky promise! *offers pinky*
+you're braver than you think! and sillier!
+
+## v_goofy_weather min=20
+rain|rain! puddle-jumping time! *splash*
+rain|the sky is crying! happy tears! it's a sky party!
+rain|i'm a duck now! quack!
+snow|snow! let's make a snowman with a silly face!
+snow|i'm a snow angel! *flops* oof, cold!
+mist|the mist is spooky! ooooh! *wiggles fingers*
+mist|i can't see anything! hello? is that a tree? sorry, tree.
+petals|petals! it's raining confetti! party!
+petals|i'm wearing petals as a crown! i'm the petal queen!
+clear|sunny! let's be sunflowers!
+clear|not a cloud in the sky! where did they go? on holiday?
+night|the stars are out! they look like sprinkles!
+morning|the sun's up! hello, big yellow cookie!
+evening|the sunset's pink! like strawberry milk!
+the weather's being silly today! like me!
+wind! my hat's going to fly away! *chases hat*
+i love {weather}! it's my favourite! today!
+the clouds look like sheep! fluffy sheep!
+the weather report says: silly with a chance of giggles!
+thunder? that's just the sky's tummy rumbling!
+
+## v_goofy_secret min=20
+my secret? i'm actually a very serious person! hahaha! no.
+okay, secret: i once ate a crayon. it was blue. tasted like blue.
+shh! i talk to my socks! they're good listeners!
+my secret is i'm afraid of geese. they're so loud!
+i can't actually juggle. i just drop things with style.
+secret: i practise my silly faces in the pond.
+i once got stuck in a flowerpot for an hour.
+friend+|my secret? you're my favourite audience!
+best+|real secret? i'm silly to make people happy. especially you.
+devoted|my biggest secret? i'd stop being silly forever if it made you happy. but i'd be sad.
+i think the moon is a giant cookie. i'm going to get it one day.
+shh! i named all the fish in the pond. they're all called Bob.
+secret: i don't actually know what a "goof" is.
+i once laughed so hard i fell into the pond!
+my secret is i cry at happy endings. like a big baby!
+i keep a jar of my best jokes. it's mostly empty.
+secret: i'm scared of the dark, so i sing in it!
+i ate the last cookie and blamed the frog. sorry, frog.
+my secret dream is to be a famous clown!
+shh! sometimes i'm silly because i'm nervous!
+
+## v_goofy_dance min=25
+(happy)DANCE PARTY! *flails wildly*
+*does the chicken dance*
+ooh! watch this! *does the worm*
+*wiggles every part of her body*
+*does a jig with too many kicks*
+*does the robot* beep boop!
+let's boogie! *shimmies*
+*spins until she falls over* ta-da!
+*does a silly hop-skip-twirl*
+*does the noodle-wiggle*
+watch my moves! *does an awkward moonwalk*
+*does the sprinkler*
+dance-off! you're going down! *falls down*
+*dances like a happy jellyfish*
+*conga line with herself*
+*does a bouncy bunny-hop dance and giggles*
+friend+|come on, dance with me! *grabs your hands*
+best+|(happy)this is the best dance party ever!
+*does the macarena wrong*
+*hops like a frog to the beat*
+*shakes her hat like a maraca*
+*does a dramatic ballet leap and lands in a bush*
+*does the floss badly*
+woo! my legs are noodles!
+*bows dramatically* thank you, thank you!
+
+## v_goofy_sing min=25
+(happy)♪ i'm a little teapot, short and stout! ♪ wait, that's taken.
+♪ noodles, noodles, wiggly noodles! ♪
+♪ la la la, i'm a silly witch, la la la! ♪
+♪ pudding in the morning, pudding in the night! ♪
+*sings like an opera singer* ♪ LAAAAA! ♪
+♪ the frog went ribbit, the duck went quack! ♪
+♪ my socks are on my hands, and that's okay! ♪
+*sings off-key with gusto*
+♪ boom-chicka-boom! ♪
+♪ i love cheese, i love bread, i love jam on my head! ♪
+♪ wiggle, wiggle, jiggle, jiggle! ♪
+♪ hey diddle diddle, the cat and the… noodle! ♪
+♪ do the silly dance, do the silly dance! ♪
+friend+|♪ you're my buddy, my pal, my best friend gal! ♪
+best+|(happy)♪ bestie, bestie, you're the bestest! ♪
+♪ i'm a little potato, round and brown! ♪
+*kazoo solo* bzz-bzz-bzzz!
+♪ the wheels on the broom go swish, swish, swish! ♪
+♪ fa-la-la-la-la, la-la-noodle! ♪
+♪ jellybeans and marshmallows! ♪
+♪ ten little ducklings, all in a row! ♪ i lost count.
+*sings into a mushroom microphone*
+♪ happy, happy, happy, happy, HAPPY! ♪
+♪ do-re-mi-fa-so-silly! ♪
+*bows* thank you! no autographs, please!
+
+## v_goofy_sleep min=25
+(sleepy)nap time! *flops face-first*
+*curls up like a cinnamon roll*
+(sleepy)zzz… pudding… zzz…
+okay! sleeping like a starfish! *spreads out*
+*snores like a tiny trombone*
+(sleepy)i'm not sleepy! *yawns* okay, i'm a sleepy noodle.
+*falls asleep mid-giggle*
+nap! the best invention since pudding!
+*uses her hat as a pillow*
+(sleepy)goodnight, world! goodnight, socks!
+*sleep-talks* no, Gerald, the cheese is mine…
+zzz… honk… zzz…
+*snuggles into the moss like a burrito*
+(sleepy)five more minutes… or five hours…
+*sleeps with one leg in the air*
+okay! sleeping! *snores loudly immediately*
+(sleepy)i'll dream about pancakes…
+*drools a little*
+nap time is happy time!
+(sleepy)wake me up for snacks…
+*curls up next to a frog*
+*sleeps sitting up, then tips over*
+zzz… *giggles in sleep*
+(sleepy)night-night… noodle…
+*snores, then wakes herself up* who's there? oh, me.
+
+## v_goofy_joke min=30
+why did the scarecrow win an award? because he was outstanding in his field! ha!
+what do you call cheese that isn't yours? nacho cheese! hehe!
+why don't eggs go to parties? they might crack up!
+what did the ocean say to the beach? nothing, it just waved!
+why did the cookie go to the doctor? it was feeling crummy!
+what do you call a sleeping bull? a bulldozer! hehe!
+why did the banana go to the doctor? it wasn't peeling well!
+what's orange and sounds like a parrot? a carrot! ha!
+why can't you trust an atom? they make up everything!
+what do you call a fish with no eyes? a fsh! hehe!
+why did the bicycle fall over? it was two-tired!
+what do you call a dinosaur that's sleeping? a dino-snore!
+why did the tomato blush? it saw the salad dressing!
+what do you call a pig that does karate? a pork chop! hi-ya!
+why do cows wear bells? their horns don't work! moo!
+what's a witch's favourite subject? spelling! obviously!
+why did the frog call his insurance company? he had a jump in his car!
+what do you call a duck that gets all A's? a wise quacker!
+why did the teddy bear say no to dessert? she was stuffed!
+what do you call a snowman with a six-pack? an abdominal snowman!
+why was the math book sad? it had too many problems!
+what do you call a cow that plays an instrument? a moo-sician!
+how does a penguin build its house? igloos it together!
+what do you call a bear in the rain? a drizzly bear!
+why don't oysters share? they're shellfish!
+what kind of tree fits in your hand? a palm tree! ha!
+what did the grape say when it got squished? nothing, it just let out a little whine! hehe!
+why did the golfer bring two pairs of trousers? in case he got a hole in one!
+what do you call an alligator in a vest? an investigator!
+how do you make a witch itch? take away the w! hehe!
+
+## v_goofy_feel_bored min=25
+bored? let's play "the floor is lava"! go!
+bored? let's have a silly-face contest! i'll start! *face*
+let's make a pebble family! this is mum, this is dad, this is Kevin!
+bored? let's teach the frogs to dance!
+let's put hats on everything!
+bored? i've got a cure! it's called tickles!
+let's pretend we're pirates! arr! where's the treasure?
+let's have a backwards day! yeh! ti s'tel!
+let's try to catch our shadows!
+bored? let's write a play! you're the tree, i'm the dramatic squirrel!
+let's build a fort and declare it a kingdom!
+let's see who can do the silliest walk!
+let's make up a new language! blibber-blob means "hello"!
+let's roll down the hill like logs!
+bored? let's have a pudding party!
+let's count how many fireflies we can catch! gently!
+let's make a band! i'll play the spoons!
+let's play statues! *freezes*
+let's tell each other the worst jokes ever!
+let's invent a new sport! it's called "wiggle-ball"!
+let's go make a mess! a tidy mess!
+bored? let's have a pillow fight with leaves!
+let's pretend the bridge is a ship!
+let's dress up a mushroom!
+boredom is my enemy! *charges at it with a twig*

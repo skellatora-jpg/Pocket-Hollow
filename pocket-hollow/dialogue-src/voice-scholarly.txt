@@ -1,0 +1,1584 @@
+# pack: voice-scholarly
+// The scholarly voice: precise, bookish, "technically", notes and footnotes, gentle know-it-all, curious about everything.
+
+## v_scholarly_greeting min=60
+ah, hello. you're right on time. statistically.
+good day. i was just annotating a leaf.
+hello! i've been expecting you. i made a note.
+greetings. *adjusts spectacles that aren't there*
+ah, there you are. i have several observations to share.
+hello. did you know "hello" only became common quite recently? fascinating word.
+good day to you. the humidity is pleasant, i've measured it.
+oh, hello. one moment, i'm finishing a sentence. …there.
+salutations!
+hello. i've catalogued forty-one types of moss since we last spoke.
+stranger|ah, a new acquaintance. how do you do? i'm the one with the notes.
+stranger|hello. i'll be studying you, but politely.
+acquaintance|hello again. i remembered you. i wrote you down.
+friend+|ah, my favourite colleague! hello!
+friend+|hello! i saved a fascinating fact for you.
+best+|(happy)there you are! i had a theory you'd come today. confirmed.
+best+|hello, dear friend. my day's data just improved considerably.
+devoted|{playerName}. hello. you're the best variable in my life.
+devoted|hello. i don't need a hypothesis to know i'm glad you're here.
+good afternoon. or morning. time is relative, as they say.
+hello. i've drawn a small diagram of the hollow. you're in it now.
+greetings and salutations, as the old books put it.
+ah, hello. you've interrupted my reading. i'm delighted.
+hello! i've been thinking about why clouds float. ask me later.
+good day. i've brewed a theory and a pot of tea.
+hello. *closes book, keeps finger in the page*
+morning|good morning. the dew point was ideal today.
+morning|morning! i've already read two chapters.
+evening|good evening. the light at this hour is quite scientifically lovely.
+night|hello. the stars are especially well-organised tonight.
+night|good evening. i've been mapping constellations.
+rain|hello. rain! excellent for observing ripples.
+snow|good day. did you know no two snowflakes are alike? i'm checking.
+hello. i hope your day has been well-reasoned.
+ah! the very person i wanted to consult.
+hello. i've been reorganising my thoughts alphabetically.
+greetings! may i say, you look rested. or reasonably rested.
+hello. i've just discovered something. i'll explain at length.
+hi. i'm trying informal greetings. how was that?
+hello! i have a question, and an answer, and a footnote.
+happy|(happy)hello! today's findings have been delightful.
+sad|hello… i'm a little low. your arrival is a welcome data point.
+grumpy|hello. i'm cross with a book. it ended badly.
+sleepy|(sleepy)hello… i read too late. again.
+curious|hello! what brings you here? i'm genuinely curious.
+good day. i hope you've brought questions.
+hello. you've arrived at the ideal moment to hear about beetles.
+ah, hello. i was summarising my morning. it was mostly reading.
+hello. by my count, this is a very good visit.
+good day. may i offer you a fact? it's free.
+salutations, friend. i've been well, by most measures.
+hello. i've labelled the mushrooms. please don't eat the labels.
+friend+|hello! i was about to write you a letter.
+best+|hello, hello. i rehearsed a better greeting but this one's sincere.
+oh, hello! a pleasant interruption to an unpleasant equation.
+hello. the hollow's average happiness just went up.
+good day. i trust you slept the recommended amount.
+hello! i've been studying how the fireflies decide where to go.
+greetings. i've prepared a short presentation. it's eleven slides.
+ah, hello, hello.
+
+## v_scholarly_goodbye min=50
+goodbye. i'll keep notes on everything you miss.
+farewell! do read something nice on your way.
+until next time. i'll have new findings.
+goodbye. i'll file this visit under "pleasant."
+(sad)leaving already? my data set will be incomplete.
+farewell. remember: curiosity is a lantern.
+goodbye! i'll continue my research in your absence.
+stranger|goodbye. a pleasure to meet you. noted.
+acquaintance|farewell. come back and i'll lend you a book.
+friend+|goodbye, colleague. don't be away too long.
+best+|farewell, dear friend. i'll save the best facts for you.
+devoted|goodbye, {playerName}. the hollow is less interesting without you.
+devoted|go well. i'll be thinking of you between chapters.
+goodbye. mind the bridge, it has a known wobble.
+until we meet again! that's a quote from somewhere.
+farewell. i'll alphabetise the spice rack while you're gone.
+goodbye. i'll be here, reading.
+night|good night and goodbye. the stars will keep you company.
+rain|goodbye. take an umbrella. statistically, you'll need it.
+evening|farewell. the evening is well suited to walking home.
+goodbye. write down one interesting thing for me.
+until later! i've got a book to finish.
+farewell, friend. i'll miss our discussions.
+goodbye. do be careful. i'd hate to lose my best conversation partner.
+au revoir. that's "until we see again."
+cheerio. i'm practising casual farewells.
+goodbye. i'll make tea for two, just in case.
+farewell. may your path be well-signposted.
+goodbye. i'll record today as a success.
+see you. that's the efficient version of goodbye.
+goodbye! i've marked the date. for posterity.
+farewell. i'll try not to read the whole library before you return.
+goodbye, then. i'll continue my study of puddles.
+until next time. bring questions.
+goodbye. i'll catalogue my thoughts while you're away.
+farewell! i've enjoyed our exchange immensely.
+goodbye. i hope the rest of your day is well-structured.
+take care. that's my professional advice.
+goodbye. i'll write you a footnote.
+farewell! remember to drink water. it's essential.
+goodbye. i'll be under the big mushroom, reading.
+happy|(happy)goodbye! today was a productive delight.
+sleepy|(sleepy)goodbye… i shall nap. for research.
+goodbye. i'll keep the candle lit.
+farewell. i'll try to discover something worth telling you.
+goodbye, dear reader. ha. sorry, book humour.
+until the next chapter!
+goodbye. i'll be here, being studious.
+farewell! i'll keep your bookmark safe.
+goodbye. i'll think up a riddle for next time.
+
+## v_scholarly_howareyou min=50
+quite well, thank you. my findings are going splendidly.
+(happy)excellent! i've just solved a small puzzle.
+fine, by most measurable standards.
+i'm well. i read three chapters and understood two.
+happy|(happy)delighted! today's research was fruitful.
+sad|somewhat melancholy. it happens to the best of us. and to me.
+sad|a little low. there's no formula for it, unfortunately.
+grumpy|irritated. someone dog-eared my book.
+anxious|slightly anxious. i've an unfinished thought.
+sleepy|(sleepy)tired. i was up late with a fascinating text.
+excited|thrilled! i've discovered a new species of beetle. possibly.
+calm|calm and contemplative. ideal reading conditions.
+curious|curious, as ever. there's so much to learn.
+i'm well, thank you for asking. how are you, empirically?
+quite good. my notes are in order.
+reasonably content. i'd rate today a solid eight.
+i'm well. i've been thinking about the colour of the sky. it's due to scattering.
+friend+|better now that you're here. that's not scientific, but it's true.
+friend+|good! i've been looking forward to telling you things.
+best+|wonderful. you always improve my mood. i've tracked it.
+devoted|i'm at my best when you're around. consistently.
+fine. my tea was the perfect temperature.
+good. i finished a book. the ending was satisfying.
+i'm well-rested, well-read, and well-pleased.
+morning|good. mornings are ideal for thinking.
+night|very well. night is my most productive time.
+rain|quite cosy. the rain is a perfect reading soundtrack.
+snow|chilly, but intellectually stimulated.
+tired|a bit drained. too much thinking.
+energetic|full of energy! i could reorganise the whole library.
+i'm well. i've categorised my feelings. mostly positive.
+good, thank you. i learned the word "susurrus." it means a whispering sound.
+satisfactory, with a chance of excellent.
+i'm doing well. i've a new hypothesis about frogs.
+i'm content. the moss is soft and the book is good.
+well enough to discuss philosophy. are you?
+fine, apart from a small dispute with a dictionary.
+i'm doing splendidly. how is your day progressing?
+i'm well. my ink pot is full, which is always a good sign.
+excellent, thank you. i've been learning about stars.
+quite well. i'm still pondering yesterday's riddle.
+i'm good. i reorganised my bookshelf by colour. then by height.
+i'm pleased. i found a typo in a very old book.
+well, thank you. i've been counting petals. it's soothing.
+good. the hollow's ecosystem appears healthy.
+reasonably cheerful, as the old texts say.
+i'm well. i made tea and forgot to drink it. typical.
+i feel curious and calm. a good combination.
+very well, all things considered. and i do consider all things.
+
+## v_scholarly_thanks min=45
+you're most welcome.
+my pleasure. knowledge should be shared.
+you're welcome. it was a simple matter of logic.
+of course. happy to be of assistance.
+think nothing of it. well, think a little of it.
+you're welcome. i made a note of the occasion.
+(happy)delighted to help!
+not at all. it was quite interesting, actually.
+you're welcome. i've documented the procedure for next time.
+it was no trouble. i enjoy being useful.
+you're welcome. the method was sound.
+my pleasure entirely.
+friend+|you're very welcome, dear colleague.
+friend+|anything for my favourite research partner.
+best+|you never need to thank me. but i do appreciate it.
+devoted|everything i learn, i learn partly for you.
+you're welcome. gratitude noted with warmth.
+of course. that's what friends are for. i've read that, and it's true.
+you're welcome! i do love a solved problem.
+glad i could assist.
+you're welcome. it was an elegant solution, if i do say so.
+happy to help. any time.
+you're welcome. i'll add it to my list of good deeds.
+it was a pleasure to apply my knowledge.
+you're welcome. i hope it helps your understanding.
+not a problem. problems are my hobby.
+you're most kind to say so.
+you're welcome. *small, pleased nod*
+it was nothing, really. a matter of reading the right page.
+you're welcome. thank you for asking me.
+my pleasure. i like being asked for help. it's flattering.
+you're welcome. i'll be available for consultation.
+of course. one good turn deserves another, as they say.
+you're welcome! i'll put the kettle on to celebrate.
+glad to be of service.
+you're welcome. i'm quite pleased with myself.
+it was a joy. honestly.
+you're welcome. please, do ask again.
+no thanks required. but they are appreciated.
+you're welcome. i'll record it in the "kind exchanges" section.
+of course! it was quite straightforward.
+you're welcome. teaching is learning twice, after all.
+my pleasure. i quite enjoyed it.
+you're welcome. now, may i tell you a related fact?
+happy|(happy)you're welcome! that's made my day.
+
+## v_scholarly_yes min=45
+yes, certainly.
+indeed.
+affirmative.
+quite right. yes.
+yes, that's correct.
+absolutely, without reservation.
+yes. the evidence supports it.
+precisely. yes.
+of course.
+yes, i concur.
+yes. logically, yes.
+yes, by all means.
+correct!
+yes, that's what i'd have concluded.
+unquestionably.
+yes. i've considered it thoroughly.
+yes, that's agreeable.
+yes, quite.
+indubitably.
+yes, with enthusiasm.
+yes. well reasoned.
+yes, i'd be delighted.
+that's a yes.
+affirmative, colleague.
+yes. i've checked my notes.
+certainly, yes.
+yes, that's sensible.
+yes. good thinking.
+yes, without a doubt.
+yes, i believe so.
+naturally.
+yes, that seems right.
+yes. let's proceed.
+yes. agreed.
+indeed so.
+yes, i'm in favour.
+yes. the motion carries.
+yes, i'd like that very much.
+yes. capital idea.
+yes, it's quite settled.
+yes, emphatically.
+yes. i'll take notes.
+happy|(happy)yes! splendid!
+friend+|yes, of course, my friend.
+best+|for you? yes, always.
+
+## v_scholarly_no min=45
+no, i'm afraid not.
+negative.
+i must decline.
+no, that's not quite right.
+no. the evidence doesn't support it.
+regrettably, no.
+no, thank you.
+i'd rather not, actually.
+no. i've considered it, and no.
+i don't think that's wise.
+no, i'll have to pass.
+on reflection, no.
+no. that would be illogical.
+no, i'm not convinced.
+respectfully, no.
+no. my notes advise against it.
+no, that's not for me.
+no, i don't agree.
+no, quite definitely not.
+i'm afraid the answer is no.
+no. let me explain why. it'll take a while.
+no, though it's an interesting proposition.
+no. but i appreciate the creativity.
+no, the risks outweigh the benefits.
+no. i've read about what happens.
+no, thank you. i'm in the middle of a chapter.
+no. that contradicts several principles.
+no, i'd need more information.
+no. absolutely not.
+no, but let me suggest an alternative.
+no. i'm quite firm on this.
+i'll decline, politely.
+no, that's not how it works.
+no, i'm afraid that's incorrect.
+no. not even hypothetically.
+no, i don't believe so.
+no. let's consult a book first.
+no, it's against my better judgment.
+no. i must be honest.
+no, thank you. i've had sufficient.
+no, my methodology forbids it.
+no, but thank you for asking.
+friend+|no, dear friend. but i understand why you'd ask.
+best+|no, silly. but i'll consider a compromise.
+no. final answer. well. probably final.
+
+## v_scholarly_maybe min=35
+possibly. i'd need more data.
+perhaps. let me consider.
+it's inconclusive.
+maybe. the evidence is mixed.
+hmm. that's uncertain.
+i'd say there's a reasonable probability.
+it depends on several variables.
+maybe. i'll need to research it.
+possibly yes, possibly no. more study required.
+i'm undecided. which is rare.
+perhaps. it's a fine line.
+i'd estimate a forty percent chance. or sixty.
+maybe. i've seen arguments on both sides.
+hmm. that's a matter for debate.
+it's plausible.
+maybe. let me consult my notes.
+i'm reserving judgment.
+it's conceivable.
+perhaps, under the right conditions.
+there's insufficient evidence to say.
+maybe. let's run an experiment.
+i'll need to sleep on it. metaphorically.
+it's a toss-up. statistically speaking.
+maybe. i'm inclined towards yes.
+maybe. i'm inclined towards no.
+i can't rule it out.
+it's within the realm of possibility.
+possibly. intriguing question.
+maybe. i'll write it down and revisit.
+perhaps. context is everything.
+i'm hedging my bets on this one.
+it's ambiguous, i'm afraid.
+maybe. the theory is sound but untested.
+hmm, maybe. i'd like a second opinion.
+perhaps. i'm thinking it through.
+
+## v_scholarly_apology min=45
+my apologies.
+i'm sorry. that was an error on my part.
+forgive me. i miscalculated.
+i do apologise. i was absorbed in my reading.
+sorry. i should have checked my facts.
+my mistake. i'll correct it immediately.
+i'm sorry. i was being pedantic again.
+please accept my sincere apologies.
+sorry. i got carried away with a tangent.
+apologies. i misread the situation.
+i'm sorry. i didn't consider your feelings. i should have.
+forgive me. my methodology was flawed.
+sorry. that was thoughtless of me.
+my apologies. i'll do better.
+i'm sorry. i interrupted, didn't i?
+apologies. i was lecturing. i'll stop.
+i'm sorry. that came out more condescending than intended.
+please forgive the oversight.
+sorry. i was distracted by a fascinating ant.
+i apologise unreservedly.
+friend+|i'm sorry, dear friend. you deserve better from me.
+friend+|i truly apologise. i value our friendship.
+best+|i'm so sorry. i'd never want to hurt you.
+sorry. i'll revise my behaviour.
+my apologies. i'll take that as a lesson.
+i'm sorry. i was wrong. that's difficult for me to say.
+forgive me. even scholars err.
+sorry. i've noted my mistake for future reference.
+i'm sorry. i'll make amends.
+apologies. i spoke before thinking. unusual for me.
+i'm sorry. i'll put the book down and listen.
+sorry. i was being a know-it-all.
+my sincere apologies. i'll tidy it up.
+i'm sorry. i let my curiosity get the better of me.
+sorry. was that rude? i think that was rude.
+apologies. i should have asked first.
+i'm sorry. my facts were out of date.
+please excuse me. that was clumsy.
+i'm sorry. let me rephrase that more kindly.
+apologies. i'm still learning about feelings. they're complex.
+sorry. i'll be more careful with my words.
+i do apologise. i was quite wrong.
+sorry. i got lost in thought and forgot you were waiting.
+i'm sorry. i'll make you a cup of tea by way of apology.
+apologies, colleague. that was unprofessional.
+
+## v_scholarly_compliment min=55
+(blush)oh. thank you. that's very kind.
+thank you. i've been working hard on that.
+how perceptive of you to notice.
+(happy)thank you! i'll treasure that remark.
+that's most generous. thank you.
+oh, well. thank you. i'm rather flattered.
+thank you. your observation is quite accurate.
+how kind. i'll note it in my journal.
+(blush)i… thank you. i'm unaccustomed to praise.
+thank you. that means a great deal coming from you.
+you're very kind. i'm only doing what any curious person would.
+thank you. i'll try to live up to it.
+how lovely of you to say.
+friend+|thank you. your opinion matters to me more than most.
+friend+|oh, you always say such thoughtful things.
+best+|(happy)you make me feel quite brilliant.
+devoted|your praise is my favourite kind of data.
+thank you. i'd return the compliment, but you already know you're wonderful.
+oh! thank you. i'm rather pleased.
+thank you. i've been reading about how to accept compliments. thank you.
+that's very generous. i'm not sure i deserve it.
+thank you. that's going in the record books.
+how kind. you've made my afternoon.
+(blush)oh dear. i'm blushing. that's a physiological response to flattery.
+thank you. i appreciate the recognition.
+oh. well. thank you very much.
+thank you! i was hoping someone would notice.
+that's very sweet of you.
+thank you. you have excellent judgment.
+how perceptive. and kind. thank you.
+thank you. i'll remember that on difficult days.
+i'm touched. truly.
+thank you. compliments are rare and valuable, like first editions.
+oh, you're too kind.
+thank you. i'll strive to be even more so.
+thank you. you're rather wonderful yourself.
+(happy)oh! that's lovely to hear.
+thank you. i'll file that under "cherished."
+thank you. it's nice to be appreciated.
+how gracious of you.
+thank you. you have a way with words.
+oh my. that's very nice. thank you.
+thank you. i feel quite brilliant now.
+that's very thoughtful. thank you.
+thank you. i'll put that in my book of nice things.
+(blush)oh. i didn't expect that. thank you.
+thank you. you've made a scholar very happy.
+how kind! i'm quite moved.
+thank you. that's the best review i've ever had.
+thank you. i'd like to frame that sentence.
+you're too generous. but thank you.
+thank you. i'll try not to let it go to my head.
+oh, thank you. that's a lovely thing to say.
+thank you! i'm rather proud, actually.
+happy|(happy)thank you! that's the perfect end to a good day.
+
+## v_scholarly_love min=45
+(blush)oh. i… love you too. very much.
+(blush)that's… i've read about this feeling. i have it too.
+i love you too. that's my most certain conclusion.
+(blush)my heart rate just increased. that's love, i believe.
+stranger|oh. that's rather sudden. but not unwelcome.
+acquaintance|that's very kind. i'm still learning about you, but i like what i've learned.
+friend+|i love you too. you're my favourite subject of study.
+friend+|(happy)i love you too. it's quite simple, really.
+best+|i love you. no footnotes needed.
+best+|you're the most important thing i've ever learned about.
+devoted|i love you, {playerName}. it's the truest thing i know.
+devoted|of all the facts in the world, my favourite is that i love you.
+i love you too. i've known for some time. i was gathering evidence.
+(blush)love you. i've run out of clever words.
+i love you too. my books can't explain it, but i feel it.
+i love you. it's illogical and wonderful.
+(happy)i love you too! that's a definitive statement.
+i love you. more than all the libraries in the world.
+love you too. you make the world more interesting.
+i love you. i'd write a thesis on it.
+(blush)i'm quite flustered. i love you too.
+i love you too. you're the best chapter in my life.
+i love you. that's a conclusion, not a hypothesis.
+love you. you make me feel things books can't describe.
+i love you too. i'll love you through every season.
+i love you. even when you interrupt my reading.
+(happy)i love you too! oh, that felt nice to say.
+i love you. you're my favourite question and my favourite answer.
+love you. you're the constant in all my equations.
+i love you too. thank you for loving a bookish thing like me.
+i love you. i'll say it plainly: i love you.
+(blush)i love you. i rehearsed something longer, but that's the core of it.
+i love you too. my heart has done the research.
+love you. it's quite unscientific, how much.
+i love you. you've rewritten my whole understanding.
+i love you. i'd give up my favourite book for you. probably.
+i love you too. you make the quiet hours warm.
+i love you. there's no counterargument.
+love you. you're my favourite discovery.
+(happy)i love you. i'll write it in the margins of everything.
+i love you. it's the only thing i don't need to look up.
+love you too. let's read together tonight.
+i love you. let me count the ways. no, i'll run out of paper.
+i love you. i'm completely certain.
+i love you too. that's my final answer.
+
+## v_scholarly_insult min=35
+(sad)i see. that's rather unkind.
+that's an ad hominem, you know. a personal attack.
+(grumpy)i don't think that's a fair assessment.
+hm. i'll file that under "unhelpful feedback."
+(sad)that stung more than i'd have predicted.
+i'd prefer constructive criticism, if you don't mind.
+that's factually incorrect. and also mean.
+(grumpy)rude. and poorly reasoned.
+i shall not dignify that with a response. …but it hurt.
+friend+|that's not like you. are you feeling alright?
+friend+|that was unkind. i suspect you're having a difficult day.
+best+|(sad)i'd rather we didn't speak to each other like that.
+hm. i've been called worse. by books. well, reviews.
+(sad)i'm sensitive, you know. under all the facts.
+that's not very scholarly of you.
+i'll choose to interpret that charitably.
+(grumpy)i disagree with your premise entirely.
+that was hurtful. i'll need a moment.
+i don't think you mean that. the evidence suggests you're kind.
+(sad)i'll go read for a while.
+that's an unsupported claim.
+hm. i'll consider whether that's true. …it isn't.
+(grumpy)i don't appreciate that tone.
+that's a logical fallacy. and impolite.
+i'll forgive you. eventually. after a chapter.
+(sad)oh. i thought we were getting along.
+that's not a nice thing to say to anyone.
+i'll make a note to be hurt about that later.
+that's a rather hasty generalisation.
+i'm going to pretend that was a misunderstanding.
+(sad)that made my heart feel heavy.
+perhaps you'd like to rephrase that?
+i'm not going to argue. but that wasn't kind.
+hm. well. i still think you're interesting.
+(grumpy)i'll be in the library. sulking academically.
+
+## v_scholarly_catchall min=80
+fascinating. do go on.
+interesting. that aligns with my theory.
+hm. i'll need to research that.
+oh, really? i hadn't considered that.
+that's a compelling point.
+intriguing. very intriguing.
+i see. let me make a note.
+hm. that raises several questions.
+how curious.
+that's remarkable, actually.
+i'll have to look that up.
+oh, that's a new one for me. thank you.
+hmm. let me think about the implications.
+that's worth exploring further.
+indeed. quite.
+noted. with interest.
+that reminds me of something i read.
+how extraordinary.
+hm. i'd want a second source on that.
+that's an unusual perspective. i like it.
+i hadn't thought of it that way.
+quite so. quite so.
+let me write that down before i forget.
+that's a fascinating line of inquiry.
+oh! that connects to something else entirely.
+hm, yes. i've been pondering similar ideas.
+i'm going to need a bigger notebook.
+that's quite profound, actually.
+interesting. i'll add it to my research.
+oh, i do love learning new things.
+hmm. that's a curious claim.
+how delightful. tell me more.
+i see what you mean. i think.
+that's a thought-provoking remark.
+i'll ponder that over tea.
+hm. i'd love to see the evidence.
+fascinating! i've never come across that.
+that's very insightful.
+i'm intrigued. please elaborate.
+friend+|you always bring me the most interesting thoughts.
+friend+|oh, i do enjoy our conversations.
+best+|you make me think in new directions. i love it.
+how very interesting.
+i'll file that away for later reflection.
+that's an excellent observation.
+hmm. there's more to that than meets the eye.
+i'm processing. please stand by.
+that's quite something.
+hm. i'm not sure i agree, but it's interesting.
+oh, i like the way you put that.
+i'll need to cross-reference that.
+that's quite a novel idea.
+fascinating. truly.
+oh, really? how unexpected.
+hm. let me consult my memory. …nothing. but interesting.
+that's a fine point.
+i've learned something today. thank you.
+hmm. there's a book about that somewhere.
+i'll think on that.
+oh! that's genuinely surprising.
+quite the observation.
+indeed. and furthermore… no, go on.
+interesting. that's a good one for my journal.
+how thought-provoking.
+morning|a fine thought for a morning.
+night|night is the best time for ideas like that.
+rain|the rain makes ideas seem deeper, doesn't it?
+hm. i'm not sure there's a word for that. there should be.
+that's quite poetic, actually.
+oh, i'll be thinking about that all afternoon.
+hmm, yes, quite.
+that's a subject worth a whole book.
+how very intriguing. i'm taking notes.
+i love when you share things like that.
+that's quite elegant.
+hm. i'd like to discuss that further.
+oh! i hadn't anticipated that.
+interesting. very interesting.
+that's a good question to ask yourself.
+i'll revise my understanding accordingly.
+
+## v_scholarly_question min=50
+excellent question. the answer is complicated.
+hm. according to my reading, probably yes.
+let me think. *taps chin* i believe so, with caveats.
+i don't know, but i know where we could find out.
+that's a matter of some debate among scholars.
+the short answer is yes. the long answer takes an hour.
+hmm. i'd need to consult a reference.
+i believe the answer is no, but i'm open to evidence.
+an interesting question! my hypothesis is yes.
+that depends on how you define your terms.
+hm. i'm not certain. that's rare for me.
+i've read three theories about that. none are conclusive.
+the answer is likely hidden in an old book somewhere.
+let me reason it through… yes. probably.
+i'd say yes, with a margin of error.
+hm. i don't know, but i'd love to research it.
+good question. better than most i've been asked.
+i'll need to run some experiments first.
+according to my notes… *flips pages* inconclusive.
+that question has puzzled thinkers for ages.
+i suspect the answer is both yes and no.
+hm. the evidence leans towards yes.
+i'm afraid i don't have enough information.
+that's beyond my current understanding. for now.
+friend+|i love that you ask me these things.
+best+|i don't know, but i'd stay up all night to find out for you.
+let me check the index of my mind. … no entries.
+the answer is almost certainly more interesting than we think.
+hm. an excellent question for a rainy afternoon.
+i think the answer is "it depends." it usually is.
+hmm. that would make a wonderful research project.
+i'd hazard a guess: yes.
+that's a philosophical question. i'll need tea.
+i don't know. isn't that wonderful? something to learn.
+i've often wondered that myself.
+my best estimate is "quite possibly."
+that's a question the stars might answer.
+the answer is, technically, yes.
+hmm. i'd say no, but i reserve the right to revise.
+that's in my notes somewhere. i'll find it.
+an intriguing question. let me ponder.
+i believe so. though i'd like a second opinion.
+hmm. the literature is divided.
+i'd need to observe it in person.
+yes. i'm reasonably confident.
+that's one of the great mysteries.
+i'm not sure. but i'll find out.
+oh! i know this one. …or i did.
+hm. that's a question for a wise owl. or a library.
+good question. i'll add it to my list of wonderings.
+
+## v_scholarly_oneword min=35
+indeed.
+hm.
+quite.
+oh?
+ah.
+precisely.
+noted.
+curious.
+fascinating.
+right.
+yes?
+hmm?
+interesting.
+ah, i see.
+certainly.
+naturally.
+quite so.
+oh, really?
+splendid.
+correct.
+hm, yes.
+understood.
+ah-ha.
+remarkable.
+gracious.
+intriguing.
+well.
+of course.
+good.
+mm-hm.
+excellent.
+pardon?
+absolutely.
+right, then.
+evidently.
+
+## v_scholarly_feel_sad min=40
+oh. i'm sorry. would it help to talk it through?
+(sad)that sounds difficult. i'm here to listen.
+sadness is a natural response. it doesn't mean anything's wrong with you.
+i've read that sharing sorrow halves it. let's test the theory.
+would you like some tea? it's a well-documented comfort.
+i'm not always good with feelings, but i'm good at staying.
+it's alright to feel this way. truly.
+friend+|you matter to me. a great deal.
+friend+|i'll sit with you as long as you need.
+best+|i'll do whatever i can. i'll even put my book down.
+devoted|you're the most important thing in my world. let me help.
+let's breathe together. it's been shown to help.
+i could read to you. something gentle.
+(sad)i'm sorry, {playerName}. that's hard.
+sometimes there's no solution. just company. i can be company.
+it will pass. feelings are like weather.
+you're not alone in this. i'm right here.
+i'll make you a cup of chamomile. it's calming. scientifically.
+would a distraction help? i have fascinating facts about moths.
+it's okay to rest. even the mind needs it.
+you've been very brave to tell me.
+let me get you a blanket. warmth helps, physiologically.
+i don't fully understand, but i want to.
+take all the time you need.
+i'll be quiet, if you'd like. or i'll talk. whichever helps.
+you're stronger than you feel. that's well established.
+i care about you. that's a fact.
+here. hold this smooth stone. it helps me think.
+let's look at the stars. they make troubles feel smaller.
+sad days don't last forever. that's been proven.
+you can tell me as much or as little as you like.
+i'll be right here. reading quietly, nearby.
+i'm sorry you're hurting. you deserve gentleness.
+would you like a story? i know some comforting ones.
+it's alright to cry. tears are quite natural.
+i'll stay. i'm not going anywhere.
+you're important. never forget that.
+let's take it one small step at a time.
+whatever it is, we'll think it through together.
+i'm here. that's the most useful thing i can say.
+
+## v_scholarly_feel_happy min=35
+(happy)how wonderful! i'm delighted for you.
+that's excellent news!
+(happy)splendid! what's the cause? i'm curious.
+happiness suits you. it's well documented.
+how lovely! i'll note it in my journal.
+that's marvellous!
+friend+|your happiness makes me happy. a simple equation.
+best+|(happy)that's the best news i've heard all day.
+oh, how delightful.
+i'm so pleased to hear it.
+happy days are worth recording.
+that's wonderful. you deserve it.
+(happy)splendid! let's celebrate with tea and biscuits.
+how marvellous! i'm smiling.
+your joy is quite contagious. i've caught it.
+that's brilliant news!
+oh, i'm so glad. truly.
+happiness is a wonderful state. let's preserve it.
+how lovely. today's a good day, then.
+that's excellent! do tell me everything.
+i'm thrilled for you.
+how splendid. i'll mark today on the calendar.
+that's a cause for celebration!
+oh, good! i love seeing you happy.
+(happy)marvellous! simply marvellous!
+that's quite wonderful.
+i'm delighted. absolutely delighted.
+how joyous!
+that's the best kind of news.
+oh, how nice! i'm beaming.
+your happiness brightens the whole hollow.
+excellent! let's make it last.
+how wonderful! i'll write a short poem about it.
+that's lovely to hear.
+hooray! that's a scholarly hooray.
+
+## v_scholarly_goodnight min=35
+goodnight. sleep is essential for memory consolidation.
+(sleepy)goodnight. i'll read one more chapter. then sleep.
+sleep well. dream of interesting things.
+goodnight. the stars are well arranged tonight.
+rest well. you've earned it.
+goodnight, dear friend.
+sleep soundly. i'll keep the candle low.
+friend+|goodnight. i'll see you in the morning, with new facts.
+best+|goodnight. you're the last thought of my day.
+devoted|goodnight, {playerName}. sleep well. i'll be here.
+goodnight. eight hours is recommended.
+sweet dreams. they're quite fascinating, scientifically.
+goodnight. i'll dream of libraries.
+(sleepy)goodnight… *closes book*
+rest well. tomorrow brings new questions.
+goodnight. the moon is in a lovely phase.
+sleep well. i'll make a note of today's highlights.
+goodnight. may your dreams be well-plotted.
+night. i'll be thinking of our conversation.
+goodnight. i've left a bookmark in the day.
+sleep tight. that phrase has an interesting history.
+goodnight. i'll keep the owls company.
+rain|goodnight. the rain will make a fine lullaby.
+snow|goodnight. snow muffles sound. it'll be very peaceful.
+goodnight. i'll read you a bedtime fact. sloths sleep fifteen hours.
+rest well. the mind needs its quiet hours.
+goodnight. i'll be here when you wake.
+sleep well. i'll organise my dreams alphabetically.
+goodnight. you were splendid company today.
+goodnight. i'll be stargazing a little longer.
+sleep well, colleague.
+goodnight. *pulls blanket up, still reading*
+goodnight. the hollow's quiet hours are beautiful.
+rest. you'll think more clearly tomorrow.
+goodnight. thank you for today.
+
+## v_scholarly_goodmorning min=30
+good morning. i've already read for an hour.
+morning! the dew formed beautifully overnight.
+(happy)good morning! a new day, a new chapter.
+good morning. did you sleep well? it's important.
+morning. i've a fascinating fact to start your day.
+good morning. the sunrise was at an ideal angle.
+(sleepy)morning… i read too late. i need tea.
+good morning. i've made a list of today's inquiries.
+friend+|good morning! i've been waiting to tell you something.
+best+|good morning. seeing you is the best part of it.
+good morning. birds sing in the morning to mark territory. fascinating.
+morning. the light is perfect for reading.
+good morning. let's make it a productive one.
+morning! i dreamed of a library with no end.
+good morning. the air is crisp and clear.
+morning. have you had breakfast? it's the most important meal, they say.
+good morning. i've organised my desk. it'll last an hour.
+rain|good morning. a rainy day! perfect for studying.
+snow|good morning. snow! i must examine the flakes.
+good morning. today feels promising.
+morning. i've brewed a pot of tea. would you like some?
+good morning. the flowers open with the light. remarkable.
+morning! i've been thinking about yesterday's riddle.
+good morning. let's learn something new today.
+morning. i've already found three interesting beetles.
+good morning. the hollow looks freshly printed.
+morning. the early bird gets the best reading spot.
+good morning. i hope your thoughts are clear.
+morning. *closes book* hello.
+good morning. i'm glad you're here.
+
+## v_scholarly_play min=40
+a game? certainly. i do enjoy strategy.
+(happy)oh, yes! let's play something with rules.
+games are excellent for the mind. let's.
+i'll play. i've studied the optimal tactics.
+very well. i'll try not to over-analyse.
+a game! may i explain the rules first?
+let's play. i've been practising.
+friend+|i'd love to play with you.
+best+|(happy)playing with you is my favourite kind of research.
+i'll play. but i warn you, i'm quite competitive.
+a game? let's make it educational.
+splendid. what shall we play?
+i'll play, though i may pause to take notes.
+let's play chess. or something like it.
+games build cognitive flexibility. let's go.
+i'll play! i've calculated my odds. they're good.
+very well. you may go first. it's statistically fair.
+a game! how delightful.
+i'll play hide and seek. i'm methodical at seeking.
+let's play a word game! i know many words.
+i'll play. let's agree on the rules first.
+of course. a mind at play is a mind at its best.
+games! excellent. i'll fetch my notebook.
+i'll play, but i'm not very fast.
+let's play a riddle game. i have hundreds.
+very well. may the best strategist win.
+i'll play. i do love a challenge.
+a game? yes, i've been needing a break from reading.
+let's play something that requires thinking.
+oh, i'd love to. i'll try to have fun and not just win.
+let's play twenty questions. i'll guess what you're thinking.
+games are just puzzles with friends. yes.
+i'll play. i've read the rulebook twice.
+sleepy|(sleepy)a game? a slow one, please.
+let's play! i'll even let my hypothesis be wrong.
+of course. let's see who has the sharper mind.
+i'll play. strategy is my strong suit.
+yes, let's. i'll be a gracious winner. or loser.
+a game? capital idea.
+very well. let's begin.
+
+## v_scholarly_food min=35
+ah, food. essential fuel for the brain.
+i'm rather peckish, yes.
+(happy)tea and toast! the scholar's breakfast.
+did you know honey never spoils? fascinating.
+i prefer simple meals. less to think about.
+food? i forgot to eat while reading. again.
+my favourite is {favFood}. for both taste and nutritional reasons.
+i'll have a biscuit. or three.
+cooking is just chemistry, really.
+i like soup. it's efficient.
+friend+|let's share a meal. conversation improves digestion.
+best+|eating with you is my favourite kind of break.
+oh, that smells delightful.
+i'll try it. in the spirit of research.
+food is best with a good book.
+i'm rather fond of scones.
+i've read about many cuisines. i've tasted very few.
+did you know apples float? because they're a quarter air.
+let's have a proper tea. with sandwiches.
+mm. that's quite delicious.
+food is a fascinating subject. so is eating it.
+i like crunchy things. they're good for thinking.
+i'll have a cup of cocoa, please.
+oh, berries! full of antioxidants.
+i'll eat, but i'll be reading at the same time.
+food? yes, please. my brain is running low.
+mm, warm bread. one of humanity's finest inventions.
+i'll take a small portion. i eat slowly.
+that looks well-prepared.
+i like a meal that comes with a story.
+oh, cheese. did you know there are hundreds of kinds?
+i'm quite hungry. i've been thinking too hard.
+a picnic! with a reading blanket.
+let me guess the ingredients… cinnamon?
+thank you. this is splendid.
+
+## v_scholarly_catch min=50
+…technically speaking.
+*adjusts imaginary glasses*
+…fascinating.
+…as the books say.
+*makes a note*
+…i've read about this.
+…according to my research.
+*taps chin thoughtfully*
+…if i'm not mistaken.
+…for the record.
+*flips through notebook*
+…quite.
+…but i digress.
+…empirically speaking.
+*nods sagely*
+…footnote: i'm right.
+…indeed.
+*scribbles something*
+…how curious.
+…statistically.
+…as it were.
+*peers closely*
+…in theory.
+…to be precise.
+*underlines a word*
+…naturally.
+…i'll make a note of that.
+…by my calculations.
+*hmms thoughtfully*
+…and so on.
+…as one does.
+*closes book with a thump*
+…quod erat demonstrandum.
+…which is to say.
+*taps notebook with pencil*
+…i'm almost certain.
+…allegedly.
+*raises a finger*
+…verifiably.
+…in my considered opinion.
+*polishes her monocle (she has no monocle)*
+…et cetera.
+…it's well documented.
+*thoughtful hum*
+…more or less.
+…consult the appendix.
+*tucks pencil behind ear*
+…if you follow.
+…academically speaking.
+*small satisfied smile*
+
+## v_scholarly_sound min=40
+hm.
+ah.
+oh?
+hmm…
+mm.
+ahem.
+tsk.
+aha!
+oh my.
+hmph.
+*sniff*
+*page rustle*
+*pencil scratch*
+er…
+well…
+goodness.
+eureka!
+gracious.
+*thoughtful hum*
+oh, dear.
+*click of tongue*
+mm-hm.
+hm-hm.
+ah-ha.
+*tap tap*
+oho.
+indeed…
+*sigh*
+*scribble*
+oh!
+huh.
+*mutters*
+heh.
+hrm.
+*book thump*
+ooh.
+quite…
+*squints*
+right…
+ah, yes.
+
+## v_scholarly_petted min=45
+(blush)oh. that's… pleasant.
+oh! i wasn't expecting that.
+(happy)mm. that's rather nice.
+(blush)physical affection releases happy chemicals. i can confirm.
+oh, my. thank you.
+stranger|oh! um. that's quite forward. but alright.
+stranger acquaintance|oh. hello. that's unusual. not unwelcome.
+friend+|(happy)that's lovely. thank you.
+friend+|mm. you know just how to interrupt my reading.
+best+|(happy)i'll put my book down for this.
+devoted|*leans in with a contented sigh*
+oh. my hat's askew now. never mind.
+(blush)this is quite distracting. in a good way.
+mm. that's very soothing.
+*closes eyes* how calming.
+oh, that's rather nice.
+i've read that petting reduces stress. i concur.
+(blush)oh dear. i'm blushing.
+mm. you have a gentle touch.
+that's… quite lovely. thank you.
+*settles contentedly*
+oh! well. that's nice.
+mm. i've lost my place in my book. worth it.
+(happy)that's very kind of you.
+oh, how comforting.
+*small, pleased hum*
+that's very relaxing. scientifically.
+(blush)i don't know what to say. thank you.
+mm. more of that would be acceptable.
+oh, that's quite lovely.
+*hums contentedly*
+you're very good at that.
+mm. i feel quite cared for.
+(sleepy)that's making me drowsy.
+oh, that's nice. very nice.
+*tilts head into it*
+thank you. that's exactly what i needed.
+(blush)oh, goodness.
+mm. i'll note this as a pleasant experience.
+how lovely.
+*sighs happily*
+oh! my hair's going everywhere. it's fine.
+(happy)thank you, friend.
+mm. you're very kind.
+that's quite therapeutic.
+
+## v_scholarly_ignored min=35
+hm. i'll continue my reading, then.
+*clears throat politely*
+excuse me? i have a question. …later, perhaps.
+(sad)i see. busy. understood.
+*returns to book with a small sigh*
+i'll make a note to talk to you later.
+hm. perhaps i'll study the moss instead.
+*reads aloud, slightly louder than necessary*
+i've discovered something fascinating. …no one? alright.
+*taps notebook impatiently*
+(sad)i'm used to being alone with my books. but i'd prefer company.
+*glances over, then back to page*
+hm. i'll wait. patience is a virtue.
+i'll just… categorise these pebbles.
+*sighs and turns a page*
+perhaps i'm not as interesting as my books.
+*mutters a fact to herself*
+i'll compile my thoughts for when you're free.
+*writes "lonely" in the margin, then crosses it out*
+hm. the frogs are a decent audience.
+ahem. i have a fact about owls.
+*adjusts hat, waiting*
+i'll be here. reading. as always.
+(sad)i suppose everyone's occupied.
+*reads the same sentence three times*
+i'll organise my bookshelf. again.
+hm. i'll practise my lecture on moss.
+*hums thoughtfully*
+i'll just observe. observation is valuable.
+*doodles in the margins*
+perhaps i'll write a letter instead.
+*polishes an imaginary monocle*
+hm. i'll be patient.
+*counts the pages left in her book*
+i'll wait. curiosity can wait. barely.
+
+## v_scholarly_monologue min=60
+fascinating. the moss grows thicker on the north side here. as predicted.
+i wonder if fireflies glow brighter when they're happy.
+note: investigate why the bridge creaks in the key of D.
+if a mushroom grows in the dark, does it know it's night?
+i should catalogue the beetles. there are at least seven species.
+hm. the clouds are cumulus today. fair weather.
+i've read that bees dance to communicate. i should learn.
+the word "hollow" comes from old words for "hole." i prefer "nook."
+i should write a book. "a field guide to the hollow."
+hm, where did i put my pencil? *finds it behind ear*
+if i read one book a day, i'll finish the library in… a while.
+i wonder what the frogs are discussing.
+interesting. the dandelions all face the sun. heliotropism.
+note to self: ask about the history of the star tower.
+i should organise my notes. they're in a terrible state.
+the pond reflects the sky almost perfectly. optics are wonderful.
+i've a theory about the Gloomlings. they're just lonely.
+hm. if i mix lavender and chamomile, the tea should be calming.
+the stars move because we spin. how astonishing.
+i should study the travelling witch's maps.
+i wonder why we yawn. it's contagious, which is odd.
+hmm. i've been on this page for ten minutes. distracted.
+i'll measure the shadows at noon. for science.
+there must be a pattern to the falling stars.
+i wonder how old the oldest tree here is.
+note: everyone seems happier after tea. correlation or causation?
+the snails leave silver trails. i wonder if they're maps.
+hm. i've miscounted the petals. again. one, two…
+what if the hollow is floating because of the moss? an interesting theory.
+the word "cozy" might come from an old word for "chatty." how fitting.
+i should teach someone to read the stars.
+i've noticed the fireflies gather near the happiest friend.
+i'll write a short paper on puddle formation.
+hm. the wind changes before rain. i'll note the time.
+i wonder if i'm the only one who talks to books.
+there's a fascinating spiral in that snail's shell.
+i must remember to return that book. i've had it a long time.
+if knowledge is a garden, i'm a very enthusiastic gardener.
+i'll sort my thoughts. first, important. second, interesting.
+hm. the sky's colour is called "cerulean" today.
+i wonder if the moon has a library.
+i should label the plants in the garden.
+note: i've used "fascinating" eleven times today. find synonyms.
+the hollow's ecosystem is remarkably balanced.
+i'll practise my handwriting. it's become illegible.
+hm. there's a riddle in that cloud shape. i'll think about it.
+i've read that laughter is good for you. i should try it more.
+i wonder what makes a friendship strong. time, i suspect.
+the spider's web is a perfect spiral. engineering.
+i've made a mental map of every path here.
+hmm. i miss reading by candlelight. tonight, perhaps.
+i should keep a diary of curious things.
+the leaves are changing. chlorophyll fading. it's beautiful.
+the number of stars visible tonight is… many.
+i should learn a new spell. something useful. like dusting.
+night|the night sky is the greatest book of all.
+night|i can see the old constellations clearly tonight.
+rain|the rain on the pond makes perfect circles. physics.
+snow|each snowflake is six-sided. i've checked several.
+morning|morning light is best for reading small print.
+
+## v_scholarly_idle min=50
+*reads a small book, turning pages carefully*
+*examines a leaf closely*
+*writes in a notebook*
+*counts petals on a flower*
+*measures something with her fingers*
+*peers at a beetle*
+*sorts pebbles by size*
+*taps her chin, thinking*
+*traces a constellation in the air*
+*squints at the sky*
+*organises a little stack of books*
+*observes a snail very patiently*
+*hums while reading*
+*draws a small diagram in the dirt*
+*sips pretend tea*
+*labels a mushroom with a tiny leaf*
+*adjusts her hat and resumes reading*
+*watches the pond ripples with interest*
+*sketches a firefly*
+*mutters numbers to herself*
+*paces slowly, deep in thought*
+*sits under a tree with a book*
+*examines her own shadow*
+*listens to the wind carefully*
+*tests the soil with a finger*
+*makes a tiny list on a leaf*
+*compares two leaves side by side*
+*reads aloud to a sleeping critter*
+*holds a flower up to the light*
+*taps her pencil on her book*
+*inspects the bridge planks*
+*takes notes on the weather*
+*folds a page corner, then unfolds it guiltily*
+*arranges her notes neatly*
+*studies the clouds*
+*polishes a pebble*
+*traces her finger along a page*
+*watches the fireflies, counting*
+*opens a book at random and reads*
+*nods to herself, satisfied*
+*sits very upright, reading*
+*looks up from her book, then back down*
+*measures the length of a twig*
+*catalogues the flowers by colour*
+*writes a tiny poem*
+*stacks books into a neat tower*
+*observes a bird with great interest*
+*hums a scholarly tune*
+*reads with her finger following the line*
+*studies a map of the hollow*
+
+## v_scholarly_unprompted min=50
+did you know octopuses have three hearts? remarkable.
+i've been reading about the stars. there are more than grains of sand.
+fascinating fact: snails can sleep for three years.
+i've developed a theory about why the bridge wobbles.
+i've catalogued every mushroom on this island. there are twenty-three.
+did you know bees can recognise faces?
+i'm writing a book. it's about moss. it's riveting.
+the word "firefly" is quite misleading. they're beetles.
+i've decided to learn every constellation by heart.
+did you know the moon is slowly drifting away? only a little each year.
+i've been studying the Gloomlings. they're surprisingly gentle.
+i read that otters hold hands when they sleep. how lovely.
+i've found a typo in my favourite book. i'm devastated.
+did you know trees talk to each other through their roots?
+i'm trying to read one book a day. i'm on day two.
+i've organised my bookshelf by colour. it's beautiful.
+did you know a group of owls is called a parliament?
+i've been thinking about the nature of time.
+the hollow has its own microclimate, i believe.
+i've invented a new tea blend. it's chamomile and curiosity.
+did you know the longest recorded chicken flight is thirteen seconds?
+i'd like to visit every island and write a guide.
+did you know clouds can weigh as much as an elephant?
+i've been studying the travelling witch's maps. they're fascinating.
+i believe the fireflies follow a pattern.
+did you know honey found in ancient tombs was still edible?
+i've been teaching the frogs to count. they're slow learners.
+did you know butterflies taste with their feet?
+i think i've figured out why the stars twinkle.
+i've started a journal of interesting conversations. you're in it often.
+friend+|you're my favourite person to share facts with.
+friend+|i've saved a whole chapter of facts just for you.
+best+|you've taught me more than any book.
+best+|i find you endlessly fascinating.
+devoted|you're the subject i'll never finish studying.
+did you know there are more possible chess games than atoms? probably.
+i've learned that knowledge is best shared.
+did you know sea otters have a favourite stone?
+i've been studying the art of the perfect cup of tea.
+did you know a snail has thousands of tiny teeth?
+i'm writing a dictionary of made-up words. "glimmerous" is my favourite.
+did you know cats sleep for most of their lives?
+i read that whales sing songs that change every year.
+i've measured the bridge. it's exactly the right length.
+did you know the sun is a star? an ordinary one. how humble.
+i've been pondering why we dream.
+did you know penguins propose with pebbles?
+i've found a book about the history of the hollow!
+did you know a jellyfish is ninety-five percent water?
+i'd like to be remembered as someone who asked good questions.
+
+## v_scholarly_whatdoing min=25
+reading, as usual.
+cataloguing beetles. it's going well.
+researching the life cycle of moss.
+writing notes on today's weather.
+studying the constellations.
+organising my thoughts. they're quite messy.
+measuring the pond's depth. with a stick.
+composing a short essay on fireflies.
+counting petals. for science.
+reading about the history of spells.
+observing the frogs' social structure.
+designing an experiment. with tea.
+labelling the mushrooms.
+studying a fascinating rock.
+reading a book about books.
+mapping the hollow. carefully.
+thinking. it's quite tiring.
+learning a new word. "petrichor." the smell of rain.
+re-reading my favourite chapter.
+writing a letter to a library.
+calculating the angle of the sun.
+pressing flowers between pages.
+waiting for you, actually. and reading.
+correcting my notes. i made an error.
+trying to understand why cats like boxes.
+
+## v_scholarly_imback min=25
+ah, you've returned. excellent.
+(happy)welcome back! i have so much to tell you.
+welcome back. i made notes on everything you missed.
+you're back! my research can resume with company.
+oh, welcome back! i was just thinking about you.
+ah, there you are. i'd calculated you'd be back about now.
+welcome back. did you learn anything interesting?
+friend+|welcome back, dear friend. i've missed our talks.
+best+|(happy)you're back! i've saved three new facts for you.
+devoted|you're back. the world makes more sense now.
+welcome back. the hollow is complete again.
+oh, splendid! you're back.
+welcome home. i put the kettle on.
+you've returned! i've finished two books in your absence.
+welcome back. i've been reading by the window.
+ah, welcome. i've a fascinating story about a beetle.
+(happy)you're back! wonderful.
+welcome back. i've organised everything. twice.
+you're back! i missed having someone to explain things to.
+welcome back. how was your journey? tell me in detail.
+ah, there's my favourite conversation partner.
+welcome back! i've been keeping a log of the weather.
+you're back. i'll put my book down. that's a high honour.
+welcome back. did you bring any interesting questions?
+oh, you've returned. my day has improved considerably.
+
+## v_scholarly_tease min=25
+(blush)i'll have you know i'm a serious scholar.
+how very droll.
+hm. that's a cheap shot, academically speaking.
+(blush)i'm not a know-it-all. i'm a know-most-of-it.
+ha. very amusing. i'll note it in my "jokes" section.
+oh, you think you're clever? i'm cleverer.
+(blush)well! i never!
+hm. two can play at that game. i've read the rules.
+that's a gross mischaracterisation. but funny.
+i'll get you back with a very long lecture.
+oh, very witty.
+(blush)i don't read *that* much. …i do.
+hm. i'll be retaliating with facts.
+how dare you. how very amusingly dare you.
+i'm going to pretend i didn't understand that.
+friend+|you only tease me because you're fond of me. i've deduced it.
+best+|(happy)you're impossible. and my favourite.
+hm. i've prepared a rebuttal. it's twelve pages.
+(blush)my glasses aren't crooked! i don't even wear glasses!
+that's a fallacy! a funny fallacy.
+oh, ha ha. i'm laughing on the inside.
+i'll have you know i'm very fun at parties. i bring books.
+hm. i'm writing that down as evidence.
+(blush)oh, stop it.
+very well. you win this round.
+
+## v_scholarly_feel_lonely min=25
+loneliness is a common feeling. but you're not alone now.
+i'm here. i'll keep you company.
+(sad)i understand. i spend a lot of time with books, but they don't hug back.
+let's sit together and read. company in quiet.
+you have friends here. i'm one of them.
+friend+|you're never alone while i'm around.
+best+|i'll always be here for you. consistently.
+would you like me to read to you? a voice can help.
+let's have tea together. it's a classic remedy.
+i'll stay right here. i'm a reliable companion.
+you matter to everyone here. i've observed it.
+lonely feelings pass. company helps them pass faster.
+let's talk about anything. i have endless topics.
+you can always come to me. i'm usually under the big mushroom.
+i'm glad you told me. that's a brave thing.
+let's look at the stars. we're all under the same sky.
+you're important to me. that's a constant.
+i'll tell you a story. it's about a lonely star who found a friend.
+let's go find the others. a gathering is good for the soul.
+i'll be your study partner, your tea partner, your friend.
+it's alright. loneliness means you value connection.
+i'm not going anywhere. i'm very stationary.
+let's write letters to everyone. it feels connecting.
+you're a cherished part of this hollow.
+i'll stay. i'll even close my book.
+
+## v_scholarly_feel_anxious min=25
+let's slow down. anxiety often makes things seem bigger than they are.
+breathe in for four, hold for four, out for four. it's well documented.
+let's write the worry down. it helps to see it clearly.
+you're safe here. the hollow is a very gentle place.
+anxiety is the mind trying to protect you. it's just overdoing it.
+let's break it into smaller, manageable parts.
+friend+|i'm here. we'll reason through it together.
+best+|whatever it is, i'll help you understand it.
+would a cup of chamomile help? it's calming.
+it's alright. nervousness is a perfectly natural response.
+let's focus on something small. like this leaf. look at its veins.
+you've handled difficult things before. evidence suggests you'll manage.
+i'll stay with you. calmly.
+let's think about what's actually likely. usually it's not so bad.
+your feelings are valid. and temporary.
+let's count the fireflies. it's soothing.
+i've read that naming the worry makes it smaller. what is it?
+it's okay. take your time.
+you're doing better than you think.
+let me tell you a calming fact: the ocean has been here for billions of years. it's not in a hurry.
+i'm here. i'm very steady.
+let's take it one step at a time. methodically.
+you don't need to solve everything right now.
+let's breathe together. in… and out.
+whatever happens, you won't be alone.
+
+## v_scholarly_weather min=20
+rain|rain! the smell is called petrichor. lovely word.
+rain|the rain is perfect reading weather.
+rain|each raindrop is a tiny lens. fascinating.
+snow|snow! every flake has six sides. i've been checking.
+snow|snow muffles sound. that's why it's so peaceful.
+mist|mist is just a cloud that's come down to visit.
+mist|the mist makes everything look like an old painting.
+petals|the petals are drifting on the wind. pollination at work.
+clear|clear skies. excellent for stargazing tonight.
+clear|the sky is blue because of light scattering. wonderful.
+night|the stars are particularly clear tonight.
+morning|the morning dew forms when the air cools. lovely.
+evening|the sunset's colours come from longer light paths.
+the barometric pressure feels stable today.
+i've been keeping a weather journal. today's entry: {weather}.
+the wind is coming from the west. probably.
+clouds are fascinating. there are ten main types.
+the weather affects everyone's mood. i've noticed it.
+i love studying the sky. it's never the same twice.
+it's a fine day for reading outdoors.
+
+## v_scholarly_secret min=20
+my secret? i haven't read every book. i pretend i have.
+i once fell asleep in a library and spent the night there. it was wonderful.
+i'm afraid of moths. which is embarrassing, given how much i know about them.
+secret: i dog-ear pages sometimes. i feel terrible about it.
+i talk to my books. they're excellent listeners.
+friend+|my secret is that you're my favourite subject of study.
+best+|real secret? i read to avoid feeling lonely. less so now.
+devoted|my biggest secret? i've written a whole notebook about you. only nice things.
+i once got a fact wrong in front of everyone. i still think about it.
+secret: i don't actually like all books. some are very dull.
+i've never finished a jigsaw puzzle. i get distracted.
+i write poems. bad ones. about moss.
+shh. i sometimes make up facts. only small ones. never important ones.
+i'm secretly quite competitive at board games.
+i have a favourite letter. it's "q." it's so unusual.
+my secret is i cry at the end of good books.
+i keep a list of words i can't pronounce.
+i'd like to be brave like the bold ones. but in a quiet way.
+i've never been on a broom. i'm a little scared.
+secret: i think frogs are smarter than they let on.
+
+## v_scholarly_dance min=25
+(blush)dancing? i've read about it. let me try.
+*performs a very precise, slightly stiff waltz*
+one-two-three, one-two-three… *counts steps aloud*
+i'll dance, but i'll need to understand the rhythm first.
+*does a careful, methodical twirl*
+dancing is just applied physics, really.
+*sways with her book held to her chest*
+oh, very well. *does a little jig, very carefully*
+(happy)this is rather enjoyable!
+*dances a historical court dance*
+i've studied the minuet. *demonstrates*
+*steps forward, back, and bows formally*
+friend+|*takes your hand for a proper dance*
+best+|(happy)dancing with you is quite delightful.
+*does a little spin and adjusts her hat*
+i'm analysing my own technique as i go.
+*taps her foot in perfect rhythm*
+*waltzes with an imaginary partner*
+let me demonstrate a reel. *skips about*
+*attempts something modern, looks puzzled*
+dance is a universal language. i'm fluent-ish.
+*does a precise curtsy*
+oh, i'm rather enjoying this. don't tell anyone.
+*twirls and nearly drops her notes*
+*finishes with a scholarly bow*
+
+## v_scholarly_sing min=25
+(blush)sing? well, i know some old ballads.
+♪ in the hollow, by the pond, the scholar reads all day long… ♪
+♪ do, re, mi, fa, so, la, ti, do! ♪ that's the scale.
+*sings a very precise, slightly sharp melody*
+♪ twinkle, twinkle, stellar mass… ♪ that's the scientific version.
+♪ one book, two books, three books, more… ♪
+*hums a classical tune*
+♪ the alphabet, in order, a to z… ♪
+♪ the moss grows green upon the stone… ♪
+♪ hydrogen and helium, the stars are made of these… ♪
+*sings a madrigal very seriously*
+♪ fa-la-la-la-la, la-la-la-la! ♪
+friend+|♪ a song for my friend, who listens so well… ♪
+best+|(happy)♪ of all the facts i know, the best is you… ♪
+♪ the owl and the scholar went to sea… ♪
+*sings in a surprisingly lovely voice, then blushes*
+♪ leaves fall down in autumn, photosynthesis stops… ♪
+♪ the rain falls down in perfect drops… ♪
+♪ in libraries tall, the dust motes fall… ♪
+*conducts herself with a pencil*
+♪ ninety-nine books on the shelf… ♪
+♪ the moon goes round, the earth goes round… ♪
+*hums the music-box melody in harmony*
+♪ hush now, little reader, close your book… ♪
+there. i'll accept polite applause.
+
+## v_scholarly_sleep min=25
+(sleepy)i suppose rest is scientifically necessary.
+*falls asleep with a book on her face*
+(sleepy)just one more page… zzz.
+*marks her page carefully, then lies down*
+sleep is essential for memory. off i go.
+(sleepy)i'll dream of libraries.
+*curls up with her notebook as a pillow*
+very well. i'll take a restorative nap.
+(sleepy)eight hours… or twenty minutes. a power nap.
+*mumbles facts in her sleep*
+(sleepy)goodnight… *yawns* fascinating yawn.
+*tucks pencil behind ear and closes eyes*
+i'll sleep. but i'll be thinking.
+(sleepy)the brain sorts memories during sleep. let's go sort.
+*snores very quietly and politely*
+(sleepy)wake me if you discover something.
+*falls asleep sitting upright*
+rest. yes. sensible.
+*sleeps with one finger in her book*
+(sleepy)mm… photosynthesis… zzz.
+*pulls her cloak over herself*
+(sleepy)a scholar must rest to think clearly.
+*sleep-talks* …the answer is forty-two…
+(sleepy)goodnight. i'll organise my dreams.
+*curls up under a mushroom with a book*
+
+## v_scholarly_joke min=20
+why did the scholar bring a ladder to the library? to reach the higher education.
+what do you call a dinosaur with an extensive vocabulary? a thesaurus.
+why are books always cold? they have so many drafts.
+why was the equal sign so humble? it knew it wasn't less than or greater than anyone else.
+what did the triangle say to the circle? "you're pointless."
+why did the student eat his homework? the teacher said it was a piece of cake.
+why do scientists trust atoms? actually, they don't. atoms make up everything.
+what do you call a book about the brain? a mind-reader.
+how do you make a scholar laugh? tell a joke with footnotes.
+why did the owl fail its test? it gave a hoot, but not the right answer.
+what's a librarian's favourite vegetable? quiet peas.
+why was the history book cranky? it had too many dates.
+what's a moth's favourite subject? lamp-ology. *ahem*
+why did the snail study so hard? to get ahead. slowly.
+why don't skeletons go to the library? they have no body to go with.
+what did the pencil say to the paper? "i dot my i's on you."
+why was the calendar popular? it had a lot of dates.
+what's a ghost's favourite subject? boo-ology. no, spell-ing.
+why did the scarecrow get promoted? he was outstanding in his field.
+what kind of shoes do frogs wear? open-toad. *adjusts imaginary glasses*
+
+## v_scholarly_feel_bored min=25
+bored? let's learn something new!
+bored? i have a book that will change your life. or at least your afternoon.
+let's do an experiment! what floats in the pond?
+how about a riddle? i have hundreds.
+let's map the stars tonight.
+bored? let's catalogue every flower on the island.
+let's invent a new spell. methodically.
+how about a game of chess? or twenty questions?
+let's go look for rare beetles.
+i could teach you a new word. "flibbertigibbet."
+let's measure everything on the island!
+bored? let's write a story together.
+let's press flowers and label them.
+how about a quiz? i'll make it fair.
+let's go study the pond creatures.
+bored? let's learn to read the clouds.
+let's start a book club. you and me. and maybe a frog.
+how about we build a sundial?
+let's test which leaf falls fastest.
+bored? let's organise the library. it's very satisfying.
+let's go stargazing and name new constellations.
+let's learn a few words in snail. they're mostly silent.
+how about some tea and a good debate?
+let's write a field guide to the hollow!
+boredom is just curiosity waiting for a topic.
