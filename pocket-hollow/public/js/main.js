@@ -14,7 +14,7 @@ import { drawEgg } from './art2d.js';
 import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
 import { ChatSystem } from './chat.js';
 import { lineFor, ensureDialogueData } from './dialogue.js';
-import { ensureMemory, remember } from './memory.js';
+import { ensureMemory, remember, applyTimeAway, pickCallback, markCallbackUsed } from './memory.js';
 import { timeAgoText } from './util.js';
 
 const params = new URLSearchParams(location.search);
@@ -78,6 +78,12 @@ class Game {
     this.world.clearCharacters();
     const chars = this.save.data.characters || [];
     for (const d of chars) this.world.addCharacter(d);
+    // time passed while the hollow was closed (only once per page load)
+    if (!this.awayApplied) {
+      this.awayApplied = true;
+      const away = this.awaySince ? Date.now() - this.awaySince : 0;
+      for (const c of this.world.characters) { try { applyTimeAway(c, away); } catch (e) { console.warn(e); } }
+    }
     this.world.egg = chars.length ? null : this.makeEgg();
   }
   attachBrain(c) { ensureBrainData(c.data); ensureDialogueData(c); ensureMemory(c.data); c.brain = new Brain(c, this); }
@@ -235,6 +241,11 @@ class Game {
       const env = this.chat.env(c, { timeAgo: away > 30 * 60 * 1000 ? timeAgoText(away) : null });
       const r = lineFor(c, env.timeAgo && !this.greetedThisSession ? 'welcome_back' : 'greeting', { ...env, noExtras: true });
       this.chat.say(c, r.text, 'happy');
+      // after a long absence, she brings up something she remembered while you were gone
+      if (env.timeAgo && !this.greetedThisSession) {
+        const mem = pickCallback(c, this.save.data.player.facts);
+        if (mem) this.after(4.2, () => { if (this.scene !== 'game') return; const r2 = lineFor(c, 'callbacks', { ...this.chat.env(c), memoryFact: mem, noExtras: true }); if (r2?.text) { this.chat.say(c, r2.text, 'love'); markCallbackUsed(c, mem); } });
+      }
       this.greetedThisSession = true;
     });
     this.save.data.stats.sessions++;

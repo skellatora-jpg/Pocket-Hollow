@@ -28,6 +28,32 @@ export function traitTags(traits) {
   t.push(traits.playfulness < -0.15 ? 'serious' : traits.playfulness > 0.15 ? 'playful' : (traits.playfulness < 0 ? 'serious' : 'playful'));
   return t;
 }
+const TRAIT_WORDS = { boldness: ['shy', 'bold'], messiness: ['tidy', 'messy'], playfulness: ['serious', 'playful'] };
+const TRAIT_NOTE = { bold: 'is getting braver', shy: 'is feeling a little shyer', messy: 'is getting comfortably messy', tidy: 'is becoming quite tidy', playful: 'is getting more playful', serious: 'is becoming thoughtful' };
+/**
+ * Personality drifts slowly with experience (|amt| is tiny: ~100 nudges to cross from one side to the other).
+ * Returns the new tag when the character's personality visibly flips.
+ */
+export function driftTrait(c, trait, amt, game) {
+  const d = c.data; if (!d.traits || !(trait in d.traits)) return null;
+  const before = d.traits[trait];
+  const after = clamp(before + amt * (1 - Math.abs(before) * 0.5), -1, 1);
+  d.traits[trait] = after;
+  const [neg, pos] = TRAIT_WORDS[trait];
+  // hysteresis: a flip only counts once the trait is clearly (±0.15) on the other side of where it last settled
+  d.traitSide ||= {};
+  if (!d.traitSide[trait]) d.traitSide[trait] = before >= 0 ? pos : neg;
+  const tagA = after > 0.15 ? pos : after < -0.15 ? neg : null;
+  if (tagA && tagA !== d.traitSide[trait]) {
+    const from = d.traitSide[trait]; d.traitSide[trait] = tagA;
+    (d.traitLog ||= []).push({ trait, from, to: tagA, when: Date.now() });
+    if (d.traitLog.length > 20) d.traitLog.shift();
+    try { game?.ui?.toast(`${c.name} ${TRAIT_NOTE[tagA]}`, { icon: '🌱' }); } catch { /* */ }
+    return tagA;
+  }
+  return null;
+}
+
 export function bondStage(bond) { let s = BOND_STAGES[0]; for (const b of BOND_STAGES) if (bond >= b.min) s = b; return s; }
 
 const MOOD_FACE = { happy: 'content', excited: 'happy', calm: 'content', sleepy: 'sleepy', sad: 'sad', grumpy: 'grumpy', anxious: 'scared', curious: 'curious' };
@@ -97,6 +123,7 @@ export class Brain {
     }
     this.add('mood', spam > 8 ? 0.5 : 3); this.add('trust', shy ? 0.6 : 1.5); this.add('bond', spam > 8 ? 0.1 : 0.7);
     c.data.counters.pets++; this.game.save.data.stats.pets++;
+    if (spam < 6) driftTrait(c, 'boldness', 0.004, this.game); // gentle attention builds confidence
     if (this.state === 'flee') this.fear *= 0.5;
     c.kick(stroke ? 0.9 : 0.8);
     const emo = shy && spam < 3 ? 'shy' : spam > 10 ? 'joy' : 'love';

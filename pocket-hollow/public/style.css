@@ -230,3 +230,10 @@ button { font-family: inherit; }
 .dbg-row b { color: var(--mint); font-weight: 500; }
 .dbg-cands { margin-top: 6px; color: #b9a8d8; white-space: pre-wrap; }
 @media (max-width: 600px) { .chat-wrap { bottom: calc(10px + var(--safe-b)); } .chat-line { font-size: calc(13px * var(--text-scale)); } }
+
+/* /memories diary */
+.memory-list { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow-y: auto; text-align: left; }
+.memory-sub { margin: 0 0 6px; opacity: 0.8; font-size: 0.95em; }
+.memory-row { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 12px; background: rgba(255, 241, 220, 0.07); }
+.memory-row small { opacity: 0.6; white-space: nowrap; font-size: 0.8em; }
+.memory-icon { text-align: center; }

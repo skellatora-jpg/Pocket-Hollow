@@ -2,7 +2,7 @@
 // Everything is wrapped so a corrupt save never breaks the game.
 
 export const SAVE_KEY = 'pockethollow.save';
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 function store() {
   try { const k = '__ph_test'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; } catch { return null; }
@@ -34,6 +34,7 @@ export function freshSave() {
 // Each migration upgrades from version N to N+1. Never delete old ones.
 const MIGRATIONS = {
   1: (s) => { s.stats = s.stats || { itemsSpawned: 0, messages: 0, pets: 0, sessions: 0 }; s.stats.daysPlayed = s.stats.daysPlayed || []; return s; },
+  3: (s) => { for (const c of s.characters || []) { c.memory = c.memory || {}; c.memory.events ||= []; c.memory.summaries ||= []; c.memory.facts ||= []; c.memory.usedCallbacks ||= []; c.itemOpinions ||= {}; c.traitLog ||= []; if (c.look && !c.look.species) c.look.species = c.species || 'witch'; } s.player = s.player || {}; s.player.facts ||= []; return s; },
   2: (s) => { s.discovered = s.discovered || {}; s.flags = s.flags || {}; for (const c of s.characters || []) { c.memory = c.memory || { events: [], summaries: [], facts: [] }; c.recent = c.recent || {}; } return s; },
 };
 

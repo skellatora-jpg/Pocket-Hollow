@@ -10,6 +10,8 @@ export function ensureMemory(d) {
   const m = d.memory;
   m.events ||= []; m.summaries ||= []; m.facts ||= [];
   m.usedCallbacks ||= [];
+  d.itemOpinions ||= {};   // item name -> { score -1..1, count, last }
+  d.traitLog ||= [];       // [{ trait, from, to, when }] when a personality tag flips
   return m;
 }
 
@@ -90,6 +92,66 @@ export function memoryDigest(c, save, n = 8) {
   for (const e of m.events.slice(-n)) if (e.clause) lines.push(`${timeAgoText(Date.now() - e.when)} ago: ${e.clause.replace(/^you /, 'the player ')}`);
   for (const s of m.summaries.slice(-3)) if (s.count) lines.push(`${s.kind} moments (${s.sign === '+' ? 'happy' : s.sign === '-' ? 'unhappy' : 'neutral'}): ${s.count}`);
   return lines;
+}
+
+// ---------------------------------------------------------------- item opinions
+/** Nudge how a character feels about a specific item (by name). v in -1..1. */
+export function noteItemOpinion(c, name, v) {
+  if (!name) return;
+  ensureMemory(c.data);
+  const key = String(name).toLowerCase().slice(0, 40);
+  const o = (c.data.itemOpinions[key] ||= { score: 0, count: 0, last: 0 });
+  o.score = Math.max(-1, Math.min(1, o.score * 0.92 + v * 0.25));
+  o.count++; o.last = Date.now();
+  const keys = Object.keys(c.data.itemOpinions);
+  if (keys.length > 120) { keys.sort((a, b) => c.data.itemOpinions[a].last - c.data.itemOpinions[b].last); delete c.data.itemOpinions[keys[0]]; }
+}
+export function favouriteItem(c) {
+  const ops = Object.entries(ensureMemory(c.data) && c.data.itemOpinions).filter(([, o]) => o.score > 0.25 && o.count >= 2);
+  ops.sort((a, b) => b[1].score * Math.log(2 + b[1].count) - a[1].score * Math.log(2 + a[1].count));
+  return ops[0] ? 'the ' + ops[0][0] : null;
+}
+export function dislikedItem(c) {
+  const ops = Object.entries(ensureMemory(c.data) && c.data.itemOpinions).filter(([, o]) => o.score < -0.25);
+  ops.sort((a, b) => a[1].score - b[1].score);
+  return ops[0] ? 'the ' + ops[0][0] : null;
+}
+
+// ---------------------------------------------------------------- time away
+/**
+ * The world kept turning while the player was gone. Neglect never hurts: characters only get
+ * sleepy, peckish and a little lonely, and they rest up. Returns a summary for the greeting.
+ */
+export function applyTimeAway(c, ms) {
+  const d = c.data; const s = d.stats; if (!s || !(ms > 60 * 1000)) return null;
+  const h = Math.min(ms / 3.6e6, 24 * 14);
+  s.energy = Math.min(100, s.energy + h * 12);                     // they napped
+  s.hunger = Math.max(s.hunger, Math.min(62, s.hunger + h * 4));     // peckish, never grumpy-hungry
+  s.mood = Math.max(Math.min(s.mood, 45), s.mood - h * 1.2);        // a bit lonely, floor 45 if they were happy
+  s.curiosity = Math.min(100, s.curiosity + h * 2);
+  if (h > 8) remember(c, { what: 'missed you', clause: `you were away for ${timeAgoText(ms)}`, kind: 'care', valence: -0.2 });
+  return { hours: h };
+}
+
+// ---------------------------------------------------------------- diary (/memories)
+const KIND_ICON = { chat: '💬', item: '🎁', activity: '🎈', care: '💗', fact: '📝', name: '🌸', feeling: '🌙' };
+/** First-person lines the character "writes" about what they remember. */
+export function diaryLines(c, save, n = 12) {
+  const m = ensureMemory(c.data), out = [];
+  const pn = save?.player?.name;
+  if (pn) out.push({ icon: '🌸', text: `your name is ${pn}. i say it in my head sometimes.` });
+  for (const f of (save?.player?.facts || []).slice(-5)) if (f.clause) out.push({ icon: '📝', text: `${f.clause}.` });
+  const fav = favouriteItem(c), bad = dislikedItem(c);
+  if (fav) out.push({ icon: '⭐', text: `my favourite thing is ${fav}.` });
+  if (bad) out.push({ icon: '🙅', text: `i'm not sure about ${bad}.` });
+  const evs = m.events.filter((e) => e.clause).slice(-n).reverse();
+  for (const e of evs) out.push({ icon: KIND_ICON[e.kind] || '✨', text: `${e.clause}${e.count > 1 ? ` (×${e.count})` : ''}.`, when: timeAgoText(Date.now() - e.when) + ' ago' });
+  for (const s of m.summaries.slice(-4).reverse()) {
+    if (s.vivid) out.push({ icon: '💫', text: `i'll always remember: ${s.clause}.` });
+    else if (s.count) out.push({ icon: '📚', text: `${s.count} ${s.sign === '+' ? 'happy' : s.sign === '-' ? 'wobbly' : 'quiet'} ${s.kind} moments, all folded up small.` });
+  }
+  for (const t of (c.data.traitLog || []).slice(-3).reverse()) out.push({ icon: '🌱', text: `i used to be more ${t.from}. now i'm a bit more ${t.to}.` });
+  return out;
 }
 
 export { timeAgoText, pick };

@@ -3,8 +3,8 @@
 import { el } from './ui.js';
 import { detect } from './intents.js';
 import { offlineReply, lineFor, factClause, ensureDialogueData } from './dialogue.js';
-import { remember, pickCallback, markCallbackUsed, lastActivity, addPlayerFact, memoryDigest } from './memory.js';
-import { traitTags } from './brain.js';
+import { remember, pickCallback, markCallbackUsed, lastActivity, addPlayerFact, memoryDigest, favouriteItem, diaryLines } from './memory.js';
+import { traitTags, driftTrait } from './brain.js';
 import { season } from './menu.js';
 import { rand, chance, pick, clamp, timeAgoText } from './util.js';
 
@@ -16,6 +16,12 @@ export function timeBucket(dayT) {
 }
 
 // stat nudges per intent: [mood, trust, bond]
+const TRAIT_DRIFT = {
+  compliment: [['boldness', 0.012]], love: [['boldness', 0.01]], thanks: [['boldness', 0.006]], item_praise: [['boldness', 0.006]],
+  insult: [['boldness', -0.02]], tease: [['playfulness', 0.008]], play: [['playfulness', 0.012]], dance: [['playfulness', 0.01]], joke: [['playfulness', 0.01]], riddle: [['playfulness', 0.006]],
+  philosophy: [['playfulness', -0.01]], question: [['playfulness', -0.004]], story: [['playfulness', -0.004]], feel_sad: [['playfulness', -0.004]],
+  command: [['boldness', 0.004]], secret: [['boldness', 0.006]],
+};
 const INTENT_EFFECT = {
   compliment: [4, 1, 0.8], love: [5, 1.2, 1.4], thanks: [2, 0.6, 0.5], greeting: [1.5, 0.5, 0.4], insult: [-9, -3, -1.2], tease: [1, 0.3, 0.2],
   apology: [4, 2, 0.4], play: [2, 0.4, 0.4], feel_sad: [-1, 1, 0.8], feel_lonely: [-1, 1, 1], tell_name: [2, 1.5, 1], share_fact: [1, 0.8, 0.6],
@@ -113,12 +119,21 @@ export class ChatSystem {
     const c = this.target();
     const handlers = {
       help: () => g.ui.modal('Things to try', el('div', { class: 'help-list' },
-        ...[['just type', 'chat with your friend — they remember things'], ['/name <name>', 'tell them your name'], ['/mood', 'how are they feeling?'],
+        ...[['just type', 'chat with your friend — they remember things'], ['/name <name>', 'tell them your name'], ['/mood', 'how are they feeling?'], ['/memories', 'peek at what they remember'],
           ['/dance', 'a little dance'], ['/sing', 'a song'], ['/hug', 'a big hug'], ['/sleep', 'tuck them in'], ['/party', 'dance party!'],
           ['/spawn <thing>', 'conjure something into the hollow'], ['/remove', 'remove the newest thing'], ['/clear', 'tidy everything away'],
           ['/adopt [hedgewitch | alchemist | starseer]', 'a new friend joins the hollow'],
           ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'],
           ['`', 'toggle the dialogue debug panel']].map(([a, b]) => el('div', { class: 'help-row' }, el('code', {}, a), el('span', {}, b)))), { icon: '💬' }),
+      memories: () => {
+        if (!c) return;
+        const lines = diaryLines(c, g.save.data);
+        const traits = traitTags(c.data.traits || {}).join(', ');
+        g.ui.modal(`${c.name}'s little book of memories`, el('div', { class: 'memory-list' },
+          el('p', { class: 'memory-sub' }, `${c.name} is ${traits} · you two: ${c.brain?.bond?.label || 'friends'}`),
+          ...(lines.length ? lines.map((l) => el('div', { class: 'memory-row' }, el('span', { class: 'memory-icon' }, l.icon), el('span', {}, l.text), l.when ? el('small', {}, l.when) : null))
+            : [el('p', {}, "nothing written yet. talk to me, give me things, play with me…")])), { icon: '📖' });
+      },
       name: () => { if (!arg) { g.ui.toast('Try /name Rosa'); return; } this.talk(`my name is ${arg.split(' ')[0]}`); },
       mood: () => { if (!c) return; const b = c.brain; g.ui.toast(`${c.name} feels ${b.mood} · ${b.bond.label}`); this.say(c, lineFor(c, 'howareyou', this.env(c))); },
       dance: () => this.doRequest('dance', c), sing: () => this.doRequest('sing', c), sleep: () => this.doRequest('sleep', c),
@@ -143,7 +158,7 @@ export class ChatSystem {
     return {
       mood: b ? b.mood : 'calm', traits: traitTags(c.data.traits || { boldness: 0, messiness: 0, playfulness: 0 }), bond: b ? b.bond.key : 'stranger',
       time: timeBucket(g.dayT), weather: g.weather, energyValue: c.data.stats?.energy ?? 70,
-      playerName: g.save.data.player.name, memoryFact: memFact, lastThingWeDid: lastActivity(c), favouriteItem: c.data.favouriteItem || null,
+      playerName: g.save.data.player.name, memoryFact: memFact, lastThingWeDid: lastActivity(c), favouriteItem: favouriteItem(c) || c.data.favouriteItem || null,
       otherCharacter: others[0]?.name || null, season: season().key, itemName: nearItem?.name || null, itemNames: (g.world.items || []).map((i) => i.name),
       timeAgo: gap > 20 * 60 * 1000 ? timeAgoText(gap) : null,
       ...extra,
@@ -212,6 +227,9 @@ export class ChatSystem {
     const eff = INTENT_EFFECT[det.primary];
     if (b && eff) { b.add('mood', eff[0]); b.add('trust', eff[1]); b.add('bond', eff[2]); }
     if (b) { b.add('bond', 0.15); b.c.data.counters.chats = (b.c.data.counters.chats || 0) + 1; }
+    // personality drifts with how the player treats them
+    const drift = TRAIT_DRIFT[det.primary];
+    if (drift) for (const [t, v] of drift) driftTrait(c, t, v, g);
     // memory: player name, facts, meaningful moments
     const ent = det.entities;
     if (ent.names[0] && det.primary === 'tell_name') {
@@ -234,6 +252,7 @@ export class ChatSystem {
     g.speech.say(c, text, emotion || 'content');
     if (emotion) c.setEmotion(emotion === 'thinking' ? 'thinking' : emotion, 2.4);
     this.pushLog(c.name, text);
+    if (g.scene === 'game' && !c.anim.sleeping && Math.hypot(c.vx, c.vy) < 0.05) c.lookAt(...this.cameraSpot(c), 2.5);
     g.renderer.setFocus(c.x, c.y, true);
     this.focusUntil = g.time + Math.min(9, 2.5 + text.length * 0.07);
   }
