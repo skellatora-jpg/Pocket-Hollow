@@ -211,3 +211,87 @@ export function updateRimDecor(dt, night = 0, t = 0) {
     else { L.mat.opacity = 0.55 + night * 0.45; L.halo.opacity = 0.05 + night * 0.4 + Math.sin(t * 2.1) * 0.03 * night; }
   }
 }
+
+/**
+ * A lived-in shoreline for a round pond: a ring of flat stones (some mossy, a few half in the water),
+ * reed and cattail clumps, grass tufts, little bushes, wildflowers and a mossy log. One merged mesh + outline.
+ * @param {THREE.Object3D} root
+ * @param {number} cx  pond centre (root space)
+ * @param {number} cz
+ * @param {number} WR  pond radius (scene units)
+ * @param {object} o   { seed, avoid: [angles round the pond to keep clear], island: [x, z, r] }
+ */
+export function buildPondShore(root, cx, cz, WR, o = {}) {
+  const rng = mulberry32(o.seed || 11), r = () => rng(), rr = (a, b) => a + r() * (b - a);
+  const avoid = o.avoid || [];
+  const near = (a, w) => avoid.some((b) => { let d = Math.abs(((a - b) % TAU + TAU) % TAU); d = Math.min(d, TAU - d); return d < w; });
+  const [ix, iz, IR] = o.island || [cx, cz, WR * 3];
+  const inside = (x, z, m = 0.6) => Math.hypot(x - ix, z - iz) < IR - m;
+  const parts = [], soft = [], Mx = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), Pv = new THREE.Vector3(), S = new THREE.Vector3();
+  const put = (geo, col, x, y, z, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0, list = parts) => { E.set(rx, ry, rz); Q.setFromEuler(E); Pv.set(x, y, z); S.set(sx, sy, sz); Mx.compose(Pv, Q, S); list.push(piece(geo, col, Mx)); };
+  const blade = (col, x, y, z, sx, sy, sz, rx, ry, rz) => put(CONE, col, x, y, z, sx, sy, sz, rx, ry, rz, soft);
+  const ICO = new THREE.IcosahedronGeometry(1, 1), SPH = new THREE.SphereGeometry(1, 10, 7), CONE = new THREE.ConeGeometry(1, 1, 5), CYL = new THREE.CylinderGeometry(1, 1, 1, 6), CAP = new THREE.CapsuleGeometry(1, 2, 3, 6);
+  const STONE = ['#c9bcd9', '#b3a3c7', '#9d8db3', '#d6cde3'], MOSS = '#86c69e', GRASS = ['#8fcf9e', '#a8dcae', '#7cc092'], BUSH = ['#5f9a83', '#7fc2a0', '#6aab8c'];
+  const FLOW = ['#ffb3c7', '#fff1dc', '#c9b0f0', '#ffe39b', '#ffc3a0'];
+  const at = (a, d) => [cx + Math.cos(a) * d, cz + Math.sin(a) * d];
+  const used = [];
+  // ---- the stone ring: big and small, flat and round, a few stepping out into the water
+  const N = Math.round(WR * 6);
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * TAU + rr(-0.08, 0.08);
+    if (near(a, 0.32)) continue;
+    if (r() < 0.18) continue;                                  // little sandy gaps
+    const big = r() < 0.3, s = big ? rr(0.32, 0.48) : rr(0.14, 0.28);
+    const [x, z] = at(a, WR * rr(0.98, 1.08) + (big ? 0.1 : 0));
+    put(ICO, STONE[Math.floor(r() * STONE.length)], x, s * 0.12, z, s * rr(1.1, 1.5), s * rr(0.45, 0.7), s, rr(-0.2, 0.2), r() * TAU, rr(-0.2, 0.2));
+    if (big && r() < 0.55) put(SPH, MOSS, x + rr(-0.05, 0.05), s * 0.42, z, s * 0.9, s * 0.22, s * 0.8);
+    if (r() < 0.25) { const [x2, z2] = at(a + rr(-0.05, 0.05), WR * 0.9); put(ICO, STONE[3], x2, 0.02, z2, 0.18, 0.08, 0.16, 0, r() * TAU, 0); }   // a pebble in the shallows
+    used.push(a);
+  }
+  // ---- stepping stones out into the water on one side
+  { let a = rr(0, TAU); for (let k = 0; k < 8 && near(a, 0.7); k++) a += 0.8;
+    for (let k = 0; k < 3; k++) { const [x, z] = at(a + k * 0.06, WR * (0.86 - k * 0.12)); put(CYL, STONE[k % 3], x, 0.06, z, 0.28 - k * 0.03, 0.1, 0.25 - k * 0.03, 0, r() * TAU, 0); } }
+  // ---- reed + cattail clumps standing in the shallows
+  for (let k = 0; k < 7; k++) {
+    let a = rr(0, TAU); if (near(a, 0.45)) a += 0.9;
+    const [x, z] = at(a, WR * rr(0.9, 1.02));
+    const n = 4 + Math.floor(r() * 4);
+    for (let j = 0; j < n; j++) {
+      const h = rr(0.55, 1.05), dx = rr(-0.16, 0.16), dz = rr(-0.16, 0.16), lean = rr(-0.18, 0.18);
+      blade(GRASS[j % 3], x + dx, h / 2, z + dz, 0.06, h, 0.06, lean, r() * TAU, rr(-0.18, 0.18));
+      if (j < 2 && r() < 0.7) { put(CYL, '#8fbf86', x + dx, h * 0.55, z + dz, 0.014, h * 1.1, 0.014, lean * 0.6, 0, 0, soft); put(CAP, '#8a5f4e', x + dx + lean * 0.12, h * 1.08, z + dz, 0.045, 0.07, 0.045); }
+    }
+  }
+  // ---- grass tufts, wildflowers and little bushes on the bank
+  for (let k = 0; k < 46; k++) {
+    const a = rr(0, TAU); if (near(a, 0.36)) continue;
+    const [x, z] = at(a, WR * rr(1.08, 1.6)); if (!inside(x, z)) continue;
+    const s = rr(0.22, 0.4), c = GRASS[Math.floor(r() * 3)];
+    for (let j = 0; j < 3; j++) blade(c, x + (j - 1) * s * 0.2, s * 0.45, z + rr(-0.05, 0.05), s * 0.16, s * 0.9, s * 0.16, rr(-0.25, 0.25), 0, (j - 1) * 0.35);
+  }
+  for (let k = 0; k < 22; k++) {
+    const a = rr(0, TAU); if (near(a, 0.36)) continue;
+    const [x, z] = at(a, WR * rr(1.1, 1.55)); if (!inside(x, z)) continue;
+    const h = rr(0.18, 0.32), col = FLOW[Math.floor(r() * FLOW.length)];
+    put(CYL, '#8fcf9e', x, h / 2, z, 0.015, h, 0.015, 0, 0, 0, soft);
+    put(SPH, col, x, h, z, 0.07, 0.045, 0.07);
+    put(SPH, '#ffe39b', x, h + 0.025, z, 0.025);
+  }
+  for (let k = 0; k < 10; k++) {
+    const a = rr(0, TAU); if (near(a, 0.5)) continue;
+    const [x, z] = at(a, WR * rr(1.25, 1.9)); if (!inside(x, z, 0.9)) continue;
+    const s = rr(0.3, 0.45);
+    for (let j = 0; j < 3; j++) put(SPH, BUSH[j], x + (j - 1) * s * 0.65, s * (j === 1 ? 0.75 : 0.55), z + rr(-0.1, 0.1), s * (j === 1 ? 0.85 : 0.65));
+    if (r() < 0.6) for (let j = 0; j < 3; j++) put(SPH, FLOW[k % FLOW.length], x + rr(-s, s) * 0.6, s * rr(0.9, 1.2), z + rr(-0.15, 0.15), 0.05);
+  }
+  // ---- a mossy log to sit on
+  { let a = rr(0, TAU); for (let k = 0; k < 8 && near(a, 0.8); k++) a += 0.8;
+    const [x, z] = at(a, WR * 1.32);
+    if (inside(x, z, 1)) { put(CYL, '#9b6e52', x, 0.2, z, 0.2, 1.2, 0.2, 0, -a, Math.PI / 2); put(SPH, MOSS, x, 0.36, z, 0.4, 0.08, 0.18, 0, -a + Math.PI / 2, 0); put(CYL, '#e9d2b0', x + Math.cos(a + Math.PI / 2) * 0.6, 0.2, z + Math.sin(a + Math.PI / 2) * 0.6, 0.17, 0.02, 0.17, 0, -a, Math.PI / 2); } }
+  if (parts.length) {
+    const mesh = new THREE.Mesh(merge(parts), toon('#ffffff', { vertexColors: true }));
+    outline(mesh, 0.02); mesh.name = 'pond-shore'; root.add(mesh);
+  }
+  if (soft.length) { const m2 = new THREE.Mesh(merge(soft), toon('#ffffff', { vertexColors: true })); m2.name = 'pond-grass'; root.add(m2); }
+  for (const gg of [ICO, SPH, CONE, CYL, CAP]) gg.dispose();
+}

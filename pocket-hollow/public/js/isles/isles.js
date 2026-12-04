@@ -11,7 +11,7 @@
 //     time, never a countdown), with bouncy clouds, a rainbow slide and a weather machine; then it drifts off.
 // Islands are walkable regions registered in WALK.isles (world.js routes friends over the bridges).
 import * as THREE from 'three';
-import { buildRimDecor } from '../rim-decor.js';
+import { buildRimDecor, buildPondShore } from '../rim-decor.js';
 import { el } from '../ui.js';
 import { W, toon, outline, nightness } from '../render.js';
 import { WALK, walkRegion } from '../world.js';
@@ -288,13 +288,18 @@ export class Isles {
       const fdir = { x: I.dir.x, y: I.dir.y }, cp = { x: I.x + fdir.x * (I.r - 0.16), y: I.y + fdir.y * (I.r - 0.16) };
       const [cx, cz] = P(cp.x, cp.y), cyaw = Math.atan2(-fdir.x, -fdir.y);
       const cliff = new THREE.Group(); cliff.position.set(cx, 0, cz); cliff.rotation.y = cyaw; f.add(cliff);
-      for (let k = 0; k < 7; k++) { const r = M(new THREE.IcosahedronGeometry(rand(0.7, 1.1), 0), '#b7a8c9', 0.03); r.position.set(rand(-1.4, 1.4), rand(0.4, 1.6), rand(-0.5, 0.2)); cliff.add(r); }
+      for (let k = 0; k < 7; k++) { const big = k < 3, rs = big ? rand(0.55, 0.8) : rand(0.3, 0.5); const r = M(new THREE.IcosahedronGeometry(rs, 1), pick(['#c4b6d6', '#b0a1c6', '#d2c8e0']), 0.025); r.scale.y = rand(0.75, 1); r.position.set(big ? (k - 1) * 0.7 : rand(-1.5, 1.5), big ? rand(0.5, 1.1) : rand(0.2, 0.4), big ? rand(-0.4, 0) : rand(-0.2, 0.4)); cliff.add(r);
+        if (big) { const cap = M(new THREE.SphereGeometry(rs * 0.85, 10, 6), '#86c69e', 0.015); cap.scale.set(1, 0.28, 0.9); cap.position.set(r.position.x, r.position.y + rs * 0.72, r.position.z); cliff.add(cap); } }
+      for (let k = 0; k < 6; k++) { const fern = M(new THREE.ConeGeometry(0.09, rand(0.4, 0.7), 5), pick(['#8fcf9e', '#a8dcae']), 0.012); fern.position.set(rand(-1.6, 1.6), 0.22, rand(0.15, 0.5)); fern.rotation.z = rand(-0.4, 0.4); cliff.add(fern); }
       o.cave = at(box(0.9, 1.0, 0.3, '#2a1d3a', 0), 0, 0.5, 0.45); o.cave.visible = !!this.d.found.cave; cliff.add(o.cave);
       for (let k = 0; k < 5; k++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), glowMat(pick(['#c9b0f0', '#9fe3c8', '#ffe39b']), 0.8)); c.position.set(rand(-0.3, 0.3), rand(0.2, 0.8), 0.62); c.visible = !!this.d.found.cave; cliff.add(c); (o.crystals ||= []).push(c); }
       const fallTex = this.fallTexture();
       o.fall = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.0), new THREE.MeshBasicMaterial({ map: fallTex, transparent: true, opacity: 0.85, depthWrite: false }));
       o.fall.position.set(0, 1.0, 0.65); cliff.add(o.fall); o.fallTex = fallTex;
       this.addHot('pond', cp.x - fdir.x * 0.05, cp.y - fdir.y * 0.05, 0.1, () => this.tapWaterfall(), 'waterfall');
+      // a lived-in shoreline: stones, reeds and cattails, grass, flowers, bushes and a mossy log (kept clear of the dock and the falls)
+      { const [icx, icz] = P(I.x, I.y);
+        buildPondShore(f, wx, wz, WR, { seed: 23, avoid: [Math.atan2(sz - wz, sx - wx), Math.atan2(cz - wz, cx - wx)], island: [icx, icz, I.r * W] }); }
       o.boats = []; o.frogs = [];
       for (let i = 0; i < 4; i++) { const fr = new THREE.Group(); fr.add(at(ball(0.16, '#8fd6a8', 0.015), 0, 0.12, 0)); for (const s of [-1, 1]) fr.add(at(ball(0.06, '#fff6ea', 0.01), s * 0.08, 0.24, 0.06)); fr.position.copy(o.pads[i].position); fr.position.y = 0.08; fr.visible = false; f.add(fr); o.frogs.push(fr); }
     } else if (I.id === 'tower') {
