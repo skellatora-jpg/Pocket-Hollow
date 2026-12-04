@@ -10,7 +10,7 @@ You run it on your own computer. You need Node.js 18 or newer (from nodejs.org) 
 cd aetherfall-shattered-meridian
 git checkout claude/pocket-hollow-game-eigp7a"
 
-If you've cloned it before, just run git pull inside the folder.
+If you've cloned it before, just type "git pull" inside GitBASH
 
 2. Start the game from GitBASH:
 
