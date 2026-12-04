@@ -1582,4 +1582,76 @@ export default [
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },
+  {
+    name: 'p18-growth',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /growth|battle|market|highlight|grimoire/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      // the menu has shortcuts now
+      await page.waitForSelector('.gw-menu'); await wait(2500); await shot('menu');
+      await C(() => [...document.querySelectorAll('.gw-menu-chip')].find((b) => /Grimoire/.test(b.textContent)).click());
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForSelector('.gw', { timeout: 30000 }); await wait(400); await shot('grimoire');
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(2500);
+      // levels: earn XP, grow a talent
+      await C(() => { const g = window.__ph; for (const c of g.world.characters) g.growth.xp(c, 400, 'test'); });
+      const lv = await C(() => window.__ph.world.characters.map((c) => c.data.growth?.lv));
+      log('levels ' + JSON.stringify(lv));
+      if (!(lv[0] > 3)) throw new Error('levelling did not work');
+      await C(() => window.__ph.chat.command('/levels')); await page.waitForSelector('.gw-tree'); await wait(300);
+      await C(() => document.querySelector('.gw-node.can').click()); await wait(300);
+      await C(() => document.querySelector('.gw-node.can')?.click()); await wait(300); await shot('talents');
+      const tal = await C(() => window.__ph.world.characters[0].data.growth.tal);
+      log('talents ' + JSON.stringify(tal));
+      if (!Object.values(tal).some((n) => n >= 1)) throw new Error('talent did not grow');
+      // challenges: make one complete and claim it
+      await C(() => [...document.querySelectorAll('.gw .mk-tabs .pm-chip')].find((b) => /Challenges/.test(b.textContent)).click()); await wait(300);
+      await C(() => { const g = window.__ph, ch = g.save.data.growth.ch.daily[0]; g.growth.count(ch.id, ch.n + 2); if (['pets', 'msg', 'spawn'].includes(ch.id)) { const k = { pets: 'pets', msg: 'messages', spawn: 'itemsSpawned' }[ch.id]; g.save.data.stats[k] = (g.save.data.stats[k] || 0) + ch.n + 2; } g.growth.render(); });
+      await wait(300); await shot('challenges');
+      const before = await C(() => window.__ph.shards.n);
+      await C(() => document.querySelector('.gw-ch.done .pm-chip').click()); await wait(500);
+      if (!((await C(() => window.__ph.shards.n)) > before)) throw new Error('challenge reward not paid');
+      await C(() => [...document.querySelectorAll('.gw .mk-tabs .pm-chip')].find((b) => /Awards/.test(b.textContent)).click()); await wait(300); await shot('awards');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(300);
+      // one-button help
+      await C(() => { const g = window.__ph; Object.assign(g.battle.d.pref, { helpMode: 'one', family: 'mixed', size: 'small', diff: 'cozy' }); g.battle.start({ mode: 'endless' }); });
+      await page.waitForFunction(() => window.__ph.battle.B?.phase === 'fight', null, { timeout: 60000 });
+      if (!(await C(() => getComputedStyle(document.querySelector('.gw-help')).display !== 'none'))) throw new Error('help button hidden in one-button mode');
+      await C(() => { const B = window.__ph.battle.B; B.meter = 100; for (const w of B.ws.values()) w.hp = 20; });
+      await wait(600); await page.keyboard.press('Space'); await wait(400);
+      const meter = await C(() => window.__ph.battle.B?.meter);
+      log('meter after Help: ' + meter);
+      if (!(meter < 100)) throw new Error('space did not use a boost');
+      await shot('one-button');
+      await C(() => window.__ph.battle.end('closed')); await wait(2500); await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      // spectating with commentary and a highlight
+      await C(() => { const g = window.__ph; g.battle.d.pref.helpMode = 'watch'; g.battle.start({ mode: 'endless' }); g.battle.speed = 3; });
+      await page.waitForFunction(() => window.__ph.battle.B?.phase === 'fight', null, { timeout: 60000 });
+      await page.waitForFunction(() => (document.querySelector('.gw-ticker')?.textContent || '').length > 5, null, { timeout: 60000 });
+      await shot('spectate');
+      await page.waitForFunction(() => window.__ph.battle.B?.between || !window.__ph.battle.B, null, { timeout: 300000 });
+      await wait(1000);
+      await C(() => window.__ph.battle.B && window.__ph.battle.end('closed'));
+      await page.waitForSelector('.bt-end', { timeout: 30000 }); await wait(500);
+      const hl = await C(() => !!window.__ph.save.data.growth.highlight?.img);
+      log('highlight saved: ' + hl);
+      if (!hl) throw new Error('no highlight');
+      await shot('end');
+      await C(() => document.querySelector('.gw-hl .pm-chip')?.click()); await wait(300);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      // commentary while watching a board game
+      await C(() => window.__ph.games.start('tictactoe', 'watch'));
+      await page.waitForSelector('.gw-watch', { timeout: 30000 });
+      await page.waitForFunction(() => (document.querySelector('.gw-watch')?.textContent || '').length > 5, null, { timeout: 60000 });
+      await shot('watch-game');
+      await C(() => window.__ph.games.quit?.()); await wait(800);
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
 ];

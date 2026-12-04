@@ -170,6 +170,32 @@ Nutmeg the squirrel keeps a striped market stall at the front-left edge of the h
 - **The star jar:** shards past the wallet's 9999 cap go into the jar and pour back in when there's room.
 - **Fair play:** nothing costs real money, nothing is random-for-a-price, and nothing has a timer.
 
+## Growing up: levels, talents, challenges and the Grimoire
+
+- **Levels:** witch friends earn XP from casting spells, portal fights and board games. Each level gives a talent point and +2 mana; levels 5, 10, 15 and 20 come with a title.
+- **Talents:** open with `/levels` or from Book → 📕 Grimoire. Each witch has three branches that match her personality:
+  - Brave Heart, Gentle Glow and Trickster
+  - Scholar, Steady Hands and Wildcraft
+- Each branch grows in four steps. The last step is a special ability:
+  - Second wind
+  - A shield bubble for everyone at the start of a fight
+  - Faster big spells
+  - Instant weakness-spotting
+  - Extra shards
+  - A confetti splash
+- **Challenges:** three daily and two weekly cozy goals with shard rewards (`/challenges`). Nothing is lost if you skip them; new ones simply turn up.
+- **Grimoire of Achievements:** every award, grouped into Portal, Magic, Games, Growing, Market and Secrets. Hidden ones show a hint.
+- **Highlights:** the best moment of your last portal fight is snapped automatically. Keep it in the Photo Gallery, or open photo mode for frames and filters.
+- **How you help in a fight:** pick one in the portal setup.
+  - *Star Keeper* gives you all four boosts.
+  - *One button* gives a single ✨ Help! button (or the space bar) that picks the best boost.
+  - *Just watch* is spectator mode: friends use the boosts themselves and Nutmeg commentates.
+  - ⏩ changes the fight speed. Nutmeg also commentates when you watch friends play a board game.
+- **Main menu:** shortcuts to Games, Spellbook, Market, Portal and Grimoire. The friends in the menu now cast tiny spells and play clapping games.
+- **Tools:**
+  - `npm run sim-battles [waves]` runs 1000 AI-only waves per difficulty and prints win rates, durations and shard income.
+  - `npm run check-content` verifies every spell, object, Gloomling, trial, game, decor piece and market item, plus the sounds and dialogue pools they use.
+
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.
 

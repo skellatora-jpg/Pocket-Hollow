@@ -75,8 +75,8 @@ export const FAMILIES = {
 export const DIFFS = [
   { id: 'cozy', name: 'Easy Cozy', icon: '🧸', hp: 0.6, spd: 0.75, dmg: 0.45, count: 0.8, shards: 1.25, desc: 'Slower Gloomlings, softer bumps, extra shards.' },
   { id: 'gentle', name: 'Gentle', icon: '🌱', hp: 0.85, spd: 0.9, dmg: 0.75, count: 1, shards: 1, desc: 'A relaxed little scuffle.' },
-  { id: 'normal', name: 'Normal', icon: '⭐', hp: 1, spd: 1, dmg: 1, count: 1, shards: 1, desc: 'A proper wave. Watch the telegraphs!' },
-  { id: 'spicy', name: 'Spicy', icon: '🌶️', hp: 1.3, spd: 1.12, dmg: 1.3, count: 1.25, shards: 1.35, desc: 'Lots of Gloomlings and big bumps. More shards.' },
+  { id: 'normal', name: 'Normal', icon: '⭐', hp: 0.95, spd: 1, dmg: 0.88, count: 1, shards: 1.1, desc: 'A proper wave. Watch the telegraphs!' },
+  { id: 'spicy', name: 'Spicy', icon: '🌶️', hp: 1.15, spd: 1.1, dmg: 1.1, count: 1.2, shards: 1.5, desc: 'Lots of Gloomlings and big bumps. More shards.' },
 ];
 export const SIZES = [{ id: 'small', name: 'Small', n: 5 }, { id: 'medium', name: 'Medium', n: 9 }, { id: 'big', name: 'Big', n: 14 }];
 

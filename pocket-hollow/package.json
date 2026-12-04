@@ -16,7 +16,9 @@
     "icon": "node scripts/make-icon.mjs",
     "check-recipes": "node scripts/check-recipes.mjs",
     "check-qa": "node scripts/check-qa.mjs",
-    "test-games": "node scripts/test-games.mjs"
+    "test-games": "node scripts/test-games.mjs",
+    "sim-battles": "node scripts/sim-battles.mjs",
+    "check-content": "node scripts/check-content.mjs"
   },
   "engines": {
     "node": ">=18"

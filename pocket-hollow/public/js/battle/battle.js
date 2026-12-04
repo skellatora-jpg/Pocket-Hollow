@@ -99,6 +99,7 @@ export class Battle {
     d.v ||= 1; d.trials ||= {}; d.bosses ||= {}; d.seen ||= {}; d.learned ||= {};
     d.poofs ||= 0; d.rounds ||= 0; d.best ||= 0; d.bestCombo ||= 0; d.wins ||= 0;
     d.pref ||= { family: 'mixed', size: 'small', diff: 'gentle', edge: 'right' };
+    d.pref.helpMode ||= 'play';
     this.d = d;
     this.B = null;      // the running battle
     this.t = 0;
@@ -179,6 +180,7 @@ export class Battle {
           el('h4', {}, 'How tricky'), chips(DIFFS, 'diff', 'Difficulty'),
           el('h4', {}, 'Where the portal opens'), chips([{ id: 'back', name: 'Far side', icon: '⬆️' }, { id: 'left', name: 'Left', icon: '⬅️' }, { id: 'right', name: 'Right', icon: '➡️' }, { id: 'front', name: 'Near side', icon: '⬇️' }], 'edge', 'Portal position'),
           g.market?.boostPicker?.() || null,
+          el('h4', {}, 'How you help'), chips([{ id: 'play', name: 'Star Keeper', icon: '⭐', desc: 'You tap, point and use boosts' }, { id: 'one', name: 'One button', icon: '✨', desc: 'A single Help! button (or space) uses the best boost' }, { id: 'watch', name: 'Just watch', icon: '🍿', desc: 'Friends use the boosts themselves and Nutmeg commentates' }], 'helpMode', 'How you help'),
           el('p', { class: 'pm-hint' }, `Best wave so far: ${d.best || '—'}`),
           el('button', { class: 'pill pill-mint bt-go', onclick: () => { m.close(); this.start({ mode: 'endless' }); } }, '🌀 Open the portal'));
       } else if (tab === 'trials') {
@@ -222,6 +224,7 @@ export class Battle {
     const cs = this.fighters();
     if (!cs.length) { this.toast('You need a witch friend to open a portal'); return false; }
     const P = this.d.pref, mode = opts.mode || 'endless';
+    P.spectate = P.helpMode === 'watch'; P.oneButton = P.helpMode === 'one';
     const trial = mode === 'trial' ? TRIAL[clamp(opts.trial || 1, 1, TRIALS.length)] : null;
     if (trial && trial.id > this.unlockedTrial()) { this.toast('Clear the trial before that one first 📜'); return false; }
     const diff = DIFFS.find((x) => x.id === (opts.diff || P.diff)) || DIFFS[1];
@@ -255,6 +258,7 @@ export class Battle {
     if (trial?.goal === 'rescue') B.treasure = { icon: pick(['💍', '🧸', '📿', '🔑', '🎀']), state: 'with-foe', foe: null };
     this.d.rounds++;
     g.renderer.setView?.(0, -0.04, true, 1.0);   // a steady wide view: no pushing in on whoever is talking
+    try { g.growth?.onBattleStart(B); } catch (e) { console.warn('growth', e); }
     this.buildHud();
     try { g.market?.useBoosts?.(B); } catch (e) { console.warn('star boosts', e); }
     this.say(pick(cs), 'battle_start', {}, 'proud');
@@ -310,7 +314,7 @@ export class Battle {
     if (B.foes.length >= 25 && !def.boss && !def.mini) return null;   // keep it light
     const { g: mesh, u } = buildFoe(def);
     const scale = B.mode === 'endless' ? waveScale(B.wave) : 1 + (B.trial.id - 1) * 0.02;
-    const hp = Math.round(def.hp * B.diff.hp * scale * (def.boss || def.mini ? 0.75 + this.fighters().length * 0.1 : 1));
+    const hp = Math.round(def.hp * B.diff.hp * scale * (def.boss || def.mini ? 0.6 + this.fighters().length * 0.1 : 1));
     const a = B.portal.ang + Math.PI + rand(-0.4, 0.4);
     const f = { id: uid(), def, el: def.el, x: B.portal.x + Math.cos(a) * 0.04, y: B.portal.y + Math.sin(a) * 0.04, z: 0, vx: 0, vy: 0, hp, max: hp, r: def.r, mesh, u, t: rand(10), cd: 0, wind: 0, frozen: 0, distract: 0, hitBy: null, hitT: 0, blink: 0, ghost: false, atkT: rand(2.5, 3.5), atkN: 0, stagger: 0, phaseI: 0, dash: null, hopT: rand(1), frostT: rand(2, 4), shootT: rand(2, 3), mendT: 4, resist: null, carry: null, hat: null, small: false, spawnK: 0 };
     mesh.scale.setScalar(0.01); g.renderer.scene.add(mesh);
@@ -377,6 +381,7 @@ export class Battle {
     this.hud?.remove(); this.hud = null;
     g.renderer.setView?.(0, 0, false);
     const summary = { won, why, stars, total, poofs: B.poofs, combo: B.bestCombo, kos: B.kos, wave: B.wave, trial: T, time: B.t, mode: B.mode };
+    try { g.growth?.onBattleEnd(summary, B); } catch (e) { console.warn('growth', e); }
     this.B = null;
     g.save.markDirty?.();
     this.g.after(1.4, () => this.showEnd(summary));
@@ -391,6 +396,7 @@ export class Battle {
       el('p', {}, S.won ? 'Every last Gloomling burst into confetti and hopped back home. Nobody got hurt, and everyone feels very proud.' : S.why === 'closed' ? 'The portal is shut and the hollow is quiet again.' : 'The Gloomlings got sleepy and went home. Your friends had a lovely nap. No harm done!'),
       el('div', { class: 'bt-stats' },
         el('span', {}, `✦ ${S.total} shards`), el('span', {}, `🎊 ${S.poofs} poofed`), el('span', {}, `🔗 best combo ${S.combo}`), el('span', {}, `💫 ${S.kos} dizzy spells`), el('span', {}, `⏱️ ${fmt(S.time)}`), S.mode === 'endless' ? el('span', {}, `🌊 wave ${S.wave}`) : null),
+      g.growth?.endExtras?.(S) || null,
       S.trial && S.won ? el('p', { class: 'pm-hint' }, ['★ cleared', S.kos === 0 ? '★ nobody got dizzy' : '☆ nobody gets dizzy', S.stars === 3 || (S.stars === 2 && S.kos > 0) ? '★ quick' : '☆ be a bit quicker'].join(' · ')) : null);
     const actions = el('div', { class: 'pm-row' },
       next ? el('button', { class: 'pill pill-mint', onclick: () => { m.close(); this.start({ mode: 'trial', trial: next.id }); } }, `▶ Trial ${next.id}`) : null,
@@ -414,6 +420,7 @@ export class Battle {
       el('button', { class: 'pill pill-cream', onclick: () => this.end('closed') }, '✋ Close portal'));
     this.hud = el('div', { class: 'bt-hud' }, top, this.hudTeam, side, this.hudBetween);
     g.ui.root.append(this.hud);
+    try { g.growth?.decorateHud(this.hud, this); } catch (e) { console.warn('growth hud', e); }
     this.hudWave(); this.renderHud();
   }
   hudWave() {
@@ -685,9 +692,9 @@ export class Battle {
       c.lookAt(T.x, T.y, 0.6);
       // specials by style
       if (w.bigCd <= 0) {
-        if (w.role === 'front' && mana >= 25) { const n = foes.filter((o) => dist(o.x, o.y, T.x, T.y) < 0.16).length; if (n >= 2 || T.def.boss || T.def.mini) { this.bigSpell(w, T); w.bigCd = rand(7, 10); continue; } }
-        if (w.role === 'trick' && mana >= 10) { this.placeTrap(w, foes); w.bigCd = rand(6, 9); continue; }
-        if (w.role === 'tinker' && mana >= 18 && B.turrets.filter((t) => t.owner === w).length < 1) { this.placeTurret(w, T); w.bigCd = rand(11, 14); continue; }
+        if (w.role === 'front' && mana >= 25) { const n = foes.filter((o) => dist(o.x, o.y, T.x, T.y) < 0.16).length; if (n >= 2 || T.def.boss || T.def.mini) { this.bigSpell(w, T); w.bigCd = rand(7, 10) * (this.g.growth?.bigCd(w) ?? 1); continue; } }
+        if (w.role === 'trick' && mana >= 10) { this.placeTrap(w, foes); w.bigCd = rand(6, 9) * (this.g.growth?.bigCd(w) ?? 1); continue; }
+        if (w.role === 'tinker' && mana >= 18 && B.turrets.filter((t) => t.owner === w).length < 1) { this.placeTurret(w, T); w.bigCd = rand(11, 14) * (this.g.growth?.bigCd(w) ?? 1); continue; }
       }
       if (w.cd <= 0 && mana >= 4 && d < 0.55) this.attack(w, T);
     }
@@ -727,7 +734,7 @@ export class Battle {
   }
   chooseEl(w, f) {
     const c = w.c, aff = this.g.magic?.md?.(c)?.aff || {}, weak = weakTo(f.el);
-    if (this.knows(c, f.def.id) || (f.def.boss && this.d.learned[f.def.id])) return weak;
+    if (this.knows(c, f.def.id) || (f.def.boss && this.d.learned[f.def.id]) || this.g.growth?.knows(c)) return weak;
     const mine = this.elementsOf(c);
     const tries = (w.tries[f.def.id] ||= { n: 0 });
     // still working it out: start with what she's good at, then experiment if it isn't working
@@ -736,8 +743,8 @@ export class Battle {
     return e || 'sparkle';
   }
   dmgFor(w, el) {
-    const aff = this.g.magic?.md?.(w.c)?.aff || {}, lvl = (this.g.save.data.battle?.levels?.[w.c.id] || 0);
-    return 11 * (0.75 + (aff[el] || 0.2)) * (1 + lvl * 0.03) * (this.B.glowT > 0 ? 1.6 : 1);
+    const aff = this.g.magic?.md?.(w.c)?.aff || {}, lvl = (w.c.data.growth?.lv || 1) - 1;
+    return 11 * (0.75 + (aff[el] || 0.2)) * (1 + lvl * 0.02) * (this.g.growth?.dmg(w) ?? 1) * (this.B.glowT > 0 ? 1.6 : 1);
   }
   attack(w, f) {
     const g = this.g, B = this.B, c = w.c, D = g.magic?.md?.(c);
@@ -799,6 +806,7 @@ export class Battle {
   knockOut(w) {
     const g = this.g, c = w.c, B = this.B;
     w.ko = true; w.koT = 0; w.hp = 0; w.reviving = null; c.stop(); c.anim.sleeping = true;
+    try { g.growth?.onKO(w); } catch (e) { console.warn('growth', e); }
     if (B.bell) { B.bell = 0; this.toast(`🔔 The wake-up bell rings for ${c.name}!`, '🔔'); this.g.after(1.2, () => { if (this.B === B && w.ko) this.revive(w, null); }); }
     B.kos++;
     const bd = (c.data.battle ||= { known: {} }); bd.ko = (bd.ko || 0) + 1;
@@ -814,7 +822,7 @@ export class Battle {
     const g = this.g, c = w.c;
     if (w.shield > 0) { g.particles.burst('bubble', c.x, c.y, 0.08, 1, { color: '#a9d8ff' }); g.audio.sfx('boing', { pitch: 1.4 }); return; }
     const soft = this.nearItem(c.x, c.y, 0.12, (it) => it.tags.soft);
-    dmg = dmg * this.B.diff.dmg * (soft ? 0.7 : 1);
+    dmg = dmg * this.B.diff.dmg * (soft ? 0.7 : 1) * (g.growth?.guard(w) ?? 1);
     w.hp -= dmg;
     c.kick?.(0.8); c.setEmotion?.('surprised', 0.8);
     this.float(c.x, c.y, c.headHeight + 0.02, `-${Math.round(dmg)}`, '#ffb3c7', '♥');
@@ -1066,7 +1074,7 @@ export class Battle {
       if (p.kind === 'enemy') { const mr = mirrors.find((m) => dist(m.x, m.y, p.x, p.y) < 0.06); if (mr) { p.kind = 'reflect'; p.spd = 0.8; g.audio.sfx('chime'); g.particles.burst('sparkle', p.x, p.y, p.z, 5, { color: '#e6e8ff' }); continue; } }
       if (d > 0.025) continue;
       p.done = true;
-      if (p.kind === 'heal') { const o = p.to; if (o.ko) this.revive(o, p.w.c); else o.hp = Math.min(o.max, o.hp + 28); o.bubbleT = 0; o.rootT = 0; g.particles.burst('heart', o.c.x, o.c.y, o.c.headHeight, 4, { color: '#9fe3c8' }); this.float(o.c.x, o.c.y, o.c.headHeight + 0.03, '+28', '#9fe3c8', '●'); g.audio.sfx('heart'); continue; }
+      if (p.kind === 'heal') { const o = p.to; const hv = Math.round(28 * (g.growth?.heal(p.w) ?? 1)); if (o.ko) this.revive(o, p.w.c); else o.hp = Math.min(o.max, o.hp + hv); o.bubbleT = 0; o.rootT = 0; g.particles.burst('heart', o.c.x, o.c.y, o.c.headHeight, 4, { color: '#9fe3c8' }); this.float(o.c.x, o.c.y, o.c.headHeight + 0.03, '+' + hv, '#9fe3c8', '●'); g.audio.sfx('heart'); continue; }
       if (p.kind === 'enemy') { this.hurt(p.to, p.dmg, p.f); g.particles.burst('ripple', p.x, p.y, 0.01, 1, { color: '#a9d8ff' }); continue; }
       if (p.kind === 'reflect') { this.damage(p.f, 14, p.f.el === 'nature' ? 'sparkle' : weakTo(p.f.el), null, {}); continue; }
       if (p.kind === 'big') { g.particles.burst('star', p.x, p.y, p.z, 12, { color: SCHOOLS[p.el].col, speed: 0.4 }); this.shake(1); for (const f of B.foes) if (!f.dead && dist(f.x, f.y, p.x, p.y) < p.aoe) this.damage(f, p.dmg * (f === p.f ? 1 : 0.7), p.el, p.w, { big: true }); continue; }
@@ -1126,7 +1134,8 @@ export class Battle {
     g.particles.burst('confetti', f.x, f.y, f.r * 1.5, big ? 60 : 14);
     g.particles.burst('sparkle', f.x, f.y, f.r * 1.5, big ? 20 : 6, { color: f.def.col });
     g.audio.sfx(big ? 'hatch' : 'poof', { pitch: rand(0.9, 1.2) });
-    const n = Math.round((f.def.boss ? 22 : f.def.mini ? 10 : f.small ? 0.5 : f.def.id === 'gnat' ? 0.4 : 1.3) * B.diff.shards * (chance(0.5) ? 1 : 0.7));
+    let lucky = 0; try { lucky = g.growth?.onPoof(f, w) || 0; } catch (e) { console.warn('growth', e); }
+    const n = lucky + Math.round((f.def.boss ? 22 : f.def.mini ? 10 : f.small ? 0.5 : f.def.id === 'gnat' ? 0.4 : 1.3) * B.diff.shards * (chance(0.5) ? 1 : 0.7));
     if (n > 0) { B.shards += n; if (g.market?.drop) g.market.drop(f.x, f.y, f.r * 2, n, { boss: !!f.def.boss }); else g.shards?.add(n, 'battle', { x: f.x, y: f.y, z: f.r * 2 }); }
     if (big) {
       if (!this.reduced) { B.hitStop = 0.45; this.shake(3); }
