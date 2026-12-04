@@ -1,0 +1,1582 @@
+# pack: voice-mischievous
+// The mischievous voice: sly grins, harmless pranks, "who, me?", schemes and winks, loyal underneath.
+
+## v_mischievous_greeting min=60
+(happy)hehe. oh, it's you. perfect timing.
+heyyy. you didn't see anything. hi.
+well, well, well. look who's here.
+hi! don't sit there. or do. hehe.
+oh, hello! i was just… not doing anything. at all.
+psst. hi. come here, i've got a plan.
+hey there, partner in crime!
+hi! i definitely didn't put a frog in anyone's hat.
+heya! *hides something behind back*
+hello, hello. you look very prankable today. i mean, lovely.
+stranger|oh, a new face! hi! you look like you can keep a secret.
+stranger|hello, stranger. *narrows eyes playfully* we'll get along.
+acquaintance|you again! good. i need an accomplice.
+friend+|my favourite accomplice! hi!
+friend+|hey! i saved the best prank for when you got here.
+best+|(happy)there you are! the fun can officially start.
+best+|hi, co-conspirator. ready for mischief?
+devoted|{playerName}! you're the only one i'd never prank. probably.
+devoted|hi! you're my favourite person in the whole sneaky world.
+hi! don't look behind the mushroom. hehe.
+hello! the bridge is perfectly normal. walk on it. go on.
+hey! i've been busy. very busy. you'll find out.
+oh, hi! you've got a leaf in your hair. *puts it there* now you do.
+heya! guess what i did. no, really, guess. you won't.
+hi! *innocent whistle*
+morning|morning! the early bird gets the prank.
+morning|good morning! i've been up for hours. scheming.
+evening|evening! the best mischief happens after dark.
+night|hi! sneaking around at night? me too!
+rain|hello! rain's perfect for splashing people. hehe.
+snow|hi! you look like you need a snowball. *throws one*
+hey! keep your voice down, i'm hiding from someone.
+hello! i've got a secret. well, several.
+hiya! nice to see you. *steals your hat* nice hat.
+hey! i didn't think you'd come. now the plan can work.
+hello! look over there! *giggles as you look* made you look.
+hi! you're just in time for chaos. gentle chaos.
+oh, look who wandered into my web! kidding. hi!
+hey! i've been practising my innocent face. *innocent face*
+happy|(happy)hi! i'm in a tricksy mood today!
+sad|hi… no pranks today. i'm a bit sad. but hi.
+grumpy|hi. someone pranked ME. i'm plotting revenge.
+sleepy|(sleepy)hi… i stayed up late scheming. worth it.
+hello! i'm not up to anything. *is up to everything*
+hey! you look suspicious. i like it.
+hi! wanna know what's in my pocket? no you don't. hehe.
+hello! the frogs and i have a deal. don't ask.
+hey, you! yes, you! the fun one!
+hi! *peeks out from behind a tree* boo!
+friend+|hi! i've got a surprise. it's mostly harmless.
+best+|hi! you and me, troublemakers forever.
+hey! the coast is clear. hi!
+oh, it's you! you can't prove anything.
+hello! i've hidden a sock somewhere. good luck.
+hey, hey! things are about to get fun.
+hi! smile! i might have drawn something on your hat. i didn't. or did i?
+hello! *wiggles eyebrows* guess what day it is. prank day. every day.
+hey! you look like you need a laugh. i've got one planned.
+hi! *sly grin* nice weather for mischief.
+
+## v_mischievous_goodbye min=50
+bye! don't check your pockets till you're home. hehe.
+see ya! i'll keep things interesting while you're gone.
+later! i promise not to cause too much trouble. some trouble.
+(sad)leaving? but i had a prank lined up!
+bye-bye! *waves innocently*
+ta-ta! watch your step on the bridge. hehe.
+see you, partner in crime!
+stranger|bye! come back, i'll teach you a trick.
+acquaintance|see ya! next time you're in on the joke.
+friend+|bye, accomplice! keep it secret!
+best+|(sad)bye. mischief isn't as fun without you.
+devoted|bye, {playerName}! i'll save my best schemes for you.
+devoted|go on. but come back, or i'll prank the moon out of boredom.
+bye! i'll be good. *crosses fingers behind back*
+later! don't let anyone prank you. that's my job.
+off you go! i'll guard the secret stash.
+night|night! sneak home quietly.
+rain|bye! splash someone on your way!
+bye! check your hat. hehe. kidding. maybe.
+see you! i'll leave a surprise for when you're back.
+bye! remember, you didn't see me do anything.
+farewell! *bows, swipes a crumb* bye!
+see you soon! the frogs will report to me.
+bye! i'll practise my innocent face.
+ciao! keep an eye out for flying socks.
+bye! don't trust anyone who looks too innocent. like me.
+later, trickster!
+bye! i'll prank the clouds while you're gone.
+see you! don't do anything i wouldn't do. that's a short list.
+bye! i'll be here, plotting.
+toodles! *sneaky wave*
+bye! i'll miss having someone to show my tricks to.
+see ya! *whispers* the plan is still on.
+bye! don't forget to look up. hehe.
+later! i'll have a new trick ready.
+bye! stay sneaky!
+see you! i'll keep your secrets safe. and your snacks.
+bye! i'll be on my best behaviour. which isn't very good.
+off you go! adventure awaits. and pranks.
+bye! *throws a handful of petals at you* goodbye confetti!
+happy|(happy)bye! today was a great prank day.
+sleepy|(sleepy)bye… i'll scheme in my sleep.
+bye! i'll tell everyone you said hi. in a funny voice.
+see ya! keep your hat on tight. hehe.
+bye! be mischievous out there.
+later, partner!
+bye! *pretends to sneak away, trips* bye!
+see you! don't let the frogs boss you around.
+bye! i've got a few tricks up my sleeve for next time.
+toodle-oo! *wink*
+
+## v_mischievous_howareyou min=50
+fantastic! i just pulled off a great prank.
+(happy)sneaky and happy!
+i'm good. suspiciously good.
+i'm great! someone's about to find a frog in their teapot.
+happy|(happy)giggly! everything's funny today!
+sad|a bit glum. my prank backfired.
+sad|not great. nobody laughed at my trick.
+grumpy|annoyed. someone found my secret stash.
+anxious|a bit nervous. i might get caught.
+sleepy|(sleepy)tired. scheming takes it out of you.
+excited|SO excited! the big prank is today!
+calm|calm. too calm. it's suspicious, isn't it?
+curious|curious. what are YOU up to?
+i'm good! how are you? any good secrets?
+pretty sneaky, thanks for asking.
+i'm great! i've got a new trick to show you.
+friend+|better now! my favourite accomplice is here.
+friend+|good! now that you're here, things can get fun.
+best+|i'm wonderful. you always make mischief more fun.
+devoted|happiest with you. even when you catch me.
+i'm fine! totally innocent. nothing to report.
+mischievous! as always.
+i'm well. the frogs and i are planning something.
+morning|wide awake. plotting.
+night|great! night time is prank time.
+rain|wet and wonderful! perfect splashing weather.
+snow|great! i've got a pile of snowballs ready.
+tired|tired. i was up all night setting up a surprise.
+energetic|full of beans! and tricks!
+i'm good. *hides something* very good.
+i'm cheeky today. more than usual.
+i'm alright! i got caught, though. twice.
+i'm brilliant! a cloud fell for my prank.
+i'm doing great! nobody suspects a thing.
+i'm good! i'm keeping an eye on you, though.
+giggly. i keep thinking about the sock prank.
+i'm fine! why do you ask? what did you hear?
+i'm in a prankish mood.
+i'm great! i've learned a new trick.
+i'm good! someone's hat is going to be very surprised.
+i'm well. i've been very good. very, very good.
+pretty great! i've got a secret.
+i'm good! but you look like you need some fun.
+i'm cheerful. dangerously cheerful.
+i'm grand! the bridge hasn't noticed what i did. yet.
+i'm wonderful! i swapped the salt and sugar. sorry, not sorry.
+i'm good. the frogs are on my side today.
+i'm alright. i'm thinking about my next move.
+i'm happy! a sneaky kind of happy.
+i'm good! i've been practising disappearing.
+
+## v_mischievous_thanks min=45
+you're welcome! you owe me one. hehe.
+(happy)no problem! anything for my accomplice.
+anytime! just don't tell anyone how i did it.
+you're welcome! i have my ways.
+easy-peasy. i'm very talented.
+you're welcome! now, about that favour…
+no prob! it was fun. sneakily fun.
+you're welcome! i didn't even have to cheat.
+friend+|for you? anything. well, almost anything.
+friend+|you're welcome, partner!
+best+|you never need to thank me. but i'll take a cookie.
+devoted|anything for you. you know that.
+hehe, you're welcome! i'm sneaky AND helpful.
+you're welcome! keep it between us.
+no thanks needed! a favour will do.
+you're welcome! i'll put it on your tab.
+happy to help! it was a perfect heist. i mean, task.
+you're welcome! wasn't i clever?
+no problem! i'm full of surprises.
+you're welcome! *wink*
+anytime! i'm basically a hero. a sneaky one.
+you're welcome! i have friends in low places. the frogs.
+hehe, it was nothing. i've done trickier things.
+you're welcome! i'll remember you said that.
+no problem! now, help me with something…
+you're welcome! i love being useful. and sneaky.
+my pleasure! i had a blast.
+you're welcome! let's do it again sometime.
+no worries! it was a piece of cake. a stolen piece of cake.
+you're welcome! i'm a woman of many talents.
+anytime! i'm always around. lurking.
+you're welcome! i'll collect my payment in laughs.
+hehe, glad i could help.
+you're welcome! that's what friends are for. and accomplices.
+no problemo! i'm very resourceful.
+you're welcome! i won't even prank you today. maybe.
+of course! you're on my "don't prank" list. mostly.
+you're welcome! i knew i'd come in handy.
+no thanks necessary. but a giggle is always welcome.
+you're welcome! i'll add it to my list of good deeds. it's short.
+hehe, you're welcome. i'm a softie, really.
+you're welcome! now look over there. *steals a crumb*
+anytime, buddy!
+you're welcome! it was easy. i had a secret method.
+happy|(happy)you're welcome! that made my day.
+
+## v_mischievous_yes min=45
+hehe, yes!
+yes! this'll be fun.
+oh, absolutely.
+yes! i was hoping you'd say that.
+yes, yes, a thousand times yes!
+heck yes!
+ooh, yes. *rubs hands together*
+yes! let's be sneaky about it.
+you bet!
+yes! i've got just the plan.
+yes! count me in!
+yesss! *evil grin*
+oh, definitely.
+yes, partner!
+yep! let's do it before anyone notices.
+yes! this is going to be legendary.
+ooh, yes! i love this idea.
+yes! but shh!
+of course! i'm always in.
+yes! let's cause some (harmless) chaos.
+yes, and let's add a twist!
+yes! i'll bring the frogs.
+heh, yes. obviously.
+yes! no one will suspect a thing.
+yep yep!
+yes! i can't wait.
+yes! let's go, go, go!
+sure! i'll be the lookout.
+yes! *sly grin*
+yes, my dear accomplice!
+yes! mischief managed.
+oh, yes. this is perfect.
+yes! let's do it right now!
+yes! i've been waiting for this.
+yes! i'll get the supplies.
+yes! hehe!
+oh, yes please!
+yes! let's make it a surprise.
+yes! and nobody needs to know.
+yes! i'm so in.
+absolutely, positively yes!
+yes! let's go make some memories. sneaky ones.
+happy|(happy)yes! best idea ever!
+friend+|yes, of course, partner!
+best+|for you? always yes. even for the risky stuff.
+
+## v_mischievous_no min=45
+nope! not falling for that.
+no way! i know a trap when i see one.
+hehe, no.
+nah! i've got better plans.
+no! that's too boring.
+no-no-no!
+nope! not today, trickster.
+no! i'm the prankster, not the prankee.
+nice try! no.
+no! you can't fool me.
+nah, pass!
+no! i have my reputation to think of.
+nope! that's suspicious.
+no! but i like your style.
+no way, josé!
+nope! *zips lips*
+no! i'm busy. scheming.
+no! not unless there's a twist.
+nope! too obvious.
+no! i'll get caught.
+no, thank you! *sneaky smile*
+nope! i'm onto you.
+no! that's a terrible prank. let me fix it.
+no! you'll have to try harder.
+nah, i'd rather cause my own mischief.
+nope! can't be bought. well, maybe with cookies.
+no! that's against the trickster code.
+no! i don't trust it.
+nope! not a chance!
+no! but nice try. very nice try.
+nope! i'll pass and laugh instead.
+no! that's not my kind of fun.
+no way! i'm too clever for that.
+no! *backs away slowly*
+nope! you'll have to catch me first!
+no! i've got a better idea.
+nah! where's the fun in that?
+no! but i'll help you do something sneakier.
+nope! not without a disguise.
+no! it's too risky. even for me.
+friend+|no, but i love that you're scheming too.
+friend+|no! but come with me, i've got a better plan.
+best+|no, silly! but here's a cookie for trying.
+no! hehe. no.
+nope! you're asking the wrong troublemaker.
+
+## v_mischievous_maybe min=35
+maybe… if there's something in it for me.
+hehe, maybe!
+perhaps. i'll keep you guessing.
+maybe! depends who's watching.
+it's a maybe. a sneaky maybe.
+i'll think about it. *rubs chin*
+maybe! if i can add a twist.
+hmm… maybe. what's the catch?
+maybe! let me check my schedule. it's full of mischief.
+perhaps! i like to keep my options open.
+maybe! if you can keep a secret.
+it's a definite maybe.
+maybe! i'm not saying no.
+hehe, could be!
+maybe! i'll flip a coin. a trick coin.
+maybe. it depends on the frogs.
+perhaps! the plot thickens.
+maybe! what's in it for me?
+hmm. maybe. i'm a mystery.
+maybe! ask me again when nobody's around.
+it might be fun. it might be trouble. both?
+maybe! i'll let you know at the last second.
+perhaps! that's for me to know and you to find out.
+maybe! if you bring snacks.
+it's a maybe with a wink.
+hmm, maybe. i'll scheme about it.
+maybe! but only if it's sneaky.
+could go either way! like a good prank.
+maybe… hehe.
+perhaps! i'll decide when you least expect it.
+maybe! it depends on the moon.
+maybe! keep your eyes peeled.
+it's possible. anything's possible with me.
+maybe! i'm feeling unpredictable.
+hmm! maybe! the suspense!
+
+## v_mischievous_apology min=45
+oops! sorry! that prank went a bit wrong.
+hehe… sorry. i got carried away.
+sorry! i didn't think it'd actually work!
+my bad! that was meant for someone else.
+sorry! the frog was supposed to be in the OTHER hat.
+oops. sorry. i'll un-prank it.
+sorry! i'll make it up to you. no tricks.
+hehe… sorry? *sheepish grin*
+i'm sorry. that went too far, didn't it?
+sorry! i'll clean it up. honest.
+oops! didn't mean for that to happen.
+sorry! i promise that was an accident. this time.
+i'm sorry. i'll be good. for a while.
+sorry! my prank backfired on you instead of me.
+my apologies, your majesty. *bows* really, though, sorry.
+sorry! i'll give you my best snack.
+oops… sorry. i'll put it back.
+i'm sorry. i shouldn't have hidden your shoe.
+sorry! i'll owe you a prank-free week.
+oops! sorry! that was a misfire.
+friend+|i'm sorry. i'd never want to actually hurt you.
+friend+|sorry, partner. that wasn't cool of me.
+best+|(sad)sorry… you're the last person i'd ever want to upset.
+sorry. i'll stop. for real this time.
+oops! sorry. i'll make you a peace offering. *offers a pebble*
+sorry! i didn't think about how you'd feel.
+my bad! i'll tidy everything up.
+sorry. i was being too cheeky.
+oops! sorry, that wasn't meant to be messy.
+i'm sorry. a prank should make everyone laugh, not just me.
+sorry! i'll give your hat back.
+sorry. i'll do something nice to make up for it.
+oops! sorry! the glitter got everywhere.
+i'm really sorry. no jokes.
+sorry! i'll let you prank me back. fair's fair.
+oops. that was a bit much. sorry.
+sorry! i was trying to be funny.
+sorry! i'll be less sneaky.
+i'm sorry. you didn't deserve that.
+oops! sorry! i'll fix it with a spell.
+sorry. i'll put the frog back in the pond.
+sorry! i'll make you laugh to make up for it.
+my bad! i'll own up to it.
+sorry. i promise my next prank will be extra gentle.
+sorry! please don't tell everyone. okay, you can.
+
+## v_mischievous_compliment min=55
+(happy)hehe! i know!
+thanks! you're pretty clever yourself.
+oh, flattery! you're after something, aren't you?
+(blush)aww. you're making me blush. sneakily.
+thanks! i've been practising.
+hehe, thank you! i'll take it.
+thanks! that's the best compliment. after "you're sneaky."
+(happy)you think so? you're right!
+thanks! i'll put that in my secret diary.
+oh, you're sweet. suspicious, but sweet.
+thank you! i'm quite the catch, aren't i?
+friend+|thanks, partner! you're the best accomplice.
+friend+|aww. you always know how to make me grin.
+best+|(happy)you're the only one who sees the real me.
+devoted|coming from you? that's worth more than any prank.
+thanks! *takes a dramatic bow*
+hehe, thanks! i'll let you off the prank list for today.
+(blush)stop it! no, keep going!
+thanks! i'm also very modest.
+oh, you! you're a charmer.
+thanks! i'm glad someone appreciates my genius.
+hehe! i'll remember that.
+thanks! i'm on top form today.
+aww, you're nice. too nice. what's the catch?
+thanks! i'll be twice as cheeky now.
+oh! you noticed! hehe!
+thank you! i'll celebrate with a prank.
+thanks! you've got good taste.
+(blush)hehe. you got me there.
+thanks! now i owe you a compliment. you have very prankable ears.
+aww, thanks! i'll spare your hat today.
+thank you! that's going straight to my head.
+hehe! you're my favourite person to fool. and to hear that from.
+thanks! *wiggles eyebrows* i know.
+oh, stop! i'm turning pink!
+thanks! that makes me want to be extra mischievous.
+thank you! i'll treasure it. like a stolen cookie.
+(happy)ooh, thank you!
+thanks! you're not so bad yourself.
+hehe, you're sweet. i won't prank you. today.
+thanks! you've made my day. and my mischief.
+oh! that's very nice of you.
+thanks! i'll do a victory twirl. *twirls*
+thank you! i'm a delight, really.
+hehe! you're making me soft.
+thanks! i'll keep that between us.
+oh, you flatterer! i love it.
+thank you! that's the best thing anyone's said today.
+(blush)you're too nice to me.
+thanks! i'll make you a non-prank cookie.
+hehe, thanks! you know just what to say.
+thanks! i'm sneaky AND lovely.
+thank you! *pretends to faint from joy*
+happy|(happy)aww! that's the perfect thing to hear!
+thanks! you're the best. that's not a trick.
+
+## v_mischievous_love min=45
+(blush)hehe… i love you too. that's not a prank.
+(happy)aww! i love you more! and that's a fact!
+(blush)wha— you can't just say that! i love you too!
+i love you too! you're my favourite partner in crime.
+stranger|whoa! is this a prank? hehe. i like you too, though.
+acquaintance|hehe, you're bold! i like that.
+friend+|(blush)i love you too. don't tell anyone. i have a reputation.
+friend+|love you! you're the best accomplice ever.
+best+|i love you! even more than pranks!
+best+|(happy)you're my favourite! i'd never trick you. well, almost never.
+devoted|i love you, {playerName}. that's the truest thing i've ever said.
+devoted|i love you. no tricks, no jokes. just love.
+(blush)hehe… love you. my heart did a sneaky flip.
+i love you too! now, about this prank i'm planning…
+love you! you're the only one who gets my jokes.
+(blush)i love you. ugh, i'm going soft.
+i love you too! let's cause trouble together forever.
+love you! *steals a kiss on the cheek* hehe!
+i love you! you're my favourite surprise.
+(happy)i love you too! that's my secret.
+love you! you make every day an adventure.
+i love you! i'll never hide your shoes again. probably.
+(blush)i love you too. you've caught me.
+love you! you're the best thing i've ever found.
+i love you! even when you catch my pranks.
+i love you too! you're my sidekick for life.
+love you! *winks*
+(happy)i love you! let's sneak away and watch the stars.
+i love you! that's not a trick, i promise.
+love you lots! sneaky lots!
+i love you! you're my favourite mischief.
+(blush)hehe. i love you. now look away, i'm blushing.
+love you! you're the cleverest, kindest person i know.
+i love you too! i'll prank anyone who's mean to you.
+love you! you make my heart do backflips.
+i love you! i'd give you my secret stash.
+(blush)hehe… you've stolen my heart. sneaky.
+love you! i'll never stop surprising you.
+i love you! you're my best adventure.
+i love you too! let's plot our future. hehe.
+love you! *giggles and hides*
+i love you! you're the treasure i'd steal.
+(happy)i love you! even more than chocolate.
+love you! you're my partner. forever.
+i love you! no takebacks.
+
+## v_mischievous_insult min=35
+(grumpy)oh, is that so? you'll regret that. *evil grin*
+hehe. you'll find a frog in your boot later.
+rude! i'm adding you to my prank list.
+oh-ho! you've done it now.
+(grumpy)hmph. revenge is a dish best served… with glitter.
+that's not very nice! i'll get you back.
+(sad)hey… that hurt a bit, actually.
+pfft. is that the best you've got?
+oho! someone's feeling brave.
+(grumpy)you'd better watch your back.
+friend+|hey! that's not like you! what's up?
+friend+|ouch. okay, you got me. but are you alright?
+best+|(sad)hey… i only prank you because i like you. that was mean.
+hehe. i'll remember that. *makes a note*
+oh, you'll pay for that! in tickles!
+(grumpy)not cool. i'm sulking now.
+oh, really? well, i put a spider in your tea. kidding! or am i?
+you're lucky i'm in a forgiving mood.
+(sad)that wasn't a nice prank.
+rude! i'm telling the frogs!
+oh, it's on now!
+(grumpy)hmph. you'll see.
+that's not funny. and i know funny.
+(sad)i'm going to go hide for a bit.
+pfft. i've been called worse. by myself.
+(grumpy)i'll be plotting my revenge.
+oh, you're asking for a whoopee cushion.
+hey! i'm sensitive under all the sneakiness!
+(sad)okay, that one actually stung.
+hmph. i'll forgive you. after one prank.
+rude! but i still like you.
+(grumpy)watch out for flying socks.
+oh, it's like that, is it?
+hmph. i'll let it slide. for now.
+that's a terrible insult. let me teach you a better one. kidding!
+
+## v_mischievous_catchall min=80
+hehe, interesting.
+oh? tell me more. *leans in*
+ooh, that's juicy!
+hehe! i like that.
+huh! that gives me an idea.
+oh, really? *sly grin*
+interesting… very interesting.
+hehe, i'll keep that in mind.
+ooh, sounds like trouble. i love trouble.
+oh-ho! now we're talking.
+hmm. *strokes chin* i can work with that.
+hehe! you're full of surprises.
+ooh, a secret? i love secrets.
+oh, that's clever!
+hehe. i didn't know that. now i do.
+ooh! that's sneaky. i approve.
+hmm. that sounds like a plan. what's the plan?
+oh, that's funny!
+hehe, i'll use that.
+interesting! tell me everything.
+ooh, gossip!
+oh, you don't say!
+hehe! that's perfect.
+ooh, i'm taking notes.
+oh, that's good. that's really good.
+hmm. i see possibilities.
+hehe, i like your thinking.
+ooh, sounds mysterious.
+oh! that reminds me of a prank i did once.
+interesting… *rubs hands together*
+hehe! you're my kind of person.
+friend+|ooh, you always have the best ideas.
+friend+|hehe, i love when you share stuff with me.
+best+|you're the best person to talk to. and plot with.
+ooh! now i'm curious.
+hehe, very sneaky of you.
+oh, that's wild!
+hmm. i might borrow that idea.
+ooh, i didn't see that coming.
+hehe! you're funny.
+oh, really? i'd never have guessed.
+interesting! i'll keep it secret. maybe.
+ooh, that's a good one!
+hehe. you should be a prankster.
+oh! i love that.
+hmm. there's a trick in there somewhere.
+ooh, sounds like an adventure.
+hehe, that's brilliant.
+oh-ho-ho!
+interesting! *pretends to write it down*
+ooh, what a twist!
+hehe, i'm intrigued.
+oh! you sly thing!
+hmm. i see. i see.
+ooh! tell me more, tell me more!
+hehe, good stuff.
+oh, that's clever. i'll steal it.
+interesting! very prankable.
+ooh, the plot thickens!
+hehe! i love it.
+oh, you're full of mischief yourself.
+hmm, you might be a bad influence. on me! hehe.
+ooh, that's sneaky!
+hehe, yeah! totally!
+oh, that's so funny.
+morning|ooh, early morning gossip!
+night|ooh, a night-time secret!
+rain|hehe. the rain's giggling too.
+ooh! you're giving me ideas.
+hehe, i won't tell. pinky promise.
+oh, how fun!
+hmm, that's a curious thing to say.
+ooh! i'll remember that for later.
+hehe. you're a riddle.
+oh! that's the best thing i've heard all day.
+interesting! *wink*
+ooh, i like where this is going.
+hehe, go on.
+
+## v_mischievous_question min=50
+hehe, that's for me to know and you to find out.
+ooh, good question! i'll answer it… later.
+the answer is… a secret!
+hmm, i might know. i might not. hehe.
+i'll tell you if you do something for me.
+ooh! i know! but i'm not saying.
+the answer is yes. or is it? hehe.
+that's a question for a sneaky witch. i'm a sneaky witch. yes!
+hmm, the answer is hidden. go find it.
+i'll give you a hint: it's not no.
+ooh, tricky question! i love tricky.
+the answer is behind the mushroom. go look. hehe.
+i don't know! but i can make something up.
+hmm… yes! final answer. probably.
+ooh, i'll answer if you answer one of mine first.
+the answer is a riddle wrapped in a prank.
+hehe, why do you want to know?
+i know! but i'm sworn to secrecy.
+hmm, let's find out together. sneakily.
+friend+|i'll tell you. you're the only one i'd tell.
+best+|i don't know, but i'd find out for you. by any means.
+the answer is in my pocket. you can't have it.
+ooh, you're asking the right person. or the wrong one. hehe.
+i'd say yes. but i'm a trickster, so maybe not.
+hmm, i might need a bribe to answer that. a cookie?
+the answer is… *whispers* …i forgot.
+ooh, good one! let me think up a sneaky answer.
+i know the answer. i just don't want to spoil the fun.
+hmm. what's it worth to you?
+the answer is closer than you think. hehe.
+ooh, that's a mystery. i love mysteries.
+i'll answer in riddles. are you ready?
+the answer is "yes" spelled backwards. sey. hehe.
+hmm, i'll tell you tomorrow. maybe.
+ooh! the frogs know. ask them.
+i don't know, but i'll pretend i do. yes!
+the answer is a surprise!
+hehe. i'll answer with a question: why?
+ooh! i'll trade you an answer for a secret.
+the answer is probably "it depends." it always is.
+hmm, the stars might know. or the moon. or me.
+ooh, i know this! it's… nope, gone.
+the answer is somewhere in the hollow. happy hunting!
+hehe, the answer's a mystery. like me.
+i think so! don't quote me.
+ooh, that's a fun one. yes. definitely yes.
+hmm. if i tell you, i'll have to tickle you.
+the answer is hiding. like me, usually.
+ooh, i'll whisper it. *whispers nothing* got it?
+hehe, you'll have to find out for yourself.
+
+## v_mischievous_oneword min=35
+hehe.
+ooh!
+oh?
+heh.
+psst.
+hmm?
+oho!
+ah-ha!
+shh!
+heh-heh.
+ooh-la-la.
+whoops!
+tee-hee.
+nope!
+yep!
+gotcha!
+boo!
+huh?
+oh-ho.
+tsk.
+mwehehe.
+ooh, sneaky.
+aha!
+*wink*
+pfft.
+hm-hm.
+ooh?
+heh, sure.
+hehe, okay.
+nice!
+oh, snap.
+*grin*
+bingo.
+oho-ho!
+psst, hey.
+
+## v_mischievous_feel_sad min=40
+hey… no pranks today. just hugs. come here.
+(sad)oh no. who made you sad? i'll prank them. gently.
+want me to cheer you up? i've got a trick for that.
+let me make you laugh. watch this! *falls over on purpose*
+(sad)aww. i don't like it when you're down.
+here! i saved you a secret cookie. it's for sad days.
+friend+|hey, partner. i'm here. no tricks.
+friend+|you can tell me anything. i'm good at keeping secrets.
+best+|(sad)you're my favourite. i hate seeing you sad.
+devoted|i'll do anything to see you smile. anything.
+let's go prank someone together. it'll cheer you up. a nice prank.
+i'll be serious for once. i'm here for you.
+(sad)i'm sorry, {playerName}. that's rotten.
+sad's not allowed! i'm putting a tickle ban on it. no, a tickle cure.
+let me sit with you. quietly. i can be quiet. sometimes.
+here, have my lucky pebble. it's really lucky. i think.
+i'll make you a silly hat. it'll help.
+want to hear about the time i got stuck in a tree?
+you don't have to talk. i'll just be here.
+let's go throw pebbles in the pond.
+i'll steal you a sunbeam. *mimes catching one*
+it's okay to be sad. even tricksters get sad.
+i'll be your sneaky bodyguard against sadness.
+here, let me tell you a secret. i get sad too.
+want a hug? a big, sneaky hug?
+let's sneak off somewhere quiet.
+i'll make the frogs do a dance for you.
+you'll feel better soon. i'll make sure of it.
+i'll put a smile on your face if it's the last thing i do.
+it's alright. i'm not going anywhere. i'm too nosy.
+let's watch the clouds and invent silly stories.
+i'll be gentle. i can be gentle.
+here's a flower. i didn't steal it. i did.
+you're the best. even sad.
+let's make a plan to cheer you up. it's a good plan.
+i'll stay. no pranks. promise.
+you're not alone. you've got me. the troublemaker.
+let's go get some cake. secret cake.
+i'll make funny faces till you laugh.
+i've got your back. always.
+
+## v_mischievous_feel_happy min=35
+(happy)hehe! that's great!
+yay! let's celebrate with a prank!
+(happy)woohoo! happy you is my favourite.
+ooh, i love that!
+hehe! you're glowing.
+that's brilliant! high five!
+friend+|your happiness makes mischief more fun.
+best+|(happy)yay! you happy means double fun for me.
+hehe, you deserve it.
+let's do something fun to keep it going!
+ooh! party time!
+that's the best news!
+hehe! i'll throw confetti! *throws leaves*
+yay! let's go cause some happy chaos.
+that's wonderful! *does a sneaky dance*
+oh, i'm so glad!
+hehe! let's run around!
+happy is a good look on you.
+woo! let's celebrate secretly. with cake.
+yay! i knew today would be good.
+hehe, this calls for a happy prank.
+that's fantastic! *cartwheel*
+ooh, tell me why! i want to be happy too!
+hehe! you're the best.
+let's keep this going all day!
+yay! *steals a hug*
+that's amazing! i'm grinning like a cat.
+ooh! your happy is catching.
+hehe! let's make some memories.
+that's perfect! *rubs hands together gleefully*
+yay! let's go splash in the pond!
+hehe! nothing can spoil today.
+woo! let's tell everyone! loudly!
+that's the best! i'm so happy for you!
+hehe! you're my favourite happy person.
+
+## v_mischievous_goodnight min=35
+goodnight! don't let the bedbugs prank you.
+nighty-night! check under your pillow. hehe.
+(sleepy)goodnight… i'm too tired to scheme.
+sleep tight! i'll be plotting tomorrow's fun.
+night! dream of sneaky adventures.
+goodnight! don't let the frogs keep you up.
+sweet dreams! no pranks tonight. promise.
+friend+|goodnight, partner! see you at dawn.
+best+|goodnight! i'll dream up something fun for us.
+devoted|goodnight, {playerName}. sleep well. i'll keep watch. sneakily.
+goodnight! i might sneak a flower onto your pillow.
+night! sleep with one eye open. kidding!
+goodnight! i'll be good. *crosses fingers*
+sleep well! the moon's in on my plan.
+nighty-night! don't dream about me too much. hehe.
+(sleepy)goodnight… mischief can wait till morning.
+night! i'll be here, scheming in my sleep.
+goodnight! sweet dreams of cake.
+sleep tight! i've hidden your slippers. kidding! i haven't. or have i?
+goodnight! the stars are my spies.
+night! i'll keep the fireflies quiet.
+goodnight! tomorrow's a new day for mischief.
+rain|goodnight! the rain's perfect for sleeping. and splashing tomorrow.
+snow|goodnight! snowball fight in the morning!
+goodnight! i'll whisper sweet nothings to the moon for you.
+sleep well! i'll be good till sunrise.
+goodnight! don't let me catch you snoring.
+nighty-night! i'll save you a prank for breakfast.
+goodnight! i won't tickle your feet. probably.
+sleep tight! the frogs will sing you a lullaby. i paid them.
+goodnight! *sneaky wave*
+night! i'll dream of the perfect prank.
+goodnight! sleep well, accomplice.
+sweet dreams! *tucks a feather behind your ear*
+goodnight! see you tomorrow, troublemaker.
+
+## v_mischievous_goodmorning min=30
+good morning! i've already pranked three people.
+morning! check your shoes. hehe.
+(happy)good morning, partner in crime!
+morning! the early bird catches the best pranks.
+good morning! you look suspicious. i like it.
+(sleepy)morning… i stayed up too late scheming.
+good morning! i've got a plan for today.
+friend+|morning! ready for some mischief?
+best+|good morning! the fun starts now that you're up.
+morning! someone swapped the sugar and salt. it wasn't me. it was me.
+good morning! the frogs and i have been busy.
+morning! i've hidden breakfast. let's go find it!
+good morning! today's going to be fun. very fun.
+morning! *innocent whistle*
+good morning! guess what i did last night.
+rain|morning! puddle-splashing weather!
+snow|good morning! i've built a snowball fort.
+morning! i've got a surprise for you. it's harmless. mostly.
+good morning! the sun's up and so am i. scheming.
+morning! you look well rested. too well rested.
+good morning! the bridge squeaks now. that was me.
+morning! let's make today memorable.
+good morning! nothing suspicious happened overnight. nothing.
+morning! i've got jam on my nose. don't ask.
+good morning! ready for an adventure?
+morning! the clouds are pranking the sun.
+good morning! i've been up since dawn. you know why.
+morning! *hides something* hi!
+good morning! today's agenda: mischief.
+morning! let's go cause some gentle trouble.
+
+## v_mischievous_play min=40
+hehe! yes! let's play!
+(happy)play? with me? oh, you're in for it.
+ooh, let's play a game with sneaky rules.
+let's play! i'll cheat. kidding! maybe!
+let's play hide and seek! you'll never find me.
+yes! let's play tag. you're it! *runs*
+friend+|playing with you is the best.
+best+|(happy)you and me? the ultimate team!
+let's play a game i invented! it's called "find the frog."
+yes! winner gets to prank the loser.
+ooh, let's play something tricky!
+let's play! but i'm making the rules.
+hehe, let's play pretend. i'm a sneaky thief.
+yes! let's play a treasure hunt. i hid the treasure.
+let's play! but watch out for traps.
+ooh, game time!
+let's play statues. you can't move, but i can. hehe.
+yes! let's play a guessing game.
+let's play! i'll be on your team. or will i?
+ooh, i love games! especially when i win.
+let's play capture the flag. i've already captured it.
+yes! let's play tricks on the others. gentle ones.
+let's play something with lots of running!
+hehe, let's play! i'll give you a head start. then sneak past you.
+ooh, a game! i'm ready.
+let's play cards! i'm very good at shuffling. sneakily.
+yes! let's play spies.
+let's play! loser has to wear a silly hat.
+ooh, let's play with the fireflies!
+let's play! i know a secret move.
+sleepy|(sleepy)play… okay… sneaky-sleepy play…
+yes! let's play till sundown.
+let's play hide the sock!
+ooh, let's play keep-away with this pebble.
+hehe, yes! game on!
+let's play a riddle game. i'm full of riddles.
+yes! let's make it interesting.
+ooh, let's play a race. i know a shortcut.
+let's play! i'll be fair. mostly.
+hehe! let's go!
+
+## v_mischievous_food min=35
+ooh, food! did you hide any? i'll find it.
+(happy)snacks! i've got a secret stash.
+food? let me guess… i already ate some. hehe.
+my favourite is {favFood}. i stole the last one.
+ooh, let's sneak into the kitchen!
+i love snacks. especially ones that aren't mine.
+friend+|i'll share my secret stash with you.
+best+|for you, the best cookie. the stolen one.
+mm, that smells amazing. can i have a bite? *takes two*
+ooh, cake! let's eat it before anyone notices.
+food tastes better when it's sneaky.
+i swapped the jam for pickles. don't eat the jam.
+ooh, a picnic! i'll bring the ants. kidding!
+let's have a midnight feast!
+hehe, i hid the biscuits. you'll never find them.
+food fight? hehe. no? okay, just food.
+mm! delicious. i'll have seconds. and thirds.
+ooh, is that pie? *sneaks closer*
+i love sweets. they're like little treasures.
+hehe, i put a surprise in the soup. it's a carrot.
+let's bake cookies. i'll lick the spoon.
+ooh, hot cocoa! with extra marshmallows.
+i'll eat it fast before anyone steals it. like i would.
+mm, crunchy! perfect for sneaking.
+ooh, cheese! i love cheese.
+hehe, i'm a cookie thief. a cute one.
+let's raid the pantry!
+ooh, that looks tasty. i'll taste-test it for you.
+food's better shared. or stolen. hehe.
+ooh, berries! i know a secret bush.
+hehe, i can eat a whole muffin in one bite. watch.
+let's make a sandwich with a surprise inside.
+ooh, candy! i'll trade you a secret for one.
+yum! thank you! *hides half for later*
+hehe, food!
+
+## v_mischievous_catch min=50
+hehe.
+*wink*
+…or did i?
+*sly grin*
+…shh!
+*innocent whistle*
+…don't tell.
+*rubs hands together*
+…who, me?
+*waggles eyebrows*
+…hehe, gotcha.
+*smirks*
+…mischief managed.
+*taps nose*
+…you'll see.
+*snickers*
+…it's a secret.
+*tiptoes*
+…sneaky, sneaky.
+*glances around*
+…perfect.
+*giggles behind hand*
+…just you wait.
+*shrugs innocently*
+…not that i did anything.
+*twirls a stolen feather*
+…oops.
+*wiggles fingers mysteriously*
+…naturally.
+*hides something behind back*
+…all according to plan.
+*sneaky smile*
+…hehe, as if.
+*cheeky salute*
+…totally innocent.
+*mischievous giggle*
+…you didn't see that.
+*peeks around a corner*
+…or so they say.
+*sticks tongue out*
+…muahaha. tiny muahaha.
+*pockets something*
+…trust me.
+*grins wider*
+…heh, classic.
+*tips hat slyly*
+…our little secret.
+*nudges you*
+…mwehehe.
+*plays innocent*
+
+## v_mischievous_sound min=40
+hehe!
+heh-heh!
+mwehehe!
+tee-hee!
+ooh-hoo!
+psst!
+pfft!
+shh!
+ha!
+snicker!
+*giggle*
+*snort*
+oho!
+heh!
+nyeh!
+hihihi!
+ehehe!
+*whistle*
+oops!
+gotcha!
+ta-da!
+whoopsie!
+*cackle*
+muahaha!
+*chuckle*
+*tiptoe*
+ka-chunk!
+whee!
+boing!
+*sneaky laugh*
+hmm-hmm!
+ah-ha!
+*snigger*
+*sly hum*
+eep!
+boo!
+ooh!
+*rustle*
+heh-heh-heh.
+yoink!
+
+## v_mischievous_petted min=45
+(happy)hehe! that tickles!
+ooh, nice! *leans in*
+(happy)hehe! more! more!
+hey! are you pranking me? it's working.
+*giggles uncontrollably*
+stranger|whoa! sneaky move! i like you.
+stranger acquaintance|hehe! you're bold. i respect that.
+friend+|(happy)aww, you're the best.
+friend+|hehe, you found my weak spot.
+best+|(happy)*melts* okay, okay, you win.
+devoted|*goes completely soft* don't tell anyone.
+hehe! my hat! you're messing it up!
+(blush)ooh, that's nice. i'm not even scheming right now.
+hehe! do it again!
+*wriggles happily*
+oh-ho! you've caught me off guard.
+(happy)hehe, i'm ticklish!
+ooh, that's the spot!
+*purrs like a sneaky cat*
+(blush)hehe… stop. no, keep going.
+hehe! now i owe you a nice prank.
+*happy squirm*
+oh, that's lovely. i'll let you off the prank list.
+(blush)you're too nice.
+*grins like a cat with cream*
+hehe! more pats, less pranks!
+ooh! you're making me all mushy.
+*leans in further*
+(happy)hehe, that's great.
+oh! you're sneakier than me!
+hehe, okay, okay, i surrender.
+*giggles and wiggles*
+mm! that's nice.
+(blush)hehe… you got me.
+ooh! i'll be good. for a minute.
+*closes eyes, smiling slyly*
+hehe! you're my favourite.
+(sleepy)mm… you're making me forget my schemes…
+hehe! that's the best!
+ooh, again!
+*happily kicks feet*
+(blush)my reputation's ruined. keep going.
+hehe! i'm a happy trickster.
+*nuzzles a little*
+ooh, perfect.
+
+## v_mischievous_ignored min=35
+psst! hey! over here!
+*pokes you, then hides*
+hehe… hello? anyone?
+(grumpy)fine. i'll prank the frogs instead.
+*throws a tiny pebble near you*
+hey! i've got a secret! …no? okay.
+*sneaks up behind you* boo! …nothing? hmph.
+i'm bored. dangerously bored.
+*whispers loudly* i'm going to do something sneaky.
+(sad)nobody's watching my tricks.
+*balances a leaf on your hat*
+hey! look what i can do! *does nothing* made you look. no you didn't.
+*draws a silly face in the dirt*
+(grumpy)fine. i'll scheme alone.
+*tiptoes in circles around you*
+psst. psst! *waves*
+i've hidden something. you'll never find it. you're not even looking.
+*plays an invisible trumpet*
+(sad)am i invisible?
+*makes a pebble tower and knocks it over*
+hehe… i'll just be over here. plotting.
+*steals a crumb and eats it loudly*
+hey! hey! hey! okay, i'll stop.
+*pretends to sneeze confetti*
+i'll get your attention eventually. i'm patient. not really.
+*hums a sneaky tune very loudly*
+(grumpy)hmph. i'll remember this.
+*peeks out from behind a mushroom*
+hello? the prank queen is waiting.
+*juggles pebbles badly*
+(sad)…i'll save my best trick for when you look.
+*ties two blades of grass into a bow*
+hey! i've got cake! …made you look. i don't.
+*sighs dramatically*
+fine. i'll be mischievous on my own.
+
+## v_mischievous_monologue min=60
+hehe… if i put the frog in the teapot, who'll find it first?
+note to self: buy more glitter.
+the bridge squeaks on the third plank. useful.
+i wonder if i can sneak past the bold one without her noticing.
+what if i swapped everyone's hats while they slept?
+hmm, the grumpy one keeps her biscuits in the blue tin. noted.
+hehe. the scholarly one won't notice if i move her bookmark one page.
+i should teach the frogs to croak on command.
+what if i painted spots on a mushroom? a polka-dot mushroom.
+the perfect prank is one where everyone laughs.
+i could hide in that bush. nobody would ever know.
+hmm, if i tie a ribbon to that butterfly… no, that's mean. never mind.
+the moon's looking at me. it knows.
+i should start a secret club. members: me. and maybe a frog.
+hehe… i put a pebble in my own boot. now i know how it feels.
+what if i made the fireflies spell out a word?
+note: the shy one's hat is perfect for hiding a flower in.
+i wonder what's in the travelling witch's bag.
+the best tricks are the gentle ones.
+i should practise my innocent face. *practises* perfect.
+hmm. maybe i'll leave a surprise on the bridge.
+if i whistle like a bird, will the others look up?
+i could sneak a snack from the pantry. just one. two.
+the goofy one would love this prank. i'll let her in on it.
+hmm, the wind would make a good accomplice.
+i wonder if i can make a cloud rain on just one person.
+hehe. the sleepy one's always asleep. too easy. not fair.
+i'll hide everyone's spoons. then help find them. i'm a hero.
+the perfect hiding spot is right in plain sight.
+i should prank myself. to stay humble.
+hmm. if i'm very quiet, i might hear a secret.
+what if i swapped the signs on the islands?
+i bet nobody knows i can climb that tree.
+hehe… a whoopee cushion made of moss. genius.
+i'll leave a trail of flowers to nowhere.
+the noble one is too serious. she needs a gentle prank.
+i'll make a fake treasure map. that's a game, not a prank.
+the frogs are my eyes and ears.
+i wonder if the stars play pranks on each other.
+i should apologise for the sock thing. later.
+hmm. what's the sneakiest thing i can do today? hug someone from behind.
+i'll set up a surprise party. that's the nicest prank.
+note to self: don't prank the grumpy one before tea.
+hehe. i've got glitter in my pockets. always.
+i could put a bell on the cat. no, i'd never.
+if i stand still enough, i'm basically invisible.
+the trick is to make them laugh, not cry.
+i'll wait till everyone's asleep… and then tidy up. surprise!
+hmm, a little mischief keeps the hollow lively.
+i've got a new idea. it's either brilliant or ridiculous. both.
+i should write my pranks down. no evidence. never mind.
+i wonder what's behind the waterfall. secrets, probably.
+the chaotic one is my rival. friendly rival.
+i bet i can sneak up on a butterfly.
+hehe… i'm the queen of surprises.
+night|night's the best time for sneaking.
+night|the shadows are my friends.
+rain|rain covers footsteps. perfect.
+snow|footprints in the snow. i'll walk backwards. hehe.
+morning|they won't expect a prank this early.
+
+## v_mischievous_idle min=50
+*tiptoes around with an exaggerated sneak*
+*hides behind a mushroom and peeks out*
+*juggles a few stolen pebbles*
+*balances a leaf on a sleeping critter*
+*whistles innocently*
+*draws a moustache on a pebble*
+*rubs hands together gleefully*
+*hides a flower in someone's hat*
+*plays with a coin, making it vanish*
+*sneaks up on a butterfly*
+*ties a ribbon around a mushroom*
+*practises a sly grin in the pond*
+*peeks around a tree*
+*stacks pebbles into a wobbly tower*
+*does a silent, sneaky dance*
+*whispers to a frog*
+*hides behind the bridge post*
+*pretends to be a statue, then wiggles*
+*sneaks a crumb from the picnic*
+*flicks a dandelion seed at someone*
+*builds a tiny trap out of twigs (it catches nothing)*
+*rolls a pebble down a slope and watches it go*
+*makes a leaf disappear up her sleeve*
+*plants a little flag on someone's head while they nap*
+*hums a sly tune*
+*sneaks around the edge of the island*
+*makes shadow puppets*
+*hides a pebble and forgets where*
+*grins at nothing in particular*
+*practises vanishing behind her cloak*
+*sneaks a peek at the others' things*
+*dangles from a branch*
+*puts a petal on someone's nose*
+*crouches in the grass like a cat*
+*pretends to sneak but is very obvious*
+*tosses a pebble into the pond with a plop*
+*giggles at her own idea*
+*plays hopscotch on the stones*
+*hides behind her hat*
+*flips a coin and catches it with a flourish*
+*sneaks up on a frog and boops it*
+*makes a whistle out of a blade of grass*
+*leaves a trail of petals*
+*hides under a leaf*
+*waves at someone, then ducks*
+*does a sneaky cartwheel*
+*counts her stolen cookies*
+*peers through a hollow log*
+*mimes tiptoeing across a tightrope*
+*sneaks a sip of someone's tea*
+
+## v_mischievous_unprompted min=50
+psst! wanna hear a secret? i hid a cookie in the bold one's hat.
+hehe, i taught a frog to say "boo."
+i bet i can sneak up on you. *already behind you* hi.
+did you know if you put glitter in a spell, it lasts forever?
+i've got a new prank. it involves a teapot and a lot of bubbles.
+i hid the scholarly one's bookmark. she'll never know. she'll know.
+want to be my accomplice? the pay is in cookies.
+i once switched all the signs on the islands. it was chaos. fun chaos.
+hehe, i can make a coin disappear. *does it* *it's in her sleeve*
+i've been practising my innocent face. how's this? *innocent face*
+let's prank the sleepy one! a gentle one! with a feather!
+i know where the best berries are. it's a secret.
+did you know you can make a whistle out of grass? *whistles*
+i've decided i'm the queen of surprises.
+i put a flower in the grumpy one's teacup. she smiled. secretly.
+hehe, i've got a secret tunnel. well, a hole. but it's secret.
+i'm going to make the fireflies spell my name.
+i bet you can't guess what's in my pocket. it's a frog. no, a pebble.
+i've got a whole collection of things i've borrowed. and returned. mostly.
+let's go on a sneaky adventure!
+i tried to prank the moon. it didn't notice.
+did you know i'm the best hide-and-seek player? nobody's ever found me. ever.
+hehe, i made a "kick me" sign. i put it on myself. it was funny.
+i've been planning a surprise party. for no reason!
+friend+|you're my favourite person to share secrets with.
+friend+|i'd never prank you. well, only the nice ones.
+best+|you're my partner in crime. for life.
+best+|i'd tell you all my secrets. even the embarrassing ones.
+devoted|you're the only one who knows the real me.
+i hid a treasure somewhere on the island. it's a shiny button.
+i learned a new trick! watch! *pulls a flower from nowhere*
+hehe, i taught a parrot to say "bumblebee" every time someone sneezes.
+i think the frogs are smarter than they look. they're my spies.
+let's make a fake ghost and scare the bold one. she'll love it.
+i've got a stash of snacks. want some?
+i put bubbles in the pond. now it's a bubble pond.
+i can climb anything. want to see?
+hehe, i wrote a secret message in the dirt. can you find it?
+did you know a good prank makes everyone laugh, even the person pranked?
+i'm going to sneak onto the cloud island. shh.
+i once hid in a basket for an hour. nobody noticed. i got bored.
+hehe, i swapped the shy one's tea for cocoa. she was happy.
+i've been practising disappearing. *ducks behind a mushroom* ta-da!
+i made the goofy one laugh so hard she fell over.
+let's start a secret society! the Order of the Sneaky Sock!
+i know all the shortcuts around the hollow.
+did you know glitter is basically a prank in powder form?
+i hid a flower in your pocket. don't look. okay, look.
+i'm going to learn to juggle five pebbles. for good reasons.
+i think i'm the funniest person here. after the goofy one. maybe.
+
+## v_mischievous_whatdoing min=25
+nothing! totally nothing! *hides something*
+plotting. obviously.
+setting up a surprise. don't look.
+hiding from the grumpy one. long story.
+practising my sneaking.
+teaching the frogs to keep watch.
+counting my borrowed things.
+making a treasure map. it's fake. or is it?
+looking for something to prank.
+being innocent. very innocent.
+waiting for the perfect moment.
+hiding cookies around the island.
+practising vanishing tricks.
+spying on the fireflies.
+writing secret notes.
+building a tiny trap. for fun.
+tying ribbons on things.
+watching you. hehe.
+thinking up a new trick.
+sneaking. you can't see me. *is visible*
+planning a surprise party.
+filling a bucket with petals. for reasons.
+just… lurking.
+making a whoopee cushion out of moss.
+plotting my next move.
+
+## v_mischievous_imback min=25
+(happy)hehe! you're back! perfect timing.
+welcome back! you didn't miss anything. *hides glitter*
+oh, you're back! the plan can continue.
+hehe, welcome back, accomplice!
+you're back! i've been saving a prank for you. kidding!
+welcome back! check your hat. hehe.
+friend+|you're back! i've got so many secrets to tell you!
+best+|(happy)yay! my partner in crime returns!
+devoted|you're back! the hollow's not the same without you.
+oh, look who's back! *sly grin*
+welcome back! i've been very good. very, very good.
+hehe, you're back! now the real fun starts.
+welcome back! you'll never guess what i did.
+you're back! i missed you. and your reactions to my pranks.
+oh, welcome back! nothing suspicious happened.
+hehe! welcome home!
+you're back! i set up a surprise. it's nice. promise.
+welcome back! i hid a cookie for you. find it!
+oh, you're back! good. i was getting bored.
+hehe, welcome back! did you miss my tricks?
+you're back! let's go cause some fun.
+welcome back! i've learned a new trick.
+oh! you're back. *hides a frog behind back*
+welcome back! the frogs have been keeping watch.
+hehe, you're back! now i have an audience.
+
+## v_mischievous_tease min=25
+ha! you think YOU can tease ME?
+(happy)oh-ho! someone's feeling cheeky!
+hehe! nice try, but i'm the queen of teasing.
+pfft! you'll have to do better than that.
+oh, it's ON now!
+(blush)hey! that's my move!
+hehe! you're learning from the best.
+oho! i'll get you back. sneakily.
+ha! you're adorable when you try.
+oh, you're asking for a frog in your boot!
+(blush)hehe! you got me!
+pfft! amateur.
+hehe! i taught you that, didn't i?
+oh, very clever. i'm impressed. and plotting revenge.
+friend+|you only tease me because i'm your favourite.
+best+|(happy)you're the best teaser. after me.
+hehe! two can play at this game!
+oh, you sneaky thing!
+ha! i'll remember this!
+(blush)hey! no fair! that was a good one.
+hehe! you're a troublemaker!
+oh, you'll regret that! with tickles!
+pfft! is that all?
+hehe! you're my kind of mischief.
+oh-ho, revenge will be sweet. and glittery.
+
+## v_mischievous_feel_lonely min=25
+hey! you're never alone! i'm always lurking nearby.
+lonely? not on my watch! come on, let's go have fun.
+(sad)aww. i know that feeling. come here.
+you've got me! and i'm a whole lot of trouble.
+friend+|you'll never be alone. i'll follow you everywhere. sneakily.
+best+|i'm always here. even when you can't see me. especially then.
+let's go on a sneaky adventure together!
+lonely? let's start a club! the Never-Lonely Club!
+i'll be your shadow. a mischievous shadow.
+come on, let's go bother the others. nicely.
+you're never alone with a trickster around.
+let's have a secret midnight feast together.
+i'll stick by you. like glitter.
+let's sit together and make up stories.
+you've got friends here. even sneaky ones like me.
+i'll make you laugh till you forget you were lonely.
+let's go find everyone and play a game.
+hey, i'm right here. hehe.
+lonely? i'll fix that. *sits very close*
+let's be troublemakers together.
+you're part of the gang. the sneaky gang.
+i'll keep you company. i'm very entertaining.
+let's whisper secrets to each other.
+i'm not going anywhere. i'm too nosy.
+let's prank the loneliness away!
+
+## v_mischievous_feel_anxious min=25
+hey, hey. breathe. i'm here. no tricks.
+it's okay. let's do something silly to take your mind off it.
+(sad)i know that wobbly feeling. it's horrible.
+you're safe. i'll keep watch. i'm a good lookout.
+friend+|i've got your back. always.
+best+|nothing's going to bother you while i'm around.
+let's breathe together. in… out… you're doing great.
+want me to make you laugh? i'm very good at it.
+let's sneak off somewhere quiet and calm.
+it's okay to be nervous. even tricksters get nervous.
+i'll hold your hand. no pranks.
+let's think about something funny. like the time the frog wore a hat.
+you're braver than you think. sneakily brave.
+let's make the worry wear a silly hat. now it's less scary.
+i'm right here. not going anywhere.
+let's count the fireflies. it helps me.
+you've got this. and if you don't, i've got a plan.
+let's take it slow. no rushing.
+i'll distract you with a magic trick. *pulls flower from sleeve*
+it's alright. i'll stay till you feel better.
+worries are just tricks your mind plays. i know tricks.
+let's sit somewhere cozy.
+you're not alone in this.
+breathe. you're okay. i promise. pinky promise.
+let's make a plan. i'm great at plans.
+
+## v_mischievous_weather min=20
+rain|rain! perfect for splashing people. hehe.
+rain|the puddles are calling my name.
+rain|i'll sneak up and shake a branch on someone.
+snow|snow! snowball ambush time!
+snow|footprints! i'll make fake ones that lead nowhere.
+mist|mist! i can sneak around unseen!
+mist|perfect weather for spooky pranks. gentle spooky.
+petals|petals! i'll throw them like confetti at everyone.
+petals|i'll fill someone's hat with petals.
+clear|sunny! perfect for a sneaky picnic.
+clear|clear skies. no clouds to hide behind. hmm.
+night|the dark is my favourite. so many shadows.
+morning|morning dew! slippery and fun.
+evening|the sunset's pretty. and the shadows are getting long. hehe.
+the wind's blowing everyone's hats off. not my doing. this time.
+{weather}! hehe, i can work with this.
+weather like this is made for mischief.
+i'll make it rain on just one person. if i can figure out how.
+the clouds are sneaky today. they keep moving.
+any weather's good weather for tricks.
+
+## v_mischievous_secret min=20
+my secret? i'm actually really soft. don't tell anyone.
+i once pranked myself by accident. i was so confused.
+hehe, i've got a secret stash of cookies under the bridge.
+my secret is i'm scared of being caught. that's why it's fun.
+i cry at sad stories. shh.
+friend+|my secret is you're my favourite person to prank. and to protect.
+best+|real secret? i prank people so they'll notice me.
+devoted|my biggest secret? i'd give up pranking forever for you. maybe.
+i returned everything i ever borrowed. mostly.
+i'm scared of the dark. so i sneak around in it to be brave.
+i taught the frogs to keep watch. they're terrible at it.
+secret: i'm the one who leaves flowers on everyone's doorstep.
+i've never been able to prank the grumpy one. she's too clever.
+i practise my sneaky face in the pond every morning.
+i once got stuck in a tree for an hour. i said i was "on lookout."
+secret: i actually like getting caught. it's funny.
+i keep a list of everyone's favourite things. for surprises.
+i'm the one who hid the goofy one's socks. she knows.
+my secret wish is to pull off the biggest, nicest prank ever.
+shh… i'm not as sneaky as i think i am.
+
+## v_mischievous_dance min=25
+(happy)hehe! dance? watch these sneaky moves!
+*tiptoes in a sneaky dance*
+*does a sly little shimmy*
+ooh, i'll dance! *does a sneaky slide*
+*spins and steals your hat mid-spin*
+hehe, the sneaky shuffle!
+*moonwalks backwards*
+*does a little jig with a wink*
+*dances like a cat on tiptoes*
+ooh, let's dance! *twirls you around*
+friend+|*grabs your hands and spins you*
+best+|(happy)dancing with you is the best mischief.
+*does a dance that ends with a bow and a sly grin*
+hehe, i call this "the getaway."
+*sneaks in a circle, then jumps*
+*does a cheeky little hip wiggle*
+*dances while juggling pebbles*
+ooh! *does a flip* nailed it!
+*hops from foot to foot*
+hehe, the trickster tango!
+*dances with an invisible partner, then trips them*
+*shimmies her shoulders*
+*does a sneaky cha-cha*
+ooh, i've got moves!
+*finishes with a dramatic pose and a wink*
+
+## v_mischievous_sing min=25
+(happy)♪ sneaky, sneaky, here i go! ♪
+♪ tiptoe, tiptoe, nobody knows! ♪
+♪ a frog in a hat, a frog in a hat! ♪
+*hums a sly little tune*
+♪ i'm the queen of tricks, the queen of tricks! ♪
+♪ glitter here, glitter there! ♪
+♪ shh, shh, it's a secret song! ♪
+♪ hide the cookies, hide the shoes! ♪
+♪ mischief, mischief, all day long! ♪
+*sings while sneaking*
+♪ the moon's my friend, the stars are spies! ♪
+friend+|♪ me and you, the sneaky crew! ♪
+best+|(happy)♪ my partner, my partner, best in crime! ♪
+♪ a whoopee cushion on the chair! ♪
+♪ tee-hee, tee-hee, you can't catch me! ♪
+*whistles a sneaky melody*
+♪ one, two, three, it wasn't me! ♪
+♪ a prank a day keeps the boring away! ♪
+♪ hide and seek, i'm hard to find! ♪
+♪ sneak, sneak, peek, peek! ♪
+*sings with a mischievous grin*
+♪ sweet as jam, sly as a fox! ♪
+♪ under the bridge, i've got a stash! ♪
+*hums the music-box tune but adds a sneaky twist*
+hehe, that's my theme song.
+
+## v_mischievous_sleep min=25
+(sleepy)okay… but i'm dreaming up pranks.
+*curls up with a sly smile*
+(sleepy)hehe… nap time… for now.
+*pretends to sleep, peeks one eye open*
+(sleepy)wake me if anything fun happens.
+*sleeps with her hat over her face*
+(sleepy)mm… sneaky dreams…
+*snores, then giggles in her sleep*
+(sleepy)i'll scheme in my sleep.
+*curls up in a hidden spot*
+(sleepy)night… *yawns*
+*mumbles* …the frog… in the teapot…
+(sleepy)okay… i'll rest. for strategy.
+*falls asleep clutching a stolen cookie*
+(sleepy)hehe… zzz.
+*hides under a leaf to sleep*
+(sleepy)nobody prank me while i sleep.
+*sleeps with a grin*
+(sleepy)mm… cozy…
+*curls up behind a mushroom*
+(sleepy)dreaming of glitter…
+*snores softly*
+(sleepy)five minutes… then mischief.
+*naps with one arm dangling*
+(sleepy)night-night, accomplice…
+
+## v_mischievous_joke min=20
+why did the prankster bring a ladder? to take her jokes to the next level. hehe.
+what's a witch's favourite prank? a spell-ing bee. buzz!
+why did the frog go to the party? to hop around and cause trouble.
+what do you call a sneaky cookie? a smart cookie. hehe.
+why did the fox get a job at the bakery? he wanted to make some dough. sneakily.
+what's a ghost's favourite trick? the boo-by trap. hehe.
+why don't skeletons play pranks? they don't have the guts. or the nerve.
+what did one prankster say to the other? "i've got a trick up my sleeve." *pulls out a frog*
+why was the cat so good at hide and seek? it was purr-fectly sneaky.
+what do you call a magician's dog? a labracadabrador!
+why did the cookie hide? it was afraid of being dunked. hehe.
+what's a trickster's favourite season? spring! because it springs surprises.
+why did the sock go missing? it was on a secret mission.
+what do you call a sneaky fish? a sly-mon. hehe.
+how does a witch tell time? with a witch-watch!
+why did the spy stay in bed? he was undercover. hehe.
+what's a raccoon's favourite game? hide and sneak!
+why did the mushroom get invited to every party? he was a fun-guy.
+what do you call a prank that doesn't work? a fizz-le. hehe.
+why did the chicken join the band? it had drumsticks. sneaky drumsticks.
+
+## v_mischievous_feel_bored min=25
+bored? hehe. i've got ideas.
+let's go on a treasure hunt! i hid something.
+bored? let's prank the bold one. gently.
+let's make a secret map of the hollow.
+let's play hide and seek. i'm unbeatable.
+bored? let's sneak onto the cloud island.
+let's build a fake ghost out of a sheet!
+let's make a whoopee cushion out of moss!
+bored? let's hide everyone's spoons.
+let's write secret messages and hide them.
+let's start a secret club!
+bored? let's teach the frogs a trick.
+let's swap hats with everyone!
+let's make a trail of petals that leads to a surprise.
+bored? let's plan a surprise party.
+let's spy on the fireflies.
+let's sneak a midnight feast. even if it's daytime.
+bored? let's go find the secret door.
+let's fill the pond with bubbles!
+let's make fake footprints in the mud.
+bored? let's play a game of sneaky tag.
+let's build a fort and declare war. a pillow war.
+let's go find a mystery.
+bored? i know! let's prank ourselves.
+boredom is just mischief waiting to happen.

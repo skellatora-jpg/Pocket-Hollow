@@ -1,6 +1,6 @@
 {
  "v": 1,
- "built": "2026-12-04T17:14:38.947Z",
+ "built": "2026-12-04T17:29:07.190Z",
  "packs": [
   {
    "id": "voice-bold",
@@ -9,10 +9,28 @@
    "bytes": 132203
   },
   {
+   "id": "voice-dreamy",
+   "file": "voice-dreamy.json",
+   "count": 1504,
+   "bytes": 147621
+  },
+  {
    "id": "voice-goofy",
    "file": "voice-goofy.json",
    "count": 1515,
    "bytes": 144473
+  },
+  {
+   "id": "voice-grumpysweet",
+   "file": "voice-grumpysweet.json",
+   "count": 1505,
+   "bytes": 158227
+  },
+  {
+   "id": "voice-mischievous",
+   "file": "voice-mischievous.json",
+   "count": 1502,
+   "bytes": 159970
   },
   {
    "id": "voice-scholarly",
@@ -27,5 +45,5 @@
    "bytes": 132783
   }
  ],
- "total": 6039
+ "total": 10550
 }

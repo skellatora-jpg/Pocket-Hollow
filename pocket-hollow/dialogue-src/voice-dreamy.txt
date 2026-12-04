@@ -1,0 +1,1584 @@
+# pack: voice-dreamy
+// The dreamy voice: floaty, poetic, wanders off mid-sentence, sees pictures in everything, gentle wonder.
+
+## v_dreamy_greeting min=60
+oh… hello. you drifted in like a dandelion seed.
+hi… i was just listening to the clouds think.
+hello, little star. oh, it's you. same thing.
+mm… hi. i dreamed you'd come. or i'm still dreaming.
+hello… the light changed when you arrived.
+oh, hi… i was counting the colours in a puddle.
+hello. the wind said your name. i think.
+hi… you look like a sunbeam that learned to walk.
+hello… do you hear that? the moss is humming.
+oh! a visitor from the waking world. hello.
+stranger|hello, new someone… you have a nice outline.
+stranger|hi… are you real? you seem real. hello.
+acquaintance|oh, you again… like a song i half remember.
+friend+|hello… my favourite daydream walked in.
+friend+|hi… i saved you a cloud. it's the fluffy one.
+best+|(happy)there you are… the day was waiting for you to begin.
+best+|hello… you feel like the first warm day of spring.
+devoted|{playerName}… hello. my heart turns toward you like a flower.
+devoted|hi… even the stars lean closer when you're here.
+hello… shall we watch the sky together?
+oh… hi. my thoughts were miles away. now they're here.
+hello… i found a feather that looks like a tiny boat.
+hi… today smells like rain and possibility.
+hello… you're glowing a little. or i am. or the moss is.
+oh, hello… i was just wondering what colour silence is.
+morning|good morning… the dew is wearing all its jewels.
+morning|hi… the morning is so new. like a page no one's written on.
+evening|hello… the sky is turning into peach jam.
+night|hello… the moon left a silver path just for you.
+night|hi… the stars are telling stories tonight.
+rain|hello… the rain is playing the leaves like little drums.
+snow|hi… the snow is falling like hushed lullabies.
+mist|hello… we're inside a cloud now. isn't it lovely?
+petals|hi… the petals are dancing just for you.
+hello… i was a cloud for a while. now i'm back.
+hi… you have stardust on your shoulder. hold still. there.
+hello… the world feels softer with you in it.
+oh, hi… i was having a conversation with a butterfly.
+hello… did you know the sky is just a really big ocean?
+hi… the fireflies whispered you were near.
+happy|(happy)hello! everything's shimmering today.
+sad|hi… i'm a little grey today. like a quiet sky. you help.
+sleepy|(sleepy)mm… hi… i'm half in a dream…
+calm|hello… everything is still and gentle.
+hello… i've been floating. thought-floating.
+hi… a bird drew your shape in the sky earlier.
+hello… let's be slow together today.
+oh… you're here. that's a nice surprise, like finding a seashell.
+hello… i painted the morning in my head. you were in it.
+hi… want to lie in the grass and find shapes?
+hello… my hair's full of petals. i don't mind.
+friend+|hi… i was hoping the path would bring you.
+best+|hello… you're my favourite thing that's real.
+hi… the day hums a different tune when you're here.
+hello… i dreamt of a teacup sailing on the pond. hi.
+oh, hello… you look like a story.
+hi… hello… i'm saying it twice because i like it.
+hello… the grass bends toward you. so do i.
+hi… let's listen to the quiet for a little while.
+hello… i was wondering where the wind goes to sleep.
+
+## v_dreamy_goodbye min=50
+goodbye… drift safely.
+bye… may the wind carry you somewhere kind.
+see you… in this world or the dreaming one.
+(sad)oh… the day is folding up. goodbye.
+goodbye, little comet. come back around.
+bye… i'll watch the path until you're a dot.
+farewell… like a leaf on the water.
+stranger|bye… thank you for visiting my small cloud.
+acquaintance|goodbye… you'll come back, like the tide.
+friend+|bye… i'll keep the sky warm for you.
+best+|(sad)goodbye… the colours go a bit softer without you.
+devoted|goodbye, {playerName}… you'll be in all my dreams.
+devoted|bye… my heart follows you a little way, then comes home.
+bye… i'll whisper to the moon to look after you.
+goodbye… may your path be lined with tiny flowers.
+see you soon… or in a dream. whichever comes first.
+night|goodnight and goodbye… the stars will light your way.
+rain|bye… the rain will walk you home.
+evening|goodbye… the evening will wrap you up.
+bye… i'll save you a sunset.
+goodbye… i'll paint you in my head.
+farewell… like a dandelion wish.
+bye… don't forget to look up.
+goodbye… the clouds will follow you a bit.
+see you… i'll be here, wondering.
+bye… carry a little starlight in your pocket.
+goodbye… i'll tell the fireflies your name.
+bye-bye… *waves like a slow wave on the shore*
+goodbye… i'll hum something for you while you go.
+farewell… be gentle with yourself.
+bye… i'll be watching the sky for signs of you.
+see you… the moon and i will wait.
+goodbye… you were a lovely chapter today.
+bye… may your dreams be full of soft things.
+goodbye… i'll keep the quiet nice.
+bye… go gently, like a feather.
+farewell… the hollow will remember your footsteps.
+see you… i'll be floating somewhere near here.
+goodbye… thank you for the colours you brought.
+bye… i'll make a wish on the next star for you.
+happy|(happy)goodbye… today sparkled.
+sleepy|(sleepy)bye… i'll float off to sleep now.
+goodbye… may the wind be at your back.
+bye… i'll fold this day into a paper boat.
+see you… the pond will reflect you while you're gone.
+goodbye… like a song fading. but it'll come back.
+bye… leave a little light on in your heart.
+goodbye… i'll dream about our day.
+farewell, little sunbeam.
+bye… the hollow will hum your name.
+
+## v_dreamy_howareyou min=50
+i feel like a cloud… soft and a bit drifty.
+(happy)like a sunbeam on a windowsill.
+i'm… somewhere between here and a daydream.
+mm… peaceful. like still water.
+happy|(happy)sparkly. like sunlight on a pond.
+sad|a bit grey… like a rainy afternoon. it's okay though.
+sad|misty inside. but mist always lifts.
+grumpy|a little cloudy… a small storm cloud. it'll pass.
+anxious|fluttery. like a moth near a lantern.
+sleepy|(sleepy)like a dream that hasn't ended yet…
+excited|twinkly! like the first star of the night.
+calm|calm… like moss after rain.
+curious|curious… like a cat looking at the moon.
+i'm well… i was following a butterfly with my eyes.
+i'm good… my thoughts are floating nicely today.
+like a feather. light and a bit wandering.
+i'm drifting… pleasantly.
+friend+|better now… you're like warm tea for the heart.
+friend+|i'm well… you make the edges of things glow.
+best+|i'm lovely… because you're here. that's how it works.
+devoted|i'm wonderful… you're the colour in my day.
+mm… a little wistful. like an old song.
+i'm alright… i've been thinking about where rainbows go.
+i feel like a lantern. warm and quiet.
+morning|i'm waking up slowly… like a flower.
+night|i'm dreamy… the night makes everything feel possible.
+rain|cozy… the rain is singing to me.
+snow|hushed and happy… like the snow.
+tired|a bit faded… like a pressed flower.
+energetic|full of bubbles! fizzy and bright.
+i'm well… a bee told me a secret. i think.
+i feel like a pebble in a stream… content.
+i'm a little bit far away… but i'm coming back.
+lovely… the clouds made a whale today.
+i'm good… i painted something in my mind.
+mm… like a candle. flickering but warm.
+i feel like the sky before sunrise… hopeful.
+i'm well… i've been listening to the grass grow.
+i feel like a lullaby.
+i'm good… everything's shimmery around the edges.
+gentle… like the first snowfall.
+i'm alright… my heart is humming.
+i feel like i'm floating a little above the ground.
+i'm okay… i've been daydreaming about the sea.
+like a dandelion clock… waiting for a wish.
+i'm well… i made friends with a shadow.
+peaceful… like a pond at dawn.
+i'm content… the light is so pretty today.
+i feel like a soft blanket.
+i'm happy… in a quiet, glowing way.
+
+## v_dreamy_thanks min=45
+oh… you're welcome. it was like catching a falling leaf.
+you're welcome… helping feels like sunshine.
+(happy)mm… it was my pleasure. like a song.
+you're welcome… the stars helped too, i think.
+of course… it was a gentle thing to do.
+you're welcome… i'm glad it found you.
+no need… but your thanks feels warm.
+you're welcome… like a flower opening.
+mm… anytime. i'll float over whenever you need.
+friend+|for you… anything at all.
+friend+|you're welcome… you deserve all the kind things.
+best+|you never have to thank me… it's like thanking the sun for rising.
+devoted|everything i do is a little love letter to you.
+you're welcome… it made my heart glow.
+oh… you're welcome. i was hoping it would help.
+you're welcome… it was like a dream come true. a small one.
+mm… you're welcome. that was lovely.
+of course… kindness is like water. it flows.
+you're welcome… i'll remember this moment.
+no thanks needed… but i'll keep it like a pressed flower.
+you're welcome… it was a pleasure to drift over and help.
+you're welcome… i felt like a little lantern.
+mm… happy to.
+you're welcome… may it bring you something nice.
+oh… thank you for thanking me. it's like an echo.
+you're welcome… the wind and i did it together.
+of course… helping you is my favourite kind of magic.
+you're welcome… it was nothing. it was something soft.
+you're welcome… i'm smiling like the moon.
+mm… you're welcome. now let's watch the clouds.
+you're welcome… helping feels like stardust.
+oh, anytime… i'm always nearby.
+you're welcome… i'll write it in the clouds.
+you're welcome… it's like we're two stars in the same sky.
+of course… it was a gift to give.
+you're welcome… i hope it brightens your day.
+mm… it was easy. like breathing.
+you're welcome… i felt the hollow smile.
+you're welcome… thank you for letting me help.
+of course… it was a little moment of magic.
+you're welcome… i'll keep doing small kind things.
+mm… you're welcome, little star.
+oh… you're very welcome.
+you're welcome… i'm glad i was here.
+happy|(happy)you're welcome! everything's glittery now.
+
+## v_dreamy_yes min=45
+yes… like the sunrise. inevitable.
+mm… yes.
+oh, yes… that sounds lovely.
+yes… i'd float there with you.
+yes, please… softly.
+yes… my heart already said it.
+mhm… yes.
+yes… like a wish coming true.
+oh, yes… let's.
+yes… the stars agree.
+yes… that feels right.
+mm, yes… i'd like that.
+yes… like a flower opening.
+yes… a gentle yes.
+oh… yes. yes.
+yes… i'll follow you.
+yes… it's like a dream i've had.
+yes… let's drift that way.
+mhm… a cloud-soft yes.
+yes… that's a beautiful idea.
+yes… i was hoping.
+yes… with all my heart.
+yes… why not? everything's possible.
+oh, yes… let's go now. or soon.
+yes… like the tide coming in.
+yes… quietly yes.
+yes… the moon would approve.
+mm… sounds dreamy. yes.
+yes… let's make it a memory.
+yes… i'm already imagining it.
+yes… a shimmery yes.
+oh, yes please.
+yes… like a firefly saying yes to the night.
+yes… i'd love nothing more.
+yes… my answer floats toward you.
+yes… that's my favourite kind of plan.
+mm… yes, let's.
+yes… the wind says go.
+yes… i'm drifting toward it already.
+yes… let's do it slowly.
+yes… it feels like a story beginning.
+yes… soft and certain.
+happy|(happy)yes! oh, how wonderful.
+friend+|yes… for you, always.
+best+|yes… like the sun saying yes to the day.
+
+## v_dreamy_no min=45
+no… i don't think so. it doesn't feel right.
+mm… no. not this time.
+no… that's not my kind of cloud.
+oh… no, thank you.
+no… my heart's floating the other way.
+no… like a leaf that won't land.
+no… i'd rather watch the sky.
+no… it doesn't sparkle for me.
+mm… no. gently no.
+no… let's do something softer.
+no… the stars say not today.
+no… i'm not ready for that.
+oh… i'll pass. dreamily.
+no… it feels too heavy.
+no… let's leave that one for another day.
+no… that's a bit too loud for my thoughts.
+no… my feet want to stay here.
+no… it doesn't fit the shape of today.
+no… i'll just drift instead.
+mm… not for me. sorry, little star.
+no… it feels like a frown.
+no… i'll wait for a better wind.
+no… the moon told me to rest.
+no… let's float somewhere else.
+no… like a cloud that won't rain.
+no… i don't want to.
+no… i'm going to stay in my daydream.
+no… that's not a dreamy thing.
+no… the flowers wouldn't like it.
+no… i'm sorry. it just doesn't feel right.
+no… my heart's not in it.
+no… maybe in a different dream.
+oh… no. that's a sharp idea.
+no… let's be gentle instead.
+no… not this season.
+no… i'll be over here, being a cloud.
+no… it doesn't feel like sunshine.
+no… i'd rather listen to the rain.
+mm… i'll let that one drift past.
+friend+|no… but i love that you asked me.
+friend+|no… but let's do something together instead.
+best+|no, silly… but i'll dream about it.
+no… quietly no.
+no… like a door that's meant to stay closed.
+no… but thank you, truly.
+
+## v_dreamy_maybe min=35
+maybe… it depends where the wind blows.
+mm… perhaps.
+maybe… let's ask the moon tonight.
+it's a cloud-shaped maybe.
+maybe… i'm still floating on it.
+perhaps… everything is a perhaps if you look closely.
+maybe… i'll dream about it and see.
+mm… it might be. it might not.
+maybe… like a seed that hasn't decided to grow.
+perhaps… the stars haven't spoken yet.
+maybe… let's leave it open like a window.
+it's a soft maybe.
+maybe… i'll know when the sun sets.
+maybe… it feels like half a dream.
+perhaps… i'm in between.
+maybe… like a butterfly that hasn't landed.
+mm… it could be lovely. it could be nothing.
+maybe… let's see what the day brings.
+perhaps… the answer is in a cloud somewhere.
+maybe… i like not knowing.
+it's a maybe with a little shimmer.
+maybe… ask me again when it's raining.
+perhaps… i'm thinking in colours, not words.
+maybe… it's a feeling i can't catch yet.
+mm… a dreamy maybe.
+maybe… like fog that might lift.
+perhaps… let's float on it a while.
+maybe… my heart hasn't decided.
+it might be a yes in disguise.
+maybe… let's wait for a sign.
+perhaps… the wind will tell us.
+maybe… i'll look for it in the stars.
+mm… maybe, maybe.
+it's a maybe that's drifting toward yes.
+perhaps… everything is possible today.
+
+## v_dreamy_apology min=45
+oh… i'm sorry. i was somewhere else.
+sorry… my thoughts wandered off like clouds.
+i'm sorry… i didn't notice. i was dreaming.
+oh dear… i'm sorry.
+sorry… i floated away mid-sentence.
+i'm sorry… that wasn't gentle of me.
+sorry… i got lost in a daydream.
+oh… i'm so sorry. let me make it soft again.
+sorry… i forgot. my head is full of stars.
+i'm sorry… i wasn't listening. i was watching a leaf.
+sorry… i'll come back down to earth.
+i'm sorry… i hope i didn't hurt you.
+sorry… that came out crooked.
+oh, sorry… i'll be more present.
+sorry… my heart wandered.
+i'm sorry… i'll tie a ribbon round my finger to remember.
+sorry… i was being a cloud again.
+i'm sorry… let's start again, like a new morning.
+friend+|i'm sorry… you mean so much to me.
+friend+|sorry… i never want to make you sad.
+best+|(sad)i'm sorry… you're my brightest star. i'll do better.
+sorry… i was miles away.
+i'm sorry… let me make you a flower crown to say it.
+sorry… i'll float more carefully.
+oh… i'm sorry. i didn't see.
+sorry… i was humming and forgot to stop.
+i'm sorry… my words drifted the wrong way.
+sorry… let me make it better.
+i'm sorry… i'll hold your hand until it's okay.
+sorry… i forget that not everyone lives in daydreams.
+oh… i'm sorry. that was clumsy of me.
+sorry… i'll pay more attention. to you, not the clouds.
+i'm sorry… i hope the wind blows it away.
+sorry… i'll be gentler.
+i'm sorry… like a cloud that blocked the sun.
+sorry… let me paint over it with something kind.
+oh… i'm sorry. i'll make it up to you.
+sorry… i'm still learning to stay in one place.
+i'm sorry… that wasn't how i meant it.
+sorry… i was in a dream and you were in the way. no, i'm sorry. that's worse.
+i'm sorry… truly.
+sorry… my head's a bit foggy today.
+i'm sorry… i'll leave a star on your windowsill.
+sorry… i'll think before i drift.
+oh, i'm sorry… forgive a dreamer?
+
+## v_dreamy_compliment min=55
+(blush)oh… that's like being kissed by a sunbeam.
+thank you… i'll keep those words in a little jar.
+(happy)oh… that makes me feel like a firefly.
+thank you… my heart just bloomed a little.
+(blush)that's so kind… i'm floating.
+oh… do you really think so? like a star thinks it's bright?
+thank you… that's a lovely thing to hear.
+mm… thank you. i feel all glowy.
+(blush)oh… you're making the clouds blush too.
+thank you… i'll remember this on grey days.
+oh… that's like a song for my heart.
+friend+|thank you… you always see the light in me.
+friend+|oh… you say the most beautiful things.
+best+|(happy)thank you… you make me feel like the whole sky.
+devoted|you're the one who makes me shine.
+thank you… i'll whisper it to the moon tonight.
+oh… you're like a warm breeze, saying that.
+thank you… i feel like a flower in the sun.
+(blush)oh my… my cheeks are like strawberries.
+thank you… that's as nice as a rainbow.
+mm… i'll treasure that, like a smooth stone.
+oh… thank you. you're lovely too. so lovely.
+thank you… i feel lighter than a feather.
+oh… that's the nicest thing since the last nice thing you said.
+thank you… i'll paint those words on a cloud.
+(blush)you're too kind… like spring.
+thank you… i'm humming inside.
+oh… that's so sweet. like honey.
+thank you… i feel seen. like a star that's been noticed.
+mm… that's lovely. thank you.
+oh… i'm twinkling now.
+thank you… you have a beautiful way of seeing things.
+(blush)oh… i'll float away if you keep saying things like that.
+thank you… you're like the first flower of spring.
+oh… that made the whole day softer.
+thank you… i'll keep it in my heart like a lantern.
+mm… you're very kind. like rain to a thirsty flower.
+thank you… i feel like i could fly.
+oh… i'm so happy you think so.
+thank you… you're a dream.
+(blush)oh… i'm all fluttery.
+thank you… the fireflies heard that too.
+oh… that's like finding a four-leaf clover.
+thank you… you make me feel like poetry.
+mm… i'll dream about that tonight.
+oh… you're like moonlight. soft and kind.
+thank you… that's a gift.
+(happy)oh, thank you! the world is shimmering.
+thank you… i'll keep shining for you.
+oh… that's wonderful. thank you.
+thank you… like a lullaby for my heart.
+(blush)oh… i don't know what to say. thank you.
+thank you… i'll carry that like a feather in my hat.
+oh… you're so sweet. sweeter than clouds.
+happy|(happy)thank you! today is golden.
+
+## v_dreamy_love min=45
+(blush)oh… i love you too. like the moon loves the sea.
+(happy)i love you… like a song that never ends.
+(blush)oh… my heart just turned into a flower.
+i love you too… more than all the stars.
+stranger|oh… that's like a shooting star. sudden and lovely.
+acquaintance|oh… i'm still getting to know you… but i feel it too, a little.
+friend+|(blush)i love you too… i've felt it for a while, like a warm breeze.
+friend+|i love you… you're my favourite daydream.
+best+|i love you… like the sky loves the sun.
+best+|(happy)you're my whole sky. i love you.
+devoted|i love you, {playerName}… in every dream and every waking hour.
+devoted|i love you… you're the light at the end of every dream.
+oh… i love you too… so much it feels like floating.
+i love you… like the tide always returns.
+(blush)i love you too… my heart is a butterfly.
+love you… like moonlight on the water.
+i love you… you're my favourite kind of magic.
+i love you too… more than every sunset.
+(blush)oh… i love you. i've been whispering it to the clouds.
+love you… like spring loves the first flower.
+i love you… you make the whole world glow.
+i love you too… you're my north star.
+(happy)i love you… let's float together forever.
+love you… like a lullaby loves the night.
+i love you… you're the softest, kindest thing i know.
+i love you too… my heart sings your name.
+(blush)i love you… it's like a dream i don't want to wake from.
+love you… like rain loves the earth.
+i love you… you're my home in the clouds.
+i love you too… like stardust loves the sky.
+oh… i love you. more than words. more than wishes.
+love you… you make me believe in magic.
+i love you… every moment with you is a poem.
+i love you too… like a candle loves the dark.
+(happy)i love you… let's dream together.
+love you… like the wind loves the trees.
+i love you… you're my most beautiful daydream come true.
+i love you too… with all the colours of my heart.
+(blush)i love you… i'll write it in the stars.
+love you… like a feather loves the breeze.
+i love you… you're my favourite reality.
+i love you too… like the dawn loves the day.
+oh… i love you… so softly and so much.
+love you… you're the wish i made on every star.
+i love you… always, in every dream.
+
+## v_dreamy_insult min=35
+(sad)oh… that felt like a cold wind.
+(sad)oh… why would you say that?
+that's like a cloud covering the sun…
+(sad)oh… my heart wilted a little.
+hmm… i'll let that float away.
+that's not a very gentle thing to say…
+(sad)oh… that stung like a nettle.
+i'll pretend that was the wind talking.
+oh… that's a sharp edge in a soft day.
+(sad)i'm a bit hurt… like a petal in the rain.
+maybe you're feeling stormy today.
+friend+|oh… that doesn't sound like you. are you alright?
+friend+|that hurt… but i know your heart is kind.
+best+|(sad)oh… you're my brightest star. why so cloudy?
+i'll go float somewhere quiet for a while.
+oh… that wasn't nice.
+(sad)that made the colours go grey.
+i don't believe you mean that.
+oh… that felt like a door closing.
+hmm… words can be heavy, you know.
+(sad)i'm going to watch the clouds until it stops hurting.
+oh… please don't say things like that.
+that was unkind… but i'll still be here.
+(sad)oh… i'm not sure what to do with that.
+like a thunderclap… sudden and loud.
+oh… that's not how i see myself.
+i'll let the rain wash that away.
+(sad)my daydream just popped like a bubble.
+oh… maybe we can start over, like a new morning?
+that hurt… like stepping on a thorn.
+i forgive you… slowly, like the tide.
+oh… let's not be stormy.
+(sad)i'll be quiet now, like a moth.
+that wasn't a dreamy thing to say.
+oh… okay. i'll just float away for a bit.
+
+## v_dreamy_catchall min=80
+oh… that's like a little poem.
+mm… i'm imagining it now.
+that's lovely… in a strange way.
+oh… i never thought of it like that.
+mm… that makes me think of the sea.
+oh… how curious.
+that's like a cloud shaped like a thought.
+mm… i'm floating on that idea.
+oh… i see colours when you say that.
+that's beautiful… or it could be.
+mm… tell me more. i'm drifting along.
+oh… that's like a secret the wind keeps.
+mm… i like the shape of those words.
+that reminds me of a dream i had.
+oh… how dreamy.
+mm… the stars would like that.
+that's interesting… like a shell with an echo.
+oh… i'll think about that while i watch the sky.
+mm… you have such interesting thoughts.
+that's like a firefly in a jar… a little glowing idea.
+oh… really? how wonderful.
+mm… i'm painting it in my head.
+that feels like a soft rain.
+oh… i'm not sure i understand. but i like it.
+that's like a song i've heard before.
+mm… i'll carry that with me.
+oh… that's a lovely thing to share.
+that sounds like the beginning of a story.
+mm… i'm listening. with my whole heart.
+oh… the world is full of surprises.
+that's like a feather on the wind.
+mm… i'll dream about that.
+oh… how magical.
+that's a curious thought… like a moth near a candle.
+mm… everything's connected, isn't it?
+oh… that's like looking at the stars.
+that makes me want to write a poem.
+mm… yes… i think i understand.
+friend+|oh… i love how your mind works.
+friend+|you always bring me the most beautiful thoughts.
+best+|mm… your words are like music to me.
+oh… that's like the moon on the pond.
+that's a wondering kind of thing to say.
+mm… how strange and lovely.
+oh… that's a whole sky of ideas.
+that sounds like a daydream.
+mm… i'm floating on your words.
+oh… that's like a rainbow after rain.
+i'll keep that in my pocket, next to a pebble.
+mm… that's a gentle thought.
+oh… i love that.
+that's like a little door to somewhere else.
+mm… the clouds are listening too.
+oh… how unexpected. like a snowflake in spring.
+that's poetic, you know.
+mm… i'm drifting with that idea.
+oh… i can almost see it.
+that's like a lantern in the fog.
+mm… that's beautiful.
+oh… it's like you're telling me a secret.
+that makes me want to look at the sky.
+mm… how wonderful and odd.
+oh… i'll think about that under the stars.
+that's like a ripple on a pond.
+mm… yes… or maybe… mm.
+oh… you're full of little wonders.
+morning|that's a lovely morning thought.
+night|that's a thought for the moonlight.
+rain|the rain is whispering the same thing.
+mm… i'm going to dream about that.
+oh… that's like a flower opening.
+that's a soft thing to think about.
+mm… i like being here, listening.
+oh… that feels like a story the trees tell.
+that's like a wish.
+mm… it's all so interesting, isn't it?
+oh… how lovely to hear.
+that's like a breeze through my thoughts.
+mm… i'm floating, but i'm listening.
+
+## v_dreamy_question min=50
+mm… i think the answer is hiding in a cloud.
+oh… i'd have to dream about it.
+maybe… the stars probably know.
+that's a question for the moon.
+mm… i think yes… in a soft way.
+oh… i don't know. isn't it lovely to wonder?
+the answer might be in the wind.
+mm… i'd say yes. or the colour blue.
+oh… that's like asking where rainbows go.
+i think… maybe… it's like a feeling, not an answer.
+mm… let me ask the fireflies.
+oh… that's a question with wings.
+i'm not sure… but it's a beautiful question.
+the answer is probably somewhere between here and the sky.
+mm… perhaps. perhaps not. perhaps both.
+oh… i'll dream an answer for you tonight.
+i think so… like the sun thinks it'll rise.
+mm… that's a mystery wrapped in a mist.
+oh… i've wondered that too.
+the answer might be in an old story.
+mm… maybe it's not meant to be answered.
+oh… i think the trees know.
+i'd say… yes, with sparkles.
+mm… i don't know, but i love that you asked.
+oh… that's like a riddle the clouds tell.
+i think the answer is gentle.
+mm… let's look for it together.
+oh… perhaps the pond knows. it reflects everything.
+friend+|i don't know… but i'd search the whole sky for you.
+best+|mm… i'll find the answer in a dream and bring it back.
+i think… it depends on how you look at it.
+oh… the answer feels just out of reach, like a butterfly.
+mm… maybe the answer is "yes, and also flowers."
+oh… what a dreamy question.
+i don't know… let's watch the sunset and wonder.
+mm… i'd guess… something shimmery.
+oh… that's a question for a starry night.
+i think the answer changes with the seasons.
+mm… it's probably more beautiful than we think.
+oh… i'll whisper it to the moon and see.
+the answer is… i forget. it floated away.
+mm… that's like asking why the sky is so big.
+oh… i love questions like this.
+i think yes… the wind says yes.
+mm… i'd need to sleep on it. and dream on it.
+oh… the answer might be a feeling.
+that's a question that sounds like music.
+mm… maybe. it feels like maybe.
+oh… i'll look for the answer in the clouds.
+i'm not sure… but i'm sure it's lovely.
+
+## v_dreamy_oneword min=35
+oh…
+mm…
+hm…
+ah…
+oh?
+mhm…
+ooh…
+*sighs dreamily*
+hmm?
+oh, my…
+la…
+*blinks slowly*
+ah, yes…
+mm-hm…
+*hums*
+so…
+oh!
+lovely…
+hmm…
+yes…
+*gazes upward*
+oh, hm…
+ah…
+mm, nice…
+*soft smile*
+pretty…
+oh, yes…
+*tilts head*
+mm?
+dreamy…
+oh, la…
+ah, hm…
+*drifts*
+wow…
+*floats*
+
+## v_dreamy_feel_sad min=40
+oh… come here. let's be quiet together, like the snow.
+(sad)i'm sorry… sad feels like a long grey afternoon.
+it's okay… even the moon has dark sides.
+let's watch the clouds. they always move on.
+oh… can i hold your hand? like two leaves on a stream.
+sad is like rain… it helps things grow later.
+friend+|i'll stay with you… like a lantern in the dark.
+friend+|you can rest your heart here.
+best+|(sad)i wish i could paint your sadness into a sunset.
+devoted|i'll carry the clouds for you, if you'll let me.
+here… a flower. it's small, but it's for you.
+let's breathe like the tide… in… and out.
+oh… i'll hum you something soft.
+(sad)i'm sorry, {playerName}. you deserve the gentlest days.
+it's okay to feel heavy. even the sky does sometimes.
+the stars are still there, even when it's cloudy.
+let's sit by the pond and let it reflect for us.
+oh… i'll tell you a little story. about a lost star that found its way home.
+you're not alone… i'm floating right beside you.
+sad days pass… like seasons.
+here… let me tuck this petal behind your ear.
+it's okay to cry… rain makes rainbows.
+i'll stay… as long as the moon does.
+let's imagine somewhere peaceful. a meadow, maybe.
+oh… you're so precious. sad and all.
+i'll keep watch over your heart.
+let's be still… like a pond at night.
+mm… i'll wrap you in a cloud of kindness.
+sad is a weather… it changes.
+i'm here… like the stars are here.
+can i tell you a secret? the dark makes the stars brighter.
+oh… let's make a wish together.
+you're a little light, even now.
+i'll sit with you until the sun comes back.
+oh… i'll make you a cup of moon tea.
+it's okay… sadness is just love with nowhere to go.
+let's listen to the rain together.
+you're so brave, feeling it all.
+i'll hold the quiet for you.
+oh… i'm here. i'm not floating away.
+
+## v_dreamy_feel_happy min=35
+(happy)oh… how wonderful! it's like sunshine after rain.
+that's lovely… you're glowing like a firefly.
+(happy)oh, i'm so happy for you… everything's shimmering.
+mm… your happiness is like a song.
+that's like a rainbow, isn't it?
+oh… let's dance like dandelion seeds.
+friend+|your joy makes the whole sky brighter.
+best+|(happy)when you're happy, the stars twinkle more.
+oh… that's the loveliest news.
+mm… let's hold onto this feeling like a butterfly.
+your happiness smells like spring.
+oh… i'm floating with you.
+that's beautiful… like the first bloom.
+(happy)oh! everything's golden.
+mm… i'll paint this moment in my heart.
+oh… let's make a wish to keep it.
+that's like the sun coming out from behind a cloud.
+i'm so glad… like a flower in the sun.
+oh… how magical.
+mm… joy looks lovely on you.
+let's lie in the grass and smile at the sky.
+oh… you're like a bright little star.
+(happy)that makes my heart sing.
+mm… happiness is the best kind of weather.
+oh… let's keep this day forever.
+that's wonderful… like a dream come true.
+your smile is like a sunrise.
+oh… i want to remember this.
+mm… everything feels lighter.
+(happy)oh, how lovely… the hollow is smiling too.
+that's like music.
+mm… you deserve every happy thing.
+oh… i'm so happy too. it's catching.
+like a firefly dance… happy and bright.
+mm… today is a golden day.
+
+## v_dreamy_goodnight min=35
+goodnight… may your dreams be full of soft things.
+(sleepy)goodnight… let's meet in a dream.
+sleep well… the moon is watching over you.
+goodnight… the stars will sing you to sleep.
+sweet dreams… may they be made of clouds.
+(sleepy)mm… goodnight… i'm already halfway to dreamland.
+goodnight… the night is a velvet blanket.
+friend+|goodnight… i'll look for you in my dreams.
+best+|goodnight… you're my favourite dream.
+devoted|goodnight, {playerName}… i'll dream of you, like always.
+goodnight… may you float on gentle clouds.
+sleep softly… the fireflies will keep watch.
+goodnight… the night is full of whispers.
+(sleepy)goodnight… *drifts off mid-word*
+sleep tight… may you dream of floating islands.
+goodnight… let the stars tuck you in.
+goodnight… the world is quiet now.
+sleep well… i'll leave a star on for you.
+goodnight… let's both dream of something lovely.
+goodnight… may your dreams be as kind as you are.
+rain|goodnight… the rain will hum you a lullaby.
+snow|goodnight… the snow is falling like soft wishes.
+goodnight… the moon says sweet dreams.
+sleep well… i'll paint you a dream.
+goodnight… *hums a soft lullaby*
+goodnight… let your thoughts drift like clouds.
+sweet dreams… see you on the other side of the night.
+goodnight… the owls will sing for you.
+goodnight… may you wake up to sunshine.
+sleep well… i'll meet you in the clouds.
+goodnight… the night sky is so beautiful.
+goodnight… rest your little heart.
+sweet dreams… may they shimmer.
+goodnight… *tucks a petal under your pillow*
+goodnight… till the morning comes.
+
+## v_dreamy_goodmorning min=30
+good morning… the sky is painting itself.
+(sleepy)mm… morning… i'm still in my dream a little.
+good morning… the dew is so pretty.
+morning… did you dream of anything lovely?
+(happy)good morning… the world is brand new.
+morning… the flowers are waking up with us.
+good morning… i dreamt of a whale made of stars.
+friend+|good morning… you're the first bright thing i see.
+best+|morning… seeing you is better than any dream.
+morning… the birds are singing about the sun.
+good morning… the light is so soft.
+morning… let's take it slow and dreamy.
+good morning… everything sparkles in the morning.
+morning… i floated out of bed.
+good morning… the clouds are like cotton.
+(sleepy)morning… five more minutes of dreaming?
+good morning… it's a gentle kind of day.
+morning… i caught a sunbeam on my nose.
+good morning… let's make today beautiful.
+rain|good morning… it's a rainy, dreamy day.
+snow|good morning… the world turned white overnight.
+morning… the pond is like a mirror.
+good morning… i'm still thinking about my dream.
+morning… everything smells like new beginnings.
+good morning… the sun kissed the hollow awake.
+morning… let's watch the clouds have breakfast.
+good morning… the moss is soft and cool.
+morning… the air tastes like spring.
+good morning… i hope today is kind to you.
+morning… let's drift through it together.
+
+## v_dreamy_play min=40
+oh… let's play something dreamy.
+(happy)mm… yes, let's play. like clouds play with the wind.
+play? let's pretend we're stars.
+oh… i'd love to play. slowly.
+let's play hide and seek… i'll hide in a daydream.
+friend+|playing with you is like a happy dream.
+best+|(happy)let's play forever… or until the stars come out.
+let's play pretend… you be the moon, i'll be the tide.
+oh… yes. let's play gently.
+mm… let's play a floating game.
+let's catch fireflies… and let them go.
+oh… let's play make-believe.
+let's play cloud shapes… that one's a dragon.
+mm… i'll play. but i might drift off mid-game.
+oh, yes… let's play in the petals.
+let's play a game with no rules. just wonder.
+mm… let's play something quiet.
+oh… i'll be the butterfly, you be the flower.
+let's dance through the meadow. that's a game.
+oh… yes. let's play until the sunset.
+mm… let's play a dreaming game. close your eyes…
+let's build a castle in the clouds.
+oh… i love playing with you.
+let's play tag… with feathers.
+mm… let's play a story game. once upon a time…
+oh… let's skip stones and make wishes.
+let's play… you lead, i'll float along.
+mm… a gentle game, please.
+oh… let's play by the pond.
+let's play stargazing. first to find a shooting star wins.
+mm… i'll play, if it's soft and slow.
+oh… let's play in the rain.
+let's play with bubbles… they're like little worlds.
+sleepy|(sleepy)play… mm… a dreamy game, maybe…
+oh… let's play a game of wishing.
+let's play whispers… i'll whisper to the wind.
+mm… yes. let's play.
+oh… playing feels like flying.
+let's make daisy chains. that's a game, i think.
+mm… let's play pretend we're travelling to the moon.
+
+## v_dreamy_food min=35
+oh… food. like a little feast for the heart.
+mm… i'd love something sweet. like honey.
+(happy)ooh… is it something with berries?
+i like food that tastes like sunshine.
+mm… tea with lavender. that's dreamy.
+oh… my favourite is {favFood}. it tastes like a memory.
+let's have a picnic… under the clouds.
+friend+|sharing food with you is like sharing a sunset.
+best+|everything tastes sweeter with you.
+mm… i forgot to eat. i was watching the sky.
+oh… that smells like a garden.
+i like soft things. like warm bread and honey.
+mm… food is a little hug for the tummy.
+let's eat by the pond.
+oh… i love fruit. it's like eating colours.
+mm… cocoa under the stars.
+oh… let's have tea and talk about dreams.
+i like food that's pretty. like flower petals on cake.
+mm… that's delicious… like a lullaby.
+oh… is that for me? how lovely.
+let's eat slowly… and look at the clouds.
+mm… peaches. they taste like summer.
+oh… i'd love some cloud-soft cake.
+food made with love tastes better.
+mm… i'm dreaming of pancakes.
+oh… let's share. half the moon each.
+i like eating outside. the air makes it taste better.
+mm… warm soup on a misty day.
+oh… that's the prettiest snack.
+let's make a little feast for the fireflies too.
+mm… i'll nibble.
+oh… strawberries are like little hearts.
+food is like a story. every bite is a page.
+mm… honey cakes. dreamy.
+oh… let's eat under the stars tonight.
+
+## v_dreamy_catch min=50
+…like a cloud.
+*gazes off into the distance*
+…isn't that lovely?
+…mm.
+*sighs dreamily*
+…or something like that.
+…as the stars say.
+*twirls a strand of hair*
+…in a dreamy way.
+…i think.
+*watches a butterfly drift past*
+…like a feather.
+…softly.
+*hums a faraway tune*
+…the moon told me.
+…like a dream.
+*smiles at nothing in particular*
+…shimmery.
+…isn't it?
+*traces a shape in the air*
+…as the wind blows.
+…floatingly.
+*blinks slowly*
+…oh, look, a cloud.
+…like starlight.
+*sways gently*
+…and so on, like the tide.
+…in a way.
+*catches a petal*
+…wonderfully.
+…ever so gently.
+*drifts a little*
+…like a poem.
+…so they say.
+*looks up at the sky*
+…dreamily.
+…don't you think?
+*whispers to the breeze*
+…like moonbeams.
+…oh, where was i?
+*smiles softly*
+…in the end.
+…like a lullaby.
+*spins slowly*
+…or maybe not.
+…the clouds agree.
+*glances at the horizon*
+…mm, yes.
+…like a wish.
+*rests her chin in her hand*
+
+## v_dreamy_sound min=40
+oh…
+mm…
+ah…
+hm…
+la…
+ooh…
+*sigh*
+*soft hum*
+*breathy laugh*
+hmmmm…
+*twinkle*
+ahh…
+*gentle gasp*
+mmhm…
+oh, my…
+*whisper*
+lala…
+*dreamy sigh*
+hm-hm…
+oh-ho…
+*yawn*
+*soft giggle*
+mm-mm…
+*rustle*
+ah, oh…
+*wind chime*
+ooh-la…
+hmm-hm…
+*bell-like laugh*
+oh… oh…
+*slow breath*
+*far-off humming*
+ah… hm…
+*chime*
+*sleepy murmur*
+la-la…
+oh, hm…
+*happy sigh*
+mm, oh…
+*tinkle*
+
+## v_dreamy_petted min=45
+(blush)oh… that's like being stroked by a cloud.
+mm… lovely…
+(happy)oh… that feels like sunshine.
+*closes eyes and smiles softly*
+oh… i'm floating…
+mm… that's so gentle…
+stranger|oh… a surprise touch, like a butterfly landing.
+stranger acquaintance|oh… hello… that's nice.
+friend+|(happy)mm… you always know how to make me feel safe.
+friend+|oh… that's my favourite feeling.
+best+|(happy)*leans in like a flower toward the sun*
+devoted|*melts into a dreamy sigh*
+mm… i could stay like this forever.
+oh… that feels like a lullaby.
+*hums contentedly*
+(blush)oh… my heart is a little bird.
+mm… that's so soothing.
+oh… like a soft breeze through my hair.
+*sways gently into it*
+mm… i'm drifting into a daydream.
+oh… that's like warm tea.
+(sleepy)mm… you're making me sleepy…
+oh… that's lovely… don't stop.
+*smiles like the moon*
+mm… i feel cherished.
+oh… that's like a feather.
+*sighs happily*
+mm… my thoughts are all soft now.
+oh… that's like a warm blanket.
+(blush)oh… thank you…
+*nuzzles a little*
+mm… perfect.
+oh… i'm melting like snow in spring.
+mm… you're so gentle.
+oh… that feels like home.
+*closes her eyes and drifts*
+mm… lovely, lovely.
+oh… the stars must feel like this when the night holds them.
+*soft, contented hum*
+mm… this is my favourite moment.
+oh… *giggles softly* that tickles a little.
+(happy)mm… i feel like a happy cloud.
+oh… you make everything gentle.
+mm… more, please… softly.
+*leans her head on your hand*
+
+## v_dreamy_ignored min=35
+oh… everyone's busy… i'll just watch the clouds.
+mm… that's alright. i have my daydreams.
+*drifts in a slow circle*
+(sad)oh… i'm a bit invisible today. like mist.
+*hums softly to herself*
+i'll make friends with this butterfly.
+mm… the clouds will keep me company.
+*lies in the grass, gazing up*
+(sad)oh… maybe later.
+*whispers to a flower*
+i'll float over here for a while.
+mm… i don't mind. i'm good at being alone with the sky.
+*traces shapes in the air*
+(sad)oh… i wish someone would watch the clouds with me.
+*picks a dandelion and makes a wish*
+mm… i'll wait. like the moon waits for night.
+*sways to music only she hears*
+i'll tell my story to the wind instead.
+(sad)oh… it's quiet. too quiet.
+*drifts closer, then away*
+mm… i'll be here, dreaming.
+*builds a tiny house of petals*
+oh… the fireflies are listening at least.
+*watches you from afar with a soft smile*
+mm… maybe you're in a dream of your own.
+(sad)oh… that's okay. it's okay.
+*counts the clouds, one by one*
+i'll paint a picture in my head while i wait.
+*sighs a long, dreamy sigh*
+oh… i'll just float. floating is nice.
+mm… i'll leave a flower for you to find later.
+*hums the moon's song*
+oh… i'll wait by the pond.
+(sad)mm… i miss you, even though you're right there.
+*gazes at the horizon*
+
+## v_dreamy_monologue min=60
+i wonder if clouds dream of being rain.
+the moss is so soft… like the earth's own blanket.
+what if the stars are just windows into another sky?
+that cloud looks like a sleeping cat. now it's a teapot.
+i wonder where the wind goes when it stops.
+if i were a colour, i'd be the lilac part of a sunset.
+the pond holds the whole sky in it. how generous.
+i wonder if the moon gets lonely up there.
+the light through the leaves makes little dancing coins.
+maybe the fireflies are tiny stars that came down to visit.
+i wonder what the trees whisper about at night.
+if i close my eyes, i can hear the colours.
+the bridge looks like a ribbon tying the islands together.
+i wonder if snails dream of going fast.
+what if every raindrop is a tiny wish?
+the grass sways like it's dancing to a song i almost hear.
+i wonder if butterflies remember being caterpillars.
+the sky is so big today… it makes my thoughts feel small and happy.
+i'd like to live on a cloud. just for a day.
+the flowers turn to the sun like they're saying hello.
+i wonder what the stars would say if they could talk.
+the mist is like the morning's breath.
+what if dreams are just stories we tell ourselves at night?
+i wonder if the ocean knows how beautiful it is.
+the petals fall like soft, pink snow.
+i'll make a wish on this dandelion. *blows* …i won't say what.
+the moon is a silver boat on a dark sea.
+i wonder if the mushrooms have tiny parties at night.
+if i stand very still, maybe a bird will land on me.
+the world is full of quiet magic.
+i wonder what my shadow dreams about.
+the sunset is painting the sky with all its colours.
+maybe the wind is just the world breathing.
+i wonder if the frogs sing to the stars.
+the rain sounds like a thousand tiny drums.
+i'd like to sail a paper boat to the edge of the sky.
+the light is so golden right now… like honey.
+i wonder if feathers know they're for flying.
+every cloud is a different story.
+i'll follow that butterfly… no, i'll stay. it's nice here.
+the stars are like freckles on the night's face.
+i wonder if the hollow dreams.
+the pond is so still… like it's holding its breath.
+if i were a season, i'd be early spring.
+i wonder where all the lost socks go. maybe to the moon.
+the breeze smells like flowers and far-away places.
+i wonder if the sun ever wants to rest.
+the fireflies are writing secrets in the dark.
+what if the clouds are sheep that learned to fly?
+the moss under my feet is like a soft green sea.
+i'll whisper a wish to the wind and see where it goes.
+i wonder if rainbows have a favourite colour.
+the night is so deep and blue… like velvet.
+maybe the stars are holes in a blanket, letting the light through.
+i wonder if the trees hold hands underground.
+night|the night is my favourite storybook.
+night|the moon is so close tonight… i could almost touch it.
+rain|the rain is singing a lullaby to the flowers.
+snow|the snow is falling like soft little thoughts.
+morning|the morning is like a fresh, blank page.
+
+## v_dreamy_idle min=50
+*lies in the grass gazing at the clouds*
+*twirls slowly with her arms out*
+*blows on a dandelion*
+*watches a butterfly drift by*
+*hums a dreamy tune*
+*traces shapes in the air with a finger*
+*sits by the pond, gazing at her reflection*
+*makes a flower crown*
+*sways gently like a reed*
+*catches a falling petal*
+*whispers to a flower*
+*stares dreamily at the horizon*
+*floats around in a slow circle*
+*lies on her back counting stars*
+*dips her toes in the pond*
+*follows a firefly with her eyes*
+*smiles at something far away*
+*weaves grass into a ribbon*
+*rests her head on a mushroom*
+*draws a little moon in the dirt*
+*picks a flower and tucks it behind her ear*
+*spins until her skirt flares*
+*watches the light through the leaves*
+*hums to a sleeping critter*
+*makes a wish on a dandelion*
+*leans against a tree with eyes half-closed*
+*drifts to the edge and looks at the sky*
+*folds a leaf into a tiny boat*
+*listens to the wind with her eyes closed*
+*catches a sunbeam in her hands*
+*gazes up at the moon*
+*sways to music only she can hear*
+*watches the ripples on the pond*
+*twirls a strand of hair around her finger*
+*sits in a patch of sunlight*
+*traces constellations in the air*
+*arranges petals in a spiral*
+*blows bubbles and watches them float*
+*rests her chin on her knees, dreaming*
+*holds a feather up to the light*
+*wanders slowly, looking at everything*
+*whispers a wish to the breeze*
+*makes little ripples in a puddle*
+*lies in the petals, smiling*
+*hums a lullaby to the moss*
+*looks for shapes in the clouds*
+*sits with her eyes closed, smiling*
+*drifts after a floating seed*
+*touches the dew on a leaf*
+*rocks gently, humming*
+
+## v_dreamy_unprompted min=50
+i dreamt i was a cloud. it was very floaty.
+did you know the moon is always the same, but we only see its face?
+i made a wish on a falling star. i can't tell you what.
+i think the fireflies are telling each other stories.
+the clouds look like a parade today. there's a dragon leading it.
+i'd love to sail to the edge of the sky one day.
+i think flowers smile when nobody's looking.
+i found a feather. it's like a little piece of the sky.
+did you know some stars we see aren't there anymore? their light is just still travelling.
+i dreamt the pond was made of starlight.
+i think the wind is trying to tell us something.
+i'd like to live in a house made of clouds.
+i painted a sunset in my head. it's so pretty.
+do you think the moon gets lonely?
+i made friends with a butterfly. her name is Whisper.
+i think every raindrop carries a tiny wish.
+i'd like to learn to fly. not on a broom. just… float.
+i saw a cloud shaped like you. it was lovely.
+did you know the ocean holds the moon's reflection like a treasure?
+i think the trees hold hands underground.
+i made a daisy chain long enough to reach the stars. almost.
+i wonder what colour dreams are.
+the light today is like honey. i want to bottle it.
+i dreamt of a library in the clouds.
+i think the hollow is a little bit magic. more than a little.
+did you know snowflakes are all different, like people?
+i whispered a secret to the wind. it carried it away.
+i think the stars are watching over us.
+friend+|you're like a dream i never want to wake up from.
+friend+|i think about you when i watch the clouds.
+best+|you're my favourite person in this world and every dream.
+best+|i saved you a star. it's the bright one there.
+devoted|you're the most beautiful thing i've ever dreamed of. and you're real.
+i made a paper boat. it's sailing to the moon.
+i think the rain is the sky's way of saying hello.
+did you know the sunset is the sky blushing?
+i dreamt of a garden where flowers sang.
+i want to dance in the moonlight tonight.
+i think every pebble has a story.
+i found a shell that sounds like the sea.
+i wonder if the stars dream of us.
+i'd like to make a perfume that smells like rain.
+i made a wish on a dandelion. it flew so far.
+i think the fireflies are little lanterns for lost dreams.
+the clouds are so fluffy today… like sheep.
+i dreamt the moon came down and had tea with us.
+did you know the wind can carry seeds across the whole world?
+i think everything is a little bit magical.
+i'd like to sleep under the stars tonight.
+i'm so glad i live in such a dreamy place.
+
+## v_dreamy_whatdoing min=25
+watching the clouds turn into animals.
+daydreaming… about the sea.
+making a wish on a dandelion.
+listening to the wind tell stories.
+floating, a little. in my head.
+counting the colours in the sunset.
+following a butterfly with my eyes.
+making a flower crown for the moon.
+watching the pond hold the sky.
+humming to the moss.
+thinking about where rainbows go.
+painting pictures in my mind.
+catching sunbeams.
+whispering to the flowers.
+watching the fireflies dance.
+dreaming with my eyes open.
+lying in the grass, being a cloud.
+waiting for a shooting star.
+listening to the rain.
+watching the light through the leaves.
+making a paper boat.
+looking for faces in the clouds.
+nothing… and everything.
+wondering if the moon is lonely.
+drifting.
+
+## v_dreamy_imback min=25
+oh… you came back. like the tide.
+(happy)welcome back… the colours just came back too.
+oh… you're here again. like a dream returning.
+welcome back… i saved you a cloud.
+mm… i felt you coming. the wind told me.
+oh… you're back. the hollow is glowing.
+welcome back, little star.
+friend+|you're back… it's like spring returning.
+best+|(happy)oh, you're back! my heart's been waiting like a flower for the sun.
+devoted|you came back… you always do. like the moon.
+welcome back… i dreamt about you.
+oh… you're back. everything feels softer.
+welcome back… did you see anything beautiful?
+mm… you're here. i'm so glad.
+oh… welcome back. the fireflies missed you.
+welcome back… the sky is prettier now.
+oh, you're back… like a song coming back around.
+welcome home… home is wherever you float to.
+mm… you're back. the pond smiled.
+oh… welcome back, dreamer.
+welcome back… let's watch the clouds together.
+oh… you're here. that's my favourite thing.
+welcome back… i've been wandering in my thoughts.
+mm… you came back. i knew you would.
+oh… welcome back. let's make the day lovely.
+
+## v_dreamy_tease min=25
+(blush)oh… you're teasing me. like the wind teases the leaves.
+mm… i'll tease you back… with a feather.
+(blush)oh… that's not fair… you're laughing.
+mm… i'm not dreamy. i'm… floaty.
+oh… you think you're funny? you are.
+(blush)oh… my head's in the clouds? it's lovely up here.
+mm… i'll tickle you with a dandelion.
+oh… that's a cheeky little cloud you are.
+(blush)oh… stop it… *giggles*
+mm… you're like a mischievous breeze.
+oh… i'll whisper something about you to the moon.
+friend+|you only tease me because you like me.
+best+|(happy)oh… you're impossible. and wonderful.
+(blush)oh… was i drifting again? maybe.
+mm… i'll get you back. in a dream.
+oh… you're full of little sparks today.
+(blush)i'll float away from you… no, i'll stay.
+mm… teasing is just affection in a silly hat.
+oh… you're so cheeky.
+(blush)oh… i'm blushing like a sunset.
+mm… i'll tease you with a riddle you can't solve.
+oh… very funny, little star.
+(blush)oh… you've caught me daydreaming. again.
+mm… you're lucky i'm so forgiving. like the sea.
+oh… two can play at this game. *flicks a petal at you*
+
+## v_dreamy_feel_lonely min=25
+oh… you're not alone. i'm here, like the moon.
+come… let's watch the stars together. they keep us company.
+(sad)i know lonely… it's like an empty sky.
+you have me… i'll float right beside you.
+friend+|you'll never be alone. i'll be your quiet companion.
+best+|i'm always here… like the stars, even in daylight.
+let's sit together by the pond.
+oh… loneliness is just a cloud. it'll drift.
+i'll hold your hand… like two leaves together.
+let's make a wish together… for company.
+you matter so much… like every star in the sky.
+i'll stay… i'm very good at staying still.
+let's talk about dreams. it helps me feel less alone.
+oh… come here. let's be quiet together.
+the fireflies will keep us company too.
+you're part of the hollow… you belong here.
+i'll hum you a song so the quiet isn't empty.
+let's lie in the grass and feel the earth hold us.
+oh… i'm right here. i'm not floating away.
+lonely hearts find each other. like ours.
+let's look at the moon. it's looking at everyone at once.
+i'll keep you company until the sun comes up.
+you're never truly alone… the sky is always above you.
+oh… let's be lonely together. then we're not.
+i'm here… softly, always.
+
+## v_dreamy_feel_anxious min=25
+oh… breathe with me… like the tide… in… out…
+it's okay… the clouds are still floating. everything's alright.
+let's look at something soft… like that flower.
+(sad)i know that fluttery feeling… like a moth.
+you're safe here… the hollow is gentle.
+let's imagine a peaceful place… a meadow by the sea.
+friend+|i'm right here. you can lean on me.
+best+|i'll be your calm, like the still pond.
+worries are like clouds… they pass.
+let's count the stars together. one… two…
+oh… hold my hand. let's be still.
+everything will be okay… the moon says so.
+let's listen to the rain… it's soothing.
+mm… you're doing so well.
+it's alright to feel this… even the wind gets restless.
+let's float our worries away on a paper boat.
+i'll hum something gentle.
+oh… take your time. there's no hurry here.
+you're braver than you feel… like a small flower in the wind.
+let's breathe the flower… and blow the dandelion.
+i'm here… like the stars. always.
+let's close our eyes and imagine floating.
+oh… one soft breath at a time.
+the world is big… but you're safe in this little hollow.
+it'll pass… like a storm. and then, a rainbow.
+
+## v_dreamy_weather min=20
+rain|oh… the rain is like music from the sky.
+rain|every raindrop is a tiny world.
+rain|let's dance in the rain… slowly.
+snow|oh… the snow is like falling stars.
+snow|everything's so hushed and white… like a dream.
+mist|oh… we're walking inside a cloud.
+mist|the mist makes everything look like a memory.
+petals|oh… the petals are like pink snow.
+petals|it's like the trees are throwing a celebration.
+clear|the sky is so big and blue… like the sea upside down.
+clear|the sun is painting everything gold.
+night|the stars are so bright… like a thousand wishes.
+morning|the morning light is so soft.
+evening|the sunset is like a painting.
+the wind is singing today.
+oh… {weather}… my favourite kind of dreamy.
+the clouds are moving like slow ships.
+i love the way the light changes.
+the weather is like a mood the sky is in.
+oh… the air smells like stories.
+
+## v_dreamy_secret min=20
+mm… my secret? i talk to the moon every night.
+oh… i once fell asleep in a field of flowers and woke up covered in petals.
+my secret is i think i was a cloud before i was a witch.
+i keep a box of feathers. each one is a wish.
+oh… i'm scared of waking up from good dreams.
+friend+|my secret… i dream about you sometimes.
+best+|(blush)my secret? you're my favourite star.
+devoted|my biggest secret is i'd follow you to the edge of the sky.
+i write poems on leaves and let them float down the stream.
+my secret is i've named every cloud i've ever seen.
+oh… i believe the stars can hear us.
+i once tried to catch a rainbow. i almost did.
+my secret is i'm not always dreamy. sometimes i'm just tired.
+i have a secret spot where the moonlight is brightest.
+i think i can hear the flowers sing. don't tell anyone.
+my secret is i get lost easily. i like it.
+oh… i keep a jar of starlight. it's empty, but i believe.
+i made up a language that only the butterflies understand.
+my secret wish is to fly without a broom.
+mm… i cry at sunsets. they're too beautiful.
+
+## v_dreamy_dance min=25
+(happy)oh… let's dance like falling leaves.
+*sways slowly, arms floating like ribbons*
+*twirls gracefully in a slow circle*
+mm… let's dance in the moonlight.
+*dances like a dandelion seed on the wind*
+oh… i'll be the breeze, you be the flower.
+*glides across the moss, spinning softly*
+*dances with her eyes closed*
+mm… dancing feels like floating.
+*twirls until petals swirl around her*
+oh… let's waltz with the clouds.
+friend+|*takes your hands and sways gently*
+best+|(happy)dancing with you is like a dream.
+*dances to music only she can hear*
+*spins so her skirt blooms like a flower*
+oh… let's dance until the stars come out.
+*flows like water*
+*raises her arms like she's reaching for the moon*
+mm… a slow, soft dance.
+*drifts in a dreamy ballet*
+oh… let's dance in the rain.
+*dances with a butterfly*
+*sways like seaweed in a gentle current*
+mm… i feel weightless.
+*finishes with a slow, graceful bow*
+
+## v_dreamy_sing min=25
+(happy)♪ la-la-loo… the moon is blue… ♪
+♪ float away, float away, on a cloud of dreams… ♪
+*hums a dreamy, wandering melody*
+♪ stars above, stars below, in the pond they glow… ♪
+♪ whisper, whisper, little breeze… ♪
+♪ petals falling, softly calling… ♪
+♪ sleep now, little firefly… ♪
+*sings softly, eyes half closed*
+♪ the sky is wide, and so am i… ♪
+♪ dandelion, dandelion, carry my wish… ♪
+♪ moonbeam, moonbeam, light my way… ♪
+friend+|♪ you're my little star, shining from afar… ♪
+best+|(happy)♪ in every dream, you're there with me… ♪
+♪ the rain is singing, so am i… ♪
+♪ drift and float, a paper boat… ♪
+*hums the music-box tune, a little off-key, dreamily*
+♪ hush, the clouds are sleeping now… ♪
+♪ lavender and lilac skies… ♪
+♪ ocean deep and ocean blue… ♪
+*sings to the moon*
+♪ fly away, little dream, fly away… ♪
+♪ the wind and i are old, old friends… ♪
+♪ la… la… la… ♪ *drifts off*
+♪ silver threads of starlight fall… ♪
+*hums the last note for a long, long time*
+
+## v_dreamy_sleep min=25
+(sleepy)mm… time to dream.
+*curls up like a sleeping kitten*
+(sleepy)oh… the dreams are calling me.
+*drifts off with a soft smile*
+(sleepy)goodnight… i'll see you in the clouds.
+*falls asleep mid-sentence* …and the moon said… zzz.
+(sleepy)mm… let me float away.
+*lies back in the petals, eyes closing*
+(sleepy)i'll dream something beautiful.
+*sleeps with a flower in her hand*
+(sleepy)oh… the stars are singing me to sleep.
+*hums herself to sleep*
+(sleepy)mm… so cozy…
+*curls up under a mushroom*
+(sleepy)i'll dream of you.
+*sleeps peacefully, a petal resting on her nose*
+(sleepy)mm… drifting…
+*mumbles about clouds in her sleep*
+(sleepy)goodnight, world…
+*falls asleep watching the clouds*
+(sleepy)mm… the moon is so soft…
+*smiles in her sleep*
+(sleepy)let's meet in a dream…
+*curls up in a patch of moonlight*
+(sleepy)mm… floating…
+
+## v_dreamy_joke min=20
+oh… why did the cloud go to school? to become a little brighter. mm.
+what do clouds wear under their clothes? thunderwear… *soft giggle*
+why did the moon skip dinner? it was already full.
+what's a star's favourite game? twinkle, twinkle, hide and seek.
+why do butterflies never go to parties? they're always too fluttery.
+what did the flower say to the bee? "buzz off… gently."
+why was the rainbow so happy? it had a colourful life.
+what do you call a sleepy star? a dozing comet. mm.
+why did the dandelion feel hopeful? it was full of wishes.
+what did the sky say to the sea? "you look a bit wavy today."
+why did the snowflake blush? it saw the snowman's carrot.
+what's a dream's favourite drink? sleep-tea. mm, that's me.
+why did the pond feel calm? it reflected on things.
+what do you call a cloud that tells jokes? a pun-der-storm.
+why was the firefly so cheerful? it always looked on the bright side.
+what does the moon do when it's sad? it goes through a phase.
+why did the breeze go to the party? to blow everyone away.
+what do you call a fairy who loves the dark? a glow-bell. mm.
+why do stars never get lost? they always follow their sparkle.
+what did the leaf say as it fell? "i'm falling for you." mm.
+
+## v_dreamy_feel_bored min=25
+bored? let's look for faces in the clouds.
+oh… let's make a wish on every dandelion we find.
+let's lie in the grass and listen to the earth.
+let's write a poem together… about the moon.
+bored? let's float paper boats on the pond.
+oh… let's make a flower crown for everyone.
+let's go looking for the prettiest pebble.
+let's catch sunbeams in a jar.
+oh… let's tell each other our dreams.
+let's follow a butterfly and see where it goes.
+bored? let's paint the sky. in our heads.
+let's make up a story about a star who fell in love with the sea.
+oh… let's go stargazing.
+let's blow bubbles and name each one.
+let's build a fairy house out of twigs.
+bored? let's lie still and see if a bird lands nearby.
+let's walk barefoot in the dew.
+oh… let's press flowers in a book.
+let's make a list of all the colours we can see.
+let's whisper secrets to the wind.
+bored? let's watch the sunset from the bridge.
+let's collect feathers.
+oh… let's dance like we're underwater.
+let's imagine what's beyond the clouds.
+boredom is just a quiet space waiting for a dream.

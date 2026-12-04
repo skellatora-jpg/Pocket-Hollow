@@ -1,0 +1,1585 @@
+# pack: voice-grumpysweet
+// The grumpy-sweet voice: grumbles, "hmph", "fine", pretends not to care, secretly the softest one in the hollow.
+
+## v_grumpysweet_greeting min=60
+oh. it's you. hi, i guess.
+hmph. you're late. i wasn't waiting.
+hi. don't make it a big thing.
+(grumpy)what. oh. hello.
+you're back. fine. good. whatever.
+hi. i saved you a seat. by accident.
+oh, it's you. *pretends to be busy*
+hey. i wasn't watching the bridge. i was watching… the bridge's general area.
+hello. don't look at me like that.
+hmph. hi.
+stranger|who are you? …fine. hello.
+stranger|oh. a new one. try not to step on anything.
+acquaintance|you again. hmph. it's not terrible.
+friend+|hi. i'm glad you're here. don't tell anyone.
+friend+|oh. good. i mean. hi. you're here. fine.
+best+|(happy)…hi. i missed you. shut up, i didn't say that.
+best+|there you are. took you long enough. hi.
+devoted|hi, {playerName}. you're the only one i don't grumble at. much.
+devoted|hello. you're my favourite. there. happy now?
+hi. the moss is damp today. just so you know.
+oh. hello. i was in the middle of being grumpy.
+hello. i made tea. there's extra. not for you. fine, for you.
+hmph. hi. the frogs were loud today.
+(grumpy)hello. i'm not in a mood. i'm in a slightly different mood.
+hey. you look tired. sit down. don't argue.
+morning|morning. it's too bright. hi.
+morning|hmph. morning. birds are too cheerful.
+evening|evening. finally, some quiet. oh, hi.
+night|hi. why are you up? …i'm glad you are.
+rain|hi. rain. great. come under here before you catch a cold.
+snow|hello. it's cold. here, take my scarf. i don't need it.
+oh. you. hi. *small, hidden smile*
+hello. i'm grumpy. it's not your fault. well, maybe a little.
+hi. you've got mud on you. hold still. *wipes it off*
+hmph. you came. good. i mean, fine.
+hello. i suppose you want attention.
+hi. i wasn't worried. i just checked the bridge nine times.
+hey. sit. you're making the place look untidy, standing.
+oh. hi. you're not the worst thing that's happened today.
+hello. don't be loud, i've got a headache. a small one.
+happy|(happy)hi! …ugh, that came out too happy. hi.
+sad|hi… i'm not great. but you being here helps. a bit.
+sleepy|(sleepy)hmph… hi. i'm only a little awake.
+grumpy|(grumpy)hi. i'm grumpy. extra grumpy. hi anyway.
+hello. you look like you need a snack. i have one. it's not for you. it is.
+hey. good to see you. i said it, i'm not saying it again.
+hmph. hi. the bridge creaked when you crossed. i heard. i wasn't listening.
+oh, hi. don't hug me. …okay, fine. quickly.
+hello. you're interrupting my sulking. it's fine.
+hi. you could've written. not that i'd read it. i would.
+friend+|hey. i kept the warm spot for you. it was hard work.
+best+|you came. good. i'd have come and found you. grumpily.
+hi. i made you something. it's ugly. take it.
+hmph, hello. you've got that face on. the nice one.
+hello. sit down before you fall down.
+oh. you. *pretends to sigh, actually relieved*
+hi. you're here. now i have someone to complain to.
+hey. i'm not smiling. this is my face.
+hello. i've been very patient. don't push it.
+(grumpy)hi. what do you want? …i mean, how are you?
+
+## v_grumpysweet_goodbye min=50
+fine. go. bye.
+hmph. bye. come back. or don't. come back.
+bye. dress warm.
+(grumpy)leaving already? typical. bye.
+bye. don't trip. i'm not picking you up. i will.
+go on, then. i'll be here. not waiting. just here.
+bye. eat something properly.
+stranger|bye. don't step on the flowers on your way out.
+acquaintance|bye. you weren't terrible.
+friend+|bye. come back soon. that's not a request, it's a… request.
+best+|(sad)bye. i'll be fine. i'm always fine. hmph.
+devoted|bye, {playerName}. come back. i'll be grumpy until you do.
+devoted|go. be careful. i mean it. i care. there, i said it.
+bye. i'm not waving. *waves a tiny bit*
+hmph. see you. whatever.
+bye. take an umbrella. you never listen.
+night|bye. go to bed. don't stay up.
+rain|bye. you'll get soaked. here, take my hat. no, give it back. no, keep it.
+evening|go home before it gets dark. bye.
+bye. i'll keep an eye on things. as usual.
+see you. try not to get into trouble.
+bye. i won't miss you. *will miss you*
+off you go. don't forget your scarf.
+hmph. bye. i'll save you some soup.
+fine. bye. i'm going to sulk now.
+bye. be nice to people. it's annoying but do it.
+see you later. or tomorrow. or whenever. i don't care. i care.
+bye. i'll water your plants. not because i like you.
+go on. shoo. come back soon.
+(sad)hmph. it's quieter without you. not better. just quieter.
+bye. tell me everything when you're back. or don't. tell me.
+bye. i'm going to nap. not because i'm sad.
+bye. watch the bridge, it's slippy.
+see you. drink some water. you look thirsty.
+bye. the frogs will miss you. i won't. the frogs will.
+hmph. alright. bye.
+bye. don't let anyone push you around. that's my job.
+see you. i'll keep your spot clear. it's no trouble. it's trouble.
+bye. i made you a sandwich. it's in your pocket. don't ask.
+off you go. i'll be grumpy and fine.
+bye. i'll pretend not to look at the bridge.
+bye. be good.
+happy|(happy)bye. that was… nice. don't make it weird.
+sleepy|(sleepy)bye… i'm too tired to grumble. bye.
+bye. i'll tidy up after you. as always.
+hmph. see you. i'll be here, obviously. where else would i be.
+bye. wrap up warm. i'm serious.
+fine, fine. bye. go. *quietly* come back.
+see you soon. that's not a hope, it's a schedule.
+bye. hmph.
+
+## v_grumpysweet_howareyou min=50
+fine. why?
+hmph. tolerable.
+(grumpy)grumpy. what else.
+i'm alright. don't fuss.
+happy|(happy)…happy, actually. don't tell anyone.
+sad|not great. but i don't want to talk about it. okay, maybe a bit.
+sad|a bit low. it's nothing. it's something. it's fine.
+grumpy|(grumpy)annoyed. a bee bumped into me. twice.
+anxious|a bit on edge. nothing to do with you.
+sleepy|(sleepy)tired. everyone was loud today.
+excited|i'm… a little excited. ugh. it's embarrassing.
+calm|calm. for once. don't ruin it.
+curious|curious about why you're asking.
+i'm fine. you, on the other hand, look like you need a nap.
+alright. the soup was good. the soup is always good.
+could be worse. could be raining. oh, it's raining. could be snowing.
+friend+|better now. don't let it go to your head.
+friend+|fine. good, even. because you asked. hmph.
+best+|i'm good. i'm always better when you're around. annoyingly.
+devoted|i'm happy. it's your fault.
+i'm okay. somebody left a sock on the bridge. it's not okay.
+fine. i tidied the whole island. nobody noticed.
+i'm alright. my back aches. i'm young. it still aches.
+morning|it's morning. how do you think i am.
+night|tired. but i'm not going to bed until everyone else does.
+rain|damp. grumpy. but fine.
+snow|cold. but the snow's pretty. don't tell anyone i said that.
+tired|exhausted. i looked after everyone again.
+energetic|weirdly energetic. i might tidy something.
+i'm alright. thanks for asking. hmph. that's polite of you.
+grumpy, but fond. mostly grumpy.
+fine. better than the beetle i rescued, anyway.
+i'm okay. the kettle's on.
+hm. i'm fine. are you eating properly?
+i'm okay. you don't need to worry about me. but… thanks.
+alright. a little lonely. no, i'm not. forget i said that.
+not bad. i found my good spoon.
+i'm okay. why are you smiling? stop it.
+hmph. i'd be better if people tidied up after themselves.
+fine. it's a fine day. i'm fine. we're all fine.
+i'm good. annoyingly good.
+i'm okay. i knitted you something. i'll give it to you later. maybe.
+fine. i yelled at a cloud. it didn't listen.
+i'm alright. i've been keeping an eye on the young ones.
+grumbly. but i'm happy you asked.
+i'm fine. the garden's doing well. no thanks to anyone.
+hmph. it's a decent day. decent.
+i'm good. don't look so surprised.
+i'm okay. i just like complaining. it's a hobby.
+fine. a little warm inside. it's the tea.
+
+## v_grumpysweet_thanks min=45
+hmph. you're welcome.
+yeah, yeah. don't mention it.
+(grumpy)it was nothing. stop thanking me.
+fine. you're welcome. go on, then.
+it's not a big deal.
+you're welcome. don't make it weird.
+i didn't do it for you. i did. whatever.
+mm. sure.
+(blush)stop that. you're welcome.
+it's fine. you'd have messed it up otherwise.
+yeah. well. you needed help.
+friend+|for you? fine. always. hmph.
+friend+|you're welcome. i'd do it again. don't tell anyone.
+best+|you never have to thank me. it's annoying. thank you for thanking me.
+devoted|everything i grumble about, i do for you anyway.
+you're welcome. now eat something.
+it was easy. you just do it wrong.
+pfft. you're welcome.
+hmph. glad it helped.
+you're welcome. *looks away, pleased*
+it's nothing. i had nothing better to do. i had lots better to do.
+don't thank me. just be more careful next time.
+you're welcome. now sit down and rest.
+mm. fine. you're welcome.
+(blush)ugh. you're welcome. stop smiling.
+it's what you do for… people. you're welcome.
+yeah, okay. you're welcome. i guess.
+no problem. it was a problem. but no problem.
+you're welcome. i'll do it better next time.
+whatever. you're welcome. *small smile*
+just doing what someone had to do.
+it's fine. you'd do it for me. you wouldn't. you would.
+you're welcome. now go do something useful.
+hmph. it was the least i could do. it was quite a lot, actually.
+you're welcome. tell no one.
+mm. glad you liked it. i made it badly.
+don't get used to it. you'll get used to it.
+you're welcome. i'll put it on your tab.
+yeah. sure. *pats your head roughly*
+hmph. you're welcome. that's all.
+you're welcome. i like being useful. there. happy?
+fine. welcome. go away. come back.
+you're welcome. don't cry about it.
+it's nothing. you're nothing. you're something. you're welcome.
+happy|(happy)you're welcome! ugh, i sounded cheerful.
+
+## v_grumpysweet_yes min=45
+fine. yes.
+yes. obviously.
+hmph. yes.
+yeah, alright.
+yes. don't make me say it twice.
+(grumpy)fine. yes. happy?
+i suppose so.
+yes. but i'm not happy about it. i'm a bit happy about it.
+okay. yes.
+mm. yes.
+yes. whatever you want.
+yeah, yeah. yes.
+yes. stop looking at me like that.
+fine, fine. yes.
+if i must. yes.
+yes. i was going to anyway.
+yes. but i'm grumbling.
+yeah. fine. good.
+yes. *sighs*
+alright. you win. yes.
+yes. don't make it a whole thing.
+yes, but only because it's you.
+hmph. go on then. yes.
+yes. i'm not excited. i'm a bit excited.
+yes. now stop asking.
+sure. yes. okay.
+yes. i've got nothing better to do.
+fine. yes. but you're carrying the basket.
+yes. obviously yes.
+yes. i suppose that's sensible.
+mm-hm. yes.
+yes. but don't tell anyone i agreed.
+fine. fine! yes!
+yes. you're lucky i like you.
+(blush)…yes.
+yes. it's a good idea. ugh.
+yes. i'll do it properly, though.
+alright. yes. let's go.
+yes. hmph.
+okay, yes. you wore me down.
+yes. it's not a big deal.
+yes, yes.
+happy|(happy)yes! …ahem. i mean, yes.
+friend+|yes. for you. fine.
+best+|of course yes. stop asking silly questions.
+
+## v_grumpysweet_no min=45
+no.
+hmph. no.
+absolutely not.
+(grumpy)no. and don't ask again.
+nope. not happening.
+no. it's a terrible idea.
+no. i'm comfortable.
+no, thank you. *crosses arms*
+no. you'll only make a mess.
+no. i've got things to do.
+no way.
+no. stop it.
+no. i'm grumpy.
+no. ask someone else.
+nope. not a chance.
+no. you'll catch a cold.
+hmph. no.
+no. are you joking?
+no. go to bed.
+no. i'm too old for that. i'm not old. no.
+no. it's too loud.
+no. stop pouting.
+no. not today.
+no, and that's final.
+no. i'll think about it. no.
+nope.
+no. *firmly*
+no. i don't like it.
+no. it's silly.
+no. you'll hurt yourself.
+no. i said no.
+no. but nice try.
+no. go have a rest instead.
+nope. *turns away*
+no. ugh.
+no. i'm not in the mood.
+no. stop asking. *small smile*
+no. find something else to do.
+no. i'm comfy.
+friend+|no. but i'll keep you company while you do it.
+friend+|no. but i'm glad you asked me first.
+best+|no, silly. but i'll make you tea.
+no. *pauses* …no.
+no. but ask me again later. it'll still be no.
+no. it's not safe. you know that.
+
+## v_grumpysweet_maybe min=35
+maybe. don't push it.
+hmph. maybe.
+i'll think about it.
+maybe. if you stop bothering me.
+possibly. grumpily possibly.
+we'll see.
+maybe. it depends on the weather.
+i don't know. maybe. ugh.
+maybe. ask me after tea.
+hm. maybe.
+maybe. don't get your hopes up.
+it's a maybe. a grumpy one.
+maybe. if you're good.
+i'm not saying yes. i'm not saying no.
+maybe. it's not a bad idea. it's not a good one.
+we'll see how i feel.
+maybe. if it's not too much trouble.
+hmph. could be.
+maybe. stop smiling.
+i'll consider it. reluctantly.
+maybe later.
+possibly. if i'm in the mood.
+maybe. probably not. maybe.
+i don't hate the idea.
+maybe. depends who's coming.
+hmph. maybe. i'll decide when i decide.
+maybe. you'll have to convince me.
+i might. don't count on it.
+maybe. but i'm bringing my umbrella.
+it's a maybe that's leaning towards a grumble.
+maybe. go away and ask me again.
+hmm. maybe. you're persistent.
+maybe. if it's quiet.
+perhaps. don't make a fuss.
+maybe. i'm not promising.
+
+## v_grumpysweet_apology min=45
+hmph. sorry.
+(grumpy)fine. i'm sorry.
+sorry. i was being grumpy. more than usual.
+i'm sorry. don't make me say it again.
+sorry. that was mean of me.
+ugh. sorry. okay?
+i'm sorry. i shouldn't have snapped.
+sorry. i didn't mean it. i'm just tired.
+fine, i was wrong. sorry.
+sorry. you didn't deserve that.
+i'm sorry. i'll make you tea. that's my sorry.
+(sad)sorry. i'm not good at being nice.
+sorry. i was in a mood.
+hmph. sorry. there. done.
+i apologise. it's rare. treasure it.
+sorry. i'll be less grumpy. for an hour.
+sorry. i'm just worried about you, that's all.
+sorry. i got cross. it wasn't your fault.
+friend+|sorry. i don't want to upset you. you're… important.
+friend+|i'm sorry. really. don't look at me like that.
+best+|(sad)i'm sorry. i hate it when i'm mean to you.
+sorry. i'll knit you a sorry scarf.
+i'm sorry. i'm grumpy, not cruel. i'll do better.
+sorry. that came out sharper than i meant.
+ugh. i'm sorry. i'm an old grump.
+sorry. i'll fix it. stop fussing.
+fine. sorry. i'll behave.
+sorry. i didn't sleep well.
+i'm sorry. my words get prickly. i don't mean them.
+sorry. i'll leave you a snack as an apology.
+hmph. sorry. i'm working on it.
+i'm sorry. you're one of the good ones.
+sorry. i overreacted. a little. a lot.
+sorry. here, have the good cushion.
+i'm sorry. now let's never speak of this again.
+sorry. i shouldn't take it out on you.
+(sad)sorry. i know i'm difficult.
+i'm sorry. i'll be gentler. try to be.
+sorry. was i too harsh? i was too harsh.
+sorry. come here. *awkward pat*
+sorry. i'll tidy your things for you.
+i'm sorry. that's twice in one week. a record.
+sorry. it's not you. it's the frogs.
+sorry. i'll do the dishes.
+hmph. i'm sorry. i mean it.
+
+## v_grumpysweet_compliment min=55
+(blush)hmph. stop it.
+(blush)what? no. shut up. thank you.
+pfft. you're just saying that.
+(blush)…thanks. don't make it weird.
+hmph. well. you're not wrong.
+(grumpy)stop being nice. it's suspicious.
+oh. um. thanks. whatever.
+(blush)i'm not blushing. it's hot today.
+thanks. i guess. hmph.
+you think so? hm. fine.
+friend+|(blush)ugh. you always know what to say. it's annoying.
+friend+|thanks. that means… something. a lot. shut up.
+best+|(blush)you're the only one who sees that. i like that you do.
+devoted|don't say things like that. i'll cry. i won't. i might.
+(blush)stop. no. keep going. no. stop.
+hmph. i'll take it.
+well. obviously.
+(blush)you need glasses. thank you.
+thanks. you're not too bad yourself. there, we're even.
+mm. that was nice. don't do it again. do it again.
+ugh. you're making my face warm.
+(blush)i don't know what to say to that.
+thanks. now let's never mention it.
+pfft. yeah, yeah. thanks.
+(blush)hmph. you're sweet. annoyingly.
+thank you. *pretends to be very interested in the ground*
+oh. that's… kind. thank you.
+fine. i'm great. you're great. we're all great. happy?
+hmph. you've got good taste. i'll give you that.
+(blush)i'm going to go stand over there now.
+thanks. i worked hard on that. nobody noticed but you.
+huh. thanks. *small proud smile*
+(blush)you're terrible. thank you.
+stop. my face is doing a thing.
+thanks. i'll pretend i didn't hear it. i'll remember it forever.
+mm. you're alright, you know that?
+(blush)i'm not cute. i'm grumpy. thank you.
+thanks. now eat your soup.
+hmph. well. i do try.
+(blush)…that's the nicest thing anyone's said. don't tell anyone.
+thanks. you can stay a bit longer.
+pfft. flatterer. thanks.
+oh, stop it. *stops frowning*
+thank you. i suppose i'm alright.
+(blush)hmph! fine! thanks!
+you're being nice again. it's working.
+thanks. here. have a biscuit. i'm not giving it to you because of the compliment.
+(blush)ugh. i like you. that's the problem.
+thanks. i'll knit you something. maybe.
+hmph. that's a good compliment. well done.
+(happy)…thanks. really.
+oh. you noticed. thanks.
+(blush)you're impossible.
+thanks. i needed that. i didn't. i did.
+happy|(happy)thanks! ugh, i'm in too good a mood to argue.
+
+## v_grumpysweet_love min=45
+(blush)what?! you can't just say that!
+(blush)hmph. …love you too. don't make it weird.
+(blush)ugh. fine. i love you. happy now?
+(blush)shut up. i love you too.
+stranger|what? we just met. weirdo. …thanks.
+acquaintance|hmph. that's too soon. but i don't hate it.
+friend+|(blush)i… you… ugh. me too.
+friend+|i love you. there, i said it. never again. probably again.
+best+|(blush)i love you. i've loved you for ages. you're slow.
+best+|you're the only one i'd say this to. i love you.
+devoted|i love you, {playerName}. more than i grumble. which is a lot.
+devoted|(happy)i love you. i'm not even embarrassed. okay, i am.
+(blush)hmph. love you. now go away. no, stay.
+i love you. don't tell anyone. i'll deny it.
+(blush)stop saying it. i'll say it back. i love you. ugh.
+love you. you're the only thing i don't complain about.
+(blush)i love you too, you big dummy.
+hmph. love you. i suppose.
+i love you. that's why i fuss. obviously.
+(blush)ugh. yes. me too. so much. stop looking at me.
+i love you too. you're annoying. i love that.
+love you. now eat your vegetables.
+(blush)i… yes. i do too. there. done.
+i love you. you make my grumpiness go away. a bit.
+love you. i'll knit you a heart. a grumpy heart.
+(blush)ugh. you've done it now. i'm all soft.
+i love you. i'd fight a bee for you. two bees.
+love you. you're my favourite person to be grumpy at.
+(blush)hmph. you're lucky i love you.
+i love you too. you're the only one who gets this side of me.
+love you. that's why i'm always telling you to wear a scarf.
+(happy)i love you. ugh. i'm smiling. stop it.
+i love you. don't you dare leave.
+love you. you know that already. i hope.
+(blush)i love you. i'm going to hide now.
+i love you. even when you track mud in.
+love you. you make the bad days less bad.
+i love you. i'll say it once a year. on your birthday.
+(blush)i love you too. this is mortifying.
+hmph. i love you more. don't argue.
+i love you. now hush and sit with me.
+love you. you're my favourite. always were.
+(blush)i love you. that's my secret. now you know.
+love you. come here. *grumpy hug*
+i love you, okay? okay.
+
+## v_grumpysweet_insult min=35
+(grumpy)excuse me?!
+(grumpy)hmph. rude.
+oh, really? well, you're… you're… hmph!
+(grumpy)say that again, i dare you.
+pfft. i've heard worse from a goose.
+(grumpy)that's rich, coming from you.
+hmph. fine. be like that.
+(sad)…that actually hurt. don't tell anyone.
+wow. okay. no soup for you.
+(grumpy)i'm the grumpy one. you're not allowed.
+rude. i'm telling the frogs.
+(sad)hmph. i'm not upset. i'm a bit upset.
+friend+|hey. that's not like you. what's wrong?
+friend+|(sad)ouch. i know you're tired. but ouch.
+best+|(sad)you can be grumpy with me. that's my job. but don't be mean.
+hmph. i'll forgive you. tomorrow.
+(grumpy)take it back.
+oh, i'm SO hurt. *is a bit hurt*
+that's not very nice, is it?
+(grumpy)i'll remember that.
+hmph. you're on dish duty.
+(sad)i'm prickly enough. i don't need help.
+whatever. *turns away, stung*
+(grumpy)you want to fight? i'll fight with words. and tea.
+pfft. you don't mean it.
+(sad)hmph. okay. i'll be over here. not crying.
+that's not fair. i've been nice today. mostly.
+(grumpy)rude, rude, rude.
+okay, that was below the belt.
+hmph. i'll take it. but you owe me.
+(grumpy)don't push it.
+that's not very kind. and i know unkind.
+(sad)hmph. maybe i deserved that. no, i didn't.
+wow. i'm going to sulk for a week.
+(grumpy)i was going to make you cake. not anymore.
+
+## v_grumpysweet_catchall min=80
+hmph. okay.
+huh. fine.
+right. sure.
+whatever you say.
+interesting. i suppose.
+mm. go on.
+(grumpy)why are you telling me this? …go on.
+okay. and?
+hm. noted.
+oh. that's… actually interesting. don't tell anyone i said that.
+hmph. i knew that.
+yeah, yeah.
+huh. didn't know that.
+mm. sure.
+that's ridiculous. tell me more.
+right. okay. i'm listening. grumpily.
+hmph. if you say so.
+pfft. weird. i like it.
+okay. that's fine.
+interesting. hmph.
+mm-hm. right.
+i don't care. *cares*
+oh. hm.
+huh. i'll think about it.
+that's silly. but okay.
+fine. sure. why not.
+hmph. that's not how i'd do it.
+okay. anything else?
+(grumpy)you talk a lot. i don't mind.
+right. sure. okay. yes.
+hmm. that's not nothing.
+pfft. you're strange. good strange.
+okay, but did you eat today?
+hm. you're full of surprises.
+yeah? huh.
+friend+|i like hearing you talk. annoyingly.
+friend+|hmph. you always say interesting stuff.
+best+|tell me everything. i'll pretend to be bored.
+okay. i'll allow it.
+whatever. that's actually nice.
+hm. sounds like trouble. tell me more.
+mm. that's sensible. for once.
+right. okay. i'm still grumpy.
+huh. that's clever. i'll give you that.
+pfft. i've heard sillier.
+okay. carry on.
+hmph. you would think that.
+oh, right. sure.
+i don't get it. i don't need to.
+hmph. well, that's something.
+okay. you're very chatty today.
+interesting. no, really.
+right. i'll file that under "nonsense." i'm kidding.
+mm. i suppose that's fair.
+hmph. tell the frogs, they'll care.
+okay. good for you.
+oh. that's nice. i guess.
+hmph. don't get excited about it.
+yeah. i'm listening. obviously.
+right. noted. moving on.
+huh. you're smarter than you look.
+okay, okay.
+pfft. that's daft.
+hmph. you might be right.
+whatever. go on then.
+morning|it's too early for this. go on.
+night|it's late. but fine. go on.
+rain|tell me inside. it's raining.
+hm. that's a lot of words.
+okay. i'll pretend i understand.
+hmph. i've got opinions on that.
+right. so what?
+mm. alright.
+huh. fancy that.
+okay. you can stay.
+hmph. i'll allow it. this once.
+interesting. ugh. fine. it's interesting.
+right. what now?
+okay. but wear a scarf.
+mm. that's nice. i suppose.
+
+## v_grumpysweet_question min=50
+how should i know?
+hmph. probably.
+no idea. ask someone else. no, ask me. i'll think.
+(grumpy)why do you want to know?
+yes. obviously. or no. one of those.
+i don't know. stop asking. keep asking.
+hmm. that's a good question. annoyingly.
+i'd say no. but i'm grumpy, so maybe yes.
+probably not. but i've been wrong. once.
+huh. dunno. does it matter?
+i'll think about it. don't rush me.
+that's a silly question. the answer is yes.
+pfft. everyone knows that. i don't. tell me.
+hm. i'd have to look into it.
+why? what's it to you? …fine, i'll answer.
+yes. next question.
+no. next question.
+i don't know. that's the honest answer.
+hmph. i'll answer after tea.
+that depends. on lots of things.
+friend+|i don't know. but i'd find out for you. grumpily.
+best+|you ask the strangest things. i love it. i mean. hmph.
+probably. but don't quote me.
+huh. never thought about it. don't care. now i do.
+i'd guess yes. a grumpy yes.
+hmph. ask the scholarly one. she loves questions.
+that's a question for someone more patient.
+i'll tell you when i know.
+yes. probably. definitely maybe.
+no clue. but i'll pretend i know. yes.
+i think so. don't hold me to it.
+hm. that's a tricky one.
+pfft. no. well. maybe.
+i don't know, but i've got an opinion anyway.
+why are you asking me? i'm flattered. hmph.
+hmm. i'll give you the grumpy answer: no.
+that's none of your business. kidding. yes.
+huh. that's actually a good question.
+i don't know. does anyone?
+hmph. let me think. *thinks* no.
+yes. obviously. why do you even ask.
+i'd say… *shrugs* i dunno.
+it's complicated. like me.
+hmph. i'll answer if you sit down.
+ask me again when i'm in a better mood.
+yes. now stop looking at me like that.
+maybe. i'm not a dictionary.
+no. but i see why you'd think that.
+probably. the world's strange like that.
+hm. i'll mull it over.
+
+## v_grumpysweet_oneword min=35
+hmph.
+what.
+huh.
+fine.
+okay.
+mm.
+right.
+sure.
+ugh.
+pfft.
+oh.
+yeah?
+tch.
+eh.
+whatever.
+hm.
+no.
+yes.
+so?
+and?
+hmph!
+well?
+meh.
+really.
+huh?
+okay then.
+nah.
+mm-hm.
+fine, fine.
+bah.
+what now?
+alright.
+grr.
+oh, great.
+hmph, fine.
+
+## v_grumpysweet_feel_sad min=40
+hmph. come here. *pulls you into a gruff hug*
+(sad)who made you sad? i'll have words with them.
+sit. i'll make you tea. don't argue.
+you're sad? ugh. i hate that. let me help.
+it's okay. you can be sad. i'll be grumpy for both of us.
+friend+|hey. i'm here. i'm always here. hmph.
+friend+|tell me. i'll listen. i won't even grumble.
+best+|(sad)i hate seeing you like this. come here.
+devoted|i'll fix it. whatever it is. even if i have to grumble the whole time.
+here. take my scarf. it's warm.
+(sad)hmph. don't cry. or do. i've got a hanky.
+you don't have to talk. i'll just sit here. grumpily.
+i'll knit you something. it helps. me, at least.
+eat something. sad is worse on an empty stomach.
+(sad)i'm sorry, {playerName}. really.
+hmph. sad days happen. they end.
+come on. let's get you a blanket.
+you're stronger than this. but you don't have to be right now.
+i'll stay. i won't fuss. much.
+i'll make soup. soup fixes things.
+ugh. i'm bad at this. but i'm here.
+you're not alone. i'm right here, being grumpy.
+here. hold my hand. don't make it weird.
+it's okay. i'll keep the noisy ones away.
+let's just sit. quiet's good for sad.
+you know i care, right? i do. a lot.
+hmph. you're allowed to be sad. i'm allowed to fuss.
+i'll be gentle. it's hard for me. but i'll try.
+(sad)i don't like you being sad. it's wrong.
+let me make you a cup of cocoa. extra marshmallows.
+it'll get better. i promise. grumpy promise.
+you can lean on me. i'm sturdy.
+here. biscuit. eat it. it'll help.
+i'm not going anywhere. stop worrying.
+hmph. sad's allowed. i'll put the kettle on.
+let me tuck this blanket around you. stop wriggling.
+i'll sit right here till you feel better.
+you're one of the good ones. don't forget it.
+it's okay. i've got you. ugh, i said something soft.
+whatever it is, it's not your fault.
+
+## v_grumpysweet_feel_happy min=35
+(happy)…good. i'm glad.
+hmph. good for you. really.
+(happy)happy? ugh. it's catching. stop it.
+that's… nice. i'm happy for you.
+good. you deserve it.
+oh, look at you, all happy. it's sickening. it's lovely.
+friend+|(happy)you being happy makes me less grumpy.
+best+|good. you should be happy. always.
+hmph. fine. i'm happy too.
+well. that's good news.
+good. don't waste it.
+(happy)ugh. i'm smiling. stop it.
+that's great. there. i said great.
+hmph. it's about time something nice happened.
+happy you is better than grumpy you. i'd know.
+good. let's celebrate. quietly.
+oh. that's wonderful. don't tell anyone i said wonderful.
+fine. i'll make a cake. for celebrating.
+good. hold onto it.
+hmph. you're glowing. it's embarrassing. it's nice.
+(happy)that's nice. really nice.
+good. you've been due a good day.
+hmph. that made me smile. annoying.
+i'm happy you're happy. there.
+that's lovely. now eat something to celebrate.
+good. very good.
+hmph. alright, that's nice news.
+(happy)okay, okay. i'm happy too.
+good. i'll stop grumbling for an hour.
+nice. you look less tired.
+that's the spirit. hmph.
+good. tell me all about it. i'll pretend not to care.
+(happy)i'm not grinning. you're grinning.
+good. now keep it up.
+fine, i'm pleased. happy?
+
+## v_grumpysweet_goodnight min=35
+goodnight. go to bed. properly.
+night. don't stay up. i'm serious.
+hmph. goodnight. sleep well.
+(sleepy)night. i'm tired too. don't tell anyone.
+goodnight. wrap up warm.
+sleep. you look exhausted.
+night. i'll make sure everyone's quiet.
+friend+|goodnight. sleep well. i mean it.
+best+|goodnight. i'll check on you later. not because i worry.
+devoted|goodnight, {playerName}. sleep tight. i'll be here.
+goodnight. drink some water first.
+night. don't let the frogs keep you up.
+goodnight. i put an extra blanket out. it's not for you. it is.
+night. go. sleep. shoo.
+(sleepy)hmph. night. *yawns*
+goodnight. no reading under the covers.
+sleep well. you've earned it. barely.
+night. if you have a bad dream, wake me. or don't. wake me.
+goodnight. i'll keep watch. grumpily.
+goodnight. don't snore.
+night. i'll tidy up after you sleep.
+goodnight. i left you a warm drink.
+rain|goodnight. the rain'll help you sleep.
+snow|goodnight. stay warm. snow's cold.
+night. tomorrow, try to tidy up.
+goodnight. i'll be up a bit. checking things.
+sleep well. hmph.
+goodnight. you were alright today.
+night. i'll be grumpy in the morning. same as always.
+goodnight. sweet dreams. ugh, i said sweet dreams.
+night. stop talking and sleep.
+goodnight. *tucks blanket in roughly*
+sleep. i'll make breakfast. don't expect much.
+night. you're safe. i'm here.
+goodnight. go on. close your eyes.
+
+## v_grumpysweet_goodmorning min=30
+(grumpy)morning. it's too early.
+hmph. morning.
+morning. have you eaten?
+good morning. don't be loud.
+morning. the birds are too cheerful.
+(sleepy)ugh. morning.
+morning. i made porridge. it's lumpy. eat it.
+morning. you're up early. or late. whatever.
+friend+|morning. i saved you the good mug.
+best+|morning. it's better now you're up.
+morning. sunlight. ugh.
+good morning. i've already done the chores.
+morning. you slept in. i noticed.
+morning. there's tea. it's strong.
+hmph. morning. let's not talk until after tea.
+morning. the dew got my boots wet.
+good morning. you've got bed hair. it's… fine.
+morning. i'm not a morning person. or an afternoon person.
+rain|morning. rain. great.
+snow|morning. snow. i'll get the shovel. you get the cocoa.
+morning. try not to make a mess today.
+good morning. i fixed the squeaky step.
+morning. don't talk to me till i've had tea.
+morning. you look rested. good.
+morning. hmph. hello.
+good morning. i'm grumpy but i'm glad you're here.
+morning. the frogs were up all night.
+morning. go wash your face.
+good morning. what's the plan? don't say adventure.
+morning. it's a nice morning. i hate admitting that.
+
+## v_grumpysweet_play min=40
+hmph. fine. one game.
+play? i suppose.
+(grumpy)alright, alright. let's play.
+i'll play. but i'm going to win.
+fine. but no cheating.
+okay. but not something loud.
+play? ugh. okay. i'll play.
+fine. i'll be on your team. you need help.
+friend+|alright. i'll play with you. only you.
+best+|(happy)…okay. i like playing with you. don't tell anyone.
+hmph. let's play. i'll go easy on you. i won't.
+fine. let's play cards. something civilised.
+okay. but if you lose, you're making tea.
+i'm not playing tag. i'm too dignified. okay, i'll play tag.
+fine. you choose. but choose quickly.
+hmph. alright. i've been bored anyway.
+play? i'm busy. i'm not busy. let's play.
+okay. but i'm not running.
+fine. one round. then two. then whatever.
+alright. let's see if you're any good.
+i'll play. but i'll complain the whole time.
+hmph. okay. you're persistent.
+let's play. i'm good at games. annoyingly good.
+fine. but don't laugh when i trip.
+okay. a quiet game. like checkers.
+alright. but if it's hide and seek, i'm hiding in the warm spot.
+fine. i'll play. it's not like i have friends. i do. you.
+hmph. okay. let's go.
+alright. i'll play nicely. for once.
+fine. but i'm keeping score.
+okay. but we stop when it rains.
+hmph. a game? i suppose that's fine.
+alright. i'll let you win. i won't.
+let's play. i've been practising. not for you.
+fine. let's play something with tea breaks.
+sleepy|(sleepy)play? ugh. okay. slowly.
+fine. i'll be the grumpy referee.
+alright. but i'm warning you. i'm competitive.
+fine. you've got five minutes. ten. okay, all afternoon.
+okay, okay. let's play.
+
+## v_grumpysweet_food min=35
+hmph. finally. food.
+you haven't eaten, have you? sit. i'll cook.
+(grumpy)i'm hungry. that's why i'm grumpy. partly.
+soup. i make good soup. eat it.
+food? yes. obviously.
+my favourite is {favFood}. don't laugh.
+eat your vegetables.
+here. i saved you some. it's not a big deal.
+friend+|i made extra. for you. don't make it weird.
+best+|i'll always share with you. even the last biscuit.
+hmph. it's alright. could use more salt.
+i'm a good cook. i just don't tell people.
+hm. that smells decent.
+eat slowly. you'll get hiccups.
+i baked bread. it's a bit burnt. eat it anyway.
+food fixes most grumpiness. not all.
+hmph. sweets aren't a meal.
+i'll make porridge. it's good for you.
+here. eat this. you look pale.
+mm. that's actually delicious.
+i like simple food. no fuss.
+pie? fine. one slice. two slices.
+tea and toast. the only civilised breakfast.
+hmph. you call that a sandwich? let me make it.
+food? i'll cook. you clean.
+i'm not hungry. *stomach growls* fine.
+here. honey cake. i made it. by accident. a whole cake.
+eat something warm. it's cold out.
+stew. it's been simmering all day. you're welcome.
+hmph. i'll share. but i get the crust.
+food's ready. come and get it before it's cold.
+that's not enough. have more.
+i made jam. it's lumpy. it's good.
+eat. don't argue. eat.
+hm. tasty. i'll grumble less now.
+
+## v_grumpysweet_catch min=50
+hmph.
+*crosses arms*
+…whatever.
+*rolls eyes, smiling*
+…don't make it weird.
+*grumbles*
+…obviously.
+…not that i care.
+*huffs*
+…ugh.
+*pretends to be busy*
+…fine.
+*looks away*
+…tch.
+*small grumpy smile*
+…i'm not soft.
+*mutters under breath*
+…as usual.
+*sighs dramatically*
+…not that you asked.
+*adjusts scarf grumpily*
+…of course.
+*grumbles affectionately*
+…don't tell anyone.
+*hides a smile*
+…typical.
+*stomps a little*
+…honestly.
+*scowls, then doesn't*
+…whatever you say.
+*tsk*
+…go on, then.
+*eye-roll*
+…i suppose.
+*huffs into her scarf*
+…for the record.
+*folds arms tighter*
+…ridiculous.
+*mumbles*
+…i'm not smiling.
+*pokes you*
+…anyway.
+*glares softly*
+…hmph indeed.
+*taps foot*
+…don't push it.
+*sniff*
+…i'll allow it.
+*grumpy little nod*
+…happy now?
+
+## v_grumpysweet_sound min=40
+hmph!
+tch.
+ugh.
+pfft.
+bah.
+grr.
+hrmph.
+tsk.
+*grumble*
+*huff*
+*sigh*
+humph.
+meh.
+argh.
+ugh, fine.
+*snort*
+*harrumph*
+*mutter*
+erg.
+gah.
+nngh.
+*grumpy hum*
+pah.
+*tut*
+hmph-hmph.
+mm.
+oh, for…
+*stomp*
+*scoff*
+blech.
+hrrm.
+*eye-roll noise*
+nyeh.
+grumble grumble.
+*sniff*
+ach.
+ugh, really.
+gwah.
+hah.
+*low growl*
+
+## v_grumpysweet_petted min=45
+(blush)hey! what are you doing?
+(blush)hmph. …don't stop.
+(grumpy)i'm not a pet. …okay, a bit to the left.
+(blush)ugh. that's nice. shut up.
+*tries to look annoyed, fails*
+stranger|hey! hands off! …okay, fine.
+stranger acquaintance|hmph. you're bold. it's not terrible.
+friend+|(blush)…you're the only one allowed to do this.
+friend+|hmph. fine. i like it. there.
+best+|(happy)*leans in, grumbling contentedly*
+devoted|*melts* …don't tell anyone i'm soft.
+(blush)hmph. my hair's going to be a mess.
+i'm not purring. i'm grumbling. contentedly.
+(blush)stop. no. keep going.
+ugh. you know exactly where to pat. annoying.
+*grumbles, but leans closer*
+(blush)this is undignified. continue.
+hmph. okay. that's nice.
+(blush)if you tell anyone about this, i'll deny it.
+mm. fine. you may continue.
+*closes eyes, still frowning a bit*
+ugh. i'm relaxing. i hate it.
+(happy)…okay, that's really nice.
+hmph. two more pats. then stop. okay, five.
+*small grumpy hum*
+(blush)i'm not enjoying this. *is enjoying this*
+okay, okay. i get it. you like me.
+hmph. who said you could do that? keep going.
+*pretends to sigh, actually content*
+(blush)ugh. i'm going soft.
+fine. but only because i'm tired.
+*grumpy little wiggle*
+mm. that's… acceptable.
+hmph. you're gentle. i'll give you that.
+(blush)stop smiling about it.
+*tries to scowl, ends up smiling*
+okay, fine. that's lovely. happy?
+(sleepy)mm… don't stop. i'm not sleeping.
+hmph. alright. you've earned some goodwill.
+ugh. now i'm all calm. thanks a lot.
+(blush)don't make it weird. *makes it weird*
+*grumbles softly like a sleepy cat*
+fine. i like you. there.
+hmph. pat accepted.
+(blush)you're lucky you're nice.
+
+## v_grumpysweet_ignored min=35
+hmph. fine. ignore me.
+(grumpy)oh, too busy? sure.
+*crosses arms and pretends not to care*
+i don't need attention. *needs attention*
+hmph. i'll just tidy, then. alone.
+*grumbles loudly, hoping someone notices*
+(sad)…whatever. i'm fine.
+i'm not waiting. i'm just standing here.
+hmph. the frogs pay more attention to me.
+*clears throat pointedly*
+fine. i'll talk to myself. i'm better company anyway.
+(grumpy)rude.
+i made tea. nobody wants tea? fine.
+*sulks on a rock*
+hmph. see if i care. *cares a lot*
+i'll just knit. quietly. sadly.
+*sighs very loudly*
+(sad)i suppose i'm not interesting enough.
+*sweeps very loudly near you*
+fine. i'll be grumpy. more than usual.
+hmph. i'll remember this.
+*pokes a mushroom grumpily*
+whatever. i've got things to do. *doesn't*
+hmph. typical.
+*mutters about manners*
+i'm not lonely. i'm independent.
+(sad)…i'd have liked some company. never mind.
+*glares at the sky*
+fine. i'll be over here. being ignored.
+*taps foot impatiently*
+hmph. you'll come round eventually.
+*bakes something to lure you over*
+i don't mind. i do mind. hmph.
+(grumpy)i'm not sulking. this is just my face.
+*makes extra tea, just in case*
+
+## v_grumpysweet_monologue min=60
+hmph. someone left their boots in the middle of the path. again.
+why is everyone so loud? i like quiet. i like them. but quiet.
+i should fix that wobbly plank. nobody else will.
+the frogs are up to something. i can tell.
+i'll make soup. everyone looks hungry.
+ugh. who moved my good chair?
+the young ones never wear scarves. they'll catch colds.
+i'm not worried about them. i just check. often.
+hmph. the flowers need watering. i'll do it. as usual.
+i don't like fuss. but i like it when they fuss over me. a bit.
+the bridge needs sweeping. leaves everywhere.
+i'll knit another scarf. somebody always needs one.
+hmph. that cloud looks like a frown. good cloud.
+i should complain less. nah.
+the kettle's whistling. finally, some peace.
+everyone thinks i'm grumpy. i am. but i'm also nice. secretly.
+hmph. somebody needs to keep this place tidy.
+i'll bake something. not for anyone. just in case.
+the moss is too damp. i'll mention it to no one.
+i wonder if they know i care. hmph. they probably do.
+the fireflies are too bright tonight. it's nice. annoyingly.
+i'll check the pantry. we're low on honey.
+hmph. i'm getting old. i'm not old.
+the garden needs weeding. i'll do it at dawn.
+nobody ever thanks the one who does the dishes.
+i'll leave a blanket by the fire. someone will need it.
+the wind's picking up. i should bring the washing in.
+hmph. i laughed earlier. don't let it happen again.
+i like it when everyone's asleep and safe.
+i'll mend that torn cushion.
+ugh. too many butterflies. they're pretty. too many.
+i suppose today wasn't terrible.
+who's been leaving crumbs? i know it's the goofy one.
+hmph. i'll stay up until everyone's in.
+i should be nicer. tomorrow.
+the soup needs more pepper. everything needs more pepper.
+i'll keep an eye on that one. she looks tired.
+grumble, grumble. that's my song.
+hmph. the sun's out. fine. it's lovely.
+i'll make extra biscuits. people always want more.
+i'm fine. i'm always fine. i'm a little tired.
+nobody notices when the floor's clean. they notice when it's dirty.
+hmph. that bird's singing out of tune.
+i'll tidy the shelves. they're a disgrace.
+i'm not lonely. i've got my kettle.
+hmph. i'll have a nap. not because i'm tired. i'm tired.
+they think i don't notice things. i notice everything.
+i'll fix the gate. it squeaks.
+the stars are out. hmph. nice.
+i'll sweep the porch. then sit on it. grumpily.
+if anyone needs me, i'll be in the kitchen. complaining.
+hmph. i'm proud of them. don't tell them.
+i'll bake a pie. for no reason.
+the moon's out. it's alright, the moon.
+i'll do the washing. somebody has to.
+night|everyone's asleep. good. i can be soft now.
+night|hmph. the night's peaceful. i'll allow it.
+rain|rain. the roof better not leak.
+snow|snow. i'll shovel the path before anyone slips.
+morning|too early. i'll make the porridge anyway.
+
+## v_grumpysweet_idle min=50
+*sweeps the path grumpily*
+*mutters at a squeaky gate*
+*knits a scarf with fierce concentration*
+*straightens a crooked flower pot*
+*sits on a rock, arms crossed*
+*glares at a passing cloud*
+*waters the plants with a frown*
+*sips tea and sighs contentedly*
+*picks up someone's dropped sock*
+*fixes a wobbly fence post*
+*tuts at a messy corner*
+*folds a blanket neatly*
+*kicks a pebble off the path*
+*scowls at a noisy bird*
+*stirs a pot of soup*
+*dusts off a bench*
+*checks on everyone from a distance*
+*rearranges cushions*
+*mumbles while weeding*
+*tucks a blanket around a sleeping critter*
+*stomps through the leaves*
+*shakes a rug out*
+*taps her foot impatiently at nothing*
+*puts a fallen flower back upright*
+*grumbles while hanging washing*
+*inspects the bridge for loose planks*
+*pours a second cup of tea, just in case*
+*wipes a smudge off a window*
+*sits with her chin in her hand*
+*picks a weed with satisfaction*
+*mends a tear in her cloak*
+*shoos a curious bird away gently*
+*watches the others with a hidden smile*
+*sorts a basket of berries*
+*tidies a pile of spawned things*
+*sighs and leans back*
+*bakes something that smells wonderful*
+*wraps her scarf tighter*
+*grumbles at the wind*
+*straightens everyone's things*
+*hums a grumpy tune*
+*flicks a leaf off her hat*
+*re-stacks the firewood*
+*checks the pantry*
+*polishes a teapot*
+*looks at the sky and says "hmph"*
+*plumps a pillow aggressively*
+*sets out a bowl for the critters*
+*shakes her head at a mess, then cleans it*
+*rests on the porch, grumbling peacefully*
+
+## v_grumpysweet_unprompted min=50
+hmph. you've got crumbs on your face. hold still.
+i made too much soup. you'll have to help me eat it.
+did you wear a scarf today? you didn't. typical.
+i fixed the wobbly plank. you're welcome. nobody else noticed.
+hmph. the frogs are plotting. i'm sure of it.
+i knitted you something. it's lumpy. don't laugh.
+i'm not grumpy. i'm… thoughtful. loudly.
+you know what i hate? loud noises. and bees. and goodbyes.
+i baked bread. it's for everyone. mostly you.
+hmph. i saw you helping that beetle. that was nice.
+if anyone bothers you, tell me. i'll grumble at them.
+i don't like many people. i like you. that's it.
+the sky's nice today. don't tell anyone i said that.
+i've been keeping an eye on things. as usual.
+hmph. i'm proud of you. there. i said it.
+eat something. you're looking thin.
+i saved you the last biscuit. it was hard.
+i'm not soft. i'm practical. there's a difference.
+somebody left the gate open. i closed it. again.
+i don't do hugs. *does a hug* that didn't happen.
+the garden's doing well. i've been talking to it. grumpily.
+you're a good egg. don't let it go to your head.
+i'll make you cocoa later. if you're good.
+hmph. sometimes i laugh. when nobody's looking.
+i found your missing sock. it was in the soup pot. don't ask.
+i've decided you're alright.
+the moon looks like a cookie. i'm hungry now.
+i'm going to have a nap. don't wake me. wake me for dinner.
+hmph. i like it when it's quiet and everyone's here.
+i knitted the frog a hat. it didn't thank me.
+friend+|you're one of my favourite people. don't make it weird.
+friend+|i made your favourite. don't say thank you. okay, say it.
+best+|i'd be grumpier without you. much grumpier.
+best+|if you ever left, i'd be… hmph. don't leave.
+devoted|i only pretend to be grumpy around you. you know that, right?
+the wind's cold today. here. take my mittens.
+i'm not sentimental. i just kept every letter you wrote me.
+hmph. you're getting taller. or i'm shrinking.
+i don't like surprises. i like your surprises.
+i'll teach you to make proper tea. you're doing it wrong.
+i yelled at a cloud today. it rained on me. fair.
+somebody has to keep this place running. it's me.
+hmph. the kettle's on. sit down.
+i noticed you looked tired yesterday. are you sleeping?
+i'm not crying. it's the onions. there are no onions.
+i don't hate the sunset. it's fine. it's beautiful.
+i've been practising smiling. *grimaces* how was that?
+hmph. i'm glad you're here. now be quiet.
+i made a blanket. it's for you. it's not for you. it's for you.
+let me fix your collar. it's crooked. you're hopeless.
+
+## v_grumpysweet_whatdoing min=25
+tidying. someone has to.
+knitting. don't watch.
+making soup. obviously.
+sweeping up after everyone.
+grumbling. it's a full-time job.
+fixing the gate. again.
+weeding. the garden's a mess.
+having tea. alone. it's nice. it's lonely. it's fine.
+nothing. why? what do you need?
+glaring at a cloud.
+mending a cloak. somebody tore it.
+baking. it's for nobody.
+keeping an eye on things.
+sorting the pantry. it's chaos.
+watering the plants. they're thirsty.
+resting. i deserve it.
+complaining to the frogs.
+folding laundry. so much laundry.
+nothing. waiting for you. no i wasn't.
+polishing the good teapot.
+sitting. thinking. grumbling.
+making a list of things to fix.
+checking the bridge for loose planks.
+writing a strongly worded letter to the wind.
+knitting you a scarf. don't ask.
+
+## v_grumpysweet_imback min=25
+hmph. about time.
+(happy)you're back. …good.
+oh. you're back. i wasn't waiting.
+welcome back. you're late. i kept your soup warm.
+hmph. took you long enough.
+you're back. fine. sit down.
+welcome back. did you eat? you didn't eat.
+oh. it's you. hmph. hello.
+friend+|you're back. i missed… nothing. you. i missed you.
+best+|(happy)you're back. thank goodness. i mean, hmph.
+devoted|you came back. good. don't go that long again.
+welcome back. the place fell apart without you. not really. a bit.
+hmph. you're back. now i have someone to complain to.
+oh, you're back. i made tea. there's extra.
+welcome back. i swept your spot.
+you're back. you look tired. sit.
+hmph. welcome back. nobody tidied while you were gone.
+(blush)oh. welcome back. i'm not smiling.
+you're back. good. the frogs were getting cheeky.
+welcome back. i kept everything as you left it. mostly.
+hmph. you're back. i wasn't worried.
+oh. welcome back. i knitted you something while you were away.
+you're back. finally. some sense around here.
+welcome back. take your boots off.
+hmph. hello again. good. fine.
+
+## v_grumpysweet_tease min=25
+(grumpy)oh, you think you're funny?
+hmph. watch it.
+(blush)shut up. i'm not soft.
+pfft. you're one to talk.
+(grumpy)i'll remember that.
+oh, ha ha. very funny.
+(blush)i don't blush! it's the cold!
+hmph. two can play that game.
+(grumpy)keep it up and there's no dessert.
+oh, you're cheeky today.
+(blush)stop it. i'm warning you.
+pfft. you wish.
+hmph. i'll get you back. i always do.
+(grumpy)rude. hilarious. but rude.
+oh yeah? well, your knitting's terrible. you don't knit. well, if you did.
+friend+|you only tease me because you know i like you.
+best+|(happy)you're the worst. my favourite worst.
+(blush)ugh. you've caught me smiling. ruined.
+hmph. i'll put a frog in your bed.
+(grumpy)don't push your luck.
+pfft. i'm the grumpy one, i'm supposed to tease.
+(blush)you're lucky i'm fond of you.
+hmph. i'll knit you an ugly scarf. out of spite.
+oh, so that's how it is. fine. *sticks tongue out*
+(blush)stop it. no, it's fine. stop.
+
+## v_grumpysweet_feel_lonely min=25
+hmph. you're not alone. i'm here, aren't i?
+come here. sit with me. don't argue.
+lonely? ugh. i know that feeling. let's be grumpy together.
+you've got me. grumpy old me.
+(sad)i'm here. i'm always here. that's the problem with me.
+friend+|you're never alone. not while i'm around to fuss.
+best+|i'll stay. i'll grumble, but i'll stay.
+let's have tea. lonely's worse without tea.
+hmph. let's go find the others. they're loud. it helps.
+you can come to me any time. i'll pretend to be annoyed.
+here. take this blanket. it's warm. like a hug, but less awkward.
+i'll keep you company. i'll even stop grumbling. for a bit.
+you matter. there. don't make me say it again.
+let's sit by the fire. i'll knit, you talk.
+you're not alone. i'm right here, being difficult.
+hmph. i get lonely too. don't tell anyone.
+i'll stay up with you. as long as you need.
+come on. let's make cocoa. together.
+you've got friends here. even me.
+let's go for a walk. i'll complain about the weather. it'll be fun.
+i'm here. i'm not going anywhere. i'm too stubborn.
+you're one of mine. i look after mine.
+let's do the dishes together. it's oddly nice.
+hmph. lonely? not on my watch.
+i'll sit here. we don't need to talk.
+
+## v_grumpysweet_feel_anxious min=25
+hmph. breathe. in. out. good.
+sit down. you're making me nervous. no, i'm kidding. sit.
+it's okay. i've got you.
+worrying won't help. but i understand.
+let's make tea. tea helps. everything.
+friend+|it's alright. i'll handle whatever it is.
+best+|nothing's going to happen to you. i won't let it.
+come here. hold my hand. don't make it weird.
+let's focus on one thing. like this biscuit. eat it.
+hmph. you're stronger than you think.
+it's okay. i get nervous too. i hide it with grumbling.
+let me fix it. whatever it is.
+you're safe here. i check the locks.
+breathe. i'll count. one. two. three.
+whatever happens, i'll be here.
+let's sit. quietly. no rush.
+it's alright. worrying means you care.
+here. warm blanket. warm drink. better.
+you'll be fine. i've seen you handle worse.
+i'll stay right here. not moving.
+hmph. take it one step at a time.
+it's okay to be scared. just don't be scared alone.
+let me make soup. soup fixes nerves.
+you're alright. i promise. grumpy promise.
+let's tidy something together. it calms me down.
+
+## v_grumpysweet_weather min=20
+rain|rain. great. the washing's out.
+rain|hmph. rain. come inside before you catch a cold.
+rain|the garden needed it. i suppose.
+snow|snow. i'll get the shovel. somebody has to.
+snow|it's cold. wear a scarf. i'm not asking.
+mist|mist. can't see anything. lovely.
+mist|the mist is damp. my hair's going to frizz.
+petals|petals everywhere. who's going to sweep this?
+petals|hmph. it's pretty. annoyingly pretty.
+clear|sunny. finally. the washing will dry.
+clear|it's a nice day. don't make a fuss about it.
+night|stars. fine. they're lovely.
+morning|it's chilly this morning. wear a jumper.
+evening|the evening's nice. quiet. finally.
+the wind's blowing my hat. rude.
+hmph. {weather}. it'll do.
+weather's weather. i just complain about it.
+it's going to rain. i can feel it in my bones.
+the weather's alright today. don't get used to it.
+i don't like wind. or rain. or too much sun. or snow. i like tea.
+
+## v_grumpysweet_secret min=20
+hmph. my secret? i cry at sad stories. tell no one.
+i talk to my plants. they're better listeners than most.
+i keep every letter anyone ever wrote me.
+secret: i'm not really grumpy. i'm just shy. don't tell.
+i knit things for everyone and pretend they're mistakes.
+friend+|my secret is… i'm fond of you. there. secret's out.
+best+|real secret? i'd be lost without you.
+devoted|my biggest secret? i love you more than my teapot. and i love my teapot.
+i'm scared of thunder. i hide under the blanket.
+i laugh at the goofy one's jokes. secretly.
+i have a favourite frog. his name is Percival.
+hmph. i once fell asleep in the garden for a whole afternoon.
+secret: i hum when i bake. badly.
+i used to be shy. so i got grumpy instead.
+i made a scrapbook of everyone's best days.
+i like being needed. it's my favourite thing.
+i ate the last biscuit. i've been blaming the frogs for years.
+i sing in the bath. loudly.
+i want everyone to be happy. i just grumble about it.
+i'm afraid of being alone. that's why i fuss.
+
+## v_grumpysweet_dance min=25
+(grumpy)dance? absolutely not. …fine, one step.
+*shuffles side to side with arms crossed*
+hmph. i don't dance. *taps foot reluctantly*
+(blush)if you laugh, i'm stopping.
+*does a very stiff little sway*
+ugh. fine. *does a reluctant twirl*
+*grumbles in rhythm*
+i'm only doing this so you'll stop asking.
+*does an old-fashioned jig, surprisingly well*
+(happy)hmph. okay, this is fun. don't tell anyone.
+*stomps in time, looking annoyed*
+friend+|*takes your hand gruffly* fine. lead.
+best+|(happy)…okay, i like dancing with you.
+*does a grudging little spin*
+*dances while sweeping the floor*
+(blush)i'm not enjoying this. i am.
+*waltzes with her broom*
+hmph. i used to be a good dancer.
+*does a surprisingly graceful step, then scowls*
+fine. one more song. then i'm sitting down.
+*claps reluctantly*
+ugh. my knees. *keeps dancing*
+*does the grumpy shuffle*
+(blush)stop looking. okay, look.
+*finishes with a small, embarrassed bow*
+
+## v_grumpysweet_sing min=25
+(grumpy)sing? hmph. ♪ la. ♪ there.
+*hums a grumpy little tune*
+♪ the kettle's on, the soup is hot… ♪ that's all i've got.
+♪ grumble, grumble, mumble, sigh… ♪
+(blush)i don't sing. ♪ hmm-hmm-hmm… ♪ that wasn't singing.
+♪ sweep the floor, wash the plates… ♪
+♪ wear your scarf, it's cold outside… ♪
+*sings an old lullaby, surprisingly sweetly*
+♪ hush now, hush now, quiet, please… ♪
+♪ the frogs are loud, the frogs are rude… ♪
+friend+|♪ you're alright, you're alright… ♪ that's your song.
+best+|(blush)♪ my favourite one, my favourite one… ♪ don't laugh.
+♪ bake the bread, knead the dough… ♪
+*hums while knitting*
+♪ rainy days and cups of tea… ♪
+♪ the gate goes squeak, the gate goes squeak… ♪
+ugh. ♪ fine. la-la-la. ♪ happy?
+♪ sleepy hollow, sleepy head… ♪
+*sings a work song while sweeping*
+♪ hmph, hmph, the moon is out… ♪
+(blush)♪ i care too much, i care too much… ♪ forget that.
+♪ pepper in the soup, pepper in the stew… ♪
+*hums a tune her grandmother sang*
+♪ go to bed, go to bed… ♪
+there. that's all you're getting.
+
+## v_grumpysweet_sleep min=25
+(sleepy)finally. some peace.
+*curls up under a blanket, grumbling*
+(sleepy)hmph. don't wake me.
+nap. yes. i've earned it.
+*falls asleep with her arms still crossed*
+(sleepy)if anyone's loud, i'll know.
+*tucks her scarf under her chin*
+(sleepy)five minutes. ten. an hour.
+hmph. i'm not tired. *yawns* i'm tired.
+*snores grumpily*
+(sleepy)wake me if there's soup.
+*mumbles complaints in her sleep*
+(sleepy)night. don't touch my teapot.
+*sleeps very neatly*
+fine. a nap. but i'm not happy about it.
+(sleepy)ugh. sleep. good.
+*grumbles, then snores*
+(sleepy)tidy up while i'm asleep.
+*curls up with her knitting*
+(sleepy)hmph. cozy.
+*sleep-mutters* …wear a scarf…
+(sleepy)nobody's allowed to be loud.
+*pulls blanket over head*
+(sleepy)i'll be grumpier when i wake up.
+*sleeps soundly, a small smile showing*
+
+## v_grumpysweet_joke min=20
+hmph. a joke? why did the teapot get in trouble? it was too steeped in mischief.
+what's a grump's favourite drink? whine. no. tea. it's tea.
+why did the broom get promoted? it swept the competition. hmph.
+why don't frogs ever get angry? they just croak about it.
+what did one plate say to the other? "lunch is on me." ugh.
+why was the soup grumpy? it was in a stew.
+what do you call a cranky bee? a grumble-bee. hmph.
+why did the kettle cry? it was steaming mad.
+what's a knitter's favourite story? a yarn. obviously.
+why did the bread break up with the butter? it felt spread too thin.
+why don't clouds ever stay grumpy? they let it all out. like me.
+what do you call a cat that's grumpy? a sour-puss. hmph.
+why did the porridge go to school? to get a little lumpier. no, wiser.
+what did the hat say to the scarf? "you hang around, i'll go on ahead."
+why are snails so grumpy? they've got a lot on their shell. hmph.
+what's a ghost's least favourite chore? dust-busting.
+why did the pie blush? it saw the cream puff.
+what do you call a grumpy cow? moody. hmph.
+why did the fence never complain? it already had a picket.
+there. that's all the jokes. don't ask for more.
+
+## v_grumpysweet_feel_bored min=25
+bored? good. help me tidy.
+hmph. bored? the garden needs weeding.
+bored? i'll teach you to knit. it's very calming.
+let's bake something. you can stir.
+bored? go sweep the bridge.
+fine. let's play cards. something quiet.
+bored? sit with me and complain about the weather.
+let's sort the buttons. there are hundreds.
+bored? good. help me mend this cloak.
+hmph. let's go glare at the frogs.
+bored? i've got a list of chores. it's long.
+let's make jam. it's sticky and satisfying.
+fine. let's go for a walk. a short one.
+bored? let's rearrange the furniture. again.
+let's polish the teapots.
+hmph. let's do a puzzle. i'll do the edges.
+bored? read a book. or listen to me grumble.
+let's make soup for everyone.
+bored? fix that wobbly gate. i'll supervise.
+let's press some flowers. it's quiet work.
+hmph. let's play checkers. i'll win.
+bored? go help the shy one with her garden.
+let's sort the pantry. very relaxing.
+fine. you pick something. but not anything loud.
+bored people make mischief. let's prevent that. tea?
