@@ -139,7 +139,7 @@ export class SpeechSystem {
     this.bubbles = this.bubbles.filter((b) => b.char !== char);
     const b = new Bubble(char, text, emotion, opts);
     this.bubbles.push(b);
-    if (!opts.thought) this.game.ui?.announce(`${char.name}: ${text}`);
+    if (!opts.thought && !opts.quiet) this.game.ui?.announce(`${char.name}: ${text}`);
     return b;
   }
   sayingFor(char) { return this.bubbles.find((b) => b.char === char && !b.done); }

@@ -29,7 +29,86 @@ Every push builds the .exe on GitHub Actions (Actions tab → latest run → Art
 - The 🔊 button (top right) opens a **volume** popover: music and sound sliders plus mute.
 
 ## Optional AI chat
-Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY=...`. The key is read only by the Node server (`ai-proxy.js`) and never sent to the browser. Turn it on in **Settings → Chat brain**. If the key is missing or a request fails, the offline dialogue engine answers instead.
+Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY=...`. The key is read only by the Node server (`ai-proxy.js`) and never sent to the browser. Turn it on in **Settings → Chat brain**. If the key is missing or a request fails, the offline dialogue engine answers instead. (For AI that runs on your own device with no key at all, see **Smart Mode** below.)
+
+## Smart Mode (optional local AI)
+Smart Mode gives your friends a small language model that runs **on your own device**. It's off by default. Without it, everything works the same using the scripted library.
+
+**Turn it on:** tap **🧠 Smart Mode** under the main-menu buttons, or open **Settings → Chat**. The panel shows:
+- what your device can run (WebGPU, memory, cores);
+- each model's size, speed and licence, and whether it will fit on your device;
+- a progress bar while the model downloads, with **Pause**, **Resume** and **Delete model**.
+
+The model is stored in the browser's cache, so it only downloads once. A paused download keeps the parts it already has. If your device can't run a model, the panel says so kindly and the game stays scripted.
+
+**Models.** All are small and quantised, and all are Apache-2.0 licensed apart from your own Ollama models.
+
+| Model | Engine | Download | Notes |
+|---|---|---|---|
+| Qwen2.5 1.5B Instruct | WebLLM (WebGPU) | ≈ 880 MB | Best quality. Chosen by default on laptops and desktops with WebGPU. |
+| Qwen2.5 0.5B Instruct | WebLLM (WebGPU) | ≈ 290 MB | Quick. Chosen by default on phones, tablets and low-memory devices. |
+| SmolLM2 360M Instruct | WebLLM (WebGPU) | ≈ 210 MB | Tiny and fast. |
+| Qwen2.5 0.5B Instruct (CPU) | wllama (llama.cpp → WASM) | ≈ 400 MB | Needs no WebGPU, so it works anywhere. Chosen by default without WebGPU. |
+| Ollama on this computer | Ollama (`localhost:11434`) | none | Uses a model you already run. |
+
+**Why these?** I compared four options in December 2026:
+- **WebLLM** decodes fastest in the browser. It ships prebuilt, cached model builds and an off-thread worker engine.
+- **wllama** runs llama.cpp on the CPU with any GGUF file. It's the fallback when there's no WebGPU.
+- **Transformers.js v4** is excellent for embeddings and classifiers, but chat generation was slower and its runtime heavier, so it isn't used here.
+- **Ollama** suits players who already run it.
+
+Llama 3.2 was left out because its licence isn't permissive. Qwen3 was left out because its "thinking" output is slow for chat.
+
+**How replies work.** One function, `getReply()`, returns `{text, emotion, action, source}`. It tries, in order:
+1. the local model;
+2. the optional Claude proxy, if your server has a key and Settings → Chat brain is on;
+3. the scripted engine.
+
+Each step falls back instantly on an error, a 6-second timeout or a reply that fails validation. Inference runs in a Web Worker (WebLLM) or wllama's own worker, so the game never freezes. Words stream into the speech bubble as they come, and a little "hmm…" appears if the first word is slow.
+
+Quick moments stay scripted because they're instant: greetings, jokes, games, commands and battle callouts. The model handles free-form chat, feelings and memory-driven replies. Choose how much it's used in the panel: **Scripted only / Mostly scripted / Balanced / Mostly AI**.
+
+**The prompt** stays tiny (≈ 370 tokens) so replies are fast. It contains:
+- a persona card: name, species, voice archetype, five trait words (these follow the friend's changing traits), favourites and catchphrases;
+- mood, time, weather, who's around and nearby items;
+- up to four real memories;
+- 3–4 example lines from the friend's own voice pack, picked to match the intent and mood;
+- the last few chat turns.
+
+The model answers as `[emotion] text {action}`.
+
+**The validation gate** (`public/js/ai/validate.js`) rejects or repairs replies that:
+- are too long (cut back to two sentences; run-on sentences are rejected);
+- are in another language or the wrong format (markdown, lists, code);
+- break character (mention being an AI, a model, a prompt or a game);
+- claim memories that aren't stored;
+- contain anything un-cozy;
+- ask for personal details;
+- repeat a recent line.
+
+A rejected reply is retried once at a lower temperature, then the scripted engine answers. Player messages that try to jailbreak the model or ask for personal data never reach it.
+
+**It grows with you:**
+- If you heart, laugh at or pet a friend right after a model line, that line is saved to the friend's personal collection (capped at 40) and reused now and then, even offline.
+- When the model is idle and the frame rate is healthy, it does small background jobs: a diary line in the friend's voice (see /memories), a new catchphrase, a nickname for you, and summaries of old memories. All of this is cached in the save and never blocks play.
+- If inference makes the frame rate drop, replies get shorter and the game leans on scripted lines for a while.
+
+**Privacy.** Everything runs locally. Nothing you type is sent anywhere unless you set up the Claude proxy.
+
+**Switch models:** pick another card in the panel. To add your own model:
+- **WebGPU:** add an entry to `public/js/ai/models.js` with any [WebLLM prebuilt](https://github.com/mlc-ai/web-llm) `model_id`.
+- **CPU:** add an entry with a GGUF file, either `{engine: 'wllama', hf: {repo, file}}` or `{engine: 'wllama', url}` for one you host.
+
+**Use Ollama instead:** install [Ollama](https://ollama.com), then run `ollama pull qwen2.5:1.5b` and `ollama serve`. Choose **Ollama on this computer** in the panel; you can change the address and model name there. Ollama allows `localhost` pages by default. If you serve the game from another address, start Ollama with `OLLAMA_ORIGINS=http://your-address`.
+
+**Fully offline / self-hosted libraries:** `npm run vendor-ai` copies WebLLM and wllama into `public/vendor/ai/` (git-ignored). The game prefers those files; without them it loads pinned versions from jsDelivr. Model weights always come from Hugging Face the first time.
+
+**Tests:** `npm run test-smart` runs the validation-gate cases, then sends 200 varied messages through the whole chain. It prints each reply with its latency, source and validation outcome, and sums up the rejections.
+- `--provider=mock` (the default) simulates a small model with typical failures.
+- `--provider=ollama --model=qwen2.5:1.5b` uses a real local model.
+- `--provider=none` covers Smart Mode on with the model missing.
+
+The `p20-smart` e2e scenario checks the menu chip, the panel, a failed download with the model missing, streaming, rejects, retries, timeouts and errors, and turning Smart Mode off again. If you've run `npm run vendor-ai` and `npm run test-smart -- --make-tiny`, it also loads a tiny random GGUF into the real wllama engine to prove gibberish never reaches a friend.
 
 ## Add dialogue
 Dialogue lives in `public/js/dialogue-data/*.js`, one group per intent. Each line is `tags|text`:

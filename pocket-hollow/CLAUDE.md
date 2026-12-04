@@ -400,3 +400,18 @@ Decision: built as world phase W5 "Visitors" right after W1–W4 (it shares the 
   - **Repetition:** `sim-repetition` reports about 4% repeats over 2,000 lines per voice. Fixed a bug where `@` pools never counted as recently used. The window is now 260 templates, plus a 1,400-entry hashed long memory with a soft penalty.
   - **Debug panel:** shows the voice, pack and line.
   - **e2e:** `p19-dialogue`.
+- Phase 20 ✅ Smart Mode (opt-in local AI, `public/js/ai/`):
+  - **Research and choice:** WebLLM 0.2.89 (WebGPU) with Qwen2.5 1.5B/0.5B and SmolLM2 360M; wllama 4.0 on CPU with Qwen2.5 0.5B GGUF; optional Ollama. Transformers.js was evaluated and not used. See README.
+  - **`smart.js`:** state, download/pause/resume/delete, the provider chain (local → Claude proxy → scripted) with a 6 s timeout, one retry at a lower temperature, a streaming bubble and a "hmm…" filler.
+    - The blend setting and the FAST/FREE intent split decide when the model answers.
+    - Frame-rate guard.
+    - Liked lines are kept and reused offline.
+    - Background diary, catchphrase, nickname and memory-summary jobs.
+  - **`prompt.js`:** persona card plus voice-pack few-shots, about 370 tokens.
+  - **`validate.js`:** the validation gate (length, language, format, character breaks, made-up memories, un-cozy content, personal data, repeats).
+  - **`engines.js`:** WebLLM worker, wllama, Ollama and a test engine.
+  - **UI:** the `smart-ui.js` panel in Settings, plus a main-menu "🧠 Smart Mode" chip and modal.
+  - **Debug panel:** source and Smart Mode stats.
+  - **Scripts:** `npm run test-smart` (gate cases plus 200 messages: mock/ollama/none) and `npm run vendor-ai`.
+  - **e2e:** `p20-smart`. With vendored libraries it also runs the real wllama engine on a tiny random GGUF. Headless has no WebGPU or network to the hosts, so no real model was run in this sandbox. The CPU engine was checked end to end with a tiny GGUF.
+

@@ -20,7 +20,9 @@
     "sim-battles": "node scripts/sim-battles.mjs",
     "check-content": "node scripts/check-content.mjs",
     "build-dialogue": "node scripts/build-dialogue.mjs",
-    "sim-repetition": "node scripts/sim-repetition.mjs"
+    "sim-repetition": "node scripts/sim-repetition.mjs",
+    "test-smart": "node scripts/test-smart.mjs",
+    "vendor-ai": "node scripts/vendor-ai.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -3,7 +3,7 @@
 import { el } from './ui.js';
 import { detect } from './intents.js';
 import { offlineReply, lineFor, factClause, ensureDialogueData, PACKS } from './dialogue.js';
-import { remember, pickCallback, markCallbackUsed, lastActivity, addPlayerFact, memoryDigest, favouriteItem, diaryLines } from './memory.js';
+import { remember, pickCallback, markCallbackUsed, lastActivity, addPlayerFact, memoryDigest, favouriteItem, diaryLines, memoryClauses } from './memory.js';
 import { traitTags, driftTrait } from './brain.js';
 import { season } from './menu.js';
 import { rand, chance, pick, clamp, timeAgoText } from './util.js';
@@ -198,6 +198,7 @@ export class ChatSystem {
     // "thinking" dots while the reply forms
     const think = g.speech.say(c, '…', 'thinking', { thought: true, hold: 0.4, speed: 6 });
     const det = detect(text, { items: (g.world.items || []).map((i) => i.name) });
+    g.smart?.feedback(c, /\b(ha(ha)+|lol|hehe+|lmao)\b/i.test(text) ? 'laugh' : det.primary);
     const env = this.env(c, { detected: det });
     let reply;
     try { reply = await this.getReply({ character: c, memories: memoryDigest(c, g.save.data), mood: env.mood, playerText: text, env, det }); }
@@ -208,17 +209,32 @@ export class ChatSystem {
   }
   cameraSpot(c) { const cam = this.g.renderer.camera; if (!cam) return [c.x, c.y + 1]; const W = 10; return [cam.position.x / W, cam.position.z / W]; }
 
-  /** The swappable reply interface: getReply({character, memories, mood, playerText}) -> {text, emotion, action}. */
+  /**
+   * The swappable reply interface: getReply({character, memories, mood, playerText}) -> {text, emotion, action, source}.
+   * Provider chain: Smart Mode's local model → Claude proxy (server key + setting) → the scripted engine.
+   */
   async getReply({ character, memories, mood, playerText, env, det }) {
     const g = this.g;
-    const offline = () => offlineReply(character, playerText, env || this.env(character, { detected: det }));
-    if (!(g.settings.ai && g.aiAvailable)) { await wait(rand(350, 700)); return offline(); }
+    env ||= this.env(character, { detected: det });
+    const offline = () => offlineReply(character, playerText, env);
+    const claude = g.settings.ai && g.aiAvailable ? () => this.claudeReply({ character, memories, mood, playerText, env, det, offline }) : null;
+    if (g.smart?.ready) {
+      return g.smart.reply({ c: character, playerText, env, det, offline, claude, log: this.log.slice(-8), memories: memories || [], memoryClauses: memoryClauses(character, g.save.data),
+        onStream: (t, b) => this.stream(character, t, b) });
+    }
+    if (claude) { const r = await claude(); if (r) return { ...r, source: 'claude' }; }
+    await wait(rand(350, 700));
+    const mine = g.smart?.personalLine(character, det?.primary || 'catchall');
+    return mine || { ...offline(), source: 'scripted' };
+  }
+  /** Claude via the local proxy (the key stays on the server). Resolves to null on any failure. */
+  async claudeReply({ character, memories, mood, playerText, env, det, offline }) {
     try {
       const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 9000);
       const s = character.data;
       const body = {
         character: { name: character.name, species: s.species, traits: env.traits, mood, bond: env.bond, favourites: s.favs, quirks: (s.speech?.slang || []).slice(0, 2) },
-        memories, playerName: g.save.data.player.name, playerText, recent: this.log.slice(-6),
+        memories, playerName: this.g.save.data.player.name, playerText, recent: this.log.slice(-6),
         world: { time: env.time, weather: env.weather, otherCharacter: env.otherCharacter, items: env.itemNames.slice(-8) },
         intent: det.primary,
       };
@@ -231,13 +247,20 @@ export class ChatSystem {
       return { text: String(j.text).slice(0, 240), emotion: j.emotion || off.emotion, action: j.action === undefined ? off.action : j.action, intent: det.primary, debug: { ...off.debug, ai: true, chosen: { id: 'AI' } } };
     } catch (e) {
       if (!this.aiWarned) { this.aiWarned = true; console.info('AI unavailable, using the offline engine', e?.message); }
-      return offline();
+      return null;
     }
+  }
+  /** Smart Mode streams tokens into one bubble: create it on the first words, then grow its text. */
+  stream(c, text, bubble) {
+    const g = this.g;
+    if (!bubble || bubble.done) return g.speech.say(c, text, 'content', { hold: 30, speed: 60, quiet: true });
+    bubble.text = text;
+    return bubble;
   }
 
   applyReply(c, playerText, det, reply, env) {
     const g = this.g, b = c.brain;
-    this.say(c, reply.text, reply.emotion);
+    this.say(c, reply.text, reply.emotion, reply.bubble);
     if (reply.action) this.act(c, reply.action);
     // stats
     const eff = INTENT_EFFECT[det.primary];
@@ -262,10 +285,13 @@ export class ChatSystem {
     this.renderDebug(c, det, reply);
   }
 
-  say(c, text, emotion) {
+  say(c, text, emotion, bubble = null) {
     if (typeof text === 'object' && text) { emotion = text.emotion; text = text.text; }
     const g = this.g;
-    g.speech.say(c, text, emotion || 'content');
+    if (bubble && !bubble.done && !bubble.closing && g.speech.bubbles.includes(bubble)) {
+      // finish a streamed bubble in place (no re-typing)
+      bubble.text = text; bubble.emotion = emotion || 'content'; bubble.hold = 1.8 + text.length * 0.055; g.ui?.announce?.(`${c.name}: ${text}`);
+    } else g.speech.say(c, text, emotion || 'content');
     if (emotion) c.setEmotion(emotion === 'thinking' ? 'thinking' : emotion, 2.4);
     this.pushLog(c.name, text);
     if (g.scene === 'game' && !c.anim.sleeping && Math.hypot(c.vx, c.vy) < 0.05) c.lookAt(...this.cameraSpot(c), 2.5);
@@ -324,6 +350,8 @@ export class ChatSystem {
       row('pack · line', d.chosen ? `${d.chosen.pack || 'core'} · ${d.chosen.id}` : '–'),
       row('chosen', d.chosen ? `${d.chosen.score ?? ''}  ${d.chosen.why || ''}` : '–'),
       row('last idle', g.lastIdlePick ? `${g.lastIdlePick.who}: ${g.lastIdlePick.intent} → ${g.lastIdlePick.pack || 'core'} · ${g.lastIdlePick.id || '–'}` : '–'),
+      row('source', (reply.source || 'scripted') + (reply.debug?.smart ? ` · ${reply.debug.smart.ms}ms${reply.debug.smart.attempt ? ' (retry)' : ''}${reply.debug.smart.repaired?.length ? ' · fixed ' + reply.debug.smart.repaired.join(',') : ''}` : '')),
+      row('smart mode', g.smart ? g.smart.debugRow() : '–'),
       row('packs', Object.entries(PACKS).map(([k, v]) => `${k} ${v.count}`).join(' · ') || 'loading…'),
       row('extras', (d.extras || []).join(', ') || '–'),
       row('filtered', d.filtered ? `recent ${d.filtered.recent} · tags ${d.filtered.tags} · slots ${d.filtered.slots}` : '–'),

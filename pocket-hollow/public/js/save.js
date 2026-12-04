@@ -103,7 +103,8 @@ export class SaveManager {
 
 // ---------- settings ----------
 export const SETTINGS_KEY = 'pockethollow.settings';
-export const DEFAULT_SETTINGS = { music: 0.6, sfx: 0.8, muted: false, textSize: 1, reducedMotion: false, cbPalette: false, calm: false, lowFx: false, ai: true, debug: false, hints: true };
+export const DEFAULT_SETTINGS = { music: 0.6, sfx: 0.8, muted: false, textSize: 1, reducedMotion: false, cbPalette: false, calm: false, lowFx: false, ai: true, debug: false, hints: true,
+  smart: false, smartModel: '', smartBlend: 'balanced', smartFiller: true, ollamaUrl: '', ollamaModel: '' };
 export function loadSettings() {
   const s = { ...DEFAULT_SETTINGS, ...kv.getJSON(SETTINGS_KEY, {}) };
   if (!kv.get(SETTINGS_KEY) && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) s.reducedMotion = true;

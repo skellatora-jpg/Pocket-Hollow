@@ -2,6 +2,7 @@
 import { el, $ } from './ui.js';
 import { pick, chance, rand } from './util.js';
 import { kv } from './save.js';
+import { smartPanel, openSmartModal } from './ai/smart-ui.js';
 
 export const VERSION = '0.8.0';
 const TITLE = 'Pocket Hollow';
@@ -57,14 +58,23 @@ export class Menu {
       btn('Collection Book', 'pill-butter', () => this.openCollection(), '📖'),
       btn('Photo Gallery', 'pill-rose', () => this.openGallery(), '📷'),
       btn('About', 'pill-cream', () => this.openAbout(), '🌙'));
+    this.smartChip = el('button', { class: 'smart-chip', onclick: () => { g.audio.sfx('click'); openSmartModal(g); }, 'aria-label': 'Smart Mode settings' });
     this.today = el('p', { class: 'today' });
     this.corner = el('div', { class: 'corner' }, `v${VERSION} · made with moss & moonlight`);
-    this.root = el('div', { id: 'menu', class: 'hidden' }, el('header', { class: 'menu-head' }, this.title, this.subtitle), this.buttons, this.today, this.corner);
+    this.root = el('div', { id: 'menu', class: 'hidden' }, el('header', { class: 'menu-head' }, this.title, this.subtitle), this.buttons, this.smartChip, this.today, this.corner);
     g.ui.root.append(this.root);
   }
 
+  refreshSmartChip() {
+    const g = this.game, st = g.smart?.state.status;
+    if (!this.smartChip) return;
+    const label = !g.settings.smart ? 'off' : st === 'ready' ? 'on' : st === 'downloading' ? Math.round((g.smart.state.progress || 0) * 100) + '%' : st === 'paused' ? 'paused' : st === 'unsupported' ? 'not on this device' : 'on (not downloaded)';
+    this.smartChip.textContent = `🧠 Smart Mode: ${label}`;
+    this.smartChip.classList.toggle('on', !!g.settings.smart);
+  }
   refresh() {
     const g = this.game;
+    this.refreshSmartChip();
     const has = g.save.hasSave();
     this.playBtn.querySelector('.btn-label').textContent = has ? 'Continue' : 'Play';
     const s = season();
@@ -152,7 +162,7 @@ export class Menu {
     const body = el('div', { class: 'settings' },
       el('h3', {}, 'Sound'), slider('Music', 'music'), slider('Sound effects', 'sfx'), toggle('Mute everything', 'muted'),
       el('h3', {}, 'Comfort'), sizeRow, toggle('Reduced motion', 'reducedMotion', 'Fewer bounces and particles'), toggle('Colourblind-friendly palette', 'cbPalette'), toggle('Calm mode', 'calm', 'Softer music, slower walking, gentler events, no squabbles, team-up minigames'), toggle('Lighter effects', 'lowFx', 'For older devices'), toggle('Show hints', 'hints', 'Little tips while you play'),
-      el('h3', {}, 'Chat'), aiRow,
+      el('h3', {}, 'Chat'), aiRow, smartPanel(g),
       el('h3', {}, 'Your save'),
       el('div', { class: 'btn-row' },
         el('button', { class: 'pill pill-cream small', onclick: () => { g.replayIntro(); } }, '🎬 Replay intro'),

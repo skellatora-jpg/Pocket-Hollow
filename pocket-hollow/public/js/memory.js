@@ -90,8 +90,17 @@ export function memoryDigest(c, save, n = 8) {
   if (save?.player?.name) lines.push(`the player's name is ${save.player.name}`);
   for (const f of (save?.player?.facts || []).slice(-6)) if (f.clause) lines.push('the player told you ' + f.clause.replace(/^you /, 'they ').replace(/\byour\b/g, 'their'));
   for (const e of m.events.slice(-n)) if (e.clause) lines.push(`${timeAgoText(Date.now() - e.when)} ago: ${e.clause.replace(/^you /, 'the player ')}`);
-  for (const s of m.summaries.slice(-3)) if (s.count) lines.push(`${s.kind} moments (${s.sign === '+' ? 'happy' : s.sign === '-' ? 'unhappy' : 'neutral'}): ${s.count}`);
+  for (const s of m.summaries.slice(-3)) if (s.aiClause) lines.push(s.aiClause); else if (s.count) lines.push(`${s.kind} moments (${s.sign === '+' ? 'happy' : s.sign === '-' ? 'unhappy' : 'neutral'}): ${s.count}`);
+  if (c.data.aiNick) lines.push(`you sometimes call the player "${c.data.aiNick}"`);
   return lines;
+}
+/** Every memory this friend can honestly mention (Smart Mode's validation gate checks claims against these). */
+export function memoryClauses(c, save) {
+  const m = ensureMemory(c.data), out = [];
+  for (const e of m.events) if (e.clause) out.push(e.clause), e.activity && out.push(e.activity);
+  for (const s of m.summaries) { if (s.clause) out.push(s.clause); if (s.sample) out.push(s.sample); if (s.aiClause) out.push(s.aiClause); }
+  for (const f of save?.player?.facts || []) if (f.clause) out.push('you told me ' + f.clause);
+  return out;
 }
 
 // ---------------------------------------------------------------- item opinions
@@ -150,6 +159,8 @@ export function diaryLines(c, save, n = 12) {
     if (s.vivid) out.push({ icon: '💫', text: `i'll always remember: ${s.clause}.` });
     else if (s.count) out.push({ icon: '📚', text: `${s.count} ${s.sign === '+' ? 'happy' : s.sign === '-' ? 'wobbly' : 'quiet'} ${s.kind} moments, all folded up small.` });
   }
+  for (const d of (c.data.aiDiary || []).slice(-3).reverse()) out.push({ icon: '✍️', text: d.text, when: d.day === new Date().toDateString() ? 'today' : d.day });
+  for (const s of m.summaries.slice(-4)) if (s.aiClause) out.push({ icon: '📚', text: s.aiClause + '.' });
   for (const t of (c.data.traitLog || []).slice(-3).reverse()) out.push({ icon: '🌱', text: `i used to be more ${t.from}. now i'm a bit more ${t.to}.` });
   return out;
 }

@@ -1706,4 +1706,95 @@ export default [
       await wait(700); await shot('pet-line');
     },
   },
+  {
+    // phase 20: Smart Mode. Headless Chromium has no WebGPU and no network to the model hosts, which is exactly the
+    // "device can't / model missing" case; then a stand-in engine exercises streaming, validation, retries and fallbacks.
+    name: 'p20-smart',
+    url: '/?t=0.45&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 }); await wait(600);
+      // main menu chip → Smart Mode panel
+      await page.click('.smart-chip');
+      await page.waitForSelector('.smart-panel');
+      await page.click('.smart-panel .toggle');
+      await page.waitForFunction(() => window.__ph.smart.dev && window.__ph.smart.state.status !== 'checking', null, { timeout: 15000 });
+      log('device ' + JSON.stringify(await C(() => { const d = window.__ph.smart.dev; return { webgpu: d.webgpu, f16: d.f16, cores: d.cores, mem: d.memoryGB, notes: d.notes }; })));
+      log('chose ' + await C(() => window.__ph.smart.model.id) + ' · status ' + await C(() => window.__ph.smart.state.status));
+      await wait(400); await shot('panel');
+      // try to download with no route to the model: it must fail kindly, never break
+      const dl = await page.$('.smart-panel .btn-row .pill-mint');
+      if (dl) { await dl.click(); await page.waitForFunction(() => ['error', 'ready', 'unsupported'].includes(window.__ph.smart.state.status), null, { timeout: 30000 }); }
+      log('after download attempt: ' + await C(() => window.__ph.smart.state.status + ' — ' + window.__ph.smart.state.error));
+      await wait(300); await shot('missing');
+      if (await C(() => window.__ph.smart.ready)) throw new Error('model should not be ready here');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      if (!/Smart Mode: /.test(await page.textContent('.smart-chip'))) throw new Error('menu chip missing');
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; g.social.cool = 9999; });
+      await C(() => { if (!window.__ph.chat.debugOn) window.__ph.chat.toggleDebug(); });
+      const say = async (t, w = 1800) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(w); };
+      const src = () => C(() => [...document.querySelectorAll('.dbg-row')].find((r) => /^source/.test(r.textContent))?.textContent.replace(/^source/, '') || '');
+      // Smart Mode on, model missing → the scripted library answers, instantly
+      for (const m of ['hi there', 'what do you think about clouds?']) { await say(m); const s2 = await src(); log(`missing-model: ${m} → ${s2}`); if (!/scripted|personal/.test(s2)) throw new Error('expected a scripted reply'); }
+      // a stand-in engine: good lines, a character break, a stall, an error, a made-up memory, foreign text
+      await C(async () => {
+        const { FnEngine } = await import('/js/ai/engines.js');
+        const g = window.__ph; let n = 0;
+        const script = [
+          '[curious] clouds look like pillows for giants, i think! {spin}',
+          'As an AI language model I do not have opinions.',            // rejected → retry
+          '[happy] i like the fluffy ones best, they look so soft.',
+          'stall', 'stall',                                               // timeout, timeout → scripted
+          '[calm] remember when we went to the moon together?',          // made-up memory → retry
+          '[playful] hehe, you are silly! {giggle}',
+          'error', '我也喜欢云', '[content] mm, the garden smells like rain today.',
+        ];
+        window.__phSmartCalls = [];
+        g.smart.useEngine(new FnEngine(async (msgs) => {
+          const s = script[n++ % script.length]; window.__phSmartCalls.push(s.slice(0, 30));
+          if (s === 'stall') return new Promise(() => {});
+          if (s === 'error') return new Error('engine hiccup');
+          return s;
+        }, { delayMs: 45 }));
+        g.setSetting('smartBlend', 'mostlyai');
+      });
+      const rows = [];
+      for (const m of ['what do you think about clouds?', 'what is your favourite kind of cloud?', 'do you ever wonder about the sky?', 'what are you thinking about?', 'haha you are funny', 'tell me something about the garden', 'what do you smell?']) {
+        const t0 = Date.now();
+        await page.fill('.chat-input', m); await page.press('.chat-input', 'Enter');
+        if (rows.length === 0) { await wait(700); await shot('streaming'); }
+        await page.waitForFunction(() => !window.__ph.smart.busy, null, { timeout: 20000 }); await wait(500);
+        const s2 = await src(); const said = await C(() => window.__ph.chat.log.at(-1)?.text);
+        rows.push(`${m} → [${s2.trim()}] "${said}" (${Date.now() - t0}ms)`);
+      }
+      for (const r of rows) log(r);
+      const st = await C(() => ({ row: window.__ph.smart.debugRow(), calls: window.__phSmartCalls, liked: (window.__ph.world.characters[0].data.aiLines || []).length, fps: Math.round(window.__ph.lastFps || 0) }));
+      log('smart: ' + st.row); log('engine calls: ' + st.calls.join(' | ')); log('liked lines kept: ' + st.liked + ' · fps ' + st.fps);
+      if (!rows.some((r) => /\[local/.test(r))) throw new Error('no local reply came through');
+      if (!rows.some((r) => /\[scripted|\[personal/.test(r))) throw new Error('no fallback happened');
+      if (!/broke character/.test(st.row)) throw new Error('the validation gate did not reject the character break');
+      if (rows.some((r) => /language model|我/.test(r))) throw new Error('a rejected line reached the player');
+      await shot('chat');
+      // optional: the real CPU engine (wllama) with a tiny random test model — vendored libs + `npm run test-smart -- --make-tiny`.
+      // Its output is gibberish, so the gate must reject it and the friend answers from the scripted library.
+      const hasTiny = await C(() => fetch('/vendor/ai/test/tiny.gguf', { method: 'HEAD' }).then((r) => r.ok, () => false));
+      if (hasTiny) {
+        await C(async () => { const E = await import('/js/ai/engines.js'); const eng = new E.WllamaEngine({ engine: 'wllama', url: location.origin + '/vendor/ai/test/tiny.gguf' }, {}); await eng.load(() => {}); window.__ph.smart.useEngine(eng); window.__ph.smart.stats.reasons = {}; });
+        await page.fill('.chat-input', 'what do you think about the moon?'); await page.press('.chat-input', 'Enter');
+        await page.waitForFunction(() => !window.__ph.smart.busy, null, { timeout: 30000 }); await wait(400);
+        const s4 = await src(); const said = await C(() => window.__ph.chat.log.at(-1)?.text);
+        log(`real wllama engine (tiny random model) → [${s4.trim()}] "${said}" · ${await C(() => JSON.stringify(window.__ph.smart.stats.reasons))}`);
+        if (/local/.test(s4)) throw new Error('gibberish from the tiny model got through');
+      } else log('real wllama check skipped (run npm run vendor-ai && npm run test-smart -- --make-tiny)');
+      // off again: everything still works
+      await C(() => { window.__ph.smart.setEnabled(false); });
+      await say('good night!'); const s3 = await src(); log('smart off → ' + s3);
+      if (await C(() => window.__ph.smart.ready)) throw new Error('smart mode should be off');
+    },
+  },
 ];

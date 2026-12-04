@@ -15,6 +15,7 @@ import { Brain, ensureBrainData, moodEmoji, traitTags } from './brain.js';
 import { ChatSystem } from './chat.js';
 import { lineFor, ensureDialogueData } from './dialogue.js';
 import { loadPacks } from './dialogue-packs.js';
+import { SmartMode } from './ai/smart.js';
 import { ensureMemory, remember, applyTimeAway, pickCallback, markCallbackUsed } from './memory.js';
 import { timeAgoText } from './util.js';
 import { installItems } from './item-play.js';
@@ -76,6 +77,7 @@ class Game {
     this.menu = new Menu(this);
     this.buildChrome();
     this.chat = new ChatSystem(this);
+    this.smart = new SmartMode(this);
     try { installItems(this); } catch (e) { console.error('items', e); }
     this.social = new Social(this);
     this.friendLabel = friendLabel; this.relation = relation;
@@ -108,6 +110,8 @@ class Game {
     requestAnimationFrame((t) => this.frame(t));
     // the big dialogue library arrives a pack at a time once the hollow is up (never blocks anything)
     setTimeout(() => loadPacks().then((n) => { this.packLines = n; }).catch((e) => console.warn('packs', e)), 1200);
+    // Smart Mode (opt-in): if it was left on and the model is cached, wake it once the game has settled
+    setTimeout(() => { this.smart.init().catch((e) => console.info('smart mode', e?.message || e)); }, 2500);
     // the hosted web version is static (no AI proxy): skip the check so nothing 404s; saves stay in this browser
     this.staticHost = !!document.querySelector('meta[name="ph-static"]');
     if (!this.staticHost) fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});
@@ -536,6 +540,7 @@ class Game {
     this.focusId = c.id;
     if (!c.brain) { this.simplePet(c); return 'ok'; }
     const r = c.brain.pet(x, y);
+    this.smart?.feedback(c, 'pet');
     this.petTalk(c, r);
     this.onPetted?.(c, r);
     return r || 'ok';
@@ -656,6 +661,7 @@ class Game {
       this.checkFollow();
       if (this.scene === 'game' && Math.floor(this.time * 2) !== Math.floor((this.time - dt) * 2)) this.renderStatus();
       if (this.scene === 'game') this.chat.update(dt);
+      if (Math.floor(this.time / 5) !== Math.floor((this.time - dt) / 5)) this.smart?.tick();
       try { this.social.update(dt); } catch (e) { console.warn('social', e); }
       try { this.hints.update(dt); } catch (e) { console.warn('hints', e); }
       try { this.living?.update(dt); } catch (e) { console.warn('living', e); }
