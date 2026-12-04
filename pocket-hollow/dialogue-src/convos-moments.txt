@@ -1,0 +1,316 @@
+# pack: convos-moments
+// Little shared moments about the world: weather, seasons, night, the islands, visitors and {playerName}.
+
+## convo any
+A: listen. the {weather} is doing that soft sound again.
+B: it's my favourite sound.
+A: (happy)everything's your favourite.
+B: everything here is.
+
+A: is it {season} already?
+B: it snuck up on us.
+A: (thinking)seasons are very sneaky.
+
+A: the mushrooms on the grove island are glowing.
+B: someone must be dreaming over there.
+A: (happy)let's tiptoe so we don't wake them.
+
+A: what's the airship carrying today?
+B: i hope it's pies.
+A: it's always pies with you.
+B: (happy)a witch can dream.
+
+A: the pond's risen since the rain.
+B: the frogs have more room for dancing.
+A: (happy)i can hear them practising.
+
+A: {playerName} looked tired today.
+B: we should be extra quiet and nice.
+A: (happy)and leave out a biscuit.
+
+A: the travelling witch left a postcard.
+B: what does it say?
+A: "wish you were here. you sort of are."
+B: (happy)that's very her.
+
+A: the stars over the tower are so clear.
+B: i named one after you.
+A: (surprised)which one?
+B: the wobbly one. it's very bright.
+
+A: the cloud island's drifted in!
+B: (excited)let's go bounce!
+A: carefully.
+B: bouncily.
+
+A: the garden's growing well.
+B: the carrots are showing off.
+A: (happy)they get it from the gardener.
+
+A: i love the hollow in the {timeOfDay}.
+B: you say that every {timeOfDay}.
+A: (happy)because it's always true.
+
+A: someone's lit the campfire.
+B: (excited)marshmallows?
+A: marshmallows.
+B: i'll bring the sticks!
+
+A: the mailbox had a letter for both of us.
+B: (surprised)who's it from?
+A: {playerName}. it just says "hello, you two."
+B: (happy)i'm going to frame it.
+
+A: do you hear the bells? a visitor's coming.
+B: i hope it's the one with the songs.
+A: or the one with the jars of weather.
+B: (excited)either way, let's wave.
+
+A: the {itemName} looks different in this light.
+B: it looks golden.
+A: (happy)everything looks golden right now.
+
+A: the snow's covered all our footprints.
+B: (sad)all our walks, gone.
+A: we'll make new ones.
+B: (happy)even better ones.
+
+A: the petals keep landing in my tea.
+B: flower tea!
+A: (thinking)…it's not bad, actually.
+
+A: the leaves are falling so fast.
+B: let's make the biggest pile ever.
+A: and then?
+B: (excited)and then we jump!
+
+A: the mist's so thick i can't see the bridge.
+B: it's still there.
+A: how do you know?
+B: (happy)i can hear it creaking hello.
+
+A: the stars came out early.
+B: maybe they missed us.
+A: (happy)we missed them too.
+
+A: it's so quiet tonight.
+B: everyone's asleep but us.
+A: and the owl.
+B: (sleepy)and soon not us.
+
+A: did you see the meteor shower?
+B: i made twelve wishes!
+A: twelve?
+B: (blush)i'm a very wishy witch.
+
+A: the lanterns are glowing on the path.
+B: someone lit them all.
+A: (happy)i think it was {playerName}.
+
+A: we've got a new decoration.
+B: where?
+A: by the cottage. a little fountain.
+B: (happy)the birds will love it.
+
+A: the cottage smells of baking.
+B: (excited)is it the cinnamon rolls?
+A: it's the "whatever's left in the cupboard" rolls.
+B: those are the best kind.
+
+A: let's go to the dock and watch the boats.
+B: there aren't any boats.
+A: we'll watch the water where the boats would be.
+B: (happy)very relaxing.
+
+A: the fish are jumping today.
+B: they're happy about the {weather}.
+A: or they're showing off.
+B: (happy)fish love showing off.
+
+A: did the egg wobble?
+B: i think so!
+A: (excited)is it hatching?
+B: it's thinking about hatching.
+
+A: the bees are extra busy today.
+B: the flowers must be extra nice.
+A: (happy)we should say thank you to the flowers.
+
+A: i saw the shop squirrel counting acorns.
+B: how many?
+A: all of them. very carefully.
+B: (happy)a true professional.
+
+A: it's game night soon.
+B: (excited)i've been practising!
+A: practising what?
+B: my winning face.
+
+A: the rain's stopped.
+B: look! a rainbow over the bridge!
+A: (happy)make a wish!
+B: i wish for more rainbows.
+
+A: someone left a flower on my doorstep.
+B: (blush)a mystery!
+A: you've got pollen on your nose.
+B: …a big mystery.
+
+A: let's go see if the frog's awake.
+B: it's always awake.
+A: (thinking)it's very good at looking asleep, though.
+
+A: the wind's blowing everyone's hats today.
+B: (surprised)mine's on the roof!
+A: (happy)that's a very fancy hat stand.
+
+A: shall we have breakfast outside?
+B: in the {weather}?
+A: under the big mushroom.
+B: (happy)breakfast with a roof. perfect.
+
+A: the stars are reflecting in the pond.
+B: it looks like two skies.
+A: (happy)one for each of us.
+
+A: it's so warm today.
+B: perfect for napping in the grass.
+A: (sleepy)you read my mind.
+
+A: brr. it's freezing.
+B: let's huddle.
+A: (happy)a huddle of two.
+B: a very warm huddle.
+
+A: the fireflies are dancing.
+B: they're dancing to the crickets.
+A: (happy)the crickets are a very good band.
+
+A: did you see the new path to the grove?
+B: it's got little lanterns!
+A: and stepping stones!
+B: (excited)let's hop all the way.
+
+A: {playerName} gave me a star shard today.
+B: (surprised)what will you do with it?
+A: keep it. it's warm.
+B: (happy)shards are always a bit warm.
+
+A: the greenhouse smells like summer.
+B: even in {season}?
+A: (happy)always summer in the greenhouse.
+
+A: i found a feather from the sleepy owl.
+B: (surprised)she gave you one?
+A: i think she dropped it. but i'll say she gave it.
+
+A: the clouds look like sheep today.
+B: count them.
+A: (sleepy)one… two… *yawn*
+B: works every time.
+
+A: there's a rainbow in the fountain spray!
+B: (excited)we made our own rainbow.
+A: well, the fountain did.
+B: we'll share the credit.
+
+A: who left a sock on the bridge?
+B: (blush)…it's waiting for its friend.
+
+A: the bunny's back!
+B: (excited)where?
+A: by the carrots. naturally.
+B: (happy)a bunny of habit.
+
+A: let's write in the diary.
+B: what happened today?
+A: we sat by the pond.
+B: (happy)a very important entry.
+
+A: the sun's going down.
+B: one last walk?
+A: (happy)the slowest walk.
+
+A: i love the first morning of {season}.
+B: everything feels new.
+A: (happy)like the hollow's just woken up.
+
+A: the night sky's full of shooting stars.
+B: (excited)make a wish!
+A: i wished we'd always have nights like this.
+B: (happy)me too.
+
+A: the kettle's on at the cottage.
+B: how can you tell?
+A: listen. it's singing.
+B: (happy)let's go before it finishes the song.
+
+A: i heard {playerName} laughing earlier.
+B: (happy)it's the best sound.
+A: better than the kettle?
+B: much better than the kettle.
+
+A: the moon's wearing a halo.
+B: it's thinking very hard.
+A: (thinking)about what?
+B: about us, probably.
+
+A: the music box is playing by itself.
+B: (surprised)is it magic?
+A: or the wind.
+B: (happy)the wind has good taste.
+
+A: a lantern just floated past!
+B: from the lantern visitor?
+A: (excited)let's follow it!
+
+A: the pumpkins are enormous this year.
+B: we could live in one.
+A: (happy)a pumpkin cottage.
+
+A: the mailbox flag is up!
+B: (excited)letters!
+A: or postcards!
+B: or a very small parcel!
+
+A: the whole hollow is sleeping.
+B: (sleepy)let's join it.
+A: goodnight, hollow.
+B: goodnight, you.
+
+A: the fountain froze.
+B: (surprised)it's an ice sculpture now!
+A: (happy)very artistic.
+
+A: there's a new star in the book.
+B: who named it?
+A: we did. last week.
+B: (happy)oh! "cocoa". good name.
+
+A: the swing's moving by itself.
+B: it's the breeze.
+A: (happy)or a ghost who likes swings.
+B: a friendly ghost, then.
+
+A: let's leave a snack out for the travelling witch.
+B: (happy)she'd like the scones.
+A: and a note.
+B: "come back soon. we kept the kettle warm."
+
+A: i like when it's just us and the {weather}.
+B: me too.
+A: (happy)the {weather} is good company.
+B: so are you.
+
+A: the frog chorus is starting.
+B: front-row seats?
+A: (excited)front-row seats.
+
+A: the bridge has moss growing on it now.
+B: it's getting cosy.
+A: (happy)like us.
+
+A: it's been a good day.
+B: they're all good days here.
+A: (happy)some are just extra good.
+B: this one's extra good.
