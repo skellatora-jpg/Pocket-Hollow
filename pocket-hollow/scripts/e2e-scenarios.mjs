@@ -675,6 +675,14 @@ export default [
       const plot = await C(() => window.__ph.save.data.home.placed.find((p) => p.id === 'plot'));
       await clickWorld(plot.x, plot.y, 0.04);
       await page.waitForFunction(() => (window.__ph.save.data.flags.harvests || 0) >= 1, null, { timeout: 8000 });
+      // a friend wanders over and tends the plot on her own (forced to happen now)
+      await C(() => { const g = window.__ph; for (const c of g.world.characters) { c.brain?.set('idle', 5); } g.home.tendT = 0; });
+      await page.waitForFunction(() => !!window.__ph.home.tend, null, { timeout: 15000 });
+      const tender = await C(() => window.__ph.home.tend.c.name);
+      await page.waitForFunction(() => window.__ph.home.tend?.at, null, { timeout: 40000 });
+      await wait(1200); await shot('garden-tend');
+      await page.waitForFunction(() => (window.__ph.save.data.flags.tended || 0) >= 1, null, { timeout: 15000 });
+      console.log(`   · ${view} ${tender} tended the garden`);
       // back to the hollow; a falling star to catch
       await page.click('.hud-home');
       await page.waitForFunction(() => !window.__ph.home.visiting);

@@ -10,6 +10,7 @@ import { WALK, walkRegion, inHouse } from './world.js';
 import { lineFor } from './dialogue.js';
 import { remember } from './memory.js';
 import { rand, pick, chance, TAU, clamp } from './util.js';
+import { resolveItem } from './catalogue.js';
 
 export const HOME = { x: -1.25, y: -2.3, r: 1.0 };
 const OLD_HOME = { x: -0.95, y: -1.75 };                  // where the island sat in the first version (save migration)
@@ -21,6 +22,7 @@ const RECT = { x0: HOUSE.cx - HOUSE.hx, x1: HOUSE.cx + HOUSE.hx, y0: HOUSE.cy - 
 export const BRIDGE_COST = 30;
 const GROW_MS = 4 * 60 * 1000;                            // a garden stage every 4 minutes
 const SEEDS = ['carrot', 'strawberry', 'sunflower', 'pumpkin', 'tulip', 'tomato', 'lettuce', 'blueberry'];
+const GARDEN_FINDS = ['dewdrop berry', 'moon moss', 'starlight fern', 'silver acorn', 'nightbloom petal', 'mint leaf', 'honey', 'acorn'];
 const SEED_COL = { carrot: '#ff9a4a', strawberry: '#ff5f7a', sunflower: '#ffd84a', pumpkin: '#ff9f3a', tulip: '#ff8fb5', tomato: '#ff6a5a', lettuce: '#9fdc7a', blueberry: '#6a7ad8' };
 const PAINTS = ['#fff1dc', '#ffe39b', '#ffc3a0', '#ffb3c7', '#c9b0f0', '#9fe3c8', '#b8e0f0', '#7a3f62', '#5b3a7a', '#3f3a6e', '#4f7c86', '#8a5f4e', '#e8946c', '#5fae90'];
 const FREE_PAINTS = ['#fff1dc', '#7a3f62', '#9fe3c8', '#ffe39b', '#8a5f4e'];
@@ -38,7 +40,7 @@ const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
 // where: 'out' garden, 'in' inside the cottage, 'both'. r = footprint radius (world units, after scaling).
 // seats: spots friends can use, in model units {dx, dz, h}; kind 'sit' or 'bed'. wall: snaps against a wall.
 export const DECOR = [
-  { id: 'plot', name: 'Garden plot', icon: '🥕', cost: 12, where: 'out', r: 0.07, desc: 'Plant a seed; it grows while you play. Tap when ripe to harvest.' },
+  { id: 'plot', name: 'Garden plot', icon: '🥕', cost: 12, where: 'out', r: 0.1, desc: 'Plant a seed; it grows while you play. Friends water and weed it now and then (and sometimes find a star shard or something for 🧪 Mix in the soil). Tap when ripe to harvest.' },
   { id: 'flowerbed', name: 'Flower bed', icon: '🌷', cost: 8, where: 'out', r: 0.06, desc: 'A ring of stones full of flowers.' },
   { id: 'fountain', name: 'Fountain', icon: '⛲', cost: 30, where: 'out', r: 0.09, desc: 'A sparkling little fountain.' },
   { id: 'bench', name: 'Garden bench', icon: '🪑', cost: 10, where: 'out', r: 0.07, desc: 'For sitting and watching clouds.', seats: [{ dx: -0.28, dz: 0.02, h: 0.42 }, { dx: 0.28, dz: 0.02, h: 0.42 }], kind: 'sit' },
@@ -106,8 +108,13 @@ function buildDecor(id, rec = {}) {
   const g = new THREE.Group(); const u = { glow: [], spin: [], sway: [] };
   switch (id) {
     case 'plot': {
-      g.add(at(box(1.3, 0.16, 0.95, '#8a5f4e'), 0, 0.08, 0));
-      for (let i = -1; i <= 1; i++) g.add(at(box(1.15, 0.06, 0.16, '#6a4a3e', 0), 0, 0.17, i * 0.28));
+      // a raised bed: plank frame, dark soil, three furrows, a little seed-packet marker
+      g.add(at(box(2.0, 0.2, 1.5, '#a87a58'), 0, 0.1, 0));
+      g.add(at(box(1.84, 0.06, 1.34, '#5e3f33', 0), 0, 0.2, 0));
+      for (let i = -1; i <= 1; i++) g.add(at(box(1.7, 0.07, 0.2, '#6f4b3c', 0), 0, 0.24, i * 0.42));
+      for (const [cx, cz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(at(box(0.16, 0.3, 0.16, '#8a5f4e', 0.015), cx * 0.96, 0.15, cz * 0.71));
+      const stake = at(box(0.05, 0.5, 0.05, '#c9a27a', 0.01), 0.92, 0.35, 0.78); g.add(stake);
+      const tag = at(box(0.26, 0.18, 0.03, '#fff1dc', 0.012), 0.92, 0.62, 0.8); g.add(tag); u.tag = tag;
       const plants = new THREE.Group(); g.add(plants); u.plants = plants; break;
     }
     case 'flowerbed': {
@@ -897,29 +904,98 @@ export class Home {
     m.lastStage = st;
     const P = m.u.plants; P.clear();
     const seed = m.rec.plant?.seed || 'carrot', col = SEED_COL[seed] || '#ffb3c7';
-    for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k += 2) {
-      const x = k * 0.3, z = i * 0.28;
-      if (st === 0) P.add(at(ball(0.05, '#6a4a3e', 0), x, 0.22, z));
+    for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) {
+      const x = k * 0.55, z = i * 0.42, y0 = 0.27;
+      if (st === 0) P.add(at(ball(0.06, '#4a3029', 0), x, y0, z));
       else {
-        const h = st === 1 ? 0.12 : st === 2 ? 0.25 : 0.32;
-        for (const s of [-1, 1]) { const lf = at(ball(0.07 + st * 0.02, '#7cc08a', 0.01), x + s * 0.05, 0.2 + h * 0.6, z); lf.scale.set(0.6, 1.4, 0.5); lf.rotation.z = s * 0.5; P.add(lf); }
-        if (st === 3) P.add(at(ball(seed === 'pumpkin' ? 0.13 : 0.09, col, 0.015), x, 0.2 + h, z));
+        const h = st === 1 ? 0.16 : st === 2 ? 0.32 : 0.42;
+        for (const s of [-1, 1]) { const lf = at(ball(0.09 + st * 0.025, '#7cc08a', 0.012), x + s * 0.07, y0 + h * 0.6, z); lf.scale.set(0.6, 1.4, 0.5); lf.rotation.z = s * 0.5; P.add(lf); }
+        if (st >= 2) { const lf = at(ball(0.08 + st * 0.02, '#9fd8a8', 0.012), x, y0 + h * 0.8, z + 0.03); lf.scale.set(0.5, 1.5, 0.5); P.add(lf); }
+        if (st === 3) P.add(at(ball(seed === 'pumpkin' ? 0.17 : seed === 'sunflower' ? 0.14 : 0.12, col, 0.015), x, y0 + h, z));
       }
     }
-    if (st === 3) { const sp = at(new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshBasicMaterial({ color: '#ffe39b' })), 0, 0.95, 0); P.add(sp); m.ripeSpark = sp; } else m.ripeSpark = null;
+    if (m.u.tag) m.u.tag.material.color.set(col);
+    if (m.rec.wet && Date.now() - m.rec.wet < 90000) P.add(at(cyl(0.9, 0.9, 0.01, '#3e2924', 20, 0), 0, 0.235, 0)).scale.z = 0.72;   // freshly watered soil
+    if (st === 3) { const sp = at(new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshBasicMaterial({ color: '#ffe39b' })), 0, 1.1, 0); P.add(sp); m.ripeSpark = sp; } else m.ripeSpark = null;
   }
-  harvest(m) {
+  harvest(m, by = null) {
     const g = this.g, seed = m.rec.plant.seed;
     g.particles.burst('sparkle', m.rec.x, m.rec.y, 0.08, 16, { color: SEED_COL[seed] });
     g.audio.sfx('chime', { pitch: 1.2 });
     g.shards?.add(2, 'garden', { x: m.rec.x, y: m.rec.y, z: 0.1 });
     for (let i = 0; i < 3; i++) g.after(0.3 + i * 0.35, () => { try { g.items?.spawnByName?.(seed, { x: rand(-0.4, 0.4), y: rand(-0.1, 0.4) }); } catch (e) { console.warn(e); } });
-    g.ui.toast(`You harvested ${plural(seed)}! They're in the hollow 🧺`, { icon: '🌱' });
+    g.ui.toast(by ? `${by.name} picked the ${plural(seed)}! They're in the hollow 🧺` : `You harvested ${plural(seed)}! They're in the hollow 🧺`, { icon: '🌱' });
     g.save.data.flags.harvests = (g.save.data.flags.harvests || 0) + 1;
     m.rec.plant = { seed: pick(SEEDS), t0: Date.now() };
     this.updatePlot(m, true); g.save.markDirty?.();
-    const c = pick(g.world.characters.filter((ch) => !ch.anim.sleeping));
+    const c = by || pick(g.world.characters.filter((ch) => !ch.anim.sleeping));
     if (c) g.after(1, () => { const r = lineFor(c, 'garden_harvest', { ...g.chat.env(c), itemName: plural(seed) }); if (r?.text) g.chat.say(c, r.text, r.emotion); });
+  }
+
+  // ---------- friends tend the garden ----------
+  // Every so often a free friend wanders over to a plot, waters and weeds it (it grows a bit faster), and now and
+  // then finds something in the soil: a star shard or two, or an ingredient for 🧪 Mix. A ripe plot gets picked.
+  tendTick(dt) {
+    const g = this.g;
+    if (g.scene !== 'game' || g.battle?.active || g.games?.busy?.()) return;
+    const T = this.tend;
+    if (T) {
+      T.t += dt;
+      const c = T.c, m = T.m;
+      if (!g.world.characters.includes(c) || !this.decorMeshes.includes(m) || T.t > 40 || (T.t > 1.5 && !['goto', 'stay'].includes(c.brain?.state) && !T.at)) { this.tend = null; return; }
+      if (!T.at && Math.hypot(c.x - T.x, c.y - T.y) < 0.06) {
+        T.at = true; T.work = 0;
+        c.brain?.set?.('stay', 9); c.stop?.(); c.lookAt(m.rec.x, m.rec.y, 6);
+      }
+      if (T.at) {
+        T.work += dt;
+        if (chance(dt * 6)) g.particles.spawn('sparkle', m.rec.x + rand(-0.07, 0.07), m.rec.y + rand(-0.05, 0.05), 0.05, { color: '#9fd8ff', life: 0.6, size: 0.014, vz: -0.05 });
+        if (chance(dt * 1.2)) c.kick?.(0.4);
+        if (T.work > 4) { this.tend = null; this.tendDone(c, m); }
+      }
+      return;
+    }
+    this.tendT = (this.tendT ?? rand(25, 45)) - dt;
+    if (this.tendT > 0) return;
+    this.tendT = rand(45, 90) * (g.settings.calm ? 1.4 : 1);
+    const plots = this.decorMeshes.filter((m) => m.rec.id === 'plot' && !m.indoor);
+    if (!plots.length) return;
+    const free = g.world.characters.filter((c) => c.brain && !c.using && !c.anim?.sleeping && ['idle', 'wander'].includes(c.brain.state) && !(g.select?.c === c));
+    if (!free.length) return;
+    // tidy, playful and green-fingered friends are keenest
+    const tidy = (x) => -(x.brain.traits?.messiness || 0);
+    const c = free.sort((a, b) => tidy(b) - tidy(a) + rand(-0.6, 0.6))[0];
+    const m = plots.sort((a, b) => (b.rec.wet ? 0 : 1) - (a.rec.wet ? 0 : 1) + rand(-0.5, 0.5))[0];
+    const side = chance(0.5) ? 1 : -1, x = m.rec.x + side * 0.12, y = m.rec.y + 0.07;
+    if (walkRegion(x, y) === 'out') return;
+    this.tend = { c, m, x, y, t: 0 };
+    if (walkRegion(x, y) === 'home') c.stayHomeUntil = Date.now() + 60000;
+    c.brain.goTo(x, y, 10);
+    if (chance(0.5)) g.after(0.6, () => g.speech?.say?.(c, pick(['the garden looks thirsty!', 'time to check on the sprouts.', 'i\'ll go water the plants.', 'weeding time ♪', 'i want to see how big they got!']), 'happy', { hold: 2 }));
+  }
+  tendDone(c, m) {
+    const g = this.g, rec = m.rec;
+    if (!rec.plant) rec.plant = { seed: pick(SEEDS), t0: Date.now() };
+    if (this.stage(rec) >= 3) { this.harvest(m, c); return; }
+    rec.plant.t0 -= GROW_MS * 0.35;                          // watered: grows a little faster
+    rec.wet = Date.now(); this.updatePlot(m, true);
+    c.setEmotion?.('happy', 1.5);
+    g.audio.sfx('chime', { pitch: 1.5, vol: 0.4 });
+    g.particles.burst('sparkle', rec.x, rec.y, 0.06, 8, { color: '#9fe3c8' });
+    const roll = Math.random();
+    if (roll < 0.28) {
+      const n = chance(0.25) ? 3 : chance(0.5) ? 2 : 1;
+      g.shards?.add(n, 'garden', { x: rec.x, y: rec.y, z: 0.08 });
+      g.speech?.say?.(c, pick(['ooh, something shiny in the soil!', 'a star shard was hiding under a leaf!', 'look what the garden grew!']), 'joy', { hold: 2.2 });
+    } else if (roll < 0.5) {
+      const name = pick(GARDEN_FINDS);
+      resolveItem(name).then((r) => { if (r?.status === 'ok' && r.spec && g.world.characters.includes(c)) g.items?.spawn(r.spec, 1, { x: c.x + 0.05, y: c.y + 0.04 }); }).catch(() => {});
+      g.speech?.say?.(c, pick([`i found a ${name} between the rows!`, `a ${name}! that could go in a potion.`, `ooh, a ${name}. for mixing!`]), 'happy', { hold: 2.2 });
+      g.ui.toast(`${c.name} found a ${name} in the garden (try it in 🧪 Mix)`, { icon: '🌱', ms: 3200 });
+    } else g.speech?.say?.(c, pick(['there. drink up, little sprouts.', 'all weeded!', 'grow grow grow ♪', 'they\'re getting so big.', 'i think they said thank you.']), 'happy', { hold: 2 });
+    g.save.data.flags.tended = (g.save.data.flags.tended || 0) + 1;
+    try { remember(c, { what: 'garden', clause: 'i watered the garden on the home island', kind: 'activity', valence: 0.5, activity: 'gardening' }); } catch { /* fine */ }
+    g.save.markDirty?.();
   }
 
   // ---------- visiting ----------
@@ -1039,6 +1115,7 @@ export class Home {
       }
       try { this.updateUse(dt); } catch (e) { console.warn(e); }
     }
+    try { this.tendTick(dt); } catch (e) { console.warn('garden', e); }
     const night = nightness(g.dayT || 0);
     const glowK = 0.15 + night * 0.9;
     for (const m of this.houseU?.glow || []) if (m.material.emissiveIntensity !== undefined) m.material.emissiveIntensity = glowK;
@@ -1056,7 +1133,7 @@ export class Home {
       if (u.pendulum) u.pendulum.rotation.z = Math.sin(this.t * 2.2) * 0.22;
       if (u.fish) u.fish.forEach((f, i) => { const a = this.t * (0.6 + i * 0.25) + i * 2; f.position.set(Math.sin(a) * 0.4, 0.95 + i * 0.18 + Math.sin(a * 2.3) * 0.05, Math.cos(a) * 0.1); f.rotation.y = Math.cos(a) > 0 ? 0 : Math.PI; });
       if (m.rec.id === 'plot' && Math.floor(this.t) !== Math.floor(this.t - dt)) this.updatePlot(m);
-      if (m.ripeSpark) { m.ripeSpark.rotation.y += dt * 2; m.ripeSpark.position.y = 0.95 + Math.sin(this.t * 3) * 0.08; }
+      if (m.ripeSpark) { m.ripeSpark.rotation.y += dt * 2; m.ripeSpark.position.y = 1.1 + Math.sin(this.t * 3) * 0.08; }
       if (fx && this.visiting && (!m.indoor || this.inside)) {
         const z0 = m.indoor ? 0.013 : 0, k = m.sc / W;
         if (u.spout && chance(0.6)) g.particles.spawn('sparkle', m.rec.x + rand(-0.02, 0.02), m.rec.y, 0.075, { color: '#cfeeff', life: 0.7, size: 0.018, vz: 0.25, vx: rand(-0.06, 0.06), vy: rand(-0.06, 0.06) });
