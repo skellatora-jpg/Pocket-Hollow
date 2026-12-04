@@ -151,3 +151,101 @@ A small cloaked girl in a minimal circular arena, "an AI that lives in" it. Thin
 - Phase 7 ✅ social: `social.js` — free characters pair up for small scripted moments (hello, wondering, comparing opinions on an item, tag, comforting a sad friend, goodnight, bumping into each other) using `chat_*` pools in `dialogue-data/chatter.js`. Friendships per pair (`data.friends`, toasts on level-ups, shown in `/memories`), opinions are a little contagious, close friends pick up each other's quirks (toast + diary). New arrivals get greeted. Speech bubbles no longer overlap (newer ones slide beside or above). e2e `p7-social`.
 - Phase 8 ✅ polish: first-time hints (`hints.js`: pat → say hello → /spawn → drag → look around → /adopt → /help; each once, only if not already discovered, dismissable, "Show hints" setting), rolling error window (stray errors only warn + one gentle toast a minute; the friendly error screen appears only if the loop fails continuously), item cap drops to 24 with lighter effects / low fps, reduced motion turns off item squash/sparkles, spawns announced to screen readers, tap an item on touch to see its name. Measured: 40 items add ~230 draw calls, ~1 fps in software GL. e2e `p8-polish`.
 - ⏸ Stopped after phase 8 for the user's playtest (as the brief asks).
+
+---
+
+## User request after phase 8 (saved verbatim): "Continue on.. also I want the following added."
+
+ADD-ON: GAMES, SPELLS AND STAR SHARDS
+Build only after Phases 1-8 are stable. Same rules as before: everything works offline, test each phase with Playwright, screenshot, commit, and give me a 3-line "what to try" after each. Keep everything wholesome and cozy. No gore, no death, no real-money anything.
+
+PHASE 14: GAME ENGINE AND BOARD GAMES
+Shared game framework (one module, so every game plugs in the same way):
+- A Game interface: setup(players), legalMoves(), applyMove(), isOver(), render(), plus an "AI player" interface that takes a character's brain. Players can be me, a character, or another character, in any combination.
+- Three modes for every game: Play with me, Watch them play (character vs character, or a character solo), and Teach me (a character explains moves as they go).
+- Games appear on a cute "Games Shelf" opened with /games or by dragging a game box into the arena. The characters can also pick a game on their own when bored, and invite me ("Want to play Connect 4?").
+- Character skill is a stat that grows with practice. Implement AI with minimax/MCTS, but tune strength by personality and mood: bold characters take risks, shy ones play safe, sleepy or distracted ones make deliberate mistakes, and a best friend might "let you win" now and then. Never feel unbeatable or random.
+- Characters react live with the dialogue engine: gloating, nerves, gasps, graceful losses, victory dances, rematch requests. They remember results (win/loss records, rivalries, favourite games, a "nemesis").
+- Each game has a cute tabletop look in the same art style, a tutorial card, undo where it makes sense, and a draw/stalemate handler.
+
+Games to build (all procedural art, all with offline AI):
+1. Tic-tac-toe, plus a 4x4 variant
+2. Connect 4
+3. Memory match (flip cards using items I've spawned, and the character remembers the positions it has seen)
+4. Rock-paper-scissors (characters learn my habits and adapt)
+5. Checkers
+6. Dots and Boxes
+7. Hangman / word guess, with the character picking words from what it has learned
+8. Simon-says style pattern memory with musical tones
+9. Hide and seek (in the arena, using items as hiding spots)
+10. Tag / chase
+11. Fetch / catch
+12. Tiny racing (characters race across the arena on spawned items)
+13. 20 questions (the character guesses what I'm thinking, or I guess its secret item)
+14. Riddles (the dialogue engine plus a data file of 300+ riddles)
+15. Balloon pop / bubble catch (reflex minigame)
+16. Dress-up/Decorate challenge (judged by the characters' personal tastes)
+Also add a "Game Night" event: scheduled whenever the characters decide it's time, where they play each other with a leaderboard and I can spectate with commentary.
+
+PHASE 15: SPELLS, MAGIC SYSTEM AND SPELLBOOK
+Core:
+- Characters are witches/wizards with a Magic stat set: mana (regenerates, faster when happy or well-rested), focus, and an affinity for each of 6 schools: Sparkle (light and charm), Mischief (pranks), Nature (plants, weather), Tinker (objects, movement), Dream (sleep, illusions), Star (power spells, unlocked later). Affinities depend on personality and grow with use.
+- Spells have a mana cost, cast time, cooldown, range, visual effect, sound, and tags. Spells follow a data file so thousands of effects can be built by combining an effect + modifier + element + target (for example, "bouncy" + "glitter" + "wave"), so new spells are cheap to add.
+- Casting is animated: wand/paw flourish, glowing runes in the air, a spoken incantation (from a procedural syllable generator so every character has its own spell-words), and a satisfying burst.
+- Spells can fizzle, backfire (harmlessly and funnily, like turning the caster's hat into a duck), or crit with a brighter effect. Skill grows with practice.
+
+Free-time magic (non-combat), and the AI casts by itself based on personality and mood:
+- Pranks on other characters (harmless and cute only): swap colours, a tiny hat appears, a giggle bubble, hiccups, wobbly walking, a confetti sneeze, floating upside down briefly, a tickle gust, a surprise sparkle shower, rainbow trails. Targets react by personality: laugh, retaliate with a counter-prank, sulk, or tell me. Pranks build rivalry and friendship scores, and repeated pranks the victim dislikes lead to a gentle "pranks war" mini event and a make-up scene.
+- Environment magic: grow flowers, make it rain or stop rain, light fireflies, levitate/juggle items, shrink/enlarge items, transform an item into another (links to /combine), conjure a picnic, build a bridge or blanket fort from spawned items, change the time of day briefly.
+- Magic requests: I can type "/cast <anything>" or ask in plain chat ("can you make it rain?") and the character interprets it. Unknown spells are tagged by AI once (effect, element, cost) with an offline keyword fallback, and cached, same as /spawn. Characters refuse or fizzle things that are inappropriate, in a cute way.
+- Characters teach each other spells they like. Spell-learning is visible: a student watches, practises with clumsy attempts, then succeeds.
+
+Spellbook UI:
+- A gorgeous book with pages for each school, locked silhouettes, spell lore, mastery stars, and a "recently used" tab. Page-turn animation and sound.
+- Spells and objects unlock through: the shop, quest rewards, mastery levels, discovering recipes, and rare events. Include 150+ spells at launch across all schools, plus 100+ magical objects (wands, hats, familiars, cauldrons, crystal balls, broomsticks, charms, potions, tomes) that give passive bonuses or cosmetic effects.
+- Equipment slots per character: hat, wand, charm, familiar. Each shows on the character.
+
+PHASE 16: PORTAL, MINIONS AND ARENA BATTLES (cozy co-op)
+Premise: the player opens star portals, and little mischief creatures called Gloomlings tumble out. The witches defeat them with magic, and the Gloomlings burst into confetti and star shards. Nobody dies.
+- /portal or a Portal button opens a swirling portal in the arena. I choose the wave size, the type of minions, and difficulty. Portals can be placed at the arena edge and closed when done.
+- Minions: design 20+ cute Gloomling types with distinct behaviours and weaknesses, for example: Puddle Pip (slow, splits when hit), Boop Bat (flies erratically), Grumble Rock (tanky, weak to Nature), Sock Sprite (steals items), Fizz Wisp (explodes into harmless sparkles), Mimic Mug (copies a spell), Snooze Slug (puts casters to sleep nearby), Chill Chum (freezes the ground). Minions are mischief-makers: they knock things over, steal items, and bump witches. Add mini-bosses every few waves and 5+ bosses with simple pattern-based phases (telegraphed attacks, a stagger window, finale burst).
+- Elements and weaknesses: Sparkle, Mischief, Nature, Tinker, Dream, Star. A simple rock-paper-scissors-style chart that the characters learn over time.
+- Witch AI in battle: each character fights in its own style (bold = frontline and big spells, shy = support and shields from the back, playful = tricky traps, tinker = turrets and gadgets). They coordinate: call out targets, combo spells, protect knocked-out friends, and banter during fights using the dialogue engine. They use mana wisely and run low and retreat if needed.
+- Knocked out, not dead: at 0 HP a witch goes "poof" into a sleepy dizzy-star state and curls up on the ground. She can be revived by another witch's heal spell, by me tapping her, or at the end of the round. If every witch is knocked out, the round ends gently ("The Gloomlings got sleepy and went home") with partial star shards rewarded. No penalty, no loss of items, and no stat drops.
+- How I help (I'm the "Star Keeper"): I'm not just watching.
+  - Tap or drag to point my witch's attention at a target.
+  - I get a Star Meter that charges as the fight goes, which I spend on boosts: a shield bubble, a healing rain, a lightning glow that makes all spells stronger, or freezing the minions.
+  - Spawn helpful items mid-fight (/spawn cushion, /spawn trampoline, /spawn lamp) and they interact with the fight by tags (cushion = softer knockouts, lamp = attracts Fizz Wisps, mirror = reflects spells).
+  - Place traps and barriers by dragging items.
+  - Type commands in plain language ("heal Mochi", "everyone, attack the rock") and they respond.
+- Wave structure: endless "Portal Mode" with scaling difficulty, plus a "Story Trials" mode with 30+ hand-designed levels with goals (protect the flower, survive 3 minutes, defeat a boss, rescue a lost item), 1-3 star ratings and replay.
+- Balancing: difficulty slider and an "Easy Cozy" mode (minions are slower, more shards, fewer knockouts). Fairness: always telegraph threats, avoid cheap hits, and keep battles under 3-5 minutes per round.
+- Feel: hit-stop, camera shake (respect the reduced-motion setting), floating damage numbers as cute shapes, combo counter, satisfying poof/confetti/shard-burst animations, and adaptive battle music that builds as the wave progresses (WebAudio).
+
+PHASE 17: STAR SHARDS ECONOMY AND SHOP
+- Defeated minions drop star shards (varied sizes and rare coloured shards). Shards also come from game wins, quests, daily visits, and achievements. They magnetise to the player with a satisfying collect sound and counter.
+- Shop (a cozy market stall run by a character, with its own personality and chatter, plus rotating daily stock): spells, spellbook pages, wands, hats, charms, familiars, arena decorations, cosmetics, new game boxes, new minion types, new portal themes, new witch characters, potions (temporary buffs), and consumable "star boosts".
+- Pricing curve designed so there's always something to buy and a big goal to save for. Each item has a rarity (common, sweet, shiny, legendary), a lore blurb, and preview. Buy confirmation with a cute animation. A wishlist and a "recently unlocked" shelf.
+- Items can be gifted to the characters, who react and have favourites. Familiars are tiny AI companions with their own small brains.
+- Earnable only through play: no real money, no timers that pressure me, no loot boxes.
+- Dedicated save data for shards, owned items and mastery, with versioned migrations. Cap shard overflow gracefully.
+
+PHASE 18: PROGRESSION AND POLISH
+- Witch levels: XP from fights and spells, new slots and abilities at levels, a gentle talent tree of 3 branches per character that matches her personality.
+- A "Grimoire of Achievements" for the whole addon (e.g., first prank, 10 wins at Connect 4, defeat a boss without any knockouts).
+- Daily and weekly cozy challenges with shard rewards.
+- Spectator mode for AI-only battles and games, with a speed toggle and a commentator character.
+- Replays and highlights: save the last battle's "best moment" and let me take photos in photo mode with effects.
+- Update the main menu with Games, Spellbook, Shop and Portal entries, and update the menu's background characters to occasionally play games or cast tiny spells.
+- Accessibility: colourblind-safe elemental icons (shapes as well as colours), full keyboard and touch support, simple one-button battle control, reduced-motion and calm-mode options, and adjustable text size.
+- Performance: cap simultaneous minions (around 25) and particles, use object pools, and auto-reduce effects if FPS drops. Test a full portal wave at phone size and fix any slowdowns.
+- A balance-simulation script (npm run sim-battles) that runs 1000 AI-only waves at different difficulties and prints win rates, average duration, and shard income, so you can tune the economy with numbers rather than guesswork. Also an npm run check-content script that verifies every spell, item, minion, and game has all required fields, art, sounds, and shop prices.
+
+QUALITY RULES FOR THIS ADD-ON
+- Games and magic must work with zero AI connection. AI only adds extra flavour (spell tagging, commentary, banter).
+- Every game must have tests for its rules (win detection, illegal moves, draws) before the AI is wired in.
+- Never let a character get stuck, trapped, or lose an item permanently. Add a "rescue" fallback that teleports a stuck character or item back to the arena centre.
+- No part of this addon is allowed to break old saves.
+
+### Build order decided
+Continue the original plan first (phases 9–13: living world, deeper interaction, goals, expression, depth), then the add-on phases 14–18 in order. One commit + 3-line summary per phase.
