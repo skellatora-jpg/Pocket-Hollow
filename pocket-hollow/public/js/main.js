@@ -1,45 +1,402 @@
-// Pocket Hollow — entry point (phase 1: arena, ambience, audio, one wandering friend)
-import { Renderer } from './render.js';
+// Pocket Hollow — game orchestrator: scenes (wake → intro → menu → game), loop, input, settings.
+import { Renderer, nightness } from './render.js';
 import { Particles } from './particles.js';
 import { AudioEngine } from './audio.js';
 import { World, makeCharacterData } from './world.js';
-
-const canvas = document.getElementById('game');
-const renderer = new Renderer(canvas);
-const particles = new Particles(renderer);
-const audio = new AudioEngine();
-const world = new World({ renderer, particles, audio });
-world.addCharacter(makeCharacterData({ species: 'puff', color: '#9fe3c8', name: 'Mochi' }));
+import { SpeechSystem } from './speech.js';
+import { UI, el } from './ui.js';
+import { SaveManager, loadSettings, saveSettings } from './save.js';
+import { Transitions } from './transitions.js';
+import { Menu } from './menu.js';
+import { rand, pick, clamp, chance, ease } from './util.js';
+import { drawEgg } from './character-art.js';
 
 const params = new URLSearchParams(location.search);
-let dayT = params.has('t') ? Number(params.get('t')) : (new Date().getHours() + new Date().getMinutes() / 60) / 24;
-const weather = params.get('weather') || 'clear';
 
-window.addEventListener('resize', () => renderer.resize());
-window.addEventListener('pointerdown', () => {
-  if (audio.unlock()) { audio.playMusic('menu'); audio.setAmbience({ crickets: 1, birds: 0.3 }); }
-}, { once: true });
+class Game {
+  constructor() {
+    this.canvas = document.getElementById('game');
+    this.settings = loadSettings();
+    this.renderer = new Renderer(this.canvas);
+    this.particles = new Particles(this.renderer);
+    this.audio = new AudioEngine();
+    this.world = new World({ renderer: this.renderer, particles: this.particles, audio: this.audio });
+    this.world.game = this;
+    this.ui = new UI(this);
+    this.speech = new SpeechSystem(this);
+    this.save = new SaveManager();
+    this.transitions = new Transitions();
+    this.timers = [];
+    this.scene = 'boot';
+    this.time = 0;
+    this.aiAvailable = false;
+    this.busy = false;
+    // Each launch the menu picks a random time of day and weather.
+    this.menuDayT = params.has('t') ? Number(params.get('t')) : rand(0, 1);
+    const wx = ['clear', 'clear', 'petals', 'rain', 'mist', 'snow'];
+    this.weather = params.get('weather') || pick(wx);
+    this.dayT = this.menuDayT;
 
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  try {
-    renderer.time += dt;
-    renderer.updateCamera(dt);
-    renderer.updateFireflies(dt);
-    world.update(dt);
-    particles.update(dt);
-    renderer.begin();
-    renderer.drawSky(dayT, weather);
-    renderer.drawArena(dayT);
-    world.draw(renderer.ctx);
-    particles.draw();
-    renderer.drawTint(dayT);
-    renderer.drawFireflies(dayT);
-    renderer.drawWeather(dt, weather);
-    renderer.drawVignette();
-  } catch (e) { console.error(e); }
-  requestAnimationFrame(frame);
+    this.save.load();
+    this.save.getLiveState = () => this.liveState();
+    this.populateWorld();
+    this.menu = new Menu(this);
+    this.buildChrome();
+    this.applySettings();
+    this.bindInput();
+    this.fps = { acc: 0, frames: 0, low: 0 };
+    this.last = performance.now();
+    requestAnimationFrame((t) => this.frame(t));
+    fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});
+    this.enterWake();
+    window.__phBooted = true;
+    window.__phOnRuntimeError = (e) => console.warn('[runtime]', e);
+  }
+
+  // ---------- world population ----------
+  populateWorld() {
+    this.world.characters = [];
+    const chars = this.save.data.characters || [];
+    for (const d of chars) this.world.addCharacter(d);
+    this.world.egg = chars.length ? null : this.makeEgg();
+  }
+  makeEgg() { return { kind: 'egg', x: 0, y: 0.05, t: 0, wobble: 0, glow: 0, crack: 0, awake: false }; }
+  liveState() {
+    return { characters: this.world.characters.map((c) => { c.data.pos = { x: +c.x.toFixed(3), y: +c.y.toFixed(3) }; return c.data; }) };
+  }
+
+  // ---------- chrome (persistent bits) ----------
+  buildChrome() {
+    this.muteBtn = el('button', { class: 'icon-btn corner-mute', 'aria-label': 'Mute', onclick: () => { this.setSetting('muted', !this.settings.muted); this.audio.sfx('tap'); } }, '🔊');
+    this.hud = el('div', { id: 'hud', class: 'hidden' },
+      el('button', { class: 'icon-btn hud-menu', 'aria-label': 'Back to the menu', onclick: () => this.backToMenu() }, '☰'));
+    this.wakeEl = el('button', { id: 'wake', class: 'wake-screen hidden', 'aria-label': 'Tap to wake up the hollow', onclick: () => this.wake() },
+      el('span', { class: 'wake-text' }, 'Tap to wake up the hollow'), el('span', { class: 'wake-sub' }, '🎧 cozier with sound on'));
+    this.introEl = el('div', { id: 'intro', class: 'hidden' },
+      el('div', { class: 'intro-title', 'aria-hidden': 'true' }, ...[...'Pocket Hollow'].map((c, i) => el('span', { style: { '--i': i } }, c === ' ' ? ' ' : c))),
+      el('button', { class: 'pill pill-ghost skip', onclick: () => this.finishIntro() }, 'Skip ›'));
+    this.ui.root.append(this.hud, this.wakeEl, this.introEl, this.muteBtn);
+  }
+
+  // ---------- settings ----------
+  setSetting(k, v) { this.settings[k] = v; saveSettings(this.settings); this.applySettings(); }
+  applySettings() {
+    const s = this.settings, root = document.documentElement;
+    this.audio.calm = !!s.calm;
+    this.audio.setVolumes({ music: s.music, sfx: s.sfx });
+    this.audio.setMuted(s.muted);
+    root.style.setProperty('--text-scale', s.textSize);
+    root.dataset.reducedMotion = String(!!s.reducedMotion);
+    root.dataset.palette = s.cbPalette ? 'cb' : 'default';
+    this.renderer.setLowFx(!!s.lowFx || this.fpsLow);
+    this.particles.setLow(!!s.lowFx || this.fpsLow);
+    this.particles.reduced = !!s.reducedMotion;
+    this.muteBtn.textContent = s.muted ? '🔇' : '🔊';
+    this.muteBtn.setAttribute('aria-label', s.muted ? 'Unmute' : 'Mute');
+    this.muteBtn.setAttribute('aria-pressed', String(!!s.muted));
+  }
+
+  // ---------- timers ----------
+  after(sec, fn) { this.timers.push({ t: sec, fn }); }
+  runTimers(dt) {
+    if (!this.timers.length) return;
+    const due = [];
+    for (const t of this.timers) { t.t -= dt; if (t.t <= 0) due.push(t); }
+    if (due.length) { this.timers = this.timers.filter((t) => t.t > 0); for (const t of due) { try { t.fn(); } catch (e) { console.error(e); } } }
+  }
+
+  // ---------- scenes ----------
+  enterWake() {
+    this.scene = 'wake';
+    this.renderer.setCamera('wake');
+    const c = this.world.characters[0];
+    if (c) { c.x = 0; c.y = 0.05; c.forcedSleep = true; }
+    for (const o of this.world.characters.slice(1)) o.forcedSleep = true;
+    if (this.world.egg) { this.world.egg.awake = false; this.world.egg.x = 0; this.world.egg.y = 0.05; }
+    this.wakeEl.classList.remove('hidden');
+    setTimeout(() => this.wakeEl.focus({ preventScroll: true }), 100);
+  }
+  wake() {
+    if (this.scene !== 'wake') return;
+    this.scene = 'waking';
+    this.audio.unlock();
+    this.applySettings();
+    this.audio.sfx('wake');
+    this.audio.playMusic('menu', 3);
+    this.updateAmbience();
+    this.wakeEl.classList.add('fade');
+    setTimeout(() => this.wakeEl.classList.add('hidden'), 700);
+    const cs = this.world.characters;
+    cs.forEach((c, i) => this.after(0.15 + i * 0.25, () => { c.forcedSleep = false; c.anim.sleeping = false; c.setEmotion('surprised', 0.9); c.jump(0.5); c.emote('!'); this.particles.burst('sparkle', c.x, c.y, 0.15, 8, { color: '#ffe39b' }); }));
+    if (this.world.egg) { const e = this.world.egg; e.awake = true; e.wobble = 1; e.glow = 1; this.particles.burst('sparkle', e.x, e.y, 0.1, 10, { color: '#ffe39b' }); this.audio.sfx('squeak'); }
+    this.after(1.4, () => {
+      if (!this.save.data.introSeen && !params.has('nointro')) this.transitions.run('iris', () => this.startIntro());
+      else this.transitions.run('iris', () => this.enterMenu());
+    });
+  }
+  startIntro() {
+    this.scene = 'intro'; this.introT = 0; this.introCues = {};
+    this.menu.hide(); this.hud.classList.add('hidden');
+    this.introEl.classList.remove('hidden', 'show-title');
+    setTimeout(() => this.introEl.querySelector('.skip').focus({ preventScroll: true }), 100);
+  }
+  finishIntro() {
+    if (this.scene !== 'intro' || this.transitions.busy) return;
+    this.save.data.introSeen = true; this.save.write(true);
+    this.transitions.run('iris', () => { this.introEl.classList.add('hidden'); this.enterMenu(); });
+  }
+  replayIntro() {
+    while (this.ui.closeTopModal());
+    this.transitions.run('petals', () => this.startIntro());
+  }
+  enterMenu() {
+    this.scene = 'menu';
+    this.dayT = this.menuDayT;
+    this.renderer.setCamera('menu');
+    this.hud.classList.add('hidden');
+    this.speech.clear();
+    for (const c of this.world.characters) { c.forcedSleep = false; c.anim.sleeping = false; }
+    this.menu.show();
+    this.audio.playMusic('menu', 3);
+    this.updateAmbience();
+    this.busy = false;
+  }
+  play() {
+    if (this.scene !== 'menu' || this.busy) return;
+    this.busy = true;
+    this.audio.sfx('play');
+    for (const c of this.world.characters) { c.cheer(); }
+    if (this.world.egg) { this.world.egg.wobble = 1; }
+    this.menu.floatAway();
+    this.speech.clear();
+    this.renderer.setCamera('game', 2.1);
+    this.audio.playMusic(nightness(this.clockDayT()) > 0.6 ? 'night' : 'game', 3.5);
+    this.after(2.1, () => { this.menu.hide(); this.enterGame(); });
+  }
+  enterGame() {
+    this.scene = 'game';
+    this.busy = false;
+    this.hud.classList.remove('hidden');
+    this.updateAmbience();
+    if (!this.world.characters.length) { this.startHatch(); return; }
+    const c = this.world.characters[0];
+    c.moveTo(0, 0.32, 0.32);
+    this.waitArrive(c, () => { c.facing = 1; c.lookAt(c.x, c.y + 1, 2); c.jump(0.45); this.speech.say(c, pick(GREETINGS).replace('{name}', c.name), 'happy'); });
+    this.save.data.stats.sessions++;
+  }
+  waitArrive(c, fn, max = 4) {
+    let t = 0;
+    const tick = () => { if (c.arrived() || t > max) fn(); else { t += 0.1; this.after(0.1, tick); } };
+    tick();
+  }
+  backToMenu() {
+    if (this.scene !== 'game' || this.transitions.busy) return;
+    this.save.write(true);
+    this.transitions.run('petals', () => this.enterMenu(), { dur: 0.8 });
+  }
+  async newGame() {
+    if (this.busy) return;
+    if (this.save.hasSave()) {
+      let ans = await this.ui.confirm('Start a new hollow?', 'Are you sure? Your friends will miss you! Starting fresh lets them drift off to a faraway garden.', [
+        { label: '💾 Export save first', value: 'export', cls: 'pill-mint' }, { label: 'Start fresh', value: 'yes', cls: 'pill-rose' }, { label: 'Never mind', value: null, cls: 'pill-cream' }]);
+      if (ans === 'export') {
+        this.save.exportFile();
+        ans = await this.ui.confirm('Saved! Start fresh now?', 'Your save file is downloading. You can import it again from Settings any time.', [{ label: 'Start fresh', value: 'yes', cls: 'pill-rose' }, { label: 'Never mind', value: null, cls: 'pill-cream' }], '💾');
+      }
+      if (ans !== 'yes') return;
+    }
+    this.save.reset();
+    this.populateWorld();
+    this.menu.refresh();
+    this.play();
+  }
+  deleteSave() { this.save.deleteAll(); this.populateWorld(); this.menu.refresh(); }
+  async importSave(file) { await this.save.importFile(file); this.populateWorld(); this.menu.refresh(); }
+
+  // ---------- hatching a new friend ----------
+  startHatch() {
+    const e = this.world.egg || (this.world.egg = this.makeEgg());
+    e.x = 0; e.y = 0.15; e.awake = true;
+    this.hatch = { t: 0, popped: false };
+  }
+  updateHatch(dt) {
+    const H = this.hatch; if (!H) return;
+    const e = this.world.egg; H.t += dt;
+    if (!e) { this.hatch = null; return; }
+    if (H.t > 1 && H.t < 3.6) {
+      e.crack = clamp((H.t - 1) / 2.4); e.glow = e.crack;
+      if (Math.floor(H.t * 2.5) !== Math.floor((H.t - dt) * 2.5)) { e.wobble = 0.6 + e.crack * 0.6; this.audio.sfx('squeak', { pitch: 0.9 + e.crack * 0.5 }); }
+    }
+    e.wobble = Math.max(0, e.wobble - dt * 1.5);
+    if (H.t >= 3.6 && !H.popped) {
+      H.popped = true;
+      this.world.egg = null;
+      const data = makeCharacterData({ extra: this.newCharacterExtras?.() });
+      const c = this.world.addCharacter(data);
+      c.x = e.x; c.y = e.y; c.scaleIn = 0.2; c.jump(0.7); c.setEmotion('surprised', 1.2);
+      this.particles.burst('sparkle', c.x, c.y, 0.1, 22, { color: '#ffe39b', speed: 0.5 });
+      this.particles.burst('confetti', c.x, c.y, 0.15, 18, { color: '#ffb3c7', gravity: 1.2, life: 1.8 });
+      this.particles.spawn('pop', c.x, c.y, 0.08, { vx: 0, vy: 0, vz: 0, life: 0.6, size: 0.05, color: '#fff1dc' });
+      this.audio.sfx('hatch');
+      this.renderer.shake = 4;
+      this.save.data.created = Date.now();
+      this.save.write(true);
+      this.after(1.3, () => this.speech.say(c, '…!', 'surprised', { hold: 0.8 }));
+      this.after(2.8, () => { c.setEmotion('happy', 2); this.speech.say(c, `Oh! Hello. I'm ${c.name}. Is this… home?`, 'happy'); this.onHatched?.(c); });
+      this.after(5, () => { this.hatch = null; });
+    }
+  }
+
+  // ---------- easter eggs ----------
+  danceParty(dur = 6) { for (const c of this.world.characters) c.dance(dur); this.audio.sfx('giggle'); if (this.world.egg) this.world.egg.wobble = 1.2; }
+  secretSurprise() {
+    this.ui.toast('The moon winked at you 🌙', { icon: '✨', ms: 3500 });
+    this.audio.sfx('hatch');
+    for (let i = 0; i < 40; i++) this.after(i * 0.06, () => this.particles.spawn('sparkle', rand(-1.1, 1.1), rand(-0.8, 0.8), rand(1.2, 1.8), { vz: -0.7, vx: 0.15, vy: 0, life: 2.6, size: 0.04, color: pick(['#ffe39b', '#fff1dc', '#ffb3c7', '#9fe3c8']) }));
+    for (const c of this.world.characters) { c.lookAt(c.x, c.y - 1, 3); this.after(0.8, () => c.cheer()); }
+    if (this.world.egg) this.world.egg.wobble = 1.5;
+  }
+
+  // ---------- input ----------
+  bindInput() {
+    const cv = this.canvas;
+    cv.addEventListener('pointerdown', (e) => { try { this.onPointerDown(e); } catch (err) { console.error(err); } });
+    cv.addEventListener('pointermove', (e) => { try { this.onPointerMove(e); } catch (err) { console.error(err); } });
+    addEventListener('pointerup', (e) => { try { this.onPointerUp?.(e); } catch (err) { console.error(err); } });
+    addEventListener('resize', () => this.renderer.resize());
+    window.visualViewport?.addEventListener('resize', () => this.renderer.resize());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.save.write(true); });
+    addEventListener('pagehide', () => this.save.write(true));
+    document.addEventListener('keydown', (e) => {
+      if (this.scene === 'intro' && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); this.finishIntro(); }
+    });
+  }
+  onPointerDown(e) {
+    const x = e.clientX, y = e.clientY;
+    if (this.scene === 'wake') { this.wake(); return; }
+    if (this.scene === 'intro') return;
+    const egg = this.world.egg;
+    if (egg) {
+      const p = this.renderer.project(egg.x, egg.y);
+      if (Math.hypot(x - p.x, y - (p.y - p.s * 0.085)) < p.s * 0.11) {
+        egg.wobble = 1.2; this.audio.sfx('squeak', { pitch: rand(0.9, 1.3) }); this.particles.burst('sparkle', egg.x, egg.y, 0.15, 6, { color: '#fff1dc' });
+        return;
+      }
+    }
+    const c = this.world.characterAt(x, y);
+    if (c) { this.petCharacter?.(c, x, y) ?? this.simplePet(c); return; }
+    if (this.scene === 'game' || this.scene === 'menu') this.tapGround?.(x, y);
+  }
+  onPointerMove(e) {
+    const c = this.world.characterAt(e.clientX, e.clientY);
+    this.canvas.style.cursor = c ? 'grab' : 'default';
+  }
+  simplePet(c) {
+    c.setEmotion('love', 1.4); c.kick(0.82);
+    this.audio.sfx('squeak', { pitch: c.look.voice });
+    for (let i = 0; i < 3; i++) this.particles.spawn('heart', c.x + rand(-0.04, 0.04), c.y, 0.2, { vz: 0.25, life: 1.4, size: 0.03 });
+  }
+
+  // ---------- time / ambience ----------
+  clockDayT() {
+    if (params.has('t')) return Number(params.get('t'));
+    const d = new Date(); return (d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600) / 24;
+  }
+  updateAmbience() {
+    const n = nightness(this.dayT);
+    this.audio.setAmbience({ rain: this.weather === 'rain' ? 1 : 0, crickets: n > 0.5 && this.weather !== 'rain' && this.weather !== 'snow' ? 1 : 0, birds: n < 0.4 && this.weather !== 'rain' ? 1 : 0, wind: this.weather === 'mist' || this.weather === 'snow' ? 1 : 0.2 });
+    this.world.wind = this.weather === 'rain' ? 0.6 : this.weather === 'mist' ? 0.4 : 0.2;
+  }
+
+  // ---------- loop ----------
+  frame(now) {
+    let dt = (now - this.last) / 1000; this.last = now;
+    if (!(dt > 0)) dt = 0.016;
+    const rawDt = dt; dt = Math.min(dt, 0.05);
+    try {
+      this.time += dt;
+      this.monitorFps(rawDt);
+      this.ui.pollGamepad();
+      this.runTimers(dt);
+      if (this.scene === 'menu') { this.menuDayT = (this.menuDayT + dt / 480) % 1; this.dayT = this.menuDayT; }
+      else if (this.scene === 'game') this.dayT = this.clockDayT();
+      if (Math.floor(this.time / 5) !== Math.floor((this.time - dt) / 5)) this.updateAmbience();
+      const r = this.renderer;
+      r.time += dt; r.updateCamera(dt); r.updateFireflies(dt);
+      if (this.world.egg) this.world.egg.wobble = Math.max(0, this.world.egg.wobble - dt * 1.2);
+      this.updateHatch(dt);
+      this.world.update(dt);
+      this.particles.update(dt);
+      this.speech.update(dt);
+      this.menu.update(dt);
+      this.onUpdate?.(dt);
+      r.begin();
+      if (this.scene === 'intro') this.drawIntro(dt);
+      else this.drawWorld(dt);
+      this.save.tick();
+    } catch (e) {
+      console.error(e);
+      this.errorCount = (this.errorCount || 0) + 1;
+      if (this.errorCount > 30) window.__phShowError?.(e && (e.stack || e.message));
+    }
+    try { this.transitions.update(rawDt > 0.1 ? 0.016 : rawDt); } catch (e) { console.error(e); }
+    requestAnimationFrame((t) => this.frame(t));
+  }
+  drawWorld(dt) {
+    const r = this.renderer, ctx = r.ctx;
+    r.drawSky(this.dayT, this.weather);
+    r.drawArena(this.dayT, this.arenaSkin || 'moss');
+    this.world.draw(ctx);
+    this.particles.draw();
+    r.drawTint(this.dayT);
+    r.drawFireflies(this.dayT);
+    r.drawWeather(dt, this.weather, this.settings.calm ? 0.5 : 1);
+    this.speech.draw(ctx, r);
+    this.onDrawOverlay?.(ctx);
+    r.drawVignette();
+  }
+  drawIntro(dt) {
+    const r = this.renderer, ctx = r.ctx, w = r.w, h = r.h;
+    const t = (this.introT += dt);
+    ctx.fillStyle = '#120a1a'; ctx.fillRect(0, 0, w, h);
+    const cue = (k, at, fn) => { if (t >= at && !this.introCues[k]) { this.introCues[k] = 1; fn(); } };
+    cue('c1', 0.8, () => this.audio.sfx('chime'));
+    cue('c2', 3.8, () => this.audio.sfx('sparkle'));
+    cue('c3', 5.6, () => this.audio.sfx('squeak'));
+    cue('c4', 6.2, () => { this.audio.sfx('hatch'); this.introEl.classList.add('show-title'); });
+    // the egg
+    const ea = ease.outCubic(clamp((t - 3.2) / 2));
+    const cx = w / 2, cy = h * 0.62, S = Math.min(w, h) * 1.4;
+    if (ea > 0) {
+      ctx.globalAlpha = ea;
+      const glow = clamp((t - 4.2) / 1.5);
+      drawEgg(ctx, { x: cx, y: cy, s: S }, t, { glow: glow * (0.8 + 0.2 * Math.sin(t * 3)), wobble: t > 5.4 && t < 6.6 ? 0.8 : 0.05, awake: t > 6.2 });
+      ctx.globalAlpha = 1;
+    }
+    // one firefly drifting in
+    const ft = clamp((t - 0.6) / 4.2), fe = ease.inOutSine(ft);
+    const fx = w * (0.1 + 0.4 * fe) + Math.sin(t * 2.1) * 24 * (1 - fe);
+    const fy = h * (0.75 - 0.32 * fe) + Math.cos(t * 1.7) * 30 * (1 - fe) - (t > 4.8 ? Math.sin((t - 4.8) * 1.3) * 18 : 0);
+    const fa = clamp((t - 0.6) / 0.8);
+    const spr = r.glowSprite('#f4ffb0');
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = fa * (0.7 + 0.3 * Math.sin(t * 4));
+    const fr = Math.min(w, h) * (0.035 + 0.02 * Math.sin(t * 3));
+    ctx.drawImage(spr, fx - fr, fy - fr, fr * 2, fr * 2); ctx.restore();
+    if (t > 10.2) this.finishIntro();
+  }
+  monitorFps(dt) {
+    const f = this.fps; f.acc += dt; f.frames++;
+    if (f.acc >= 3) {
+      const fps = f.frames / f.acc; f.acc = 0; f.frames = 0; this.lastFps = fps;
+      if (!document.hidden && this.scene !== 'wake') {
+        if (fps < 42) f.low++; else f.low = Math.max(0, f.low - 1);
+        if (f.low >= 2 && !this.fpsLow) { this.fpsLow = true; this.applySettings(); console.info('Pocket Hollow: switching to lighter effects for smoothness'); }
+      }
+    }
+  }
 }
-window.__phBooted = true;
-requestAnimationFrame(frame);
+
+const GREETINGS = ['Hi hi! You\'re here!', 'Oh! There you are!', 'Hello again, friend!', 'Yay, company!', 'I was hoping you\'d come.', 'Welcome back to the hollow!'];
+
+try { window.__ph = new Game(); }
+catch (e) { console.error(e); window.__phShowError?.(e && (e.stack || e.message)); }

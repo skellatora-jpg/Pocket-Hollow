@@ -12,7 +12,7 @@ export const INK = '#2b1d33';
  * a: { squash, lean, facing, lookX, lookY, blink, eyes, mouth, blush, z, walk, arm, sleeping, scale }
  */
 export function drawCharacter(ctx, look, a, p, opts = {}) {
-  const S = (a.scale ?? 1) * p.s;
+  const S = (a.scale ?? 1) * p.s * (opts.charScale || 1);
   const rb = 0.1 * S;                       // base body radius in px
   const sq = a.squash ?? 1;                    // vertical squash (1 = round)
   const W = rb * (1 / Math.sqrt(sq)) * (look.species === 'drop' ? 0.94 : 1);
@@ -256,7 +256,7 @@ function drawFace(ctx, look, a, fx, cy, W, H, lw, line) {
 
 /** A sleepy mystery egg (menu for new players, hatching). */
 export function drawEgg(ctx, p, t, opts = {}) {
-  const S = p.s * (opts.scale || 1);
+  const S = p.s * (opts.scale || 1) * (opts.charScale || 1);
   const w = S * 0.065, h = S * 0.085;
   const wob = opts.wobble || 0;
   const cx = p.x, by = p.y;
@@ -269,13 +269,16 @@ export function drawEgg(ctx, p, t, opts = {}) {
     g.addColorStop(0, `rgba(255,236,200,${0.5 * opts.glow})`); g.addColorStop(1, 'rgba(255,236,200,0)');
     ctx.fillStyle = g; ctx.fillRect(cx - h * 2.4, cy - h * 2.4, h * 4.8, h * 4.8); ctx.restore();
   }
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - h);
-  ctx.bezierCurveTo(cx + w * 0.75, cy - h, cx + w, cy - h * 0.1, cx + w, cy + h * 0.25);
-  ctx.bezierCurveTo(cx + w, cy + h * 0.8, cx + w * 0.5, cy + h, cx, cy + h);
-  ctx.bezierCurveTo(cx - w * 0.5, cy + h, cx - w, cy + h * 0.8, cx - w, cy + h * 0.25);
-  ctx.bezierCurveTo(cx - w, cy - h * 0.1, cx - w * 0.75, cy - h, cx, cy - h);
-  ctx.closePath();
+  const eggPath = () => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h);
+    ctx.bezierCurveTo(cx + w * 0.75, cy - h, cx + w, cy - h * 0.1, cx + w, cy + h * 0.25);
+    ctx.bezierCurveTo(cx + w, cy + h * 0.8, cx + w * 0.5, cy + h, cx, cy + h);
+    ctx.bezierCurveTo(cx - w * 0.5, cy + h, cx - w, cy + h * 0.8, cx - w, cy + h * 0.25);
+    ctx.bezierCurveTo(cx - w, cy - h * 0.1, cx - w * 0.75, cy - h, cx, cy - h);
+    ctx.closePath();
+  };
+  eggPath();
   const eg = ctx.createLinearGradient(cx - w, cy - h, cx + w, cy + h);
   eg.addColorStop(0, '#fff6ea'); eg.addColorStop(1, '#f3d9f0');
   ctx.fillStyle = eg; ctx.fill();
@@ -285,7 +288,7 @@ export function drawEgg(ctx, p, t, opts = {}) {
   ctx.fillStyle = 'rgba(159,227,200,0.6)';
   ctx.beginPath(); ctx.ellipse(cx, cy + h * 0.25, w * 1.2, h * 0.12, 0, 0, TAU); ctx.fill();
   ctx.restore();
-  ctx.lineWidth = Math.max(2, w * 0.14); ctx.strokeStyle = '#7a5a8e'; ctx.stroke();
+  eggPath(); ctx.lineWidth = Math.max(2, w * 0.14); ctx.strokeStyle = '#7a5a8e'; ctx.stroke();
   // sleepy face
   ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.5, w * 0.09); ctx.lineCap = 'round';
   if (opts.awake) {

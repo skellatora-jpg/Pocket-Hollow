@@ -101,6 +101,8 @@ export class Renderer {
     const base = portrait ? Math.min(this.w * 0.46, this.h * 0.4) : Math.min(this.w * 0.36, this.h * 0.62);
     return base * this.cam.zoom;
   }
+  /** Characters read a bit bigger on tall phone screens. */
+  get charScale() { return this.h > this.w * 1.1 ? 1.35 : 1; }
   project(x, y, z = 0) {
     const R = this.R;
     const sx = this.w * this.cam.cx + x * R + (this.shake ? Math.sin(this.time * 70) * this.shake : 0);

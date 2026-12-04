@@ -121,3 +121,14 @@ QUALITY RULES
 
 - Project lives in `pocket-hollow/` (the repository root holds an older, unrelated project which is left untouched).
 - Phase 1 ✅ arena (floating moss island, glowing rim, swaying grass, rim flowers), sky + hills + moon/sun, fireflies, weather FX, day/night tint, vignette, pooled particles, procedural characters (6 species), WebAudio engine (music-box generator, ambience, sfx), one wandering friend.
+
+## Reference video notes (user-supplied inspiration clip, mid-build)
+A small cloaked girl in a minimal circular arena, "an AI that lives in" it. Things to carry over (keeping our plum night-garden look, not the white style):
+- Noticing new things: a "?" pops over her head, she says "what's that?", turns and walks over, inspects.
+- She picks up small items (balls) and carries/holds them; items can be pushed and roll.
+- Reacting to the player moving things: "you're not supposed to do that", "are you alive?", "then why are you moving?", "do it again" (+ heart).
+- Object permanence humour: an item vanishes -> "where did it go?"; replaced by an identical one -> "but it's not", "but it's different", "I don't know". Items need individual identity, characters remember *which* one they held.
+- "can I keep this one?" -> treasured items; happy music note + heart.
+- Short, lowercase, deadpan lines ("no.", "i'm play!", "that's not"); empty "..." thinking bubbles; quick "?" / "!" emote pops.
+- Camera gently pushes in on the character while she talks.
+- Phase 2 ✅ tap-to-wake (unlocks audio), 10s skippable first-launch intro, living menu (random time/weather, cinematic camera, bobbing title with hover sparkles, pill buttons, keyboard/gamepad focus nav), iris + petal transitions, Play camera glide + music crossfade, egg hatching for new players, New Game confirm with export, Settings / Collection / Gallery / About dialogs, easter eggs (title ×5 = dance, type "moonbeam"), tips, Today-in-Hollow line, persistent mute. Test: `npm test` (Playwright, desktop + phone, screenshots in shots/).

@@ -43,6 +43,24 @@ export class Character {
     this.time = rand(0, 10);
     this.brain = null; // attached in phase 3
     this.scaleIn = 1;
+    this.action = null;       // short scripted override: dance, yawn, wake...
+    this.forcedSleep = false; // wake screen / naps
+    this.zzzT = 0;
+  }
+
+  // ---- scripted actions ----
+  yawn() { if (this.action || this.anim.sleeping) return; this.action = { type: 'yawn', t: 0, dur: 1.8 }; this.setEmotion('yawn', 1.8); this.stop(); this.world.audio?.sfx('yawn', { pitch: this.look.voice }); }
+  dance(dur = 5) { this.forcedSleep = false; this.anim.sleeping = false; this.action = { type: 'dance', t: 0, dur, beat: 0 }; this.setEmotion('joy', dur); this.stop(); }
+  cheer() { this.action = { type: 'cheer', t: 0, dur: 1.4 }; this.setEmotion('joy', 1.6); this.jump(0.6); }
+  emote(sym, color = '#fff1dc') { this.world.particles?.spawn('note', this.x + 0.03, this.y, 0.32 * (this.anim.scale || 1), { text: sym, vz: 0.12, vx: 0, vy: 0, life: 1.3, color, size: 0.05 }); }
+  updateAction(dt) {
+    const A = this.action; A.t += dt;
+    if (A.type === 'dance') {
+      A.beat -= dt;
+      if (A.beat <= 0) { A.beat = 0.48; this.jump(0.34); this.facing *= -1; if (Math.random() < 0.6) this.emote(Math.random() < 0.5 ? '♪' : '♫', ['#ffe39b', '#ffb3c7', '#9fe3c8'][Math.floor(Math.random() * 3)]); }
+      this.armTarget = 1; this.anim.leanExtra = Math.sin(A.t * 6.5) * 0.25;
+    } else if (A.type === 'cheer') { this.armTarget = 1; }
+    if (A.t >= A.dur) { this.action = null; this.anim.leanExtra = 0; this.armTarget = 0; if (A.type !== 'yawn') this.setEmotion('happy', 1.5); }
   }
   get name() { return this.data.name; }
   get look() { return this.data.look; }
@@ -131,6 +149,12 @@ export class Character {
     this.scaleIn = damp(this.scaleIn, 1, 6, dt);
     a.scale = this.scaleIn;
     // --- behaviour ---
+    if (this.forcedSleep) {
+      a.sleeping = true; this.stop();
+      this.zzzT -= dt; if (this.zzzT <= 0) { this.zzzT = 1.1; this.world.particles?.spawn('zzz', this.x + 0.04, this.y, 0.2, { vz: 0.1, vx: 0.03, vy: 0, life: 2.2, size: 0.035 }); }
+      return;
+    }
+    if (this.action) { this.updateAction(dt); return; }
     if (this.brain) this.brain.update(dt); else this.simpleWander(dt);
   }
 
@@ -157,13 +181,13 @@ export class Character {
 
   containsScreen(px, py, renderer) {
     const p = renderer.project(this.x, this.y, this.anim.z);
-    const S = p.s * 0.1 * (this.anim.scale || 1);
+    const S = p.s * 0.1 * (this.anim.scale || 1) * renderer.charScale;
     return Math.hypot(px - p.x, (py - (p.y - S)) * 0.9) < S * 1.35;
   }
 
   draw(ctx, renderer) {
     const p = renderer.project(this.x, this.y);
-    drawCharacter(ctx, this.look, this.anim, p);
+    drawCharacter(ctx, this.look, this.anim, p, { charScale: renderer.charScale });
   }
 }
 
@@ -226,13 +250,13 @@ export class World {
     if (this.egg) list.push(this.egg);
     list.sort((a, b) => a.y - b.y);
     // shadows first (so they never overlap bodies)
-    for (const c of this.characters) r.drawShadow(c.x, c.y, 0.1 * (c.anim.scale || 1), 0.32, c.anim.z * 3);
+    for (const c of this.characters) r.drawShadow(c.x, c.y, 0.1 * (c.anim.scale || 1) * r.charScale, 0.32, c.anim.z * 3);
     for (const it of this.items) it.drawShadow?.(r);
     if (this.egg) r.drawShadow(this.egg.x, this.egg.y, 0.06, 0.3);
     const pushers = this.characters;
     for (const o of list) {
       if (o.kind === 'tuft') r.drawTuft(o, this.wind, pushers);
-      else if (o === this.egg) drawEgg(ctx, r.project(o.x, o.y), o.t, o);
+      else if (o === this.egg) drawEgg(ctx, r.project(o.x, o.y), o.t, { ...o, charScale: r.charScale });
       else o.draw(ctx, r);
     }
     r.drawRimDecor(false);
