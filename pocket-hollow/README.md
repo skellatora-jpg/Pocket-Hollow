@@ -34,5 +34,8 @@ Characters are built from primitives in `public/js/character-art.js`. Each witch
 - Names that aren't in the catalogue: fuzzy/plural/alias match → the head noun ("chocolate cake" → cake) → AI tagging via `/api/tag` when a key is set → keyword guesses. Results are cached in localStorage. Unsuitable requests get a gentle no (blocklist in `catalogue.js`).
 - Reaction lines are the `react_*` groups in `dialogue-data/reactions-*.js`.
 
+## Settings worth knowing
+Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.
+
 ## Tests
 `npm test` runs Playwright scenarios at desktop and phone sizes and saves screenshots to `shots/`.

@@ -271,4 +271,48 @@ export default [
       await page.keyboard.press('Escape');
     },
   },
+  {
+    name: 'p8-polish',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot }) {
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      // first hint: pat her
+      await page.waitForSelector('.hint', { timeout: 60000 });
+      const h1 = await page.innerText('.hint');
+      console.log('      hint:', h1.replace(/\s+/g, ' '));
+      if (!/pat/.test(h1)) throw new Error('first hint should be about petting: ' + h1);
+      await shot('hint');
+      // petting completes it, then the chat hint follows
+      const c = await page.evaluate(() => { const g = window.__ph, ch = g.world.characters[0]; const p = g.renderer.project(ch.x, ch.y, ch.headHeight * 0.5); return [p.x, p.y]; });
+      await page.mouse.click(c[0], c[1]);
+      await page.waitForFunction(() => window.__ph.save.data.flags.hints?.pet, null, { timeout: 20000 });
+      await page.waitForFunction(() => /hello/i.test(document.querySelector('.hint')?.innerText || ''), null, { timeout: 60000 });
+      await page.click('.hint-x');
+      await page.waitForFunction(() => window.__ph.save.data.flags.hints?.chat, null, { timeout: 5000 });
+      // a broken thing in the world must not take the game down
+      const t0 = await page.evaluate(() => { const g = window.__ph; g.world.items.push({ kind: 'junk', dead: false, update() { throw new Error('test junk'); }, sync() { throw new Error('test junk'); } }); return g.time; });
+      await wait(1500);
+      const st = await page.evaluate(() => { const g = window.__ph; g.world.items = g.world.items.filter((i) => i.kind !== 'junk'); return { t: g.time, err: !document.getElementById('error-screen').hidden }; });
+      if (st.err || !(st.t > t0)) throw new Error('game stalled or showed error screen on a recoverable error');
+      // screen readers hear about spawns
+      await page.fill('.chat-input', '/spawn 2 teddy bears'); await page.press('.chat-input', 'Enter'); await wait(1500);
+      const live = await page.evaluate(() => document.getElementById('sr-live').textContent);
+      console.log('      announced:', live);
+      if (!/teddy/.test(live)) throw new Error('spawn not announced: ' + live);
+      // phone: nothing sticks out sideways
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (wide > 1) throw new Error('page scrolls sideways by ' + wide + 'px');
+      // reduced motion + lighter effects can be switched on without trouble
+      await page.evaluate(() => { const g = window.__ph; g.settings.reducedMotion = true; g.settings.lowFx = true; g.applySettings(); });
+      await page.fill('.chat-input', '/spawn 3 balloons'); await page.press('.chat-input', 'Enter'); await wait(2000);
+      const cap = await page.evaluate(() => window.__ph.items.cap);
+      if (cap !== 24) throw new Error('item cap not lowered with lighter effects: ' + cap);
+      console.log('      fps:', await page.evaluate(() => Math.round(window.__ph.lastFps || 0)));
+      await page.evaluate(() => document.activeElement.blur());
+      await shot('polish');
+    },
+  },
 ];

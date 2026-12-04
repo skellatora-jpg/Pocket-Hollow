@@ -18,6 +18,7 @@ import { ensureMemory, remember, applyTimeAway, pickCallback, markCallbackUsed }
 import { timeAgoText } from './util.js';
 import { installItems } from './item-play.js';
 import { Social, relation, friendLabel } from './social.js';
+import { Hints } from './hints.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -55,6 +56,7 @@ class Game {
     try { installItems(this); } catch (e) { console.error('items', e); }
     this.social = new Social(this);
     this.friendLabel = friendLabel; this.relation = relation;
+    this.hints = new Hints(this);
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
@@ -64,7 +66,11 @@ class Game {
     this.enterWake();
     if (params.get('scene') === 'game') this.debugEnterGame();
     window.__phBooted = true;
-    window.__phOnRuntimeError = (e) => console.warn('[runtime]', e);
+    window.__phOnRuntimeError = (e) => {
+      console.warn('[runtime]', e);
+      // one gentle note per minute, never a crash
+      if (this.scene === 'game' && (!this.lastErrToast || Date.now() - this.lastErrToast > 60000)) { this.lastErrToast = Date.now(); try { this.ui.toast('Something wobbled, but everyone is fine 🌿', { icon: '🍃' }); } catch { /* */ } }
+    };
   }
 
   /** Test/dev shortcut: ?scene=game[&cam=closeup] jumps straight into the garden. */
@@ -143,6 +149,7 @@ class Game {
     root.dataset.palette = s.cbPalette ? 'cb' : 'default';
     this.renderer.setLowFx(!!s.lowFx || this.fpsLow);
     this.particles.setLow(!!s.lowFx || this.fpsLow);
+    if (this.items) this.items.cap = s.lowFx || this.fpsLow ? 24 : 40;
     this.particles.reduced = !!s.reducedMotion;
     this.muteBtn.textContent = s.muted ? '🔇' : '🔊';
     this.muteBtn.setAttribute('aria-label', s.muted ? 'Unmute' : 'Mute');
@@ -541,6 +548,7 @@ class Game {
       if (this.scene === 'game' && Math.floor(this.time * 2) !== Math.floor((this.time - dt) * 2)) this.renderStatus();
       if (this.scene === 'game') this.chat.update(dt);
       try { this.social.update(dt); } catch (e) { console.warn('social', e); }
+      try { this.hints.update(dt); } catch (e) { console.warn('hints', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);
@@ -548,8 +556,9 @@ class Game {
       this.save.tick();
     } catch (e) {
       console.error(e);
-      this.errorCount = (this.errorCount || 0) + 1;
-      if (this.errorCount > 30) window.__phShowError?.(e && (e.stack || e.message));
+      const now = performance.now();
+      this.errTimes = (this.errTimes || []).filter((t) => now - t < 5000); this.errTimes.push(now);
+      if (this.errTimes.length > 40) window.__phShowError?.(e && (e.stack || e.message));   // failing every frame: show the friendly screen
     }
     try { this.transitions.update(rawDt > 0.1 ? 0.016 : rawDt); } catch (e) { console.error(e); }
     requestAnimationFrame((t) => this.frame(t));

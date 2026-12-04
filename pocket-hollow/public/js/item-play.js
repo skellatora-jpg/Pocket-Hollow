@@ -64,6 +64,7 @@ export function installItems(g) {
     }
     const { spec, count } = res;
     const items = sys.spawn(spec, count);
+    g.ui.announce(count > 1 ? `${count} ${spec.name}s appeared in the hollow` : `${article(spec.name)} appeared in the hollow`);
     discover(spec, count);
     // everyone notices; one of them says something about it
     const speaker = pick(g.world.characters.filter((ch) => !ch.anim.sleeping)) || null;
@@ -178,9 +179,11 @@ export function installItems(g) {
   g.dragItem = (px, py) => { if (!sys.drag) return false; sys.moveDrag(px, py); return true; };
   g.dropItem = () => {
     const res = sys.endDrag(); if (!res) return false;
-    hoverEl().classList.add('hidden');
+    if (canHover) hoverEl().classList.add('hidden');
     const { it, moved, speed } = res;
-    if (moved < 6) {        // a tap on an item: it wiggles and everyone looks
+    g.save.data.flags ||= {}; if (moved >= 6) g.save.data.flags.dragged = true;
+    if (moved < 6) {        // a tap on an item: it wiggles and everyone looks; on touch, show its name briefly
+      if (!canHover) { const lbl = hoverEl(); const p = g.renderer.project(it.x, it.y, it.z + it.h); lbl.textContent = `${it.emoji || ''} ${it.name}${it.treasured ? ' ♡' : ''}`; lbl.style.left = p.x + 'px'; lbl.style.top = (p.y - 16) + 'px'; lbl.classList.remove('hidden'); clearTimeout(hideT); hideT = setTimeout(() => lbl.classList.add('hidden'), 1600); }
       it.bump(0, 0, 0.5); g.audio.sfx('squeak', { pitch: rand(1.1, 1.4) });
       for (const c of g.world.characters) c.brain?.attention(it.x, it.y);
       return true;
@@ -203,7 +206,7 @@ export function installItems(g) {
     lbl.classList.remove('hidden');
     return it;
   };
-  let hov = null;
+  let hov = null, hideT = 0;
   const canHover = (() => { try { return matchMedia('(hover: hover)').matches; } catch { return true; } })();
   function hoverEl() { if (!hov) { hov = document.createElement('div'); hov.className = 'item-label hidden'; document.body.appendChild(hov); } return hov; }
   return sys;

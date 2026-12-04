@@ -246,3 +246,15 @@ button { font-family: inherit; }
   transition: opacity .15s;
 }
 .item-label.hidden { opacity: 0; }
+
+/* ---------- first-time hints ---------- */
+.hint { position: fixed; left: 50%; bottom: calc(150px + var(--safe-b)); transform: translateX(-50%); z-index: 31; display: flex; align-items: center; gap: 10px;
+  max-width: min(92vw, 460px); padding: 10px 10px 10px 16px; border-radius: 999px; background: rgba(43, 29, 51, 0.88); color: #fff1dc;
+  font-size: calc(14.5px * var(--text-scale)); box-shadow: 0 6px 20px rgba(0,0,0,0.3); animation: hint-in 0.5s cubic-bezier(.34,1.56,.64,1) both; pointer-events: auto; }
+.hint.out { animation: hint-out 0.4s ease both; }
+.hint-icon { font-size: 1.2em; }
+.hint-x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,241,220,0.15); color: inherit; cursor: pointer; font: inherit; }
+.hint-x:hover { background: rgba(255,241,220,0.28); }
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, 12px) scale(0.9); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes hint-out { to { opacity: 0; transform: translate(-50%, 8px) scale(0.95); } }
+[data-reduced-motion="true"] .hint { animation: none; }

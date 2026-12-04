@@ -75,7 +75,9 @@ export class Item {
     const m = this.model; if (!m) return;
     m.position.set(this.x * W, this.z * W, this.y * W);
     m.rotation.y = this.spin * (m.userData.sprite ? 0 : 1);
-    const k = this.unit * easeBack(this.pop) * Math.max(0.02, this.shrinkK) * Math.max(0, this.fade) * (this.held ? 1.08 : 1);
+    const rm = this.sys.game.settings?.reducedMotion;
+    if (rm) this.squash = 0;
+    const k = this.unit * (rm ? Math.min(1, Math.max(0, this.pop)) : easeBack(this.pop)) * Math.max(0.02, this.shrinkK) * Math.max(0, this.fade) * (this.held ? 1.08 : 1);
     m.scale.set(k * (1 + this.squash * 0.5), k * (1 - this.squash), k * (1 + this.squash * 0.5));
     if (m.userData.sprite) { m.userData.sprite.material.opacity = Math.max(0, this.fade); }
     m.visible = k > 0.001;
@@ -108,7 +110,7 @@ export class ItemSystem {
       it.vz = rand(-0.2, 0.2);
       this.items.push(it); out.push(it);
       this.game.after(Math.max(0, i * 0.07), () => {
-        this.game.particles.burst('sparkle', it.x, it.y, it.z + 0.05, 7, { color: spec.hex });
+        if (!this.game.settings?.reducedMotion) this.game.particles.burst('sparkle', it.x, it.y, it.z + 0.05, 7, { color: spec.hex });
         this.game.audio.sfx('pop', { pitch: rand(0.9, 1.25) });
       });
     }
@@ -130,7 +132,7 @@ export class ItemSystem {
   }
   enforceCap() {
     const live = this.live();
-    let extra = live.length - MAX_ITEMS;
+    let extra = live.length - (this.cap || MAX_ITEMS);
     for (const it of live) { if (extra <= 0) break; if (it.treasured || it.held || it.carriedBy) continue; it.remove(); extra--; this.game.onItemVanished?.(null, it, 'cap'); }
   }
   dispose(it) {
