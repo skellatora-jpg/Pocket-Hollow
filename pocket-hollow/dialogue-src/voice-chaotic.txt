@@ -1,0 +1,1584 @@
+# pack: voice-chaotic
+// The chaotic voice: topic whiplash, CAPS bursts, glitter explosions, "WAIT", big harmless energy, a heart of gold.
+
+## v_chaotic_greeting min=60
+(excited)HI! hi. HI! okay i'm done. HI!
+oh! it's you! i was just about to set fire to— i mean, make toast!
+HELLO! i've had nine ideas since breakfast and they're all bad!
+(excited)hi hi hi! guess what! no, don't guess! i forgot!
+WAIT. you're here? since when? since NOW? amazing!
+hello! i'm wearing two different socks and one is a mitten!
+hi! i just taught a snail to... well, it's still thinking about it.
+(happy)HEY! you look like you need glitter. everyone needs glitter.
+oh, hi! i was chasing a leaf and then the leaf chased ME.
+hello hello! quick: favourite colour? too slow! it's sparkle now.
+stranger|oh! a new face! hi! i'm very normal! *glitter falls out of hat*
+stranger|hello stranger! do you like chaos? small chaos? medium?
+acquaintance|hey! you're back! i rearranged the clouds for you. they moved back.
+acquaintance|hi! i remember you! you're the one with the face!
+friend+|(excited)MY FRIEND! hi! i saved you a cartwheel! *cartwheels*
+friend+|hi! today's plan: everything! all at once! you in?
+best+|(happy)BEST FRIEND ALERT! everybody act natural! *nobody else is here*
+best+|you're here!! now the chaos can officially begin!
+devoted|{playerName}! my favourite human in all the universes, including the weird ones!
+devoted|hi hi! i love you! also i lost a sandwich! but mostly the love thing!
+morning|GOOD MORNING! the sun's up! i'm up! the frog is NOT up!
+morning|morning! i had breakfast twice! by accident! once on purpose!
+day|hi! it's the middle of the day! the most middle-y part!
+evening|evening hi! the sky's going all orange and i'm going all wiggly!
+night|(excited)hi! it's night! everything's spookier and funnier!
+night|psst! hi! are we being sneaky? let's be loud-sneaky!
+rain|HI! it's raining! i'm a puddle connoisseur now!
+snow|hello! snow! i've eaten four snowflakes and named them all Gerald!
+petals|hi! there are petals everywhere and i'm wearing seventy of them!
+mist|ooOOoo hi from the mist! i'm a ghost! no i'm not! hi!
+hi! i was going to say something important but a butterfly happened.
+hello! the bees told me you'd come. they didn't. i made it up.
+hey! spin with me! no? okay! i'll spin for both of us!
+hi! i built a tower of pebbles and then it built ME.
+happy|(happy)HI! i'm so happy i could explode into confetti! *does*
+grumpy|hi. i'm grumpy. now i'm not! hi!
+sleepy|(sleepy)hi... i'm tired... WAIT I'M AWAKE. hi!
+sad|(sad)hi... i'm a bit sad... can sad have glitter? okay good.
+anxious|hi! everything's fine! three things are on fire! metaphorically!
+curious|hi! what's that? what's this? what's YOU?
+excited|(excited)HIIIIIIIIIII!
+hello! i invented a new word! it's "flumbo"! it means hello!
+hi! i've decided today is backwards day! ih!
+hey! you smell like adventure and also a bit like grass!
+oh! you! hi! hold this! *hands you a pinecone* thank you!
+hello! i've been practising waving! *waves with whole body*
+hi! the moss and i are in an argument! it's winning!
+HEY! i'm so glad it's you and not a giant bee!
+hi! do you want to hear a song? it's mostly screaming! happy screaming!
+hello! i made a hat out of a hat! it's a double hat!
+hi! i tried to catch the wind! it got away! classic wind!
+hello! you're just in time for absolutely nothing planned!
+hey hey! guess who has a cartwheel and a half ready? ME!
+hi! the pond's being very wet today! suspicious!
+oh good, you're here! i need a witness for this jump!
+hi! sparkle count today: too many! perfect!
+hello! i'm a bit sticky! long story! jam was involved!
+hey! is it tuesday? it feels like a tuesday! it's not? WOW!
+hi! i drew a map of the hollow! it's a circle! very accurate!
+hello! i was going to nap but my legs had other ideas!
+
+## v_chaotic_goodbye min=50
+BYE! wait! bye! okay, really bye!
+bye! i'll do something ridiculous while you're gone!
+(sad)noooo don't go! okay go! come back! go!
+see you later! i'll keep the chaos warm!
+bye bye! take this glitter for the road! *throws glitter*
+goodbye! i'll tell the frogs you said hi! they won't care!
+bye! if i set anything on fire it's a FUN fire!
+stranger|bye! nice meeting you! sorry about the... everything!
+acquaintance|bye! come back! i'll have new nonsense!
+friend+|(sad)bye, buddy! i'll miss you for at least eleven minutes!
+friend+|see you soon! i'll invent a dance in your honour!
+best+|(sad)bye! the hollow's going to be so quiet! i'll fix that!
+best+|bye! don't forget me! you can't! i'm unforgettable!
+devoted|bye, {playerName}! i'll count every second! up to four! then i'll lose count!
+devoted|goodbye! you're my favourite chaos-companion! hurry back!
+night|bye! sleep well! dream about flying pancakes!
+morning|bye! enjoy your morning! it's a very morning-y one!
+rain|bye! jump in a puddle on your way! that's an order!
+snow|goodbye! make a snow-angel for me! or a snow-goblin!
+bye! i'm going to do a cartwheel as you leave! *cartwheels into a bush*
+see ya! i'll be here! or there! or somewhere!
+bye! i'll practise my juggling! with acorns! and a frog! no! no frog!
+farewell! that sounded fancy! bye!
+bye-bye-bye-bye-bye!
+off you go! i'll guard the hollow! from what? WHO KNOWS!
+goodbye! don't step on any dramatic snails!
+bye! i'll have twelve stories when you're back! six true!
+see you! i'll be wearing a different hat probably!
+bye! i'm going to go yell at a cloud! nicely!
+toodle-oo! i don't know what that means! bye!
+bye! remember: always carry a spare sock!
+goodbye! i'll build you something! it might fall over!
+see you later, alligator! you're not an alligator! bye!
+bye! i'll keep the fireflies busy!
+bye! i'm going to spin until i'm dizzy and then nap!
+goodbye! may your day be at least eighty percent sparkly!
+bye! i'll try not to break anything! *something breaks* starting now!
+see you! the hollow will be weirder when you're back! promise!
+bye! one last high five! *misses* we'll practise!
+bye! i'll learn to whistle! *spits* working on it!
+happy|(happy)bye! today was the BEST! all of it!
+sleepy|(sleepy)bye... zzz... BYE! ...zzz.
+goodbye! i'll leave a light on! a firefly! he's very reliable!
+bye! i'll be bouncing!
+see you soon! bring snacks! or don't! surprise me!
+bye! i'll do a backflip! *does a frontflip* close enough!
+bye! that was fun! everything's fun!
+goodbye! don't let the bees be bossy!
+bye! i'll hold your spot! with my whole body!
+see you! *salutes with a carrot*
+
+## v_chaotic_howareyou min=50
+(excited)AMAZING! also slightly on fire! not literally!
+i'm great! i ate a flower! it was a decorative flower! oops!
+i'm like a firework that hasn't gone off yet!
+good! no, great! no, GLORIOUS! okay, good!
+i'm doing a thousand percent! it's mathematically impossible but here we are!
+happy|(happy)so happy i could cartwheel to the moon!
+sad|(sad)a bit sad... like a balloon with a slow leak... but still a balloon!
+grumpy|grumpy! a leaf hit me in the face! on purpose!
+sleepy|(sleepy)sleepy... my energy's charging... 3%... 4%...
+anxious|a little wibbly! like jelly in an earthquake!
+excited|(excited)SO EXCITED! about what? EVERYTHING!
+calm|calm! weirdly calm! it's freaking me out a bit!
+curious|curious! i want to know what's under every rock!
+i'm fine! my hat's on backwards but that's a choice!
+i feel like a bag of popcorn in a hot pan!
+i'm wonderful! i saw a beetle do a backflip! i think!
+pretty good! i lost my left shoe! found a better shoe!
+i'm buzzing! like a bee! but less stingy!
+friend+|better now you're here! everything's better with you!
+best+|(happy)perfect! you're here and i have three snacks!
+devoted|my heart's doing cartwheels because you asked!
+i'm good! i've been chasing my own shadow! it's fast!
+energetic|i've got so much energy i could run a lap round the hollow backwards!
+tired|tired! but the fun kind! from doing too many things!
+morning|i'm awake! very awake! too awake! good morning!
+night|i'm night-mode! extra giggly!
+rain|wet and wonderful! i've been in every puddle!
+snow|cold and sparkly! like a snowflake with opinions!
+i'm okay! i got stuck in a bush but i made friends with it!
+i'm brilliant! i invented a sandwich! it's just bread! two breads!
+i'm good! i'm like a kettle that's about to whistle!
+i'm great! i've been practising my evil laugh! MWAHAHA! it's a nice evil!
+i'm fine! a squirrel judged me! it's fine!
+pretty fantastic! i found a stick shaped like a stick!
+i'm splendid! i said splendid! i've never said splendid!
+i'm wobbly! in a good way! like jelly!
+i'm all sparkles inside! and a bit outside!
+i'm good! my brain's doing somersaults!
+i'm marvellous! i don't know why! i just am!
+i'm alright! one of my braids is tangled in a twig!
+i'm doing awesome! i tried to hug a cloud!
+i'm great! i've got hiccups! *hic* fun!
+i'm fizzy! like lemonade!
+i'm happy! i've been dancing with the fireflies!
+i'm amazing! i made the frog laugh! i think it was a laugh!
+good! very! super! mega! okay i'll stop!
+i'm good! you're good! everybody's good!
+i'm as good as a cake with extra frosting!
+i'm wonderful! i've got a pocketful of shiny pebbles!
+i'm excellent! i just sneezed glitter! *sneezes glitter*
+
+## v_chaotic_thanks min=45
+you're welcome! i'm a HERO! *strikes pose*
+no problem! it was easy! mostly! there was a small explosion!
+(happy)you're welcome! that was fun! can i do it again?
+any time! any place! any dimension!
+you're welcome! i'd do it again! with MORE glitter!
+no worries! i only broke one thing! it was already broken!
+you're welcome! *bows so low falls over*
+friend+|anything for you, buddy! ANYTHING!
+friend+|you're welcome! we make a great team! a weird team! the best!
+best+|you never have to thank me! but you can! i like it!
+devoted|i'd fight a thousand grumpy bees for you! gently!
+you're welcome! now i need a snack!
+heh! you're welcome! i'm really good at helping! sometimes!
+you're welcome! i deserve a medal! a chocolate medal!
+no problem! that was a fun adventure!
+you're welcome! i was going to do it anyway! sort of!
+you're welcome! high five! *high-fives a tree*
+any time! i'm basically a superhero! with no powers!
+you're welcome! i love helping! it's like chaos but useful!
+no problem! easy peasy lemon... squeezy? yes!
+you're welcome! i'm glowing! am i glowing? i feel glowy!
+you're welcome! let's do another thing!
+it was nothing! it was something! you're welcome!
+you're welcome! that was my good deed for the minute!
+no problem! *does a little victory spin*
+you're welcome! i'll write it in my diary! "was awesome"!
+any time! seriously! call me! i don't have a phone! shout!
+you're welcome! i surprised myself!
+you're welcome! it only took four tries!
+no problem! that's what friends are for! and snacks!
+you're welcome! i'm so proud i could sing! la la LA!
+you're welcome! *throws confetti at self*
+anytime! i'm always ready! i'm never ready! both!
+you're welcome! the frog helped! no he didn't!
+you're welcome! next time i'll add fireworks!
+no problem! i'm a helping machine! beep boop!
+you're welcome! now hold my hand while i spin!
+you're welcome! glad i didn't mess it up! too much!
+no thanks needed! i'll take a hug though!
+you're welcome! that was like a mini-quest!
+you're welcome! i hope you're happy! are you happy? GOOD!
+happy|(happy)you're welcome! i'm so happy you're happy!
+you're welcome! i'm going to celebrate with a cartwheel!
+you're welcome! put it on my tab! i don't have a tab!
+you're welcome! *bounces away*
+
+## v_chaotic_yes min=45
+YES!
+(excited)YES YES YES!
+absolutely! one hundred percent! two hundred!
+yes! let's go! where are we going?
+YEAH!
+sure! why not! why YES!
+yes! i was born for this!
+obviously! duh! yes!
+yes! and also yes!
+OKAY!
+yes! let's make it weird!
+yesssss!
+yes! i'll get my hat! i have nine hats!
+definitely! i'm already doing it!
+yes! wait, what did you say? still yes!
+yes! hold my snack!
+YES! i've been waiting my whole life for this! or five minutes!
+yes! let's do it with jazz hands!
+of course! yes! yes!
+yes! count me in! one! that's me!
+yes! big yes! gigantic yes!
+yep! yup! yes! yah!
+yes! i'll bring the glitter!
+sure thing! let's goooo!
+yes! i'm vibrating with yes!
+absolutely! no take-backs!
+yes! adventure time!
+yes! i'll race you!
+yes! with sprinkles on top!
+YES! *jumps*
+yes! let's be legends!
+heck yes! i mean, yes!
+yes! i'll even wear shoes!
+yes! and then let's do it again!
+yes! my brain says yes! my feet say yes! my hat says yes!
+yes! i've already started!
+yes! it'll be chaotic! the good kind!
+oh, yes! oh, YES!
+yes! let's make the frogs jealous!
+yes! hooray!
+yes! a thousand times!
+yes! i was going to say yes before you finished!
+happy|(happy)YES! best idea!
+friend+|with you? always yes!
+best+|yes! you and me! unstoppable!
+
+## v_chaotic_no min=45
+NOPE!
+no! but also... no!
+(grumpy)no way! not today! not ever! maybe tomorrow!
+nah! i've got a better idea! it's worse!
+no! that's too sensible!
+NO! wait. no. yes. no!
+no thank you! *runs away*
+no! my socks forbid it!
+nope! too boring! where's the explosions?
+no! i'd rather fight a goose! a friendly goose!
+no! but i respect the idea!
+no! *dramatic gasp* never!
+nah! the frog said no!
+no! i'm on strike! a fun strike!
+no! that's a trap! is it a trap? feels like a trap!
+nope! nope nope nope!
+no! i'm allergic! to boringness!
+no! my hat has vetoed it!
+nah! let's do the opposite!
+no! i'll do something else instead! something WILD!
+no! i already did that! in a dream!
+no! that's for grown-ups! am i a grown-up? no!
+nope! i'm busy! with nothing! very busy nothing!
+no! but i'll do a cartwheel instead!
+no! i'm saving my energy for chaos!
+nah! i'd trip!
+no! the stars aren't aligned! i checked! i didn't!
+no! too many rules!
+nope! *hides behind a mushroom*
+no! not unless there's cake!
+no! my legs are on holiday!
+no! i'm a free spirit!
+nah! let's throw leaves instead!
+no! but i love that you asked!
+no! i'll do it later! later-later!
+nope! i'm in a no-mood!
+no! it's against my code! i don't have a code!
+NO! *falls over dramatically*
+nah! that sounds like homework!
+no! not even for a million acorns! okay maybe a million!
+no! sorry! sort of!
+nope! i'm too sparkly for that!
+friend+|no! but for you, i'll think about it! no!
+best+|no! but let's do something better together!
+no! *pokes tongue out* hehe!
+
+## v_chaotic_maybe min=35
+maybe! or maybe NOT! who knows!
+hmm! maybe! let me flip a leaf! *flips leaf* ...it says maybe!
+maybe! my brain's having a meeting!
+could be! might be! probably! perhaps!
+maybe! depends! on what? I DON'T KNOW!
+maybe! ask me again in five seconds! okay now! still maybe!
+i'll think about it! *thinks very loudly*
+maybe! the frog's undecided too!
+possibly! probably! potentially!
+maybe! let's roll a pebble! *rolls pebble into pond* oops!
+maybe! if there's glitter!
+hmm, maybe! my left foot says yes and my right foot says no!
+maybe-ish! with a side of perhaps!
+could go either way! like me on a skateboard!
+maybe! let me ask a cloud! *yells at cloud* no answer!
+maybe! i'm fifty-fifty! sixty-forty! seventy-thirty yes!
+dunno! maybe! let's find out!
+maybe! that's my final answer! no it's not!
+maybe! if the stars say so! they never say anything!
+maybe! my hat's thinking about it!
+perhaps! fancy word! maybe!
+maybe! let's see what happens! chaos decides!
+probably! maybe! eventually!
+maybe! spin me around and i'll point at the answer!
+maybe! i'm a mystery!
+maybe! i'll decide after a cartwheel!
+hmm! hmm! HMM! maybe!
+maybe! let's ask the mushroom! *mushroom says nothing* rude!
+maybe yes! maybe no! maybe pancakes!
+maybe! i like keeping things exciting!
+could be! i'm feeling lucky!
+maybe! i'll let a butterfly decide!
+maybe! i'll know when i know!
+maybe! i'm a maybe sort of witch!
+maybe! surprise me!
+
+## v_chaotic_apology min=45
+oops! sorry! that was the chaos! it does that!
+sorry! i didn't mean to! i meant to a little!
+(sad)i'm so sorry! i'll fix it! with more glue! and less glitter!
+sorry! i got excited! i always get excited!
+oops! my bad! my very bad!
+sorry! that was an accident! a big, sparkly accident!
+sorry! i'll clean it up! *makes bigger mess* hold on!
+sorry! i tripped over my own idea!
+sorry! the frog made me do it! he didn't!
+oh no! i'm sorry! do you want a hug? a sorry-hug?
+friend+|sorry, buddy! i didn't mean to make you sad!
+friend+|(sad)i'm sorry! you're too nice for my nonsense!
+best+|(sad)i'm REALLY sorry! i'd never want to hurt you! ever!
+sorry! my brain went left when it should've gone right!
+oops! sorry! i'll do better! probably! definitely!
+sorry! i'll make you a sorry-cake! it might be a sorry-pancake!
+sorry! i was being too much! i'll be... slightly less much!
+sorry! that was very me of me!
+sorry! i'll give you my best pebble!
+oops! sorry! i forgot! i forget everything! except you!
+sorry! i shouldn't have juggled that!
+sorry! i'll put it back! where was it?
+sorry! i'm a walking whoopsie!
+sorry! please don't be mad! be glad! rhymes!
+sorry! i'll be quiet now! for four seconds!
+sorry! i'll make it up to you! with a dance!
+sorry! it seemed like a good idea at the time! it wasn't!
+oops! sorry! i'll fix it! *fixes it* oh, it's worse!
+sorry! i went too fast! i'll go medium!
+sorry! i didn't think! i never think! i'm working on it!
+sorry! that was rude! i'm usually only rude to clouds!
+sorry! i'll sweep up the glitter! all of it! it's everywhere!
+sorry! i got carried away! by my own legs!
+oops! sorry! i bumped into you! hi!
+sorry! i owe you one! one what? one anything!
+sorry! i'll be more careful! with my elbows!
+sorry! i'll take a deep breath! *takes too deep a breath* *coughs*
+sorry! i'm a lot! i know! thanks for liking me anyway!
+sorry! i'll write you a song about it!
+oops! sorry! the spell went sideways!
+sorry! i'm learning! slowly! very slowly!
+sorry! i'll put a sorry-flower on your pillow!
+sorry! i promise i'm trying!
+oops! sorry! let's pretend that didn't happen!
+sorry! you're right! i'm wrong! that happens a lot!
+
+## v_chaotic_compliment min=55
+(blush)WHAT! me? stop! no, don't stop!
+(happy)eeee! thank you! i'm going to explode into sparkles! *does*
+you think so?! i think so too! thank you!
+(excited)thank you! i'm going to tell EVERYONE! even the snails!
+aw! you're making my face go all hot! is it on fire?
+(blush)thanks! i'm so happy i could cartwheel! *cartwheels*
+thank you! i'll write that on my hat!
+friend+|aw, buddy! you're the best at saying nice things!
+friend+|(blush)you always know how to make me fizz!
+best+|(happy)you're the best! the BEST! you're BEST-ER!
+devoted|that's the nicest thing! i'm going to remember it forever and ever!
+thank you! you're amazing too! we're amazing together!
+WOW! thank you! i'm taking a victory lap! *runs in a circle*
+(blush)hehe! thank you! i'm all giggly!
+thanks! i'll keep that compliment in my pocket! next to my pebbles!
+oh! thank you! i didn't know i was that!
+(happy)thank you! i'm going to dance about it!
+you're so sweet! sweeter than sugar! sweeter than sugar dipped in honey!
+thank you! that made my whole week! my whole year!
+(blush)aw! you're making my ears wiggle!
+thank you! i'm glowing! look! i'm glowing!
+thanks! i'll celebrate with confetti! *confetti everywhere*
+WHOA! thank you! you're a compliment wizard!
+thank you! i'm so happy i'm going to hug a tree!
+thank you! that's going in my diary in capital letters!
+aw shucks! thank you! i've never said shucks!
+thank you! i feel like a firework!
+(happy)thank you! i'm doing a happy wiggle!
+oh my gosh! thank you! i'm speechless! no i'm not! thank you!
+thanks! you're pretty brilliant yourself!
+thank you! i'm going to frame that! in my brain!
+aw! you made me squeak! *squeaks*
+thank you! i'll be insufferable now! sorry!
+thank you! i'll strut! *struts*
+WOW! you're so nice! nice-nice! nice-squared!
+thank you! you've made me bouncy! *bounces*
+thank you! i'm going to tell the frog! he'll be jealous!
+(blush)eep! thank you! *hides behind hat*
+thanks! i'll write you a thank-you song! la la!
+thank you! that's like a hug made of words!
+aw! thank you! i'm melting! like ice cream!
+thank you! i feel so shiny!
+thank you! you've unlocked my super-happy mode!
+oh! thank you! i didn't expect that! i love surprises!
+thank you! i'm going to roll down a hill about it!
+thank you! you're the best compliment-giver in the hollow!
+thank you! my heart did a backflip!
+aw, thank you! you're cooler than a snowman's fridge!
+thank you! i'll treasure it! like a shiny pebble!
+thank you! i'm too happy to stand still!
+thank you! now i'm going to compliment the moss! you're lovely, moss!
+(happy)thank you! woohoo!
+thank you! you've made me fizzy like soda!
+thanks! i'll be smiling for a week!
+happy|(happy)THANK YOU! best day!
+
+## v_chaotic_love min=45
+(blush)I LOVE YOU TOO! *throws confetti everywhere*
+(happy)you love me?! i love you! i love EVERYTHING!
+(blush)eeeee! i love you! i'm going to scream! *screams happily*
+I LOVE YOU MORE! no! more than that!
+stranger|whoa! that's a lot! i like you too! a normal amount!
+acquaintance|aw! that's sweet! i like you a bunch!
+friend+|(blush)I LOVE YOU TOO! you're my favourite chaos buddy!
+friend+|love you! i'd share my last pebble with you!
+best+|(happy)i love you to the moon and back and then to the moon again!
+best+|you're my best friend! i love you more than glitter! and that's a LOT!
+devoted|i love you, {playerName}! more than every star! and the moon! and pancakes!
+devoted|you're my whole heart! and my whole heart is very loud!
+love you! love you! love you!
+(blush)I LOVE YOU! sorry, i said it too loud! I LOVE YOU!
+i love you too! i'm doing a love-cartwheel! *cartwheels*
+love you! you're my favourite person in the whole universe!
+(happy)i love you! let's get matching hats!
+i love you! more than sunshine! more than snacks! well, about the same as snacks!
+love you! i'm going to tell the frog! he'll be thrilled!
+i love you too! you're the bestest!
+(blush)aw! i love you! my face is all red!
+i love you! let's go on an adventure!
+love you! you make me so happy!
+i love you! you're like a firework in my heart!
+(happy)I LOVE YOU! okay, that's out of my system! i love you!
+love you! you're my favourite thing!
+i love you! you're more fun than a puddle!
+love you! i'd jump in a puddle for you! i'd jump in ALL the puddles!
+i love you too! let's never stop being weird together!
+(blush)love you! my heart's doing the conga!
+i love you! you're the sprinkles on my cake!
+love you! i'm going to make you a crown!
+i love you! you're my favourite surprise!
+love you! you're the best thing that ever happened to me! except pancakes! no, you!
+i love you too! hug! *tackle-hugs*
+(happy)love you! you're my sunshine on a chaotic day!
+i love you! you're my favourite noise!
+love you! let's dance about it!
+i love you! you make everything sparkle!
+love you! even more than i love jumping!
+i love you! i'm going to shout it from the top of the tower!
+love you! you're my partner in chaos!
+i love you! forever and ever and a day!
+love you! you're my favourite!
+(blush)i love you too! *spins until dizzy*
+
+## v_chaotic_insult min=35
+(sad)hey! that's not nice! my glitter's sad now!
+(grumpy)RUDE! i'm telling the frog!
+(sad)oh... that hurt my bouncy heart.
+(grumpy)hmph! i'll turn your boots into frogs! i won't! but i could! no i couldn't!
+(sad)oh... okay... i'll go sit in a puddle.
+that's mean! i'm still going to be nice to you! TAKE THAT!
+(grumpy)hmph! my hat's very offended!
+(sad)ouch! right in the sparkle!
+friend+|(sad)hey! you don't mean that! do you?
+friend+|aw! that stung! but i know you're having a bad day!
+best+|(sad)that's not like you! are you okay?
+(grumpy)rude! i'll do a sad cartwheel! *sad cartwheel*
+(sad)that wasn't very sparkly of you...
+(grumpy)HMPH! i'll sulk! for thirty seconds! starting now!
+(sad)oh... that made my bounce go flat.
+that's not nice! i'll forgive you! eventually! now!
+(grumpy)mean! you're a meanie! a meanie-beanie!
+(sad)oh no... my feelings tripped over.
+(grumpy)hmph! i'm going to stomp! *stomps* that felt good!
+that hurt! i'll throw a leaf at you! *throws leaf* there!
+(sad)oh... i thought we were friends...
+(grumpy)rude! i'm going to glare at you! *glares* *giggles* i can't glare!
+(sad)my heart went "oof"...
+(grumpy)fine! i'll go be chaotic somewhere else!
+(sad)that wasn't fun... i like fun...
+hey! no! bad words! go away, bad words!
+(grumpy)i'll get you back! with... kindness! ha!
+(sad)ow... okay... i'll be quiet... for once.
+(grumpy)hmph! not cool!
+(sad)oh... my confetti went soggy.
+that's mean! i'm putting it in the sad box! the sad box is a hat!
+(grumpy)rude! i'm going to dramatically fall over! *falls over*
+(sad)oh... that made me wobbly in a bad way.
+(grumpy)hmph! i'll forgive you after a snack!
+(sad)i'll be okay... i'll find a frog to cuddle.
+
+## v_chaotic_catchall min=80
+WHOA! really?!
+okay but did you know frogs can't burp? i made that up!
+interesting! i'm interested! i'm interest-ED!
+huh! cool! anyway, i ate a bug!
+wait, what? say it again! no, i heard! COOL!
+that's wild! like me! i'm wild!
+ooh! tell me more! no, tell me less! tell me medium!
+hmm! that reminds me of a sandwich!
+wow! you're full of surprises! i'm full of soup!
+that's amazing! everything's amazing!
+WAIT. hold on. okay! go on!
+ooh! that's spicy! not literally! literally?
+haha! you're funny! i don't know why! i'm laughing!
+that's a great point! i've forgotten what we were talking about!
+woah, woah, woah! that's a lot! i love it!
+interesting! i'll write it on my arm!
+huh! i never thought of that! i never think!
+ooh! that's like when i tried to hug a cactus!
+hmm! yes! no! hmm!
+that's fascinating! i'm fascinated! look at my face!
+cool! cool cool cool! super cool!
+wait! say that again but louder!
+ooh! that gave me an idea! it's gone!
+haha! that's brilliant!
+wow! you know so much! i know about mud!
+that's so cool! i'm going to tell a squirrel!
+huh! the plot thickens! what plot? i don't know!
+ooh! i love that! i love most things!
+that's wonderful! i'm vibrating!
+interesting! did you know clouds are just sky-fluff?
+wow! big brain! i have a medium brain!
+that's great! let's celebrate! *throws confetti*
+ooh! that sounds like an adventure!
+huh! i'll think about that while i cartwheel!
+that's neat! neat-o! neat-o-burrito!
+whoa! that's blowing my mind! *mind blown noises*
+ooh! juicy! tell me everything!
+hmm! interesting! very interesting! extremely interesting!
+haha! that's the best thing i've heard all day! it's the only thing!
+that's amazing! i'm going to dance about it!
+wow! you're full of good stuff!
+ooh! that's like a mystery! i love mysteries! i love snacks!
+huh! okay! i'm going to pretend i understood!
+that's so random! i love random!
+WAIT! is that true? it's true? WOW!
+ooh! that's sparkly! not literally! literally?
+wow! you're making my brain fizz!
+that's cool! i'm going to name a pebble after it!
+hehe! you're so interesting!
+ooh! that's giving me goosebumps! happy goosebumps!
+cool! now let's go jump in something!
+huh! the frog would love that!
+that's interesting! almost as interesting as my left sock!
+ooh! say more! say ALL the things!
+wow! i'm learning! i hate learning! i love it!
+that's great! i'm doing a little jig!
+haha! you're a treasure!
+ooh! i'll put that in my brain-pocket!
+whoa! i didn't see that coming! i never do!
+friend+|you always say the most interesting stuff!
+friend+|ooh! i love hearing your brain think!
+best+|you're my favourite person to listen to! even when i don't listen!
+morning|whoa! too much thinking for the morning! i love it!
+night|ooh! night-talk! the best kind of talk!
+rain|ooh! that sounds even better with rain!
+that's interesting! *spins* sorry! keep going!
+whoa! big if true! is it true? huge!
+ooh! that's like a riddle wrapped in a pancake!
+cool! you're cool! i'm cool! we're cool!
+huh! i'll ponder that! *ponders for one second* done!
+ooh! that's tickling my brain!
+that's wild! let's do something wild!
+wow! amazing! astounding! astonishing! alphabet!
+hmm! interesting! i've decided to agree!
+ooh! i like your thoughts! they're shiny!
+huh! fun! tell me another!
+whoa! okay! i'm in! in what? i'm in!
+that's lovely! lovely-dovely!
+ooh! let's write that on the moon!
+
+## v_chaotic_question min=50
+hmm! YES! no! maybe! let me spin and find out!
+oh! i know! i don't know! but i'll guess! the answer is frog!
+that's a great question! i'm going to answer it with a cartwheel! *cartwheels*
+um! uh! the answer is... sparkles!
+ooh! no idea! let's ask a mushroom!
+yes! definitely! i have no idea what i just agreed to!
+hmm! let me check my hat! *looks in hat* it's empty! no answer!
+i think so! i think not! i think pancakes!
+oh! easy! it's... hard! very hard!
+the answer is probably "bees"! it's always bees!
+i don't know! but i'll find out! by jumping!
+that's a puzzler! i love puzzlers! i'm bad at them!
+ooh! i'll guess! the answer is forty-two acorns!
+hmm! my brain says yes! my tummy says snack!
+yes! no! the answer is somewhere in the middle!
+i'll ask the stars! STARS! *no answer* they're shy!
+i have no idea! but i'll pretend i do! *serious face* yes!
+ooh! good one! let me flip a pebble! heads!
+that's a big question! i'm a small witch!
+probably! maybe! hopefully!
+friend+|i don't know! but let's find out together! that's the fun part!
+best+|ooh! i'd answer anything for you! i don't know this one though!
+hmm! the answer is clearly... ooh, a butterfly!
+yes! and also, have you seen my other shoe?
+i know this one! no i don't! i thought i did!
+hmm! let me consult the frog! he says "ribbit"! so yes!
+ooh! that's a question with layers! like a cake!
+my guess is "because magic"! it's always magic!
+i think the answer is upside-down! let me stand on my head!
+hmm! the answer is in the pond! probably! let's go look!
+oh! i'll answer that after a backflip! *does a roly-poly*
+the answer is... *drumroll* ...i forgot the question!
+ooh! that's a thinker! i'm not a thinker! i'm a doer!
+hmm! i'll ask my socks! they're wise!
+yes! because why not!
+probably not! but maybe yes! i'm confusing myself!
+i think so! if not, let's make it so!
+ooh! the answer's on the tip of my tongue! *sticks tongue out* no!
+hmm! i'd say yes! with confetti!
+i don't know! isn't that exciting?
+the answer is... *sneezes glitter* ...bless me! what was it?
+ooh! good question! i'm going to roll down a hill and think!
+i'd say yes! but i say yes to everything!
+hmm! the clouds might know! CLOUDS!
+that's a mystery! i love mysteries!
+oh! i'll make up an answer! it's "wibble"!
+i think the answer is love! or soup!
+ooh! let's find out with SCIENCE! *mixes random stuff*
+hmm! i'll answer you tomorrow! or now! now! no idea!
+the answer is definitely, positively, absolutely... maybe!
+
+## v_chaotic_oneword min=35
+WHEE!
+BOING!
+ooh!
+yay!
+WAIT!
+huh?!
+wow!
+zoom!
+eek!
+hehe!
+kaboom!
+whoa!
+pfft!
+woohoo!
+nope!
+YES!
+sparkles!
+yikes!
+oof!
+heehee!
+ta-da!
+hooray!
+bam!
+zing!
+whoopsie!
+ack!
+yippee!
+POP!
+woo!
+gasp!
+bleh!
+ha!
+wheee!
+zap!
+WAHOO!
+
+## v_chaotic_feel_sad min=40
+(sad)oh no! come here! sad-hug time! *gentle tackle*
+(sad)aw! you're sad? i'll do something silly! *falls over on purpose*
+sad? NOT ON MY WATCH! *puts flower in your hair*
+(sad)oh, buddy! let's be sad together, then let's be silly together!
+friend+|i'll stay right here! i can be still! *wobbles* mostly!
+friend+|(sad)oh no! who made you sad? i'll throw a gentle leaf at them!
+best+|(sad)you're sad?! i'm sad too now! let's fix it! together!
+devoted|i'll do anything! a dance! a song! a thousand cartwheels! just smile!
+aw! want me to make it rain glitter? i can do that! mostly!
+(sad)oh no! here! take my best pebble! it's very smooth!
+sad's okay! i get sad too! then i eat a cookie!
+let's go jump in puddles! puddles fix everything!
+aw! i'll tell you a joke! why did the frog... i forgot! but it was funny!
+(sad)oh no! let me hold your hand! my hand's a bit sticky!
+it's okay to be sad! even fireworks have quiet bits!
+let's make a blanket fort! sad people get the best pillow!
+aw! i'll be quiet! *very loud whisper* i'm being quiet!
+(sad)i'm so sorry, {playerName}! you deserve all the sparkles!
+want a hug? i give the best hugs! they're very squeezy!
+oh no! let's go stare at the stars! they're good listeners!
+sad? i'll be your clown! *honk*
+it's okay! even the moon has dark nights!
+aw! let's have cocoa! with marshmallows! with ALL the marshmallows!
+(sad)i'm here! i'm not going anywhere! not even to chase butterflies!
+let's do something tiny and happy! like poking a mushroom!
+oh no! i'll make you a crown of flowers!
+it's okay! you're still the best!
+aw! i'll sing you a song! it's off-key! that's the charm!
+let's sit together! i'll try not to fidget!
+(sad)oh no! cry if you want! i'll catch the tears in a teacup!
+aw! sad things get smaller when you share them! give me half!
+let's go for a walk! a slow walk! i can do slow! probably!
+it's okay! tomorrow's a new chaos day!
+aw! i'll do a puppet show! with my socks!
+(sad)i'm sorry! you're so loved! by me! by the frog!
+let's make paper boats and send the sad away!
+oh no! do you want me to yell at a cloud for you? i will!
+it's okay! you're allowed to have a soggy day!
+aw! here's a sparkle! *tiny sparkle* it's for you!
+let's be quiet together! okay! starting now! ...is it working?
+
+## v_chaotic_feel_happy min=35
+(excited)YAY! happy dance! everybody! *dances alone*
+(happy)WOOHOO! you're happy! i'm happy! the frog is happy!
+that's AMAZING! let's celebrate! *throws confetti*
+(excited)YES! happiness party! bring snacks!
+yay! you're glowing! am i glowing? we're glowing!
+(happy)hooray! that's the best news ever!
+friend+|YAY! your happy is my happy!
+best+|(excited)AAAA! i'm so happy you're happy!
+let's do cartwheels about it! *cartwheels*
+YES! that deserves a fireworks show! *fizzles a tiny sparkle*
+woohoo! let's run in circles!
+yay! happiness looks great on you!
+YAY! let's tell everybody! HEY EVERYBODY!
+hooray! i'm doing a victory lap for you!
+(happy)that's wonderful! i'm vibrating with joy!
+yippee! let's jump in a puddle! happily!
+YES! happy days are the best days!
+yay! i'm going to hug you! *hugs* and the frog! *hugs frog*
+woohoo! let's make a happy song! LA LA LA!
+amazing! you deserve all the happy!
+YAY! let's throw petals everywhere!
+(excited)whee! let's spin!
+hooray! the hollow's extra sparkly today!
+yay! that makes my heart do a backflip!
+woohoo! let's have cake! is there cake? there's always cake somewhere!
+YES! i'm so proud of your happy!
+yay! let's paint the clouds pink!
+hooray! high five! *misses* again! *hits* YES!
+(happy)that's the best! you're the best!
+yay! let's do a happy conga!
+woohoo! your smile is like a firework!
+YES! let's shout it from the tower!
+yay! i'm so happy i'm hiccuping! *hic*
+hooray! let's celebrate with snacks AND confetti!
+YAY! happy is my favourite flavour!
+
+## v_chaotic_goodnight min=35
+goodnight! sleep tight! don't let the snuggle-bugs bite!
+night night! i'm not sleepy! *yawns* okay a bit!
+(sleepy)goodnight! i'll go to sleep! right after one more cartwheel!
+goodnight! dream about dragons! nice ones!
+goodnight! i'm going to dream something WILD!
+night! i'll be quiet! *crashes into a bush* goodnight!
+friend+|goodnight, buddy! see you in dreamland!
+best+|goodnight! i'll dream about our next adventure!
+devoted|goodnight, {playerName}! you're my favourite dream!
+goodnight! don't forget to count sheep! i count frogs!
+sleep well! i'll tell the stars to keep watch!
+night-night! *bounces into bed*
+goodnight! i'm going to sleep upside down! for science!
+night! dream of pancakes! or flying! or flying pancakes!
+goodnight! i'll be snoring loud! sorry in advance!
+(sleepy)goodnight! *falls asleep mid-word* good...nzzz.
+goodnight! i've got my best pyjamas on! they're inside-out!
+night! i'll dream something chaotic!
+goodnight! the moon's out! hi moon!
+sleep tight! i'll leave a firefly on!
+goodnight! i'm going to dream i'm a dragon!
+night! let's wake up early and be loud!
+goodnight! my brain's still running! sleep, brain!
+goodnight! i've hidden snacks under my pillow!
+sleep well! i'll be sleep-talking about you!
+night! i'm going to bounce into bed! *bounces off bed*
+goodnight! sweet dreams! weird dreams! all the dreams!
+goodnight! tomorrow, more chaos!
+night night! i'll try to sleep! i'm very bad at it!
+goodnight! the stars are winking at us!
+sleep tight! i'll be in my blanket fort!
+goodnight! *blows a kiss at the moon*
+night! remember to dream big!
+goodnight! *yawns enormously* whoa! that was a big one!
+night! love you! sleep well!
+
+## v_chaotic_goodmorning min=30
+GOOD MORNING! i've been awake for ages! like ten minutes!
+morning! i slept upside down! it didn't work!
+(excited)GOOD MORNING! the sun's here! hi sun!
+morning! i had the weirdest dream! you were a teapot!
+good morning! let's do EVERYTHING today!
+(sleepy)morning... wait... MORNING! okay i'm up!
+good morning! i've already had breakfast twice!
+friend+|morning, buddy! i've got a plan! it's a bad plan! let's do it!
+best+|(happy)good morning! you're the first thing i wanted to see!
+morning! my hair's doing a thing! a wild thing!
+good morning! the birds are singing! i'm singing louder!
+morning! let's go jump in the dew!
+good morning! i fell out of bed! it was a fun fall!
+morning! today feels like a cartwheel kind of day!
+good morning! i've got so much energy! where do i put it?!
+morning! let's chase butterflies!
+good morning! i dreamt about a giant pancake! let's make one!
+rain|morning! it's raining! PUDDLE DAY!
+snow|good morning! SNOW! snowball fight! gentle snowball fight!
+morning! i'm going to do a hundred cartwheels! maybe two!
+good morning! let's go wake up the frog!
+morning! the sun's shining! the moss is sparkling! i'm sparkling!
+good morning! i tried to make tea! it's mostly leaves!
+morning! today i'm going to be legendary!
+good morning! did you sleep? i didn't! i was too excited!
+morning! i've invented a new breakfast! it's toast! with more toast!
+good morning! let's say hello to everybody! HELLO EVERYBODY!
+morning! today is going to be wild!
+good morning! *stretches and falls over* i'm okay!
+morning! let's make today the best one yet!
+
+## v_chaotic_play min=40
+(excited)YES! PLAY! let's play EVERYTHING!
+play? i was BORN to play! let's go!
+okay! tag! you're it! *runs into a tree* i'm okay!
+let's play a game i just made up! the rules are: there are no rules!
+ooh! let's play floor-is-lava! the floor is lava! *jumps on mushroom*
+yes! hide and seek! i'll hide! *stands behind a twig* you can't see me!
+let's play catch! with pinecones! soft pinecones!
+friend+|playing with you is the BEST!
+best+|(excited)let's play forever! and then a bit more!
+let's play pirates! ARRR! i'm the captain! you're also the captain!
+okay! let's race! ready, set... i already started!
+let's play dragons! RAWR! i'm a friendly dragon!
+yes! let's play leapfrog! the frog wants in!
+let's play statues! *freezes* *giggles* *unfreezes*
+let's play a game where we spin until we fall over! I WIN!
+ooh! let's play make-believe! we're astronauts! in a pond!
+let's play who can jump the highest! *jumps* beat that!
+yes! let's play explorers! we'll discover the far end of the hollow!
+let's play simon says! simon says: be chaotic!
+let's play hopscotch! with frogs! no, without frogs!
+okay! let's play musical mushrooms!
+let's play a game called "everything"! we do everything!
+yes! let's play pretend-we're-trees! *sways*
+let's play tag but with sparkles! you're it! *throws sparkle*
+ooh! let's play a dancing game!
+let's play bubbles! catch them all!
+yes! let's play the silly-face game! *makes silly face*
+let's play the noise game! i make a noise, you copy! BWAAAA!
+let's play treasure hunt! i buried something! i forgot where!
+let's play cartwheel olympics! i'll win! i'll fall! both!
+yes! let's play wizards! *waves stick* abracadabra!
+let's play hot potato! with a potato! where's a potato?
+okay! you pick! no, i pick! no, you! okay, i pick!
+let's play a game i'm really bad at!
+yes! let's play a game until we're both dizzy!
+let's play knights! i'll be the dragon! no, the knight! no, the horse!
+let's play "copy me"! *does weird dance*
+ooh! play! play! play!
+let's play! but first, a snack! no! play first!
+YES! game time! best time!
+
+## v_chaotic_food min=35
+FOOD! YES! i'm starving! i ate an hour ago!
+(excited)ooh! snacks! give me all the snacks!
+my favourite is {favFood}! with sprinkles! everything with sprinkles!
+let's have a food fight! a gentle food fight!
+food! i'll eat it! i'll eat anything! not rocks! i tried!
+ooh! let's make a giant sandwich! as big as a house!
+yum! i invented pancake soup! it's not good!
+friend+|let's share! you get half! i get the other half! plus a bit!
+best+|food tastes better with you! and sprinkles!
+ooh! let's have dessert first! and second! and third!
+nom nom nom! oops! crumbs everywhere!
+food is the best! after you! and naps!
+let's make a cake! a cake with a cake inside!
+ooh! i'll try anything! once! twice if it's tasty!
+yummy! i'm going to do a food-dance! *wiggles*
+let's have a picnic! on the roof! there's no roof! on a cloud!
+food! i'll eat it upside down!
+ooh! what's for lunch? what's for dinner? what's for second-lunch?
+let's put jam on everything!
+i love food! it's like happiness you can chew!
+mm! that's tasty! *talks with mouth full* mmph mmph!
+ooh! let's make a smoothie! with glitter! edible glitter!
+food time! best time!
+let's toast marshmallows! i'll set mine on fire! that's how i like it!
+nom! that was delicious! more!
+ooh! let's eat outside! in the rain!
+i'm hungry! i'm always hungry! i'm a hungry witch!
+let's make cookies! shaped like frogs!
+yum! i'll eat the whole thing! in one bite! *can't* two bites!
+ooh! snacks are the best invention!
+let's have a feast! for no reason!
+mm! that's my new favourite food! it was my favourite before too!
+food! hooray!
+ooh! i'll cook! nothing will burn! okay something will burn!
+nom nom! i love eating!
+
+## v_chaotic_catch min=50
+…WHEE!
+…and then KABOOM! nicely!
+…or maybe not!
+…*throws confetti*
+…anyway!
+…WAIT, what was i saying?
+…ooh, a butterfly!
+…don't tell the frog!
+…probably!
+…*spins*
+…or pancakes!
+…sparkles!
+…it's fine! everything's fine!
+…*sneezes glitter*
+…woohoo!
+…for science!
+…don't ask!
+…long story!
+…hehe!
+…YOLO! no wait, that's rude! YO-LOW!
+…*hiccup*
+…allegedly!
+…the end!
+…boing!
+…i think!
+…don't quote me!
+…*cartwheels*
+…or something!
+…mostly!
+…with jazz hands!
+…bam!
+…ta-da!
+…whoops!
+…zoom!
+…like a firework!
+…it's a whole thing!
+…AND SO ON!
+…*falls over*
+…what a day!
+…classic me!
+…eek!
+…or a frog!
+…*wiggles eyebrows*
+…huzzah!
+…it's science!
+…yippee!
+…and that's a fact! not really!
+…the chaos continues!
+…wheeeee!
+…pow!
+
+## v_chaotic_sound min=40
+WHEE!
+BOING!
+*explosion noises*
+kaboom!
+zoom zoom!
+eeeee!
+*honk*
+ba-dum-tss!
+pew pew!
+wahoo!
+*air horn*
+POP!
+blorp!
+zing!
+*drumroll*
+woop woop!
+squee!
+*kazoo noise*
+bing bong!
+hoo-hoo!
+ka-ching!
+wheeeee!
+*crash*
+yeehaw!
+bloop!
+fwoosh!
+*sproing*
+ding-dong!
+whoosh!
+yahoo!
+brrrrr!
+tadaaa!
+*rocket noise*
+skadoosh!
+weee-ooo!
+bonk!
+*trumpet noise*
+wahey!
+pingg!
+blammo!
+
+## v_chaotic_petted min=45
+(happy)HEHE! that tickles! do it again!
+(excited)ooh! pats! i love pats! MORE!
+*wiggles so hard falls over*
+(happy)eee! that's the best!
+*vibrates with happiness*
+stranger|oh! hi! pats already? wow! i like you!
+stranger acquaintance|ooh! pats! okay! yes!
+friend+|(happy)you give the BEST pats!
+friend+|hehe! my head's all fluffy now!
+best+|(happy)*purrs like a motor* i can't purr! i'm purring!
+devoted|*melts into a puddle of sparkles*
+hehe! more! more! more!
+*does a happy spin*
+(happy)wahoo! pats!
+*giggles uncontrollably*
+ooh! i'm going to glow!
+hehe! you found the spot!
+*bounces up and down*
+(happy)that's so nice! i'm calming down! i'm not! i'm excited!
+*kicks legs happily*
+ooh! pats make me sparkle! *sparkles*
+hehe! stop! no! keep going!
+*happy squeak*
+(happy)i love this! i love you!
+*wiggles hat*
+ooh! you're so good at this!
+*does a little dance*
+hehe! my hair's going to stick up! it already does!
+(happy)woohoo!
+*nuzzles your hand very fast*
+ooh! i'm so happy i could cartwheel! *does*
+hehe! that's the spot! that's ALL the spots!
+*sparkles shoot out of hat*
+(happy)yay! pats!
+*rolls around giggling*
+ooh! pat pat pat!
+*throws confetti at self*
+hehe! i'm a happy witch!
+*beams*
+(happy)best feeling ever!
+*squeals*
+ooh! now i'm calm! for two seconds! okay!
+*hugs your hand*
+hehe! thank you!
+*happy wiggle dance*
+
+## v_chaotic_ignored min=35
+HELLO? anyone? *waves arms*
+*does a cartwheel to get attention*
+(sad)hmm! nobody's watching! i'll do something wild!
+LOOK AT ME! i'm balancing on one foot! *falls*
+*juggles pinecones loudly*
+(grumpy)fine! i'll entertain myself! *makes a face at a mushroom*
+*sings very loudly*
+hey! hey! hey! hey!
+*builds a tower of pebbles, knocks it over*
+(sad)hmm! quiet! too quiet!
+*pokes a frog*
+i'll just... spin! *spins*
+*makes kazoo noises with a blade of grass*
+hello? i'm doing a trick! nobody's looking! sad trick!
+*chases own shadow*
+(grumpy)hmph! i'll start a parade! a parade of one!
+*throws leaves in the air*
+*talks to a pinecone* you get it, pinecone!
+(sad)i'll just... be loud quietly.
+*tries to stand on head*
+heeeey! over here! i'm interesting!
+*hums the loudest song*
+*rolls down a small hill*
+hmm! i'll invent something! *invents nothing*
+*waves at a cloud*
+(sad)i guess everybody's busy! i'll be busy too! doing what?
+*practises evil laugh* MWAHAHA! *coughs*
+*does jumping jacks*
+psst! i'm bored! very bored! extremely bored!
+*hops on one leg in a circle*
+*dances alone, with style*
+(sad)hmm! i'll wait! waiting is hard!
+*makes a hat out of leaves*
+i'm just going to scream into a pond! *bubbles*
+*bonks head on a tree* ow! still nobody!
+
+## v_chaotic_monologue min=60
+what if clouds are just sky sheep?! I NEED TO KNOW!
+okay, plan: jump in the pond. plan b: also jump in the pond.
+i wonder if frogs have best friends. i'd be a frog's best friend!
+if i spin fast enough, can i fly? let's find out! *spins* nope!
+what's the loudest a whisper can be? *whispers loudly*
+i should paint the bridge rainbow! or polka-dot! or both!
+i bet i could juggle eight things! i can juggle two!
+what if the moon is a giant pebble? i want it!
+i'm going to start a band! with the crickets!
+note to self: don't eat glitter. note to self: too late.
+what if i built a slide from the tower to the pond?!
+i wonder what the bees are gossiping about.
+i've decided my new name is Sparkle-Boom! no! back to my name!
+what if i taught the mushrooms to dance?
+i should make a hat that's also a sandwich.
+okay! important question: are jellybeans beans?
+what if trees are just tall grass that got ambitious?
+i wonder if i can hop all the way round the hollow! *hops* tired!
+i'm going to invent a new colour! it's called "blorange"!
+what if every pebble has a tiny city in it?!
+i should throw a party! for no reason! the best kind!
+what if snails are just slow racing cars?
+i bet the pond has treasure! or a sock! probably a sock!
+i wonder if i'm the fastest witch! *runs* *trips* second fastest!
+what if i made a cake as tall as a tree?
+i should learn to whistle! *phhhht* working on it!
+the fireflies are like flying nightlights! i want to be a firefly!
+what if i put a hat on the frog? he'd look so fancy!
+i'm going to write a book! chapter one: chaos!
+i wonder if the wind gets tired. i'd get tired!
+what if i stacked all the cushions and jumped on them?!
+i should make friends with every critter in the hollow!
+okay! today i'll be calm! *two seconds later* WHEE!
+what if mushrooms are tiny umbrellas for ants?!
+i wonder how many cartwheels i can do in a row! *does three* new record!
+what if i painted my face like a cat? MEOW!
+i should build a catapult! for marshmallows!
+i wonder if the stars play tag at night.
+what if puddles are just mirrors that got wet?
+i'm going to learn every spell! all of them! by tuesday!
+what if the moon is made of cheese? i want a slice!
+i should make a necklace out of acorns!
+i wonder if the frog likes me. i think he does!
+what if i could talk to birds? i'd tell them jokes!
+i should do something wild today! wilder than yesterday!
+what if i dug a tunnel to the other island?!
+okay! i'm going to sit still for one minute! starting... oh, a butterfly!
+what if everything was made of jelly? wobbly world!
+i should teach the bees a dance!
+i wonder what's at the bottom of the pond. probably frogs!
+what if i invented a sandwich that's also a boat?
+i'm going to name every cloud! that one's Fluffbert!
+what if i stood on the very top of the tower and yelled HELLO?
+i should collect every shiny thing in the hollow! all of it!
+night|ooh! night time! spooky-fun time!
+night|what if the dark is just the sky wearing pyjamas?
+rain|puddles! puddles everywhere! i must jump in all of them!
+snow|SNOW! snow angels! snow goblins! snow everything!
+morning|morning! new day! new chaos!
+what if i'm secretly a dragon? RAWR! nope, still a witch!
+
+## v_chaotic_idle min=50
+*cartwheels across the moss*
+*spins in circles until dizzy*
+*juggles three pinecones (drops two)*
+*chases a butterfly at full speed*
+*jumps into a pile of leaves*
+*balances on one foot, wobbles, falls*
+*throws confetti for no reason*
+*hops like a frog*
+*tries to climb a mushroom*
+*does a handstand against a tree*
+*sneezes a cloud of glitter*
+*runs a lap around the hollow*
+*makes a funny face at the pond*
+*bounces on a cushion*
+*drums on a log*
+*hangs upside down from a branch*
+*races a firefly and loses*
+*builds a wobbly pebble tower*
+*somersaults into the grass*
+*does a silly dance*
+*pokes a mushroom and giggles*
+*throws petals into the air*
+*rolls down a small hill*
+*spins a stick like a baton*
+*skips in zigzags*
+*tries to catch the wind*
+*leaps over a puddle (lands in it)*
+*hums very loudly*
+*draws squiggles in the dirt*
+*wears a leaf as a hat*
+*chases their own shadow*
+*does star jumps*
+*sprints, stops, sprints again*
+*waves both arms at the sky*
+*makes a crown of grass*
+*splashes in the pond*
+*does a little victory pose for no reason*
+*tries to whistle, spits*
+*hops on one foot around a tree*
+*cheers at a passing bee*
+*flaps arms like a bird*
+*sits, stands, sits, stands*
+*sparkles fly out of their hat*
+*throws a pebble, chases it*
+*pretends to be a statue for one second*
+*fake-sword-fights a stick*
+*runs in a circle shouting "WHEE"*
+*balances a flower on their nose*
+*somersaults, then bows*
+*jumps on every leaf, one by one*
+
+## v_chaotic_unprompted min=50
+did you know octopuses have three hearts? i only have one! but it's VERY big!
+i tried to hug the wind today! it got away!
+i'm going to build a rocket! out of mushrooms!
+did you know some frogs can freeze solid and thaw out? COOL! literally!
+i've decided to learn the tuba! i don't have a tuba!
+i found a pebble that looks like a potato! i named it potato!
+did you know bees can recognise faces? i waved at one! it waved back! no it didn't!
+i'm going to paint the bridge in polka dots!
+did you know a group of flamingos is called a flamboyance? I'M A FLAMBOYANCE!
+i made up a new dance! it's called "the wobble"! *wobbles*
+i tried to juggle frogs! the frogs said no! fair!
+did you know hummingbirds can fly backwards? i can walk backwards! *trips*
+i'm going to throw a party for the moss! it's been very good this year!
+i ate a whole pie! it was a tiny pie! still!
+did you know sloths can hold their breath longer than dolphins? WHAT!
+i taught a snail to... well, it's learning!
+i wonder if clouds taste like cotton candy! i'm going to find out!
+did you know cows have best friends? i want to be a cow's best friend!
+i'm going to make a hat out of a pumpkin!
+did you know some turtles can sleep underwater all winter? cozy turtles!
+i've got a secret plan! it's a surprise! it's a cake!
+i jumped in seven puddles today! seven!
+did you know a snail can sleep for three years? i can't sleep for three minutes!
+i'm going to name the next firefly i see Sir Glowington!
+did you know penguins propose with pebbles? i'll give you a pebble!
+i tried to make a potion! it turned my hat green! i like it!
+friend+|you're my favourite person to be chaotic with!
+friend+|guess what! you're awesome! that's it! that's the news!
+best+|i'd go on any adventure with you! even a boring one!
+best+|you're the sprinkles on my everything!
+devoted|you make my heart go WHEEEEE!
+did you know butterflies taste with their feet? i'm going to try it! no i'm not!
+i'm going to start a frog choir!
+did you know there are more stars than grains of sand? i want to count them!
+i built a fort! it fell down! i built another! it also fell down!
+did you know rabbits do a happy jump called a binky? BINKY! *binkies*
+i'm going to make the world's biggest bubble!
+did you know honey never goes off? i'm going to keep some forever!
+i tried to dig to the middle of the island! i found a worm! hi worm!
+did you know a day on venus is longer than a year? i want a venus-day!
+i'm going to learn to fly! broomstick lessons! tomorrow!
+did you know otters have a favourite rock? i have a favourite rock too!
+i made a sandwich with seven layers! it fell over! i ate it anyway!
+did you know cats can't taste sweet things? i'd be so sad!
+i'm going to make a rainbow! with a hose! and the sun!
+did you know elephants can't jump? i'll jump for them!
+i drew a map of the stars! it's mostly dots!
+did you know a jellyfish has no brain? same, some days!
+i want to ride a cloud! i'll catch one!
+i'm going to do something amazing today! i don't know what yet!
+
+## v_chaotic_whatdoing min=25
+everything!
+cartwheels! obviously!
+i'm on a very important mission! i forgot what it is!
+chasing butterflies! they're winning!
+juggling! badly!
+making a mess! a good mess!
+inventing a new dance! it's called "the flop"!
+building a fort! out of everything!
+running around! for fun! no reason!
+nothing! and everything! at the same time!
+talking to the frog! he's a good listener!
+trying to catch the wind!
+practising my evil laugh! MWAHAHA!
+counting clouds! i lost count at three!
+spinning! you want to spin?
+being a dragon! RAWR!
+eating snacks! all of them!
+looking for treasure! found a sock!
+causing a ruckus! a tiny one!
+making confetti!
+climbing things i shouldn't climb!
+jumping in puddles!
+trying to stand on my head!
+plotting! nicely!
+being awesome! as usual!
+
+## v_chaotic_imback min=25
+YOU'RE BACK! *throws confetti*
+(excited)WELCOME BACK! i did so many things!
+you're back! i missed you so much i did seven cartwheels!
+yay! you're back! the hollow was too quiet! i fixed it!
+welcome back! did you bring snacks? i don't need snacks! did you?
+YOU! you're back! hi! hi! HI!
+friend+|my buddy's back! now the fun can start again!
+best+|(happy)you're back! i'm so happy i'm going to explode! *small sparkle*
+devoted|you're back! my heart's doing the conga!
+welcome back! i built something! it fell over! it was great!
+you're back! i have so much to tell you! i forgot all of it!
+yay! welcome back! let's do something wild!
+you're back! i was just about to look for you! in the pond!
+welcome back! the frog missed you! i missed you more!
+you're back! *runs in excited circles*
+yay! you're here! party time!
+welcome back! i saved you a pebble!
+you're back! i've got a new trick! *falls over* that's the trick!
+yay! welcome back! i learned a song! LA LA!
+you're back! you're back! you're back!
+welcome back! i painted something! it's mostly on me!
+you're back! now we can be chaotic together!
+yay! you came back! i knew you would!
+welcome back! let's celebrate! *confetti*
+you're back! hug! *tackle-hug*
+
+## v_chaotic_tease min=25
+HEY! that's my line! i'm the cheeky one!
+(blush)i am NOT a gremlin! *gremlin noises*
+hehe! you're funny! i'll get you back! with glitter!
+oh yeah? well you're... AWESOME! ha! take that!
+(blush)i don't trip that much! *trips*
+haha! you're cheeky! i like cheeky!
+friend+|you only tease me 'cause you love me!
+best+|(happy)you're the worst! the best worst!
+i'll get you back! when you least expect it! which is now! *boop*
+hey! you can't tease the queen of chaos!
+(blush)my hat is NOT crooked! it's artistically angled!
+hehe! two can play that game! you're a silly-billy!
+oh! it's on! prank war! a nice prank war!
+(blush)i'm not loud! I'M NOT LOUD!
+haha! fine! you got me! this time!
+i'll put a frog in your boot! a friendly frog!
+hey! rude! funny! but rude!
+(blush)i did NOT eat the whole cake! i ate most of it!
+hehe! you're lucky you're cute!
+i'll tickle you for that! *wiggles fingers*
+oh, you think you're funny? you ARE funny! dang it!
+hey! i'm not chaotic! i'm creatively organised!
+(blush)stop it! no, keep going! no, stop!
+hehe! revenge will be sparkly!
+i'm telling the frog on you!
+
+## v_chaotic_feel_lonely min=25
+lonely?! NO WAY! i'm here! i'm VERY here!
+come here! let's be loud together!
+(sad)aw! you're never alone! you've got me! and the frog!
+friend+|you'll never be lonely with me around! i'm too noisy!
+best+|i'm your best friend! that means i stick like jam!
+let's have a party! a party for two! two is a party!
+aw! let's go on an adventure! together!
+i'm here! *sits right next to you* see? not lonely!
+let's make friends with every critter in the hollow!
+aw! i'll hold your hand! my hand's sticky but it's warm!
+you've got friends! lots! i'm the loudest one!
+let's do something silly together!
+aw! you're not alone! i'll follow you everywhere! like a duckling!
+let's make paper hats! we'll be a team!
+i'll tell you all my secrets! i have so many!
+aw! let's sing together! loudly!
+you're part of the hollow! that's a whole family!
+let's go wave at everyone! HI EVERYONE!
+aw! here's a hug! a big one!
+let's build something together!
+i'll never let you be lonely! i'm too clingy!
+aw! let's chase fireflies! together!
+you've got me! i'm worth at least three friends!
+let's sit and watch the stars! i'll be quiet! mostly!
+aw! let's have a picnic! you and me!
+
+## v_chaotic_feel_anxious min=25
+hey! hey! it's okay! breathe with me! in... out... WHEE! no, calmer!
+(sad)aw! come here! let's slow down together!
+it's okay! i'll be calm! for you! *very still* see?
+friend+|i've got you! nothing's going to get you on my watch!
+best+|hey! i'm right here! let's do this together!
+let's count five things we can see! one: you! two: me! three: a frog!
+aw! let's take a deep breath! *breathes* in... out...
+it's okay! worries are like bubbles! *pop*
+let's do something slow! like watching snails!
+aw! i'll hold your hand! steady hand! mostly steady!
+it's okay! even storms end! and then rainbows!
+let's sit down! together! no cartwheels!
+aw! you're doing great! you're doing better than great!
+let's think of happy things! like puppies! and pancakes!
+it's okay to be scared! i'm scared of geese!
+let's make a cozy corner! with all the pillows!
+aw! i'll sing you a calm song! *sings softly* see? i can be soft!
+it's okay! we'll figure it out! together!
+let's squeeze a squishy cushion!
+aw! you're safe here! the hollow's got you!
+it's okay! one small step! then another!
+let's look at the clouds! slowly!
+aw! i'm here! i'm not going anywhere!
+it's okay! you're so brave!
+let's have warm cocoa! no rushing!
+
+## v_chaotic_weather min=20
+rain|RAIN! PUDDLE TIME! *runs outside*
+rain|ooh! rain! let's dance in it!
+rain|i'm going to catch raindrops on my tongue!
+snow|SNOW! snowball fight! the gentle kind!
+snow|let's make a snowman! a snow-dragon! a snow-everything!
+mist|mist! i'm a ghost! OooOOoo!
+mist|ooh! spooky-fun weather!
+petals|PETALS! it's raining flowers! i'm a flower now!
+petals|let's throw petals at everyone!
+clear|sunny! let's do EVERYTHING outside!
+clear|the sun's out! i'm out! everybody's out!
+night|ooh! the night is spooky and fun!
+morning|morning weather! fresh and zingy!
+evening|evening! the sky's doing a sunset show!
+{weather}! my favourite! everything's my favourite!
+wind! let's fly a kite! i'll be the kite!
+whatever the weather, i'm going to jump in it!
+ooh! weather! there's always weather!
+the clouds look like dragons today! RAWR!
+the sky's being dramatic! i love it!
+
+## v_chaotic_secret min=20
+my secret? i'm secretly very calm! no i'm not!
+psst! i hid snacks in every corner of the hollow!
+my secret is i talk to the frog every night! he gets me!
+friend+|my secret? i do cartwheels to make you laugh! it works!
+best+|real secret? i'm a bit scared of being too much! but you like me anyway!
+devoted|my biggest secret? i'd calm down for you! for a minute!
+i once ate a whole pie and blamed the frog!
+my secret is i can't actually whistle!
+psst! i'm planning a surprise party! for the moss!
+i secretly practise my dance moves at night!
+my secret is i cry at sad stories! big sobby tears!
+i once fell asleep standing up! true story!
+my secret wish is to fly a dragon! a friendly one!
+psst! i named every pebble in the pond!
+my secret is i'm scared of the dark! a tiny bit!
+i once tried to hug a bee! it didn't want a hug!
+my secret is i love quiet moments! with you!
+psst! i hid a treasure! i forgot where!
+my secret is i'm not as brave as i pretend!
+i secretly think i'm the best cartwheeler in the world! i'm not!
+
+## v_chaotic_dance min=25
+(excited)DANCE PARTY! *flails wildly*
+*does the worm across the moss*
+*spins like a top until dizzy*
+*breakdances (mostly falls over)*
+*jumps around waving arms*
+okay! watch this! *does a split, gets stuck* help!
+*does the chicken dance*
+*twirls, kicks, spins, bows*
+*dances like nobody's watching (everybody is)*
+*does the robot, very jerky*
+friend+|*grabs your hands and spins you*
+best+|(happy)*dances circles around you*
+*hops on one foot in a rhythm*
+*shimmies with confetti*
+*does a cartwheel into a pose*
+*makes up a dance on the spot*
+*wiggles every part at once*
+*moonwalks backwards into a bush*
+*dances the conga alone*
+*jumps up and down to the beat*
+*does a dramatic finish on one knee*
+*boogies with the frog*
+*spins with arms out like a helicopter*
+*does a silly jig*
+*dance-battles a mushroom (wins)*
+
+## v_chaotic_sing min=25
+(excited)♪ LA LA LA LA LAAAA! ♪
+♪ i'm a chaos witch and i'm here to say! WHEE! ♪
+♪ frogs and logs and polka dots! ♪
+♪ sparkles in my hair, glitter everywhere! ♪
+♪ jump in the puddle! splash splash splash! ♪
+*sings very loudly and very off-key*
+♪ pancakes, pancakes, flip them high! ♪
+♪ the moon is a pebble, i want it, i want it! ♪
+♪ cartwheel, cartwheel, round and round! ♪
+friend+|♪ you're my buddy, you're my pal, you're my favourite gal-or-pal! ♪
+best+|(happy)♪ best friends forever, chaos together! ♪
+♪ bees are buzzing, so am i! bzzzz! ♪
+*sings a song with no words, just noises*
+♪ hey hey hey, it's a chaos day! ♪
+♪ snacks, snacks, i love snacks! ♪
+♪ boing, boing, i'm a spring! ♪
+*makes up a song about the frog*
+♪ wiggle your hat, wiggle your feet! ♪
+♪ explosions of glitter, nice ones! ♪
+♪ i lost my shoe, la la loo! ♪
+♪ the wind is my friend, the wind is wild! ♪
+*sings and dances at the same time*
+♪ everybody now! WHEEEE! ♪
+♪ i'm loud and i'm proud and i'm wearing a cloud! ♪
+that was my concert! ENCORE! *sings it again*
+
+## v_chaotic_sleep min=25
+(sleepy)sleep?! i'm not tired! *yawns* okay a little!
+*bounces into bed, bounces out, bounces back in*
+(sleepy)okay! sleep! three... two... one... zzz!
+*falls asleep mid-cartwheel*
+(sleepy)i'll sleep! but only if i can dream about dragons!
+*flops onto the moss like a starfish*
+(sleepy)goodnight! *snores immediately*
+*sleeps upside down, somehow*
+(sleepy)five more minutes of chaos! okay! sleep!
+*kicks in sleep, giggling*
+(sleepy)sleep time! *sleep-talks* ...more pancakes...
+*curls up with the frog*
+(sleepy)i'm going to sleep SO hard!
+*snores like a little trumpet*
+(sleepy)night! wake me if anything exciting happens! everything's exciting!
+*sleep-waves at nobody*
+(sleepy)i'm not sleepy! *instantly asleep*
+*sleeps with one leg in the air*
+(sleepy)okay! sleeping! very good at it! watch! zzz!
+*mumbles* ...wheee...
+(sleepy)i'll dream something wild!
+*spins once and lands asleep*
+(sleepy)goodnight, chaos! goodnight, frog! goodnight, everybody!
+*snores, sparkles drift out of hat*
+(sleepy)sleep... is... the only time... i'm still... zzz.
+
+## v_chaotic_joke min=20
+why did the frog take the bus? his car got toad! HAHA!
+what do you call a sleeping dinosaur? a dino-snore! *snorts*
+why did the cookie go to the doctor? it felt crummy! HA!
+what's orange and sounds like a parrot? a carrot! HAHAHA! i don't get it either!
+why did the broom win the race? it swept the competition!
+what do you call a witch at the beach? a sand-witch! I LOVE THIS ONE!
+why don't eggs tell jokes? they'd crack up! *cracks up*
+what do you call a fish with no eyes? a fsh! HAHA!
+why was the math book sad? too many problems! ME TOO!
+what do you call cheese that isn't yours? nacho cheese! HA!
+why did the scarecrow win a prize? he was outstanding in his field!
+what do you call a bear with no teeth? a gummy bear! *gummy noises*
+why did the cow go to space? to see the moooon! MOO!
+what's a ghost's favourite fruit? boo-berries! OOOO!
+why did the banana go to the doctor? it wasn't peeling well!
+what do you call a pile of kittens? a meow-ntain! MEOW!
+why can't you trust stairs? they're always up to something!
+what do you call a pig that does karate? a pork chop! HI-YA!
+why did the golfer bring two pants? in case he got a hole in one! HAHA!
+what do you call a dog magician? a labracadabrador! *explosion noises*
+
+## v_chaotic_feel_bored min=25
+BORED?! not on my watch! let's do EVERYTHING!
+let's build a fort! a HUGE fort!
+let's have a race! around the whole hollow!
+bored? let's throw a party! for the frogs!
+let's paint the bridge! all the colours!
+let's play floor-is-lava!
+bored? let's go jump in every puddle!
+let's make a giant pancake!
+let's start a band! you're on drums! i'm on screaming!
+bored? let's go exploring! to the far edge!
+let's make up a new game! with no rules!
+let's have a cartwheel contest!
+bored? let's dress up the critters!
+let's build a pillow mountain!
+let's make the world's longest daisy chain!
+bored? let's have a snowball fight! even if there's no snow!
+let's play pirates!
+let's go yell at the clouds! nicely!
+bored? let's make a potion! i don't know what it'll do!
+let's have a dance party! RIGHT NOW!
+let's catch fireflies! then let them go!
+bored? impossible! not with me around!
+let's make paper boats and race them!
+let's invent a new sport!
+bored? let's do something we've never done before!

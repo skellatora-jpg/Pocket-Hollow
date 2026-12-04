@@ -1,12 +1,18 @@
 {
  "v": 1,
- "built": "2026-12-04T17:38:14.203Z",
+ "built": "2026-12-04T17:44:04.852Z",
  "packs": [
   {
    "id": "voice-bold",
    "file": "voice-bold.json",
    "count": 1505,
    "bytes": 132223
+  },
+  {
+   "id": "voice-chaotic",
+   "file": "voice-chaotic.json",
+   "count": 1504,
+   "bytes": 155255
   },
   {
    "id": "voice-dreamy",
@@ -57,5 +63,5 @@
    "bytes": 138560
   }
  ],
- "total": 13557
+ "total": 15061
 }
