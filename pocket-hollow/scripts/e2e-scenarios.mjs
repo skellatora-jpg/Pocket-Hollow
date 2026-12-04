@@ -638,7 +638,7 @@ export default [
         }
       };
       await buyAt('Fountain', H - 0.4, V + 0.55);
-      await buyAt('Garden plot', H - 0.58, V + 0.12);
+      await buyAt('Garden plot', H - 0.52, V + 0.3);
       await buyAt('Lamp post', H + 0.3, V + 0.38);
       await buyAt('Garden bench', H + 0.68, V + 0.1);
       await buyAt('Blossom tree', H + 0.62, V - 0.5);
