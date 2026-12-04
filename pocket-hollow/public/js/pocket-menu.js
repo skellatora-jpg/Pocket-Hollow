@@ -183,7 +183,7 @@ export class PocketMenu {
 
   // ---------- 📖 book ----------
   bookPanel() {
-    const tabs = [['quest', '📜 Wishes'], ['diary', '📔 Diary'], ['collection', '🧺 Collection'], ['awards', '🏆 Awards']];
+    const tabs = [['quest', '📜 Wishes'], ['diary', '📔 Diary'], ['collection', '🧺 Collection'], ['awards', '🏆 Awards'], ['friends', '💞 Friends']];
     const head = el('div', { class: 'pm-chips', role: 'tablist' }, ...tabs.map(([k, t]) => el('button', { class: 'pm-chip' + (k === this.bookTab ? ' on' : ''), role: 'tab', 'aria-selected': String(k === this.bookTab), onclick: () => { this.bookTab = k; this.render(); } }, t)));
     const goals = this.g.goals;
     let body;
@@ -191,6 +191,7 @@ export class PocketMenu {
     else if (this.bookTab === 'quest') body = this.questView(goals);
     else if (this.bookTab === 'diary') body = this.diaryView(goals);
     else if (this.bookTab === 'collection') body = this.collectionView(goals);
+    else if (this.bookTab === 'friends') body = this.g.depth?.friendsView() || el('p', {}, 'Friendships are still growing…');
     else body = this.awardsView();
     return el('div', { class: 'pm-col' }, head, body);
   }

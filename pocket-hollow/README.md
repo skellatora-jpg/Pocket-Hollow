@@ -75,6 +75,12 @@ Weather follows the season and changes every few minutes; `/weather rain` (or sn
 - **🏡 Cottage tab:** paint the outside walls, roof, door, inside walls and floor (a new colour costs 3 ✦ once), and add extras: window boxes, porch lanterns, awning, ivy, fairy lights, weathervane, stepping stones, a star chandelier and starry wallpaper.
 - `/home`, `/inside`, `/shop`.
 
+## Friendships, rare events and minigames
+- **Friends, rivals and crushes:** pairs of friends grow closer, hold friendly contests (rivals keep a score), have small squabbles that always end in a make-up, and sometimes get an innocent crush (blushing, compliments, shy glances). See them in 📖 Book → 💞 Friends.
+- **Rare events:** a travelling witch visits now and then with a gift; meteor showers on some nights (extra falling shards); a mystery egg can appear and hatch into a new friend after about 3 real days. Try them anytime with `/event traveller`, `/event meteor`, `/event egg`.
+- **Minigames** (🎮 Games tab, or `/play starcatch|hide|memory`): Star Catch (drag your basket, a friend plays too), Hide & Seek (friends hide behind things; tap where you think they are, listen for giggles, no time limit) and Memory Cards (pairs of things you've spawned; your friend remembers cards too). Every game pays star shards, winning pays a little more.
+- **Calm mode** slows walking, spaces out events, skips squabbles and turns minigames into team play.
+
 ## Settings worth knowing
 Reduced motion, colourblind palette, calm mode, lighter effects and "Show hints" are in Settings. Lighter effects switch on by themselves if the frame rate drops.
 

@@ -2,7 +2,7 @@
 import { Renderer, nightness } from './render.js';
 import { Particles } from './particles.js';
 import { AudioEngine } from './audio.js';
-import { World, makeCharacterData } from './world.js';
+import { World, makeCharacterData, WALK } from './world.js';
 import { FRIEND_SPECIES, FAMILIAR_SPECIES } from './character-art.js';
 import { SpeechSystem } from './speech.js';
 import { UI, el } from './ui.js';
@@ -27,6 +27,8 @@ import { PocketMenu } from './pocket-menu.js';
 import { Style } from './style.js';
 import { Shards } from './shards.js';
 import { Home } from './home.js';
+import { Depth } from './depth.js';
+import { Minigames } from './minigames.js';
 
 const params = new URLSearchParams(location.search);
 
@@ -72,6 +74,8 @@ class Game {
     try { new Style(this); } catch (e) { console.error('style', e); }
     try { new Shards(this); } catch (e) { console.error('shards', e); }
     try { new Home(this); } catch (e) { console.error('home', e); }
+    try { new Depth(this); } catch (e) { console.error('depth', e); }
+    try { new Minigames(this); } catch (e) { console.error('minigames', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
     this.applySettings();
     this.bindInput();
@@ -161,7 +165,7 @@ class Game {
   setSetting(k, v) { this.settings[k] = v; saveSettings(this.settings); this.applySettings(); }
   applySettings() {
     const s = this.settings, root = document.documentElement;
-    this.audio.calm = !!s.calm;
+    this.audio.calm = !!s.calm; WALK.pace = s.calm ? 0.85 : 1;
     this.audio.setVolumes({ music: s.music, sfx: s.sfx });
     this.audio.setMuted(s.muted);
     root.style.setProperty('--text-scale', s.textSize);
@@ -579,6 +583,8 @@ class Game {
       try { this.styleSys?.update(dt); } catch (e) { console.warn('style', e); }
       try { this.shards?.update(dt); } catch (e) { console.warn('shards', e); }
       try { this.home?.update(dt); } catch (e) { console.warn('home', e); }
+      try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
+      try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       this.onUpdate?.(dt);
       r.begin();
       if (this.scene === 'intro') this.drawIntro(dt);

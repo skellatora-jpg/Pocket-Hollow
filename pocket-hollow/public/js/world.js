@@ -4,7 +4,7 @@ import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultLook, i
 
 export const ARENA_LIMIT = 0.84;
 // Walkable ground: the main island, plus (once the bridge is built) a bridge and the home island.
-export const WALK = { home: null, house: null };   // house: { x0, x1, y0, y1, door: { x, w } } (door on the front edge y1)
+export const WALK = { home: null, house: null, pace: 1 };   // house: { x0, x1, y0, y1, door: { x, w } } (door on the front edge y1); pace: calm mode slows walking
 export const inHouse = (x, y) => { const h = WALK.house; return !!h && x > h.x0 && x < h.x1 && y > h.y0 && y < h.y1; };
 const doorPts = () => { const h = WALK.house; return { out: { x: h.door.x, y: h.y1 + 0.07 }, in: { x: h.door.x, y: h.y1 - 0.08 } }; };   // home: { x, y, r, a: {x,y} bridge start, b: {x,y} bridge end, w: half width }
 const segDist = (px, py, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, L = vx * vx + vy * vy || 1; const t = Math.max(0, Math.min(1, ((px - a.x) * vx + (py - a.y) * vy) / L)); const qx = a.x + vx * t, qy = a.y + vy * t; return { d: Math.hypot(px - qx, py - qy), qx, qy }; };
@@ -132,7 +132,7 @@ export class Character {
       const dx = this.target.x - this.x, dy = this.target.y - this.y, d = Math.hypot(dx, dy);
       if (d < 0.02) { this.target = this.route?.length ? this.route.shift() : null; }
       else {
-        const sp = this.speed * clamp(d / 0.08, 0.35, 1);
+        const sp = this.speed * (WALK.pace || 1) * clamp(d / 0.08, 0.35, 1);
         this.vx = damp(this.vx, (dx / d) * sp, 6, dt); this.vy = damp(this.vy, (dy / d) * sp, 6, dt);
         moving = true;
       }

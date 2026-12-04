@@ -120,6 +120,13 @@ export const ACHIEVEMENTS = [
   { id: 'gardener', icon: '🥕', name: 'Green thumbs', desc: 'Harvest the garden 3 times', test: (g) => (S(g).flags.harvests || 0) >= 3, unlock: 'acc_mushroomcap' },
   { id: 'stargazer', icon: '🌠', name: 'Star catcher', desc: 'Catch 10 falling star shards', test: (g) => (S(g).flags.shardsCaught || 0) >= 10, unlock: 'acc_starclip' },
   { id: 'album', icon: '🖼️', name: 'Photo album', desc: 'Take 10 photos', test: (g) => (S(g).flags.photos || 0) >= 10, unlock: 'skin_pond' },
+  { id: 'traveller', icon: '🧳', name: 'A visitor!', desc: 'Meet a travelling witch', test: (g) => (S(g).depth?.travellers || 0) >= 1 },
+  { id: 'meteors', icon: '☄️', name: 'Wish upon a shower', desc: 'Watch a meteor shower', test: (g) => (S(g).depth?.meteors || 0) >= 1 },
+  { id: 'eggling', icon: '🐣', name: 'Kept it warm', desc: 'Hatch a mystery egg', test: (g) => (S(g).depth?.hatched || 0) >= 1 },
+  { id: 'rivals', icon: '⚡', name: 'Friendly rivals', desc: 'Two friends become rivals', test: (g) => chars(g).some((c) => Object.values(c.data.friends || {}).some((r) => r.rival)) },
+  { id: 'crush', icon: '💗', name: 'Butterflies', desc: 'Someone gets a little crush', test: (g) => chars(g).some((c) => Object.values(c.data.friends || {}).some((r) => r.crush)) },
+  { id: 'firstgame', icon: '🎮', name: 'Game on', desc: 'Play a minigame', test: (g) => (S(g).games?.played || 0) >= 1 },
+  { id: 'champ', icon: '🏅', name: 'Little champion', desc: 'Win 5 minigames', test: (g) => (S(g).games?.wins || 0) >= 5 },
 ];
 
 export class Goals {

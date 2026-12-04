@@ -151,7 +151,7 @@ export class Menu {
     const aiRow = el('div', { class: 'row' }, el('span', {}, 'Chat brain', el('small', { class: 'ai-status' }, g.aiAvailable ? 'Claude is connected (via your server key).' : 'Offline dialogue engine (no API key on the server).')), g.aiAvailable ? (() => { const b = el('button', { class: 'toggle' + (s.ai ? ' on' : ''), role: 'switch', 'aria-checked': String(!!s.ai), 'aria-label': 'Use AI chat', onclick: () => { g.setSetting('ai', !g.settings.ai); b.classList.toggle('on', g.settings.ai); b.setAttribute('aria-checked', String(g.settings.ai)); } }, el('span', { class: 'knob' })); return b; })() : el('span', { class: 'badge' }, 'offline'));
     const body = el('div', { class: 'settings' },
       el('h3', {}, 'Sound'), slider('Music', 'music'), slider('Sound effects', 'sfx'), toggle('Mute everything', 'muted'),
-      el('h3', {}, 'Comfort'), sizeRow, toggle('Reduced motion', 'reducedMotion', 'Fewer bounces and particles'), toggle('Colourblind-friendly palette', 'cbPalette'), toggle('Calm mode', 'calm', 'Softer music, slower pace, fewer surprises'), toggle('Lighter effects', 'lowFx', 'For older devices'), toggle('Show hints', 'hints', 'Little tips while you play'),
+      el('h3', {}, 'Comfort'), sizeRow, toggle('Reduced motion', 'reducedMotion', 'Fewer bounces and particles'), toggle('Colourblind-friendly palette', 'cbPalette'), toggle('Calm mode', 'calm', 'Softer music, slower walking, gentler events, no squabbles, team-up minigames'), toggle('Lighter effects', 'lowFx', 'For older devices'), toggle('Show hints', 'hints', 'Little tips while you play'),
       el('h3', {}, 'Chat'), aiRow,
       el('h3', {}, 'Your save'),
       el('div', { class: 'btn-row' },

@@ -919,7 +919,7 @@ export class Home {
     const g = this.g, n = g.shards?.n || 0;
     const head = el('div', { class: 'shop-head' }, el('span', { class: 'shop-bal' }, `✦ ${n}`), el('span', { class: 'pm-hint' }, 'star shards · earned only by playing'));
     const earn = el('details', { class: 'shop-earn' }, el('summary', {}, 'How do I get star shards?'),
-      el('ul', {}, ...['🌅 Visit each day (+5)', '🎮 Just play and chat (+1 every couple of minutes)', '🍎 Feed your friends (+1 each, up to 20 a day)', '📜 Grant a wish (+3) · 🏆 earn an award (+5)', '🌠 Tap the shards that fall from the sky (+1, pink +3, gold +5)', '🥕 Harvest your garden (+2)', '🎲 Minigames, coming soon (winning earns a bit more)'].map((t) => el('li', {}, t))));
+      el('ul', {}, ...['🌅 Visit each day (+5)', '🎮 Just play and chat (+1 every couple of minutes)', '🍎 Feed your friends (+1 each, up to 20 a day)', '📜 Grant a wish (+3) · 🏆 earn an award (+5)', '🌠 Tap the shards that fall from the sky (+1, pink +3, gold +5)', '🥕 Harvest your garden (+2)', '🎮 Play minigames in the Games tab (winning earns a bit more)'].map((t) => el('li', {}, t))));
     if (!this.d.bridge) {
       return el('div', { class: 'pm-col' }, head,
         el('div', { class: 'pm-card shop-bridge' }, el('div', { class: 'shop-big' }, '🌉 🏡'),

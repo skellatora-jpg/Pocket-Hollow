@@ -683,4 +683,81 @@ export default [
       await page.waitForFunction(() => window.__ph.scene === 'game' && window.__ph.home && window.__ph.home.decorMeshes.length === 9, null, { timeout: 60000 });
     },
   },
+  {
+    name: 'p13-depth',
+    views: process.env.P13_VIEWS ? process.env.P13_VIEWS.split(',') : undefined,
+    url: '/?t=0.85&weather=clear&nointro',
+    async run({ page, view, wait, shot }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; });
+      await C(() => window.__ph.chat.command('/adopt alchemist'));
+      await page.waitForFunction(() => window.__ph.world.characters.length === 2, null, { timeout: 20000 });
+      await wait(2500);
+      // a friendly contest, then a crush moment
+      await C(() => window.__ph.social.force('challenge'));
+      await page.waitForFunction(() => !window.__ph.social.convo, null, { timeout: 25000 }).catch(async () => { throw new Error('convo stuck ' + JSON.stringify(await C(() => { const s = window.__ph.social, cv = s.convo; return { log: s.log, kind: cv?.kind, phase: cv?.phase, t: cv?.t, line: cv?.line, st: window.__ph.world.characters.map((c) => [c.name, c.brain.state, c.anim.sleeping]) }; }))); });
+      await C(() => window.__ph.social.force('crush'));
+      await wait(1500); await shot('crush');
+      await page.waitForFunction(() => !window.__ph.social.convo, null, { timeout: 25000 }).catch(async () => { throw new Error('convo stuck ' + JSON.stringify(await C(() => { const s = window.__ph.social, cv = s.convo; return { log: s.log, kind: cv?.kind, phase: cv?.phase, t: cv?.t, line: cv?.line, st: window.__ph.world.characters.map((c) => [c.name, c.brain.state, c.anim.sleeping]) }; }))); });
+      // rare events on demand
+      await C(() => window.__ph.chat.command('/event meteor'));
+      await wait(2500); await shot('meteors');
+      await C(() => window.__ph.chat.command('/event traveller'));
+      await page.waitForFunction(() => !!window.__ph.depth.trav, null, { timeout: 10000 });
+      await wait(5000); await shot('traveller');
+      await page.waitForFunction(() => (window.__ph.save.data.depth.travellers || 0) >= 1);
+      await C(() => window.__ph.chat.command('/event egg'));
+      await page.waitForFunction(() => !!window.__ph.save.data.depth.egg);
+      await wait(1200); await shot('egg');
+      await C(() => window.__ph.chat.command('/event hatch'));
+      await page.waitForFunction(() => window.__ph.world.characters.length === 3 && !window.__ph.save.data.depth.egg, null, { timeout: 20000 });
+      // friends page in the book
+      await page.click('.pm-btn[data-tab="book"]');
+      await page.click('.pm-chip:has-text("Friends")');
+      await page.waitForSelector('.fr-card');
+      await shot('friends');
+      // minigames: the Games tab is unlocked
+      await page.click('.pm-btn[data-tab="games"]');
+      await page.waitForSelector('.mg-card');
+      await shot('games-panel');
+      const before = await C(() => window.__ph.shards.n);
+      await page.click('.mg-card:has-text("Star Catch") button');
+      await page.waitForSelector('.mg-canvas');
+      const box = await page.locator('.mg-canvas').boundingBox();
+      for (let i = 0; i < 28; i++) { await page.mouse.move(box.x + box.width * (0.2 + (i % 5) * 0.15), box.y + box.height * 0.8); await wait(250); }
+      await shot('starcatch');
+      await page.click('.mg-x');
+      await page.waitForFunction(() => !document.querySelector('.mg-layer') && !window.__ph.minigames.active);
+      // memory cards: play it through by peeking at the deck
+      await C(() => window.__ph.chat.command('/play memory'));
+      await page.waitForSelector('.mg-cardbtn');
+      await shot('memory');
+      for (let guard = 0; guard < 80; guard++) {
+        const st = await C(() => { const A = window.__ph.minigames.active; return A ? { turn: A.turn, busy: A.busy } : null; });
+        if (!st) break;
+        if (st.turn !== 'you' || st.busy) { await wait(400); continue; }
+        await C(() => { const btns = [...document.querySelectorAll('.mg-cardbtn')]; const faces = btns.map((b) => b.textContent); const open = btns.filter((b) => !b.classList.contains('up') && !b.classList.contains('done'));
+          const a = open[0]; const b = open.find((x) => x !== a && x.textContent === a.textContent); a.click(); setTimeout(() => b.click(), 150); });
+        await wait(1300);
+      }
+      await page.waitForFunction(() => !window.__ph.minigames.active, null, { timeout: 30000 });
+      // hide and seek in the hollow
+      await wait(2000);
+      await C(() => window.__ph.chat.command('/play hide'));
+      await page.waitForFunction(() => window.__ph.minigames.active?.phase === 'seek', null, { timeout: 15000 });
+      await wait(800); await shot('hide');
+      await C(() => { const m = window.__ph.minigames; for (const h of [...m.active.hiders]) m.foundHider(h); });
+      await page.waitForFunction(() => !window.__ph.minigames.active, null, { timeout: 10000 });
+      await page.waitForFunction(() => window.__ph.world.characters.every((c) => c.model.root.visible));
+      const g = await C(() => ({ played: window.__ph.save.data.games.played, by: window.__ph.save.data.games.byGame, shards: window.__ph.shards.n }));
+      if (g.played < 3) throw new Error('games not recorded ' + JSON.stringify(g));
+      await wait(1500);
+      if ((await C(() => window.__ph.shards.n)) <= before) throw new Error('no shards from games');
+      await shot('after');
+    },
+  },
 ];
