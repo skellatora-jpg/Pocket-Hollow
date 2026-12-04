@@ -652,6 +652,23 @@ export class CharacterModel {
     if (eq.charm) { const ch = buildCharm(eq.charm); if (this.humanoid) { ch.position.set(0, 1.5, 0.2); this.body.add(ch); } else { ch.position.set(0, 0.25, 0.48); this.body.add(ch); } this.charmG = ch; }
     for (const k of ['wandG', 'charmG', 'hatOrn']) this[k]?.traverse((o) => { o.userData.charModel = this; });
   }
+  /** A prop held in the right hand ('rod' for fishing), or null to put it away. Returns the prop group. */
+  setProp(kind = null) {
+    if (this.propG) { this.propG.parent?.remove(this.propG); this.propG = null; }
+    if (!kind) return null;
+    const g = new THREE.Group();
+    if (kind === 'rod') {
+      const pole = mesh(new THREE.CylinderGeometry(0.008, 0.016, 0.95, 6), '#b88a5e', 0.006); pole.position.y = 0.42; g.add(pole);
+      const grip = mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 6), '#7a4a6e', 0.006); grip.position.y = -0.02; g.add(grip);
+      const reel = mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 10), '#c9b0f0', 0.006); reel.rotation.z = Math.PI / 2; reel.position.set(0.03, 0.08, 0); g.add(reel);
+      const tip = new THREE.Object3D(); tip.position.y = 0.9; g.add(tip); g.userData.tip = tip;
+    }
+    const hand = this.parts?.elbows?.[1];
+    if (hand) { g.position.set(0, -0.3, 0.03); g.rotation.x = 0.75; hand.add(g); }
+    else { g.position.set(0.25, 0.3, 0.3); g.rotation.x = 0.7; g.scale.setScalar(1.4); this.body.add(g); }
+    g.traverse((o) => { o.userData.charModel = this; });
+    this.propG = g; return g;
+  }
   get height() { return (this.root.userData.height || 2) * this.scale * (1 - this.sitK * 0.14) / W; } // in world units
 
   update(c, dt, camera) {

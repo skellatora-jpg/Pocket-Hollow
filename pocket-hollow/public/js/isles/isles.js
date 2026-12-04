@@ -505,14 +505,61 @@ export class Isles {
     c.moveTo(o.dockStart.x + (o.dockEnd.x - o.dockStart.x) * 0.8, o.dockStart.y + (o.dockEnd.y - o.dockStart.y) * 0.8, 0.26);
     this.fishing = { c, t: 0, phase: 'walk', bite: rand(5, 11) };
   }
+  /** Sit on the dock edge with a rod; a thin line runs from the rod tip to the bobber. */
+  rodOn(c) {
+    try {
+      c.anim.sitting = true; c.stop?.();
+      const rod = c.model?.setProp?.('rod'); this.rodTip = rod?.userData?.tip || null;
+      if (!this.fishLine) {
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 9), 3));
+        this.fishLine = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: '#fff6ea', transparent: true, opacity: 0.75 }));
+        this.fishLine.frustumCulled = false; this.g.renderer.scene.add(this.fishLine);
+      }
+      this.fishLine.visible = !!this.rodTip;
+    } catch (e) { console.warn('rod', e); }
+  }
+  rodOff(c) {
+    try { if (c) { c.anim.sitting = false; c.armTarget = 0; c.model?.setProp?.(null); } } catch { /* fine */ }
+    this.rodTip = null; if (this.fishLine) this.fishLine.visible = false;
+  }
+  updateLine(c, bobber) {
+    const L = this.fishLine, tip = this.rodTip; if (!L || !tip || !bobber?.visible) { if (L) L.visible = false; return; }
+    const a = tip.getWorldPosition(this._va ||= new THREE.Vector3()), b = bobber.getWorldPosition(this._vb ||= new THREE.Vector3());
+    const pos = L.geometry.attributes.position;
+    for (let i = 0; i < 9; i++) { const t = i / 8, sag = Math.sin(t * Math.PI) * 0.18; pos.setXYZ(i, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t - sag, a.z + (b.z - a.z) * t); }
+    pos.needsUpdate = true; L.visible = true;
+  }
+  /** "go fishing", "let's fish", "can you catch a fish?" in plain chat. */
+  wrapFishTalk() {
+    const chat = this.g.chat; if (!chat || chat._fishWrapped) return; chat._fishWrapped = true;
+    const orig = chat.talk.bind(chat);
+    chat.talk = async (text) => {
+      const n = String(text).toLowerCase();
+      if (/\b(go|going|let'?s|lets|can you|could you|wanna|want to|please|time to|how about)\b[^.?!]*\bfish(ing)?\b|^\s*fish(ing)?\s*[?!.]*\s*$|\bcatch (a|some|me a) fish\b/.test(n) && !/\b(don'?t|do not|stop)\b/.test(n)) {
+        const c = chat.target?.();
+        if (c) {
+          chat.pushLog('you', text);
+          if (!this.isOpen('pond')) { this.g.speech.say(c, pick(['i\'d love to! but we need the lily pond first.', 'fishing? we don\'t have a pond yet…', 'ooh, if only we had a pond!']), 'thinking', { hold: 2.4 }); return; }
+          if (this.fishing?.c === c) { this.g.speech.say(c, pick(['shh, i\'m already fishing!', 'i\'m waiting for a nibble…']), 'happy', { hold: 2 }); return; }
+          if (this.fishing) { this.g.speech.say(c, pick([`${this.fishing.c.name} is on the dock right now. next turn is mine!`, 'someone\'s already fishing. i\'ll cheer!']), 'happy', { hold: 2.2 }); return; }
+          this.g.speech.say(c, pick(['ooh, fishing! grabbing my rod.', 'yes! to the dock!', 'i bet i catch a big one.', 'fishing time ♪']), 'joy', { hold: 2 });
+          if (c.anim.sleeping) c.brain?.wake?.();
+          this.goFish(c); return;
+        }
+      }
+      return orig(text);
+    };
+  }
   updateFishing(dt) {
     const g = this.g, F = this.fishing, o = this.objs.pond; if (!F || !o) return;
     const c = F.c;
-    if (!g.world.characters.includes(c) || c.anim.sleeping) { this.fishing = null; o.bobber.visible = false; return; }
+    if (!g.world.characters.includes(c) || c.anim.sleeping) { this.fishing = null; o.bobber.visible = false; this.rodOff(c); return; }
     F.t += dt;
-    if (F.phase === 'walk') { c.ground = 0.02; if (c.arrived(0.04) || F.t > 20) { F.phase = 'wait'; F.t = 0; o.bobber.visible = true; const wc = { x: o.dockEnd.x + (o.dockEnd.x - o.dockStart.x) * 0.9, y: o.dockEnd.y + (o.dockEnd.y - o.dockStart.y) * 0.9 }; F.bob = wc; const [bx, bz] = this.rel(ISLE_BY.pond, wc.x, wc.y); o.bobber.position.set(bx, 0.08, bz); c.lookAt(wc.x, wc.y, 30); g.audio.sfx('pop', { pitch: 1.4 }); } return; }
+    if (F.phase === 'walk') { c.ground = 0.02; if (c.arrived(0.04) || F.t > 20) { F.phase = 'wait'; F.t = 0; o.bobber.visible = true; this.rodOn(c); const wc = { x: o.dockEnd.x + (o.dockEnd.x - o.dockStart.x) * 0.9, y: o.dockEnd.y + (o.dockEnd.y - o.dockStart.y) * 0.9 }; F.bob = wc; const [bx, bz] = this.rel(ISLE_BY.pond, wc.x, wc.y); o.bobber.position.set(bx, 0.08, bz); c.lookAt(wc.x, wc.y, 30); g.audio.sfx('pop', { pitch: 1.4 }); } return; }
+    if (F.phase !== 'walk') { c.anim.sitting = true; c.stop?.(); this.updateLine(c, o.bobber); }
     if (F.phase === 'wait') {
       c.lookAt(F.bob.x, F.bob.y, 1);
+      if (F.t > F.bite - 1.2) c.armTarget = 0.9;
       o.bobber.position.y = 0.08 + Math.sin(F.t * 3) * 0.02 + (F.t > F.bite - 1.2 ? Math.sin(F.t * 30) * 0.03 : 0);
       if (F.t > F.bite) {
         F.phase = 'catch'; F.t = 0;
@@ -535,7 +582,7 @@ export class Isles {
     if (F.phase === 'catch' && F.t > 3.2) {
       this.say(c, 'pond_fish_release');
       g.particles.burst('ripple', F.bob.x, F.bob.y, 0.05, 6, { color: '#cdeef5' });
-      o.bobber.visible = false; c.ground = 0; this.fishing = null;
+      o.bobber.visible = false; c.ground = 0; this.fishing = null; this.rodOff(c);
       c.brain?.set?.('idle', 2);
     }
   }
@@ -676,6 +723,7 @@ export class Isles {
 
   // ---------- per frame ----------
   update(dt) {
+    if (!this._fishTalk && this.g.chat) { this._fishTalk = 1; this.wrapFishTalk(); }
     const g = this.g; if (g.scene !== 'game') return;
     this.t += dt; this.d.play += dt;
     const night = nightness(g.dayT);

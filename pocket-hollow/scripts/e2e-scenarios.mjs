@@ -1940,4 +1940,132 @@ export default [
       log('replay + skip ok');
     },
   },
+  {
+    name: 'p22-items-fish',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const say = async (t, ms = 1200) => { await page.fill('.chat-input', t); await page.press('.chat-input', 'Enter'); await wait(ms); };
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.games.inviteT = 9999; g.visitors.checkT = 9999; });
+      const still = () => C(() => { for (const c of window.__ph.world.characters) { c.brain?.set('idle', 60); c.stop(); c.x = -0.45; c.y = -0.1; } });
+      const under = (pt) => C((pt) => { const g = window.__ph; return JSON.stringify({ c: g.world.characterAt(pt.x, pt.y)?.name || null, it: g.items.itemAt?.(pt.x, pt.y)?.name || null, pt }); }, pt);
+      const spawnAt = (name, x, y) => C(async ([name, x, y]) => { const g = window.__ph; const { resolveItem } = await import('/js/catalogue.js'); const r = await resolveItem(name); const [it] = g.items.spawn(r.spec, 1, { x, y }); window.__it = it; return !!it; }, [name, x, y]);
+      const itPt = () => C(() => { const it = window.__it; return window.__ph.renderer.project(it.x, it.y, (it.z || 0) + (it.h || 0.04) * 0.5); });
+      await still();
+      // ---- tap a thing: Put away
+      await spawnAt('cupcake', 0.25, 0.3); await wait(1500);
+      let p = await itPt(); await page.mouse.click(p.x, p.y); await wait(500);
+      if (!(await C(() => !!document.querySelector('.item-actions:not(.hidden)')))) throw new Error('no item actions chip ' + await under(p));
+      await shot('item-actions');
+      await page.click('.item-act:has-text("Put away")'); await wait(600);
+      if (!(await C(() => window.__it.dead))) throw new Error('put away did not remove');
+      log('tap → put away ok');
+      // ---- drag into the basket
+      await spawnAt('teddy bear', -0.2, 0.3); await wait(1500);
+      p = await itPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + 10, p.y + 5, { steps: 3 }); await wait(200);
+      const b = await C(() => { const r = document.querySelector('.put-away-zone').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
+      if (!b.w) throw new Error('basket did not appear while dragging ' + await under(p));
+      await page.mouse.move(b.x, b.y, { steps: 12 }); await wait(250); await shot('basket'); await page.mouse.up(); await wait(600);
+      if (!(await C(() => window.__it.dead))) throw new Error('basket did not tidy it away');
+      log('drag → basket ok');
+      // ---- tap food: Feed
+      await C(() => { window.__ph.world.characters[0].brain.s.hunger = 80; });
+      await C(() => { const c = window.__ph.world.characters[0]; c.x = -0.45; c.y = -0.1; });
+      await spawnAt('apple', 0.2, 0.35); await wait(1500);
+      p = await itPt(); await page.mouse.click(p.x, p.y); await wait(500);
+      await page.click('.item-act:has-text("Feed")'); await wait(400);
+      const st1 = await C(() => window.__ph.world.characters[0].brain.state);
+      if (st1 !== 'eat') throw new Error('feed button did not make her eat: ' + st1);
+      await page.waitForFunction(() => window.__it.dead, null, { timeout: 20000 });
+      log('tap → feed ok');
+      // ---- drag food onto her
+      await still(); await wait(300);
+      await spawnAt('cookie', 0.3, 0.45); await wait(1500);
+      p = await itPt();
+      const cp = await C(() => { const c = window.__ph.world.characters[0]; return window.__ph.renderer.project(c.x, c.y, 0.02); });
+      await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(cp.x, cp.y, { steps: 25 }); await wait(400); await page.mouse.up(); await wait(400);
+      const st2 = await C(() => window.__ph.world.characters[0].brain.state);
+      if (st2 !== 'eat') throw new Error('dropping food on her did not feed her: ' + st2);
+      log('drag food → eats ok');
+      // ---- the pond: ask her to go fishing
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); });
+      await wait(1200);
+      await C(() => { document.querySelector('.modal-x, .modal-close')?.click(); window.__ph.isles.unlock('pond'); });
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('pond'), null, { timeout: 8000 });
+      await still();
+      await say("let's go fishing!", 800);
+      if (!(await C(() => !!window.__ph.isles.fishing))) throw new Error('chat did not start fishing');
+      await page.waitForFunction(() => ['wait', 'catch'].includes(window.__ph.isles.fishing?.phase), null, { timeout: 90000 });
+      await wait(1500);
+      const rod = await C(() => { const F = window.__ph.isles.fishing, c = F?.c; return { sit: !!c?.anim.sitting, rod: !!c?.model?.propG, line: !!window.__ph.isles.fishLine?.visible }; });
+      if (!rod.sit || !rod.rod || !rod.line) throw new Error('fishing pose missing: ' + JSON.stringify(rod));
+      await shot('dock-fishing');
+      log('sitting on the dock with a rod');
+      await C(() => { const F = window.__ph.isles.fishing; F.bite = Math.min(F.bite, F.t + 0.5); });
+      await page.waitForFunction(() => !window.__ph.isles.fishing, null, { timeout: 20000 });
+      if (await C(() => !!window.__ph.world.characters[0].model.propG)) throw new Error('rod not put away');
+      log('caught one and put the rod away');
+      // ---- the fishing minigame
+      await C(() => window.__ph.isles.leave?.(true)); await wait(800);
+      await C(() => window.__ph.games.start('fishing', 'play'));
+      await page.waitForSelector('.mg-layer canvas');
+      await wait(1200); await shot('fishing-game');
+      await C(() => { const P = window.__ph.minigames.active.P; P.you.phase = 'bite'; P.you.t = 0; });
+      await page.keyboard.press('Space'); await wait(100);
+      for (let k = 0; k < 3; k++) { await C(() => { window.__ph.minigames.active.P.you.mk = 0.5; }); await page.keyboard.press('Space'); await wait(120); }
+      await wait(500); await shot('fishing-catch');
+      const caught = await C(() => window.__ph.minigames.active?.youN || 0);
+      if (caught < 1) throw new Error('reeling in did not land a fish');
+      log('landed a fish in the minigame');
+      await page.click('.mg-x'); await wait(800);
+      if (await C(() => !!window.__ph.minigames.active)) throw new Error('minigame did not close');
+      const toast = await C(() => [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | '));
+      if (!/fish/.test(toast)) throw new Error('no result toast: ' + toast);
+    },
+  },
+  {
+    name: 'p22-newgame',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      // make some progress: a second friend, shards, the bridge, a name
+      await C(() => { const g = window.__ph; g.shards.add(500, 'test'); g.home.buildBridgeNow(); g.chat.command('/adopt hedgewitch'); g.save.data.player.name = 'Tester'; });
+      await wait(2500);
+      const before = await C(() => ({ n: window.__ph.world.characters.length, names: window.__ph.world.characters.map((c) => c.name), shards: window.__ph.shards.n, bridge: !!window.__ph.home.d.bridge }));
+      log('before: ' + JSON.stringify(before));
+      if (before.n < 2 || !before.bridge) throw new Error('setup failed');
+      await C(() => window.__ph.save.write(true));
+      await page.click('.hud-menu');
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 30000 });
+      await page.click('.menu-btn:has-text("New Game")');
+      await page.click('.modal-card .pill-rose:has-text("Start fresh")');
+      // the page reloads into a brand-new hollow
+      await page.waitForFunction(() => !window.__ph || window.__ph.scene === 'wake', null, { timeout: 20000 });
+      await page.waitForLoadState('load'); await wait(1500);
+      await page.waitForFunction(() => window.__ph?.scene === 'wake', null, { timeout: 30000 });
+      await page.mouse.click(300, 400);
+      await page.waitForFunction(() => window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.world.characters.length === 1, null, { timeout: 40000 });
+      await wait(1500); await shot('fresh');
+      const after = await C(() => ({ n: window.__ph.world.characters.length, names: window.__ph.world.characters.map((c) => c.name), shards: window.__ph.shards.n, bridge: !!window.__ph.home.d.bridge, player: window.__ph.save.data.player.name || '' }));
+      log('after: ' + JSON.stringify(after));
+      if (after.n !== 1 || after.bridge || after.shards > 20 || after.player === 'Tester') throw new Error('new game kept old progress: ' + JSON.stringify(after));
+      // and it stays fresh after another reload
+      await page.reload(); await page.waitForFunction(() => window.__ph?.scene === 'wake', null, { timeout: 30000 });
+      const again = await C(() => ({ n: window.__ph.world.characters.length, bridge: !!window.__ph.home.d.bridge }));
+      if (again.n !== 1 || again.bridge) throw new Error('old hollow came back after reload: ' + JSON.stringify(again));
+      log('new game starts from the very beginning');
+    },
+  },
 ];

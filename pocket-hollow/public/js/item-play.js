@@ -178,21 +178,29 @@ export function installItems(g) {
     if (!it) return false;
     hoverEl().classList.add('hidden');
     sys.startDrag(it, px, py);
+    hideActions(); sys.lastPt = { x: px, y: py };
+    basketEl().classList.remove('hidden'); basketEl().classList.remove('over');
     for (const c of g.world.characters) if (!c.anim.sleeping) c.lookAt(it.x, it.y, 1.5);
     return true;
   };
-  g.dragItem = (px, py) => { if (!sys.drag) return false; sys.moveDrag(px, py); return true; };
+  g.dragItem = (px, py) => { if (!sys.drag) return false; sys.moveDrag(px, py); sys.lastPt = { x: px, y: py }; basketEl().classList.toggle('over', overBasket(px, py)); return true; };
   g.dropItem = () => {
-    const res = sys.endDrag(); if (!res) return false;
+    const res = sys.endDrag(); basketEl().classList.add('hidden'); if (!res) return false;
     if (canHover) hoverEl().classList.add('hidden');
     const { it, moved, speed } = res;
+    // dropped into the basket: tidied away
+    if (moved >= 6 && sys.lastPt && overBasket(sys.lastPt.x, sys.lastPt.y)) { putAway(it); return true; }
     g.save.data.flags ||= {}; if (moved >= 6) g.save.data.flags.dragged = true;
     if (moved < 6) {        // a tap on an item: it wiggles and everyone looks; on touch, show its name briefly
-      if (!canHover) { const lbl = hoverEl(); const p = g.renderer.project(it.x, it.y, it.z + it.h); lbl.textContent = `${it.emoji || ''} ${it.name}${it.treasured ? ' ♡' : ''}`; lbl.style.left = p.x + 'px'; lbl.style.top = (p.y - 16) + 'px'; lbl.classList.remove('hidden'); clearTimeout(hideT); hideT = setTimeout(() => lbl.classList.add('hidden'), 1600); }
+      if (false) { const lbl = hoverEl(); const p = g.renderer.project(it.x, it.y, it.z + it.h); lbl.textContent = `${it.emoji || ''} ${it.name}${it.treasured ? ' ♡' : ''}`; lbl.style.left = p.x + 'px'; lbl.style.top = (p.y - 16) + 'px'; lbl.classList.remove('hidden'); clearTimeout(hideT); hideT = setTimeout(() => lbl.classList.add('hidden'), 1600); }
       it.bump(0, 0, 0.5); g.audio.sfx('squeak', { pitch: rand(1.1, 1.4) });
       for (const c of g.world.characters) c.brain?.attention(it.x, it.y);
+      showActions(it);
       return true;
     }
+    // food gently dropped on (or right next to) a friend: she eats it
+    const muncher = it.tags?.edible ? nearestAwake(it.x, it.y) : null;
+    if (muncher && speed < 2 && dist(muncher.x, muncher.y, it.x, it.y) < 0.17) { feedWith(muncher, it); return true; }
     // gently dropped on someone: they try it out (wear the hat, hug the teddy, play the drum…)
     const onto = nearestAwake(it.x, it.y);
     if (onto && speed < 1.2 && dist(onto.x, onto.y, it.x, it.y) < 0.12 && g.uses?.offer(onto, it)) return true;
@@ -214,6 +222,67 @@ export function installItems(g) {
     lbl.classList.remove('hidden');
     return it;
   };
+  // ---- tidy away + feed ----
+  function putAway(it) {
+    if (!it || it.dead) return;
+    if (it.wornBy || it.carriedBy) { try { g.uses?.stop?.(it.wornBy || it.carriedBy); } catch { /* fine */ } }
+    it.carriedBy = null; it.wornBy = null; it.held = false;
+    g.particles.burst('sparkle', it.x, it.y, (it.z || 0) + 0.04, 8, { color: it.color || '#ffe39b' });
+    g.audio.sfx('pop', { pitch: 0.9 });
+    it.remove();
+    g.ui.announce?.(`${it.name} tidied away`);
+    g.save.data.flags.tidied = (g.save.data.flags.tidied || 0) + 1;
+  }
+  sys.putAway = putAway;
+  /** Who should eat this? The chosen friend, else the hungriest awake one on the same island. */
+  function eaterFor(it) {
+    const sel = g.select?.active ? g.select.c : null;
+    if (sel && sel.brain) return sel;
+    const list = g.world.characters.filter((c) => c.brain && !c.dead);
+    return list.sort((a, b) => (b.brain.s.hunger - a.brain.s.hunger) + (dist(a.x, a.y, it.x, it.y) - dist(b.x, b.y, it.x, it.y)) * 30)[0] || null;
+  }
+  function feedWith(c, it) {
+    if (!c?.brain || it.dead) return;
+    if (c.anim.sleeping) c.brain.wake?.();
+    if (c.using) g.uses?.stop?.(c);
+    it.held = false;
+    c.brain.set('eat', 14, it);
+    c.emote?.('♥'); g.audio.sfx('pop', { pitch: 1.25 });
+    g.save.data.stats.fed = (g.save.data.stats.fed || 0) + 1;
+    hideActions();
+  }
+  sys.feedWith = feedWith;
+  let acts = null, actsT = 0, actsIt = null;
+  function actionsEl() {
+    if (acts) return acts;
+    acts = document.createElement('div'); acts.className = 'item-actions hidden';
+    document.body.appendChild(acts);
+    document.addEventListener('pointerdown', (e) => { if (acts && !acts.contains(e.target)) hideActions(); }, true);
+    return acts;
+  }
+  function hideActions() { if (acts) acts.classList.add('hidden'); actsIt = null; clearTimeout(actsT); }
+  function showActions(it) {
+    if (g.scene !== 'game' || g.battle?.active || g.games?.busy?.()) return;
+    const box = actionsEl(); box.innerHTML = ''; actsIt = it;
+    const title = document.createElement('div'); title.className = 'item-actions-name'; title.textContent = `${it.emoji || ''} ${it.name}${it.treasured ? ' ♡' : ''}`; box.appendChild(title);
+    const btn = (label, fn, cls = '') => { const b = document.createElement('button'); b.className = 'item-act ' + cls; b.textContent = label; b.onclick = (e) => { e.stopPropagation(); fn(); hideActions(); }; box.appendChild(b); };
+    if (it.tags?.edible) { const c = eaterFor(it); if (c) btn(`🍎 Feed ${c.name}`, () => feedWith(c, it), 'mint'); }
+    btn(it.treasured ? '🗑 Put away (a treasure!)' : '🗑 Put away', () => putAway(it));
+    const p = g.renderer.project(it.x, it.y, (it.z || 0) + (it.h || 0.05));
+    box.style.left = Math.max(80, Math.min(innerWidth - 80, p.x)) + 'px'; box.style.top = Math.max(70, p.y - 12) + 'px';
+    box.classList.remove('hidden');
+    clearTimeout(actsT); actsT = setTimeout(hideActions, 5000);
+  }
+  g.onFrameItemActions = () => { if (actsIt && (actsIt.dead || actsIt.carriedBy)) hideActions(); };
+  let bask = null;
+  function basketEl() {
+    if (bask) return bask;
+    bask = document.createElement('div'); bask.className = 'put-away-zone hidden'; bask.setAttribute('aria-hidden', 'true');
+    bask.innerHTML = '<span class="paz-icon">🧺</span><span class="paz-text">drop here to put away</span>';
+    document.body.appendChild(bask); return bask;
+  }
+  function overBasket(x, y) { const r = basketEl().getBoundingClientRect(); return r.width > 0 && x > r.left - 10 && x < r.right + 10 && y > r.top - 10 && y < r.bottom + 10; }
+
   let hov = null, hideT = 0;
   const canHover = (() => { try { return matchMedia('(hover: hover)').matches; } catch { return true; } })();
   function hoverEl() { if (!hov) { hov = document.createElement('div'); hov.className = 'item-label hidden'; document.body.appendChild(hov); } return hov; }

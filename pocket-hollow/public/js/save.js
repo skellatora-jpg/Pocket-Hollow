@@ -66,12 +66,13 @@ export class SaveManager {
     this.data = raw ? migrate(raw) : freshSave();
     return this.data;
   }
-  reset() { this.data = freshSave(); this.data.introSeen = true; this.write(true); return this.data; }
+  // after reset / delete / import the page reloads; until then the running world must not write itself back in
+  reset() { this.noLive = true; this.data = freshSave(); this.data.introSeen = true; this.write(true); return this.data; }
   markDirty() { this.dirty = true; }
   write(force = false) {
     try {
       if (!this.data) return;
-      if (this.getLiveState) Object.assign(this.data, this.getLiveState());
+      if (this.getLiveState && !this.noLive) Object.assign(this.data, this.getLiveState());
       this.data.lastSeen = Date.now();
       kv.setJSON(SAVE_KEY, this.data);
       this.dirty = false; this.lastWrite = Date.now();
@@ -94,11 +95,11 @@ export class SaveManager {
     const text = await file.text();
     const parsed = JSON.parse(text);
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.characters)) throw new Error('That file does not look like a Pocket Hollow save.');
-    this.data = migrate(parsed);
+    this.data = migrate(parsed); this.noLive = true;
     kv.setJSON(SAVE_KEY, this.data);
     return this.data;
   }
-  deleteAll() { kv.del(SAVE_KEY); this.data = freshSave(); this.data.introSeen = true; }
+  deleteAll() { this.noLive = true; kv.del(SAVE_KEY); this.data = freshSave(); this.data.introSeen = true; }
 }
 
 // ---------- settings ----------

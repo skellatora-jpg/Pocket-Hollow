@@ -301,7 +301,10 @@ class Game {
     if (this.world.egg) { const e = this.world.egg; e.awake = true; e.wobble = 1; e.glow = 1; this.particles.burst('sparkle', e.x, e.y, 0.1, 10, { color: '#ffe39b' }); this.audio.sfx('squeak'); }
     this.after(1.4, () => {
       if (!this.save.data.introSeen && !params.has('nointro')) this.transitions.run('iris', () => this.startIntro());
-      else this.transitions.run('iris', () => this.enterMenu());
+      else {
+        let after = ''; try { after = sessionStorage.getItem('ph.after') || ''; sessionStorage.removeItem('ph.after'); } catch { /* fine */ }
+        this.transitions.run('iris', () => { this.enterMenu(); if (after === 'play') this.after(0.5, () => this.play()); });
+      }
     });
   }
   startIntro() {
@@ -393,13 +396,18 @@ class Game {
       }
       if (ans !== 'yes') return;
     }
+    // Every system (home island, islands, shop, levels…) holds on to the old save and has already built its
+    // scenery, so the only truly clean start is a fresh page: wipe, reload, then go straight into the new game.
     this.save.reset();
-    this.populateWorld();
-    this.menu.refresh();
-    this.play();
+    this.freshReload('play');
   }
-  deleteSave() { this.save.deleteAll(); this.populateWorld(); this.menu.refresh(); }
-  async importSave(file) { await this.save.importFile(file); this.populateWorld(); this.menu.refresh(); }
+  freshReload(then = '') {
+    try { if (then) sessionStorage.setItem('ph.after', then); } catch { /* fine */ }
+    this.reloading = true;
+    this.transitions.run('petals', () => { try { location.reload(); } catch { this.populateWorld(); this.menu.refresh(); } });
+  }
+  deleteSave() { this.save.deleteAll(); this.freshReload(); }
+  async importSave(file) { await this.save.importFile(file); this.save.write?.(true); this.freshReload(); }
 
   // ---------- hatching a new friend ----------
   startHatch() {
@@ -506,7 +514,7 @@ class Game {
     addEventListener('resize', () => this.renderer.resize());
     window.visualViewport?.addEventListener('resize', () => this.renderer.resize());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.save.write(true); });
-    addEventListener('pagehide', () => this.save.write(true));
+    addEventListener('pagehide', () => { if (!this.save.noLive) this.save.write(true); });
     document.addEventListener('keydown', (e) => {
       if (this.scene === 'intro' && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); this.finishIntro(); }
     });
@@ -728,7 +736,7 @@ class Game {
       try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
-      try { this.select?.update(dt); this.tutorial?.update(dt); } catch (e) { console.warn('select', e); }
+      try { this.select?.update(dt); this.tutorial?.update(dt); this.onFrameItemActions?.(); } catch (e) { console.warn('select', e); }
       try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
       try { this.isles?.update(dt); } catch (e) { console.warn('isles', e); }
       try { this.hobbies?.update(dt); } catch (e) { console.warn('hobbies', e); }

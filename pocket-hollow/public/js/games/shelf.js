@@ -34,6 +34,7 @@ export const SHELF = [
   { id: 'balloons', icon: '🎈', name: 'Balloon Pop', kind: 'overlay', desc: 'Pop the balloons before they float off.', how: 'Tap balloons to pop them. Gold ones are worth 3. Your friend pops some too!' },
   { id: 'dressup', icon: '👗', name: 'Dress-up Challenge', kind: 'overlay', desc: 'Style a friend for a theme, the others judge.', how: 'You get a theme. Pick colours and an accessory for your friend. The others judge by their own tastes (and the theme). You can keep the look afterwards.' },
   { id: 'starcatch', icon: '🌠', name: 'Star Catch', kind: 'overlay', desc: 'Catch falling stars in your basket.', how: 'Drag your basket (or use ← →) to catch falling stars. Pink ones are worth 3. A friend catches with you.' },
+  { id: 'fishing', icon: '🎣', name: 'Pond Fishing', kind: 'overlay', desc: 'Fish off the dock side by side with a friend.', how: 'Wait for your bobber to dip (little nibbles don\'t count!), then tap or press space to hook. Tap again while the marker is in the green band three times to reel in. Every fish is met, added to the Pond journal and let go. The trip ends when the moon crosses the sky.' },
 ];
 const MODES = [['play', '🎲 Play with me'], ['watch', '👀 Watch them'], ['teach', '🧑‍🏫 Teach me']];
 const YOU_COL = '#ffe39b';
@@ -145,7 +146,7 @@ export class GameShelf {
     const players = opts.players || this.playersFor(mode, def); if (!players) return false;
     for (const p of players) if (p.c?.anim.sleeping) { p.c.brain?.wake?.(); }
     try {
-      if (id === 'starcatch' || (id === 'hide' && mode !== 'watch')) { this.g.minigames?.start(id); return true; }
+      if (id === 'starcatch' || id === 'fishing' || (id === 'hide' && mode !== 'watch')) { const opp = players.find((p) => p.c)?.c; if (opp && this.g.minigames) this.g.minigames.opp = opp.id; this.g.minigames?.start(id); return true; }
       if (def.kind === 'board') this.runBoard(def, mode, players, opts);
       else if (def.kind === 'overlay') OVERLAY_GAMES[id](this, def, mode, players, opts);
       else if (def.kind === 'world') WORLD_GAMES[id](this, def, mode, players, opts);

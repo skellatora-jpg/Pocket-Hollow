@@ -423,5 +423,5 @@ function dressup(shelf, def, mode, players) {
 }
 
 // Star Catch is played by minigames.js; here it's just routed.
-export const OVERLAY_GAMES = { rps, hangman, simon, twentyq, riddles, balloons, dressup, starcatch: (shelf) => shelf.g.minigames?.start('starcatch') };
+export const OVERLAY_GAMES = { rps, hangman, simon, twentyq, riddles, balloons, dressup, starcatch: (shelf) => shelf.g.minigames?.start('starcatch'), fishing: (shelf) => shelf.g.minigames?.start('fishing') };
 export { THEMES, judgeScore };

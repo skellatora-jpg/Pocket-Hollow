@@ -1167,3 +1167,18 @@ body.photo-mode #hud, body.photo-mode .chat-wrap, body.photo-mode .pm-sheet, bod
 /* the tour hops to the top when it would cover what it's pointing at */
 .tut.top { top: calc(116px + env(safe-area-inset-top, 0px)); bottom: auto; align-items: flex-start; }
 .tut.top .tut-bubble { margin-bottom: 0; margin-top: 30px; }
+/* tap a spawned thing: feed / put away */
+.item-actions { position: fixed; z-index: 40; transform: translate(-50%, -100%); display: flex; flex-direction: column; gap: 6px; align-items: stretch; padding: 10px; min-width: 150px;
+  border-radius: 16px; background: var(--panel-bg, #2c1b3d); color: var(--cream); box-shadow: 0 0 0 1px var(--gold-line, rgba(255,233,168,.35)), 0 10px 26px rgba(10,2,20,.5); animation: ia-in .22s cubic-bezier(.2,1.4,.4,1); }
+.item-actions.hidden { display: none; }
+.item-actions-name { font-size: 13px; opacity: .85; text-align: center; padding: 0 4px 2px; }
+.item-act { appearance: none; border: 0; border-radius: 99px; padding: 9px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer; color: var(--cream); background: rgba(255,241,220,.12); box-shadow: inset 0 0 0 1px rgba(255,241,220,.18); }
+.item-act:hover, .item-act:focus-visible { background: rgba(255,241,220,.2); }
+.item-act.mint { background: #9fe3c8; color: #2b1d33; box-shadow: none; }
+@keyframes ia-in { from { opacity: 0; transform: translate(-50%, -88%) scale(.92); } }
+.put-away-zone { position: fixed; z-index: 35; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(150px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px; border-radius: 20px; color: var(--cream); background: rgba(44,27,61,.82); border: 2px dashed rgba(255,233,168,.55); pointer-events: none; transition: transform .2s ease, background .2s ease; }
+.put-away-zone.hidden { display: none; }
+.put-away-zone.over { transform: scale(1.1); background: rgba(159,227,200,.35); border-color: #9fe3c8; }
+.paz-icon { font-size: 28px; }
+.paz-text { font-size: 13px; opacity: .9; }
