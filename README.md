@@ -1,10 +1,10 @@
 Pocket Hollow
 
-You run it on your own computer. You need Node.js 18 or newer (from nodejs.org) and Git.
+You run it on your own computer. You need Node.js 18 or newer installed (from nodejs.org) and GitBASH
 
 
 
-Paste folliwung into GitBASH:
+Paste folliwuig into GitBASH:
 
 
 "git clone https://github.com/skellatora-jpg/aetherfall-shattered-meridian.git
@@ -14,7 +14,7 @@ cd aetherfall-shattered-meridian
 git checkout claude/pocket-hollow-game-eigp7a"
 
 
-If you've cloned it before, just type "git pull" inside GitBASH
+(If you've cloned it before, just type "git pull" inside GitBASH)
 
 
 Start the game from GitBASH:
@@ -27,7 +27,7 @@ npm start"
 Then open "http://localhost:5173" in your browser. Tap the screen to wake the hollow; this also turns on the sound. No API key is needed, since everything works offline.
 
 Optional: smarter AI chat and item tagging.
-Run npm install inside pocket-hollow. Copy .env.example to .env. Put your key in it: ANTHROPIC_API_KEY=........ Restart npm start.
+Run npm install inside GitBASH. Copy .env.example to .env. Put your key in it: ANTHROPIC_API_KEY=........ Restart npm start.
 
 The key stays on your computer and is never sent to the browser.
 
