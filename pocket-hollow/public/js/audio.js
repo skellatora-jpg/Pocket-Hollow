@@ -241,6 +241,43 @@ export class AudioEngine {
       case 'heal': [0, 4, 7, 11, 14].forEach((n, i) => this.bell(MIDI(79 + n), i * 0.08, 0.05, 1.4)); this.tone({ f: 400, f2: 800, dur: 0.6, vol: 0.03, type: 'sine', attack: 0.2, rev: 0.4 }); break;
       case 'shieldUp': this.tone({ f: 500 * p, f2: 1000 * p, dur: 0.35, vol: 0.06, type: 'sine', rev: 0.5 }); this.bell(MIDI(88), 0.1, 0.05, 1.2); break;
       case 'shieldPop': this.tone({ f: 900 * p, f2: 300 * p, dur: 0.15, vol: 0.08, type: 'triangle' }); this.noise({ dur: 0.1, vol: 0.05, freq: 3000 }); break;
+      case 'critter': this.critter(opt.v || 'squeak', p, opt.vol ?? 0.5); break;
+      // little object sounds (object behaviour pass 2)
+      case 'scrub': for (let i = 0; i < 3; i++) this.noise({ dur: 0.08, vol: 0.03, freq: 2600 + i * 400, when: i * 0.09 }); break;
+      case 'ring': for (let i = 0; i < 8; i++) this.tone({ f: 1320, dur: 0.06, vol: 0.05, type: 'square', when: i * 0.08 }); break;
+      case 'beep': this.tone({ f: 880 * p, dur: 0.07, vol: 0.05, type: 'square' }); this.tone({ f: 1320 * p, dur: 0.07, vol: 0.04, type: 'square', when: 0.09 }); break;
+      case 'choo': this.tone({ f: 520, f2: 500, dur: 0.35, vol: 0.06, type: 'triangle' }); this.tone({ f: 660, f2: 640, dur: 0.35, vol: 0.05, type: 'triangle' }); this.noise({ dur: 0.3, vol: 0.04, freq: 1800, when: 0.4 }); break;
+      case 'launch': this.noise({ dur: 0.9, vol: 0.08, freq: 900, f2: 3000 }); this.tone({ f: 200, f2: 900, dur: 0.8, vol: 0.05, type: 'triangle' }); break;
+      case 'knock': for (let i = 0; i < 3; i++) this.tone({ f: 180, f2: 120, dur: 0.06, vol: 0.12, type: 'triangle', when: i * 0.16 }); break;
+      case 'sip': this.noise({ dur: 0.25, vol: 0.04, freq: 1500, q: 3 }); break;
+      case 'dice': for (let i = 0; i < 4; i++) this.tone({ f: rand(900, 1400), dur: 0.03, vol: 0.05, type: 'triangle', when: i * rand(0.05, 0.09) }); break;
+      case 'click2': this.tone({ f: 1200 * p, f2: 900 * p, dur: 0.04, vol: 0.06, type: 'triangle' }); break;
+      case 'tick': this.tone({ f: 2000, dur: 0.02, vol: 0.04, type: 'triangle' }); this.tone({ f: 1600, dur: 0.02, vol: 0.04, type: 'triangle', when: 0.5 }); break;
+      case 'crackle': for (let i = 0; i < 5; i++) this.noise({ dur: 0.03, vol: 0.04, freq: rand(1500, 4000), when: rand(0, 0.5) }); break;
+      case 'tv': this.noise({ dur: 0.3, vol: 0.025, freq: 4000, q: 0.5 }); this.tone({ f: 600, f2: 900, dur: 0.2, vol: 0.03, when: 0.3 }); break;
+    }
+  }
+
+  /** Little animal voices for spawned pets (pets.js). */
+  critter(v, p = 1, vol = 0.5) {
+    const V = vol;
+    switch (v) {
+      case 'meow': this.tone({ f: 620 * p, f2: 880 * p, dur: 0.14, vol: 0.06 * V, type: 'triangle' }); this.tone({ f: 880 * p, f2: 520 * p, dur: 0.22, vol: 0.06 * V, type: 'triangle', when: 0.13 }); break;
+      case 'woof': this.noise({ dur: 0.09, vol: 0.08 * V, freq: 500 * p }); this.tone({ f: 330 * p, f2: 200 * p, dur: 0.12, vol: 0.08 * V, type: 'triangle' }); break;
+      case 'chirp': for (let i = 0; i < 2; i++) this.tone({ f: 2400 * p, f2: 3200 * p, dur: 0.06, vol: 0.04 * V, when: i * 0.09 }); break;
+      case 'hoot': for (let i = 0; i < 2; i++) this.tone({ f: 420 * p, f2: 380 * p, dur: 0.22, vol: 0.07 * V, when: i * 0.3 }); break;
+      case 'ribbit': for (let i = 0; i < 2; i++) this.tone({ f: 180 * p, f2: 260 * p, dur: 0.08, vol: 0.09 * V, type: 'square', when: i * 0.11 }); break;
+      case 'moo': this.tone({ f: 170 * p, f2: 130 * p, dur: 0.7, vol: 0.08 * V, type: 'triangle' }); break;
+      case 'baa': for (let i = 0; i < 4; i++) this.tone({ f: (420 + (i % 2) * 30) * p, dur: 0.09, vol: 0.06 * V, type: 'triangle', when: i * 0.08 }); break;
+      case 'oink': this.tone({ f: 300 * p, f2: 220 * p, dur: 0.1, vol: 0.07 * V, type: 'square' }); this.noise({ dur: 0.08, vol: 0.04 * V, freq: 600 }); break;
+      case 'buzz': this.tone({ f: 210 * p, f2: 240 * p, dur: 0.35, vol: 0.03 * V, type: 'sawtooth' }); break;
+      case 'rawr': this.tone({ f: 260 * p, f2: 520 * p, dur: 0.18, vol: 0.07 * V, type: 'triangle' }); this.tone({ f: 520 * p, f2: 300 * p, dur: 0.25, vol: 0.06 * V, type: 'triangle', when: 0.17 }); break;
+      case 'boo': this.tone({ f: 500 * p, f2: 300 * p, dur: 0.7, vol: 0.05 * V }); break;
+      case 'neigh': for (let i = 0; i < 5; i++) this.tone({ f: (700 - i * 60) * p, dur: 0.07, vol: 0.05 * V, type: 'triangle', when: i * 0.06 }); break;
+      case 'twinkle': [0, 4, 7].forEach((n, i) => this.bell(MIDI(88 + n), i * 0.06, 0.03 * V, 0.6)); break;
+      case 'blub': for (let i = 0; i < 3; i++) this.tone({ f: 300 * p, f2: 700 * p, dur: 0.06, vol: 0.05 * V, when: i * 0.1 }); break;
+      case 'quack': this.tone({ f: 520 * p, f2: 380 * p, dur: 0.12, vol: 0.07 * V, type: 'square' }); break;
+      default: this.tone({ f: 900 * p, f2: 1400 * p, dur: 0.08, vol: 0.05 * V });
     }
   }
 

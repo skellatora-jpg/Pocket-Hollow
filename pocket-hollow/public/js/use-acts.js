@@ -17,6 +17,7 @@ import { remember } from './memory.js';
 import { W } from './render.js';
 import { walkRegion } from './world.js';
 import { rand, pick, chance, clamp, dist } from './util.js';
+import { KINDS2, beginAct2, tickAct2, stopAct2 } from './use-acts2.js';
 
 const TAU = Math.PI * 2;
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
@@ -96,6 +97,7 @@ function releaseWatchers(U, st, clap) {
 // ---------------------------------------------------------------- begin
 export function beginAct(U, st) {
   const { c, it, u } = st, g = U.g;
+  if (KINDS2.has(u.kind)) return beginAct2(U, st);
   switch (u.kind) {
     case 'sleep': {
       // climb in, lie down, tuck in
@@ -157,6 +159,7 @@ export function beginAct(U, st) {
 // ---------------------------------------------------------------- tick
 export function tickAct(U, st, dt) {
   const { c, it, u } = st, g = U.g, P = g.particles;
+  if (KINDS2.has(u.kind)) return tickAct2(U, st, dt);
   st.beat -= dt;
   const every = (s) => { if (st.beat <= 0) { st.beat = s; return true; } return false; };
   switch (u.kind) {
@@ -335,6 +338,7 @@ function tickSit(U, st, dt) {
 // ---------------------------------------------------------------- stop
 export function stopAct(U, st) {
   const { c, it, u } = st, g = U.g;
+  try { stopAct2(U, st); } catch (e) { console.warn('use stop 2', e); }
   if (c.poseBy === 'use') c.pose = null;
   if (it.hidden) it.hidden = false;
   releaseWatchers(U, st, u.kind === 'music' && st.t > 4);

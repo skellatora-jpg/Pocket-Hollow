@@ -20,6 +20,9 @@ const POSES = [
   ['listen', { kind: 'listen' }, { sitting: true }], ['skip', { kind: 'skip', col: '#ff8fae', ph: 4.6 }], ['skip-b', { kind: 'skip', col: '#ff8fae', ph: 0.4 }], ['swing', { kind: 'swing', a: 0.4, v: 0.5 }, { sitting: true }],
   ['rock', { kind: 'rock', a: 0.2 }, { sitting: true }], ['chair lean', { kind: 'chair', var: 'lean' }, { sitting: true }], ['chair feet', { kind: 'chair', var: 'feet' }, { sitting: true }],
   ['push', { kind: 'push', k: 1 }],
+  ['kneel', { kind: 'kneel' }], ['pat', { kind: 'pat' }], ['hug', { kind: 'hug' }], ['admire', { kind: 'admire' }], ['ear', { kind: 'ear' }], ['gaze', { kind: 'gaze', point: true }],
+  ['warm', { kind: 'warm' }, { sitting: true }], ['sip', { kind: 'sip', tip: 1 }], ['phone', { kind: 'phone' }], ['gamepad', { kind: 'gamepad', lean: 0.5 }, { sitting: true }], ['raise', { kind: 'raise' }], ['wave', { kind: 'wave' }],
+  ['knock', { kind: 'knock' }], ['reach', { kind: 'reach' }], ['scrub head', { kind: 'scrub', at: 'head' }], ['brush', { kind: 'scrub', at: 'mouth' }], ['puppet', { kind: 'puppet' }], ['throw', { kind: 'throw', k: 0.1 }], ['bath', { kind: 'bath', splash: true }, { sitting: true }], ['shiver', { kind: 'shiver' }],
 ];
 const only = (q.get('only') || '').split(',').filter(Boolean); if (only.length) for (let i = POSES.length - 1; i >= 0; i--) if (!only.includes(POSES[i][0].replace(' ', '-'))) POSES.splice(i, 1);
 const cols = Math.min(7, POSES.length), rows = Math.ceil(POSES.length / cols);

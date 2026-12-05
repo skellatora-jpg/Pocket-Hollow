@@ -1,0 +1,527 @@
+// Object behaviour pass 2: lines for animals, plants, finds, toys, furniture, gadgets and the rest (use-acts2.js).
+export default { groups: {
+pet_notice: { min: 6, lines: `
+|(happy)oh! hello, little {itemName}.
+|(curious)the {itemName} came to see me.
+|(joy)a visitor! hi {itemName}!
+|(shy)um. the {itemName} is looking at me.
+|(content)you can sit with me, {itemName}.
+|(playful)are you following me, {itemName}?
+|(curious)what is it, {itemName}? do you want something?
+|(happy)hello, friend. yes, you, {itemName}.
+|(joy)the {itemName} picked me!
+|(content)we can just sit here. that's allowed.
+`},
+pet_cuddle: { min: 6, lines: `
+|(love)come here, little {itemName}.
+|(joy)it's so soft!
+|(love)i'm never letting go. okay, i'll let go eventually.
+|(content)the {itemName} is warm. like a tiny hot water bottle.
+|(love)who's a good {itemName}? you are.
+|(happy)it's doing the happy wiggle!
+|(shy)it likes me. i think it likes me.
+|(love)hold still, i'm giving you all the love.
+|(joy)cuddle time. no arguing.
+|(content)shh. the {itemName} is comfy.
+|(playful)i'm keeping you. you're mine now. sort of.
+|(love)tiny heartbeat. so tiny.
+`},
+pet_pat: { min: 6, lines: `
+|(happy)good {itemName}. very good.
+|(content)pat pat pat.
+|(joy)it leaned into my hand!
+|(love)you're the best {itemName} in the hollow.
+|(curious)is this the right spot? behind the ears?
+|(happy)gentle pats only. that's the rule.
+|(shy)hello. may i? thank you.
+|(joy)it likes it! look!
+|(content)there you go. all patted.
+|(playful)one more pat. okay, two more.
+|(love)such a nice {itemName}.
+|(happy)you're a lot bigger up close. and fluffier.
+`},
+pet_aww: { min: 6, lines: `
+|(love)aww. {otherCharacter} has a new best friend.
+|(joy)can i be next?
+|(love)that's the cutest thing i've ever seen.
+|(happy)the {itemName} likes you, {otherCharacter}!
+|(shy)my heart did a little flip.
+|(playful){otherCharacter}, share the {itemName}!
+|(content)that's so sweet.
+|(love)look at them. look!
+`},
+use_tend: { min: 6, lines: `
+|(content)there. a bit of love for the {itemName}.
+|(happy)grow big and strong, {itemName}.
+|(curious)you look thirsty. or happy. hard to tell with plants.
+|(joy)it perked up! did you see?
+|(content)pat the soil, pick off the crinkly bits. done.
+|(proud)this {itemName} is doing very well, thanks to me.
+|(happy)i talk to it. that's the secret.
+|(shy)good morning, {itemName}. i mean, hello.
+|(content)plants like it when you're patient.
+|(joy)a new leaf! it made a new leaf!
+|(curious)i think it's a little taller than yesterday.
+|(happy)you're my favourite plant. don't tell the others.
+`},
+use_admire: { min: 6, lines: `
+|(curious)look how it catches the light.
+|(joy)the {itemName} is perfect. i'm keeping it.
+|(content)there's a whole tiny world in this {itemName}.
+|(happy)this one's going in my scrapbook.
+|(curious)i wonder how old this {itemName} is.
+|(joy)ooh, it sparkles when you turn it.
+|(content)some things are just nice to hold.
+|(proud)best find of the day. maybe the week.
+|(curious)if you squint it looks like a little moon.
+|(happy)a treasure! a real one!
+|(content)i'll call this one "sunday".
+|(joy)look look look!
+`},
+use_shell: { min: 6, lines: `
+|(curious)shh. i can hear the sea.
+|(joy)it's whooshing! the sea's in there!
+|(content)the {itemName} is singing a very slow song.
+|(curious)how did the whole ocean fit in there?
+|(happy)it sounds like rain far away.
+|(dreamy)i'm listening to somewhere else.
+|(content)waves. tiny waves.
+|(curious)hello? is anyone in there?
+`},
+use_twig_draw: { min: 6, lines: `
+|(happy)look, i drew you something in the dirt.
+|(proud)it's a masterpiece. a dirt masterpiece.
+|(playful)guess what it is! no, it's a cat.
+|(content)drawing with a stick is very relaxing.
+|(curious)is it a star or a wobbly fish? both.
+|(joy)ta-da! art!
+|(shy)it's not very good. it's a heart.
+|(happy)i signed it. see? that squiggle is me.
+`},
+use_twig_wand: { min: 6, lines: `
+|(playful)bibbidy... sparkle!
+|(proud)this {itemName} is basically a wand.
+|(happy)a stick wand! sticks count!
+|(curious)did it work? it sort of worked.
+|(playful)abracadabra-ish!
+|(joy)sparks! from a stick!
+|(shy)okay that one was mostly a fizzle.
+|(content)every great witch starts with a good stick.
+`},
+use_snowball_hit: { min: 6, lines: `
+|(joy)hey! {otherCharacter}!
+|(playful)oh, it's ON now.
+|(surprised)eek! cold cold cold!
+|(joy)hahaha, right in the hat!
+|(playful)you're going to regret that, {otherCharacter}!
+|(happy)snowball fight! nobody's safe!
+|(surprised)where did that come from? {otherCharacter}!
+|(playful)revenge will be snowy.
+|(joy)that was a good throw. i hate it. i love it.
+|(surprised)it went down my collar!
+`},
+use_snowman: { min: 6, lines: `
+|(happy)a button nose. perfect.
+|(joy)hello, mister snow!
+|(content)i think he needs a scarf. later.
+|(proud)the best snowman in the hollow.
+|(curious)do you think he gets lonely at night?
+|(love)i'm giving him a hug even though he's cold.
+|(playful)he looks like {otherCharacter}. a little.
+|(happy)i patted his tummy round. it's round now.
+`},
+use_campfire: { min: 6, lines: `
+|(content)toasty. so toasty.
+|(happy)fire is the best kind of company.
+|(curious)why do the sparks always want to go up?
+|(content)crackle crackle.
+|(joy)marshmallows next time. i'm putting it on the list.
+|(dreamy)i could stay here till the stars come out.
+|(content)my hands are warm all the way to the elbows.
+|(happy)come sit, there's room by the fire.
+|(curious)campfire stories? i know a spooky one. a nice spooky one.
+|(content)everything smells like wood smoke and happy.
+`},
+use_storm: { min: 6, lines: `
+|(scared)eek! that one was loud!
+|(surprised)i felt that in my hat.
+|(scared)i'm being brave. i'm being brave.
+|(curious)the clouds are grumpy today.
+|(surprised)whoa, it went flash!
+|(shy)can someone hold my hand? just for a bit.
+|(scared)is it going to rain on just me?
+|(playful)i'm not scared. you're scared.
+`},
+use_gaze: { min: 6, lines: `
+|(joy)look up! look!
+|(curious)how far away do you think the {itemName} is?
+|(content)i could watch the {itemName} all day.
+|(dreamy)it makes me feel very small. in a nice way.
+|(happy)hello up there, {itemName}!
+|(curious)i wonder what the {itemName} thinks of us.
+|(joy)it's even prettier than in books.
+|(content)some things are for looking at. this is one.
+|(dreamy)i'm making a wish on it. a quiet one.
+|(happy)did you see? did everyone see?
+`},
+use_puddle: { min: 6, lines: `
+|(joy)splash! splash!
+|(playful)puddles are for jumping. that's the law.
+|(happy)my boots are full of puddle now.
+|(joy)biggest splash wins!
+|(playful)did i get you? i got you.
+|(content)rain makes the best toys.
+|(joy)splosh! that was a good one.
+|(happy)i'm all wet and i don't mind at all.
+`},
+use_mudpie: { min: 6, lines: `
+|(proud)one mud pie, fresh from the oven. the ground oven.
+|(happy)it's a pie! please don't eat it.
+|(playful)i made you a pie. it's mostly dirt. with love.
+|(content)patting it smooth is the best part.
+|(joy)i'm a baker now!
+|(curious)should i add a pebble on top? fancy.
+|(proud)look at the crust on that.
+|(happy)my hands are all mucky. worth it.
+`},
+use_puzzle: { min: 6, lines: `
+|(proud)done! every piece!
+|(joy)the last piece! it fit!
+|(happy)it's a picture of a cat. i knew it.
+|(content)puzzles make my brain feel tidy.
+|(proud)i didn't even lose a corner piece.
+|(joy)click! finished!
+|(curious)i wonder who made this one.
+|(happy)want to do it again? i'll mix it up.
+`},
+use_blocks_fall: { min: 6, lines: `
+|(surprised)oops! it all fell down!
+|(playful)that was on purpose. totally.
+|(joy)crash! hahaha!
+|(content)falling down is part of building.
+|(playful)again! taller this time!
+|(shy)i wobbled it. sorry, tower.
+|(happy)the best part is knocking it down anyway.
+|(surprised)it was SO tall though.
+`},
+use_blocks_tall: { min: 6, lines: `
+|(proud)look how tall!
+|(joy)it's taller than me! almost!
+|(happy)one more block. careful... careful...
+|(proud)i'm an architect now.
+|(content)steady hands. steady.
+|(joy)a tower for a tiny princess!
+|(curious)how high can it go before it gets dizzy?
+|(proud)nobody breathe on it.
+`},
+use_vroom: { min: 6, lines: `
+|(playful)choo choo! all aboard!
+|(happy)vroom vroom!
+|(joy)round and round we go!
+|(playful)next stop: the big rock!
+|(content)the {itemName} is very fast. in its heart.
+|(happy)beep beep, coming through!
+|(playful)tickets please! one ticket for a witch!
+|(joy)wheee!
+`},
+use_rocket: { min: 6, lines: `
+|(joy)liftoff!
+|(happy)to the moon! or the tree. whichever's first.
+|(surprised)it really flew!
+|(joy)did you see it go?!
+|(proud)my rocket. the best rocket.
+|(curious)i hope it comes back down.
+`},
+use_robot: { min: 6, lines: `
+|(joy)it's walking on its own!
+|(happy)hello, robot. i'm a witch.
+|(curious)beep boop? does that mean hello?
+|(playful)follow the robot!
+|(content)it's a very polite robot.
+|(joy)it did a little dance!
+|(curious)what's it thinking about in there?
+|(happy)we're friends now. it beeped twice.
+`},
+use_dice_six: { min: 6, lines: `
+|(joy)a six! a six!
+|(proud)i'm very lucky today.
+|(happy)six! that's the biggest one!
+|(playful)i'd like to see anyone beat that.
+|(surprised)six! on the first try!
+|(joy)lucky lucky lucky!
+`},
+use_slinky: { min: 6, lines: `
+|(playful)boing. boing. boing.
+|(joy)it's walking by itself! sort of!
+|(happy)it's so stretchy!
+|(curious)how does it know to go back?
+|(playful)slinky, slinky, down the stairs. we don't have stairs.
+|(joy)hehe, it tickles my hands.
+`},
+use_game_win: { min: 6, lines: `
+|(proud)i won! i won!
+|(joy)high score!
+|(happy)i beat the big boss!
+|(proud)nobody's better than me at this. except maybe someone.
+|(joy)did you see that? the last jump!
+|(playful)gg! that's what you say!
+`},
+use_game_lose: { min: 6, lines: `
+|(sad)noooo, i fell in the pit again.
+|(playful)the game cheated. probably.
+|(sad)i lost. one more try?
+|(shy)i got distracted by a butterfly.
+|(playful)that boss is too mean.
+|(content)i'll get it next time. i almost had it.
+`},
+use_typing: { min: 6, lines: `
+|(proud)i wrote a poem. it's about moss.
+|(happy)tap tap tap. writing is fun.
+|(content)i'm writing down everything that happened today.
+|(curious)how do you spell "marvellous"? oh well.
+|(proud)a story! it has a dragon in it. a nice one.
+|(happy)the keys go clicky. i love clicky.
+|(content)dear diary... no, that's too fancy.
+|(joy)done! it's three lines long and it's perfect.
+`},
+use_tv: { min: 6, lines: `
+|(joy)ooh, it's the one with the dancing frogs!
+|(surprised)oh no! oh no! oh, phew.
+|(happy)ooh, this is my favourite bit coming up.
+|(content)one more episode. just one.
+|(curious)why is the little bear sad? oh, it's fine now.
+|(joy)hahaha, he fell in the soup!
+|(shy)i'm hiding behind my hat for the scary bit.
+|(happy)come watch! there's room!
+`},
+use_phone: { min: 6, lines: `
+|(happy)hello? hi! it's me!
+|(joy)grandma witch! how are you?
+|(playful)hello, is this the moon? can i speak to the stars?
+|(curious)hello? hello? oh, it's a wrong number. a nice wrong number.
+|(happy)yes, i'm eating my vegetables. mostly.
+|(content)i'm just calling to say the hollow is lovely today.
+|(playful)no, YOU hang up. no, YOU.
+|(joy)they said hi back!
+`},
+use_tea: { min: 6, lines: `
+|(content)a nice cup of tea fixes most things.
+|(happy)pinky out. very fancy.
+|(content)ahh. just right.
+|(curious)is it chamomile? it tastes like a sleepy flower.
+|(happy)tea time is the best time.
+|(content)sip. sip. sigh.
+|(shy)i blew on it so it wouldn't be hot. it's cold now.
+|(joy)more tea, please! oh, it's pretend. still yes.
+`},
+use_teaparty: { min: 6, lines: `
+|(joy)tea party! everyone gets a cup!
+|(happy)would you like one lump or two? they're pretend lumps.
+|(content)this is the best tea party ever.
+|(playful)i'm the queen of the tea party today.
+|(happy)pass the biscuits, please. the pretend ones.
+|(content)good friends and warm tea.
+|(joy)cheers! clink!
+|(curious)what shall we talk about? clouds? clouds.
+`},
+use_potion: { min: 6, lines: `
+|(surprised)whoa! i feel funny!
+|(joy)it worked! something happened!
+|(playful)i'm a little bit magic now. more than usual.
+|(surprised)hic! oh no.
+|(happy)it tasted like strawberries and thunder.
+|(curious)was that supposed to happen?
+|(joy)sparkly! i'm sparkly!
+|(shy)i don't think i read the label.
+`},
+use_table: { min: 6, lines: `
+|(content)a table is just a place for good conversations.
+|(happy)i saved you all a seat.
+|(curious)what shall we do at the table? oh! chat.
+|(content)elbows off the table. that's the rule.
+|(happy)this is a nice table. sturdy. friendly.
+|(playful)i call the head of the table!
+`},
+use_den: { min: 6, lines: `
+|(playful)you can't see me! i'm in the {itemName}!
+|(happy)peekaboo!
+|(content)it's cozy in there. i'd live in it.
+|(joy)i'm back! did you miss me?
+|(playful)the {itemName} is my secret base now.
+|(shy)i just needed a minute. all better.
+|(happy)there's a little nook in there just my size.
+|(curious)did anyone notice i was gone?
+`},
+use_door: { min: 6, lines: `
+|(surprised)nobody there.
+|(curious)hello? hello? just air.
+|(playful)knock knock. who's there? nobody. nobody who?
+|(content)it's a door to nowhere. my favourite kind.
+|(curious)i was sure someone knocked back.
+|(shy)i'll close it again quietly.
+`},
+use_door_surprise: { min: 6, lines: `
+|(joy)there was something behind the door!
+|(surprised)a present! from nobody!
+|(happy)the door had a secret!
+|(joy)thank you, door!
+|(curious)who left this here?
+|(joy)surprise! for me!
+`},
+use_window: { min: 6, lines: `
+|(curious)what's out there?
+|(content)a window is a picture that changes.
+|(dreamy)i can see the clouds going home.
+|(happy)i spy with my little eye... a bird!
+|(curious)is that the moon already?
+|(content)watching the world go by.
+|(dreamy)someone's having a nice day out there.
+|(curious)hmm, i think it's going to rain later. or not.
+`},
+use_alarm: { min: 6, lines: `
+|(surprised)AAH. who set that?!
+|(playful)wake up, everybody! it's... some o'clock!
+|(shy)sorry! sorry! i didn't know it would be that loud.
+|(surprised)my ears are ringing!
+|(playful)i definitely meant to do that.
+|(content)there. it's quiet now. phew.
+`},
+use_hourglass: { min: 6, lines: `
+|(curious)watch the sand go. it's very slow.
+|(content)time's falling down, grain by grain.
+|(dreamy)it's soothing, isn't it?
+|(curious)what happens when it runs out? i flip it.
+|(happy)i'm timing how long a cuddle takes.
+|(content)shh. we're watching time.
+`},
+use_clock: { min: 6, lines: `
+|(curious)it's {timeNow}!
+|(happy)the clock says {timeNow}.
+|(content){timeNow}. that's a nice time.
+|(curious)tick tock. it's {timeNow}.
+|(playful)it's {timeNow}. time for... something!
+|(content)oh, {timeNow} already? the day's going by.
+|(happy){timeNow}! almost snack time. it's always almost snack time.
+|(curious)i looked. it's {timeNow}.
+`},
+use_gather: { min: 6, lines: `
+|(proud)all tidy! {count} things in a neat pile.
+|(happy)i gathered {count} little things. look!
+|(content)everything in one place. so much better.
+|(proud)tidying is magic too.
+|(happy)here, a nice pile. you're welcome, hollow.
+|(content)a place for everything.
+|(joy){count} treasures in my basket!
+|(proud)the hollow is a bit tidier now.
+`},
+use_puppet: { min: 6, lines: `
+|(playful)the sock says hello! hello!
+|(joy)his name is sir socks.
+|(playful)what's that, sir socks? you're hungry? for feet?
+|(happy)the sock thinks you're very nice.
+|(playful)i'm not talking, the sock is.
+|(joy)hahaha, the sock told a joke!
+|(curious)do you think socks dream?
+|(shy)the sock is braver than me.
+`},
+use_bath: { min: 6, lines: `
+|(joy)bubbles! so many bubbles!
+|(content)ahh. this is the life.
+|(playful)splash attack!
+|(happy)i'm going to be so clean.
+|(content)a bath fixes everything.
+|(dreamy)i might just stay here forever. or ten minutes.
+|(joy)bubble beard! look!
+|(content)warm water and nobody needs me. bliss.
+`},
+use_groom: { min: 6, lines: `
+|(content)scrub scrub. sparkly clean.
+|(happy)all fresh!
+|(proud)minty teeth! ha!
+|(content)brushing my hair makes it shine.
+|(playful)i'm so clean i squeak.
+|(happy)fluffy and dry!
+|(content)a tidy witch is a happy witch.
+|(proud)look how shiny!
+`},
+use_key_open: { min: 6, lines: `
+|(joy)it opened!
+|(proud)the {itemName} was waiting for me.
+|(surprised)click! it worked!
+|(happy)i knew this key belonged somewhere.
+|(curious)what's inside? what's inside?
+|(joy)unlocked! i'm a key genius!
+`},
+use_key: { min: 6, lines: `
+|(curious)what does this key open?
+|(curious)there must be a door somewhere for this.
+|(content)every key has a lock. i'll find it.
+|(dreamy)maybe it opens a secret room.
+|(curious)it's a very old key. look at the twirly bit.
+|(playful)i'll just keep it. for later. for mysteries.
+`},
+use_compass: { min: 6, lines: `
+|(proud)this way!
+|(curious)the arrow's pointing... over there!
+|(playful)follow me! i'm an explorer!
+|(happy)north is that way. probably.
+|(joy)adventure, here i come!
+|(curious)what's that way? let's find out.
+`},
+use_trophy: { min: 6, lines: `
+|(proud)i'm a champion!
+|(joy)for me? for me!
+|(proud)i'd like to thank my hat.
+|(happy)it's so shiny i can see my face.
+|(proud)i'll put it somewhere everyone can see.
+|(joy)winner winner!
+`},
+use_flag: { min: 6, lines: `
+|(joy)hooray for the hollow!
+|(playful)march! march! left right left!
+|(proud)a parade! everyone join in!
+|(happy)wave it high!
+|(joy)the hollow is the best place!
+|(playful)this flag means fun is happening.
+`},
+use_sign: { min: 6, lines: `
+|(curious)it says... this way to adventure.
+|(happy)the sign points home. nice sign.
+|(curious)hmm. someone wrote "beware of cuddles".
+|(content)signs are very helpful. this one says hello.
+|(playful)it says "no witches allowed". i'm ignoring it.
+|(curious)that way to the moss, this way to the moon.
+`},
+use_mail_yes: { min: 6, lines: `
+|(joy)there's a letter! for me!
+|(surprised)mail! real mail!
+|(happy)someone wrote to me!
+|(joy)ooh, a letter! i wonder who it's from.
+|(happy)the mailbox had a surprise in it today.
+|(curious)a letter with a little star on the envelope. ooh.
+`},
+use_mail_no: { min: 6, lines: `
+|(content)nothing today. maybe tomorrow.
+|(curious)empty. just a spider. hi spider.
+|(shy)no letters. that's okay.
+|(content)i'll check again later.
+|(playful)dear mailbox, please have letters next time. love, me.
+|(curious)nothing but a leaf. a nice leaf, though.
+`},
+use_feeder: { min: 6, lines: `
+|(happy)seeds for the birds!
+|(content)come eat, little birds. it's free.
+|(joy)i hope someone comes to live here.
+|(curious)do birds like sunflower seeds? everyone does.
+|(happy)a tiny restaurant for birds.
+|(content)filled to the top.
+`},
+use_skeleton: { min: 6, lines: `
+|(playful)rattle rattle! dance with me!
+|(joy)he's got rhythm!
+|(surprised)he's spooky but he can boogie!
+|(playful)bones are just a really thin costume.
+|(happy)a spooky dance party!
+|(joy)clickety clack! clickety clack!
+`},
+}};

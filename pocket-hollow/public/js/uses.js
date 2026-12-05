@@ -7,9 +7,11 @@ import { resolveItem } from './catalogue.js';
 import { remember, noteItemOpinion } from './memory.js';
 import { rand, pick, chance, clamp, dist } from './util.js';
 import { beginAct, tickAct, stopAct, seekBed } from './use-acts.js';
+import { isPet } from './pets.js';
 import { W as WU } from './render.js';
 
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
+const STAND = new Set(['warm', 'tv', 'table', 'window', 'door', 'snowman', 'sign', 'mail', 'feeder', 'browse', 'type', 'gaze', 'tend', 'den', 'pet', 'build', 'dance']);
 const W = (s) => new RegExp(`\\b(${s})s?\\b`);
 // order matters: first match wins
 export const USES = [
@@ -28,7 +30,7 @@ export const USES = [
   { kind: 'read', re: W('book|spellbook|notebook|letter|map|scroll|newspaper|comic|diary|postcard|storybook|novel'), verb: 'read', pool: 'use_read', dur: [12, 20] },
   { kind: 'music', re: W('drum|bongo|guitar|piano|trumpet|horn|flute|piccolo|whistle|pipe|violin|fiddle|harp|ukulele|uke|lute|xylophone|tambourine|maracas|recorder|cello|banjo|accordion|keyboard|microphone|mic|bell|music box|radio|triangle|saxophone|trombone'), verb: 'play', pool: 'use_music', dur: [12, 20] },
   { kind: 'water', re: W('watering can|hose'), verb: 'water the flowers with', pool: 'use_water', dur: [8, 12] },
-  { kind: 'cuddle', re: W('teddy bear|teddy|doll|plush|plushie|stuffed animal|nesting doll|toy bunny|blanket'), verb: 'cuddle', pool: 'use_cuddle', dur: [7, 11] },
+  { kind: 'cuddle', re: W('teddy bear|teddy|doll|plush|plushie|stuffed animal|nesting doll|toy bunny|blanket|pet rock'), verb: 'cuddle', pool: 'use_cuddle', dur: [7, 11] },
   { kind: 'ride', re: W('broom|broomstick|magic carpet'), verb: 'ride', pool: 'use_ride', at: 0.08, dur: [7, 10] },
   { kind: 'skate', re: W('skateboard|scooter|roller skates|toy car|go kart'), verb: 'ride', pool: 'use_ride', at: 0.02, dur: [6, 9] },
   { kind: 'kite', re: W('kite|balloon'), verb: 'fly', pool: 'use_kite', at: 2.1, dur: [8, 12] },
@@ -47,14 +49,60 @@ export const USES = [
   { kind: 'squeeze', re: W('rubber duck|duck|squeaky toy|squeaky|squishy|stress ball|slime'), verb: 'squeeze', pool: 'use_squeeze', dur: [5, 8] },
   { kind: 'kick', re: W('ball|football|beach ball|tennis ball|basketball|soccer ball|balloon|yarn'), verb: 'kick', pool: 'use_kick', dur: [5, 8] },
   { kind: 'smell', re: W('flower|rose|tulip|sunflower|daisy|lily|lavender|bouquet|vase'), verb: 'smell', pool: 'use_smell', dur: [4, 6] },
+  // ---- object pass 2: everything else is a real thing too (behaviours in use-acts2.js) ----
+  { kind: 'trophy', re: W('trophy|trophy cup|award|prize cup'), verb: 'hold up', pool: null, dur: [5, 7] },
+  { kind: 'bath', re: W('bathtub|bath|tub|hot tub|paddling pool'), verb: 'take a bath in', pool: null, perch: 0.35, dur: [14, 22] },
+  { kind: 'groom', re: W('sponge|toothbrush|towel|comb|hairbrush|loofah'), verb: 'use', pool: null, dur: [6, 9] },
+  { kind: 'potion', re: W('potion|elixir|tonic|magic potion'), verb: 'drink', pool: null, dur: [6, 8] },
+  { kind: 'tea', re: W('teacup|cup|mug|plate|spoon|fork|saucer|tea set|cup of tea'), verb: 'have tea with', pool: null, dur: [10, 16] },
+  { kind: 'table', re: W('table|desk|picnic table|coffee table'), verb: 'sit at', pool: null, dur: [14, 22] },
+  { kind: 'browse', re: W('bookshelf|bookcase|bookshelves|shelf|library'), verb: 'browse', pool: null, dur: [12, 18] },
+  { kind: 'den', re: W('tent|blanket fort|fort|teepee|igloo|house|cottage|castle|lighthouse|dollhouse|doghouse|playhouse|treehouse|hut|cabin'), verb: 'go inside', pool: null, dur: [6, 10] },
+  { kind: 'feeder', re: W('birdhouse|bird house|bird feeder|feeder|bird table'), verb: 'fill', pool: null, dur: [5, 7] },
+  { kind: 'mail', re: W('mailbox|letterbox|postbox'), verb: 'check', pool: null, dur: [4, 5] },
+  { kind: 'door', re: W('door|gate|front door'), verb: 'knock on', pool: null, dur: [5, 6] },
+  { kind: 'window', re: W('window|porthole'), verb: 'look out of', pool: null, dur: [6, 9] },
+  { kind: 'clock', re: W('alarm clock|alarm|clock|cuckoo clock|watch|wristwatch|hourglass|sand timer'), verb: 'check', pool: null, dur: [4, 6] },
+  { kind: 'gather', re: W('basket|bucket|pail|wicker basket|picnic basket'), verb: 'fill', pool: null, dur: [14, 22] },
+  { kind: 'wear_hands', re: W('mittens|mitten|gloves|glove'), verb: 'wear', pool: 'use_wear', at: 0.36, dur: [30, 60] },
+  { kind: 'wear_feet', re: W('boots|boot|wellies|wellington boots|shoes|shoe|slippers|slipper|sneakers'), verb: 'wear', pool: 'use_wear', at: 0.03, dur: [30, 60] },
+  { kind: 'wear_back', re: W('backpack|rucksack|satchel|school bag|bag'), verb: 'wear', pool: 'use_wear', at: 0.5, dur: [30, 60] },
+  { kind: 'puppet', re: W('sock|socks|puppet|hand puppet|sock puppet'), verb: 'play with', pool: null, dur: [7, 10] },
+  { kind: 'gamepad', re: W('game controller|controller|gamepad|joystick|game console|console|handheld'), verb: 'play', pool: null, dur: [10, 15] },
+  { kind: 'type', re: W('computer|laptop|typewriter|keyboard computer'), verb: 'type on', pool: null, dur: [8, 12] },
+  { kind: 'tv', re: W('television|tv|telly|cinema|projector'), verb: 'watch', pool: null, dur: [12, 18] },
+  { kind: 'phone', re: W('phone|telephone|smartphone|mobile phone|cellphone|walkie talkie'), verb: 'call someone on', pool: null, dur: [7, 10] },
+  { kind: 'vroom', re: W('toy train|train|toy boat|boat|sailboat|toy rocket|rocket|spaceship|robot|toy robot|robot toy'), verb: 'play with', pool: null, dur: [9, 13] },
+  { kind: 'build', re: W('blocks|block|building blocks|lego|puzzle|jigsaw|sandcastle|sand castle|dominoes|domino|card tower'), verb: 'build with', pool: null, dur: [8, 12] },
+  { kind: 'dice', re: W('dice|die|marbles|marble|jacks'), verb: 'play with', pool: null, dur: [8, 12] },
+  { kind: 'slinky', re: W('slinky|spring'), verb: 'play with', pool: null, dur: [5, 7] },
+  { kind: 'snowball', re: W('snowball'), verb: 'throw', pool: null, dur: [6, 8] },
+  { kind: 'snowman', re: W('snowman|snow woman|snowwoman|snow witch'), verb: 'decorate', pool: null, dur: [7, 9] },
+  { kind: 'warm', re: W('campfire|bonfire|fireplace|fire pit|firepit|stove|brazier'), verb: 'warm up by', pool: null, dur: [14, 22] },
+  { kind: 'gaze', re: W('storm cloud|thundercloud|cloud|rainbow|sun|moon|star|planet|lightning|lightning bolt|tornado|volcano|raindrop|aurora|galaxy|comet tail'), verb: 'look at', pool: null, dur: [5, 8] },
+  { kind: 'splash', re: W('puddle|mud|mud puddle|sand|sandpit|sandbox|leaf pile'), verb: 'play in', pool: null, dur: [6, 9] },
+  { kind: 'tend', re: W('cactus|tree|pine tree|palm tree|oak tree|bonsai|potted plant|houseplant|plant|clover|four leaf clover|bamboo|seed|seeds|sapling|fern|herb|succulent|sprout|vine|bush|shrub'), verb: 'look after', pool: null, dur: [6, 9] },
+  { kind: 'twig', re: W('stick|twig|branch'), verb: 'play with', pool: null, dur: [6, 9] },
+  { kind: 'admire', re: W('leaf|maple leaf|autumn leaf|rock|pebble|stone|crystal|diamond|gem|gemstone|jewel|ruby|emerald|sapphire|pearl|shell|seashell|conch|feather|pinecone|pine cone|acorn|ice cube|icicle|snowflake|treasure|gold|nugget|spiderweb|cobweb|fossil|geode|amethyst|quartz|button|bead'), verb: 'look at', pool: null, dur: [5, 7] },
+  { kind: 'key', re: W('key|keys|lock|padlock|skeleton key'), verb: 'use', pool: null, dur: [6, 12] },
+  { kind: 'compass', re: W('compass'), verb: 'follow', pool: null, dur: [8, 12] },
+  { kind: 'wave', re: W('flag|bunting|banner|pennant|streamer'), verb: 'wave', pool: null, dur: [7, 10] },
+  { kind: 'sign', re: W('signpost|sign|road sign|street sign|notice board'), verb: 'read', pool: null, dur: [4, 6] },
+  { kind: 'dance', re: W('skeleton|skelly'), verb: 'dance with', pool: null, dur: [5, 7] },
   { kind: 'carry', re: /./, verb: 'pick up', pool: 'use_carry', dur: [5, 9] },
 ];
 export function useFor(it) {
   if (!it || it.dead) return null;
   if (it.tags?.edible) return { kind: 'eat', verb: 'eat', pool: null };
-  const s = `${it.name} ${it.key || ''} ${it.spec?.shape || ''}`.toLowerCase();
-  return USES.find((u) => u.re.test(s)) || null;
+  // the name decides first; the art shape only helps when the name says nothing (a towel is drawn like a blanket, but it's a towel)
+  const s1 = `${it.name} ${it.key || ''}`.toLowerCase();
+  let u = USES.find((x) => x.re.test(s1)) || null;
+  if (!u || u.kind === 'carry') u = USES.find((x) => x.re.test(`${s1} ${it.spec?.shape || ''}`.toLowerCase())) || u;
+  // living animals get petted (cuddly toys, rubber ducks and the like matched earlier, so they stay toys)
+  if ((!u || u.kind === 'carry' || u.kind === 'kick') && isPet(it)) return PET_USE;
+  return u;
 }
+const PET_USE = { kind: 'pet', re: /$^/, verb: 'pet', pool: null, dur: [6, 9] };
 
 export class Uses {
   constructor(game) {
@@ -126,11 +174,13 @@ export class Uses {
     let u = useFor(it); if (!u) return false;
     if (opts.verb && /^(pick up|carry|hold)$/.test(opts.verb) && u.verb !== 'wear') u = USES[USES.length - 1];
     if (u.kind === 'eat') { c.brain?.set('eat', 14, it); return true; }
-    { const S = g.social?.convo; if (S && (S.a === c || S.b === c)) { try { g.social.end(true); } catch { /* fine */ } } }
+    { const S = g.social?.convo; if (S && (S.a === c || S.b === c)) { try { const t0 = g.social.t; g.social.end(true); g.social.t = Math.max(g.social.t, t0); } catch { /* fine */ } } }
     if (this.busy(it) || (it.wornBy && it.wornBy !== c)) return false;
     if (it.treasured && it.nestOwner && it.nestOwner !== c.name && it.nestOwner !== 'you' && !opts.asked) return false;
     if (u.kind === 'sleep' && !opts.asked && !opts.tired && (c.brain?.s.energy ?? 70) > 55) return false;
     if (u.kind === 'umbrella' && !opts.asked && g.weather !== 'rain') return false;
+    // things that get used up or are loud: mostly only when asked
+    if (!opts.asked && (u.kind === 'potion' || (u.kind === 'clock' && /alarm/.test(it.name)) || (u.kind === 'tend' && /seed/.test(it.name))) && chance(0.75)) return false;
     // keep wearing the hat while doing something else
     const cur = this.active.get(c.id);
     if (cur && cur.u.verb === 'wear' && cur.phase === 'use' && u.verb !== 'wear') { this.active.delete(c.id); c.using = null; this.outfits.push({ c, it: cur.it, until: g.time + Math.max(12, cur.dur - cur.t), unit0: cur.unit0 }); }
@@ -150,6 +200,8 @@ export class Uses {
   goSpot(st) {
     const { it, u } = st;
     if (u.kind === 'sit') { const p = this.g.renderer.camera.position, a = Math.atan2(p.x - it.x * WU, p.z - it.y * WU); return { x: it.x + Math.sin(a) * 0.09, y: it.y + Math.cos(a) * 0.09 }; }
+    // big or hot things: stand beside them (a little to the camera side so you can see both), not in them
+    if (STAND.has(u.kind)) { const p = this.g.renderer.camera.position, a = Math.atan2(p.x - it.x * WU, p.z - it.y * WU) + (st.side ??= (Math.random() < 0.5 ? -0.7 : 0.7)), R = (it.r || 0.05) + 0.07; return { x: it.x + Math.sin(a) * R, y: it.y + Math.cos(a) * R }; }
     return { x: it.x + (u.perch ? 0 : 0.06), y: it.y + (u.perch ? 0.005 : 0.03) };
   }
   begin(st) {
@@ -321,7 +373,7 @@ export class Uses {
         if (st.phase === 'go') {
           if (st.u.kind !== 'kick') { const sp = this.goSpot(st); c.moveTo(sp.x, sp.y, 0.26); }
           const d = dist(c.x, c.y, it.x, it.y);
-          if (d < (st.u.perch ? 0.1 : 0.12) || (c.arrived(0.04) && d < 0.2) || (st.t > 5 && d < 0.25) || st.u.kind === 'kick' && st.t > 0.1) this.begin(st);
+          if (d < (st.u.perch ? 0.1 : 0.12) || (c.arrived(0.04) && d < Math.max(0.2, (it.r || 0) + 0.15)) || (st.t > 5 && d < Math.max(0.25, (it.r || 0) + 0.2)) || st.u.kind === 'kick' && st.t > 0.1) this.begin(st);
           else if (st.t > 9) { this.stop(c); continue; }
         } else {
           if (st.u.perch && !['slide', 'swing'].includes(st.u.kind) && !(st.u.kind === 'sit' && st.sub !== 'sit')) { c.x = it.x; c.y = it.y + 0.004; c.stop(); it.vx = it.vy = 0; }

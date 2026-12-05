@@ -52,6 +52,7 @@ export class Item {
       const c = this.carriedBy;
       this.carryT -= dt;
       if (this.carryT <= 0 || c.anim?.sleeping || !this.sys.game.world.characters.includes(c)) { this.carriedBy = null; this.vz = 0.4; this.vx = (c.facing || 1) * 0.15; }
+      else if (this.holdZ != null) { this.x = c.x + (c.facing || 1) * (this.holdDX ?? 0.05); this.y = c.y + (this.holdDY ?? 0.02); this.z = (c.anim?.z || c.z || 0) + c.headHeight * this.holdZ; if (this.holdSpin != null) this.spin = this.holdSpin; return; }   // held a particular way (phone at her ear, trophy overhead…)
       else { this.x = c.x + (c.facing || 1) * 0.05; this.y = c.y + 0.02; this.z = (c.anim?.z || 0) + c.headHeight * 0.38; this.spin += dt * 2; return; }
     }
     // gravity (balloons drift up a little and bob)
@@ -80,7 +81,7 @@ export class Item {
     }
     // characters gently nudge small things they walk into
     if (this.z < 0.05 && this.unit <= 0.75) for (const c of this.sys.game.world.characters) {
-      if (c === this.carriedBy || c.using?.it === this || c.brain?.target === this) continue;   // never shove away the thing you're walking over to
+      if (c === this.carriedBy || c.using?.it === this || c.using?.goal === this || c.brain?.target === this) continue;   // never shove away the thing you're walking over to
       const dx = this.x - c.x, dy = this.y - c.y, dd = Math.hypot(dx, dy), min = 0.06 + this.r;
       if (dd < min && dd > 1e-4) {
         const p = (min - dd) / dd; this.x += dx * p * 0.6; this.y += dy * p * 0.6;

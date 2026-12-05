@@ -24,7 +24,7 @@ export class Social {
   }
   free(c) {
     const b = c.brain;
-    if (!b || c.anim.sleeping || c.forcedSleep) return false;
+    if (!b || c.anim.sleeping || c.forcedSleep || c.using || c.hiding) return false;
     if (!['idle', 'wander'].includes(b.state)) return false;
     if (this.g.speech.sayingFor(c)) return false;
     if (b.followT > 0) return false;

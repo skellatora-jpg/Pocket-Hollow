@@ -25,6 +25,7 @@ import { Guide } from './guide/guide.js';
 import { Living } from './living.js';
 import { Interact } from './interact.js';
 import { Uses } from './uses.js';
+import { Pets } from './pets.js';
 import { Goals } from './goals.js';
 import { PocketMenu } from './pocket-menu.js';
 import { Style } from './style.js';
@@ -87,6 +88,7 @@ class Game {
     try { this.living = new Living(this); } catch (e) { console.error('living', e); }
     try { this.interact = new Interact(this); } catch (e) { console.error('interact', e); }
     try { new Uses(this); } catch (e) { console.error('uses', e); }
+    try { new Pets(this); } catch (e) { console.error('pets', e); }
     try { this.goals = new Goals(this); } catch (e) { console.error('goals', e); }
     try { new Style(this); } catch (e) { console.error('style', e); }
     try { new Shards(this); } catch (e) { console.error('shards', e); }
@@ -737,6 +739,7 @@ class Game {
       try { this.living?.update(dt); } catch (e) { console.warn('living', e); }
       try { this.interact?.update(dt); } catch (e) { console.warn('interact', e); }
       try { this.uses?.update(dt); } catch (e) { console.warn('uses', e); }
+      try { this.pets?.update(dt); } catch (e) { console.warn('pets', e); }
       try { this.goals?.update(dt); } catch (e) { console.warn('goals', e); }
       try { this.pocketMenu?.update(dt); } catch (e) { console.warn('menu', e); }
       try { this.styleSys?.update(dt); } catch (e) { console.warn('style', e); }

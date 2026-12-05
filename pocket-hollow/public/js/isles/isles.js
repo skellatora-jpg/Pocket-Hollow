@@ -169,7 +169,7 @@ export class Isles {
     const g = this.g, scene = g.renderer.scene;
     const root = new THREE.Group(); root.position.set(I.x * W, (I.h || 0) * W, I.y * W); scene.add(root);
     const R = I.r * W;
-    const top = new THREE.Mesh(new THREE.CircleGeometry(R, 64), toon(I.id === 'cloud' ? '#f6f2ff' : '#ffffff'));
+    const top = new THREE.Mesh(new THREE.CircleGeometry(R, 64), toon(I.id === 'cloud' ? '#f6f2ff' : '#ffffff', { unique: true }));   // own material: each island has its own tint/texture
     if (I.id !== 'cloud') { const tex = this.groundTex(); if (tex) { top.material.map = tex; top.material.color.set(I.tint); top.material.needsUpdate = true; } }
     top.rotation.x = -Math.PI / 2; top.position.y = 0.01; root.add(top);
     if (I.id === 'cloud') {
@@ -366,7 +366,7 @@ export class Isles {
       x.fillStyle = '#9a86c8'; x.font = '52px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
       const RN = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ'; for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU; x.save(); x.translate(c0 + Math.cos(a) * 448, c0 + Math.sin(a) * 448); x.rotate(a + Math.PI / 2); x.fillText(RN[i], 0, 0); x.restore(); }
       const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(FR, 64), toon('#ffffff')); floor.material.map = tex; floor.material.needsUpdate = true;
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(FR, 64), toon('#ffffff', { unique: true })); floor.material.map = tex; floor.material.needsUpdate = true;
       floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.065, cz); f.add(floor);
       f.add(at(cyl(FR + 0.1, FR + 0.25, 0.1, '#b8b0d6', 64, 0.02), cx, 0.0, cz));
       // a low stone curb with little rune lamps

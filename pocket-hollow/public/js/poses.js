@@ -231,6 +231,141 @@ export function applyPose(M, c, dt) {
       L(M.body.rotation, 'x', 0.2 * k);
       break;
     }
+    // ---- object pass 2 ----
+    case 'kneel': {
+      // down on her knees: patting soil, building blocks, making mud pies; p.busy = hands working
+      const w = p.busy === false ? 0 : Math.sin(t * (p.rate || 6));
+      legs(-0.35, 2.1); L(M.body.rotation, 'x', 0.12); M.body.position.y -= 0.3 * s * K;
+      arm(0, 0.15, -0.95 + w * 0.18, -0.45); arm(1, 0.15, -0.95 - w * 0.18, -0.45);
+      head(0.16, Math.sin(t * 0.7) * 0.12, null);
+      break;
+    }
+    case 'pat': {
+      // leaning down to pat an animal on the head
+      const w = Math.max(0, Math.sin(t * 7));
+      L(M.body.rotation, 'x', 0.14); legs(-0.2, 0.45); M.body.position.y -= 0.08 * s * K;
+      arm(1, 0.12, -1.05 + w * 0.22, -0.2); arm(0, 0.35, -0.3, -0.6);
+      head(0.2, null, 0.15 + Math.sin(t * 1.5) * 0.06);
+      break;
+    }
+    case 'hug': {
+      // cradling something small against her chest, swaying
+      arm(0, -0.25, -1.05, -1.55); arm(1, -0.25, -1.05, -1.55);
+      head(0.22, null, 0.22 + Math.sin(t * 1.8) * 0.08);
+      L(M.body.rotation, 'z', Math.sin(t * 1.8) * 0.06);
+      break;
+    }
+    case 'admire': {
+      // holding a find up to the light and turning it
+      arm(1, 0.35, -2.35, -0.55 + Math.sin(t * 2) * 0.1); arm(0, 0.55, 0.05, -1.4);
+      head(-0.4, 0.15 + Math.sin(t * 0.9) * 0.15, 0.1);
+      break;
+    }
+    case 'ear': {
+      // a shell held to her ear: listening for the sea
+      arm(1, 0.35, -1.15, -2.45); arm(0, 0.3, -0.3, -0.6);
+      head(0.05, -0.15, 0.3 + Math.sin(t * 0.8) * 0.05);
+      break;
+    }
+    case 'gaze': {
+      // head back looking up at the sky thing, one hand shading her eyes, the other points
+      head(-0.55 + Math.sin(t * 0.6) * 0.05, Math.sin(t * 0.4) * 0.2, null);
+      arm(1, 0.25, -2.15, -2.05);
+      if (p.point) arm(0, 0.5, -2.65, -0.05); else arm(0, 0.45, -0.2, -0.5);
+      L(M.body.rotation, 'x', -0.08);
+      break;
+    }
+    case 'shiver': {
+      const w = Math.sin(t * 40) * 0.04;
+      arm(0, -0.25, -0.9, -1.8); arm(1, -0.25, -0.9, -1.8);
+      L(M.body.rotation, 'z', w); head(0.2, null, w * 2);
+      break;
+    }
+    case 'warm': {
+      // hands held out to the fire, rubbing now and then
+      const r = Math.sin(t * 9) * (Math.sin(t * 0.7) > 0.4 ? 0.12 : 0);
+      arm(0, 0.05 - r, -1.3, -0.35); arm(1, 0.05 + r, -1.3, -0.35);
+      head(0.1, null, Math.sin(t * 0.9) * 0.06);
+      break;
+    }
+    case 'sip': {
+      // cup to her lips (p.tip 0..1), the other hand under it like a saucer
+      const k = clamp(p.tip ?? 0.5);
+      arm(1, -0.1, -1.25 - k * 0.45, -1.4 - k * 0.6); arm(0, -0.15, -0.95, -1.2);
+      head(0.1 - k * 0.25, null, 0.05);
+      break;
+    }
+    case 'phone': {
+      // phone at her ear, the other hand talking
+      arm(1, 0.4, -1.15, -2.45); arm(0, 0.35 + Math.max(0, Math.sin(t * 3)) * 0.4, -0.55, -0.9);
+      head(0.05, Math.sin(t * 0.7) * 0.2, 0.25);
+      break;
+    }
+    case 'gamepad': {
+      // hands together on a controller, thumbs going, leaning into the turns
+      const tap = Math.sin(t * 14) * 0.05, ln = p.lean || 0;
+      arm(0, -0.35, -1.05, -1.05 + tap); arm(1, -0.35, -1.05, -1.05 - tap);
+      head(0.28, null, ln * 0.3); L(M.body.rotation, 'z', ln * 0.18);
+      break;
+    }
+    case 'raise': {
+      // holding something up high with both hands, proud
+      arm(0, 2.5 + Math.sin(t * 3) * 0.05, -0.25, -0.15); arm(1, 2.5 - Math.sin(t * 3) * 0.05, -0.25, -0.15);
+      head(-0.3, null, Math.sin(t * 2) * 0.08);
+      break;
+    }
+    case 'wave': {
+      // waving a flag over her head
+      arm(1, 2.35 + Math.sin(t * 6) * 0.35, -0.1, -0.15); arm(0, 0.55, 0.05, -1.4);
+      head(-0.15, null, Math.sin(t * 6) * 0.08);
+      break;
+    }
+    case 'knock': {
+      const k = Math.max(0, Math.sin(t * 12));
+      arm(1, 0.12, -1.45 + k * 0.4, -1.25); arm(0, 0.3, -0.25, -0.5);
+      head(0.05, null, 0.12);
+      break;
+    }
+    case 'reach': {
+      // reaching up to a high shelf
+      arm(1, 0.35, -2.7, -0.3 + Math.sin(t * 3) * 0.1); arm(0, 0.4, -1.2, -0.5);
+      head(-0.45, 0.1, null);
+      break;
+    }
+    case 'scrub': {
+      const at = p.at || 'body', w = Math.sin(t * 11);
+      if (at === 'head') { arm(0, 2.3 + w * 0.15, -0.6, -1.6); arm(1, 2.3 - w * 0.15, -0.6, -1.6); head(0.2, null, w * 0.08); }
+      else if (at === 'mouth') { arm(1, -0.05 + w * 0.12, -1.5, -1.95); arm(0, 0.3, -0.3, -0.6); head(0.02, null, null); }
+      else { arm(1, 0.3 + w * 0.25, -1.0 + Math.cos(t * 11) * 0.25, -1.3); arm(0, 0.25, -0.6, -0.9); head(0.25, null, null); }
+      break;
+    }
+    case 'puppet': {
+      // sock puppet on her hand: it talks, she listens to it
+      arm(1, 0.55, -1.75, -1.1 + Math.max(0, Math.sin(t * 9)) * 0.3); arm(0, 0.5, 0.05, -1.4);
+      head(-0.05, -0.45, -0.1);
+      break;
+    }
+    case 'stomp': {
+      // jumping in puddles: arms out, knees up in the air
+      const air = clamp((c.z - (c.ground || 0)) * 25);
+      arm(0, 1.0 + air * 0.5, -0.2, -0.3); arm(1, 1.0 + air * 0.5, -0.2, -0.3);
+      legs(-0.4 * air, 1.0 * air); head(0.1 - air * 0.2, null, null);
+      break;
+    }
+    case 'throw': {
+      // wind up behind her head, then fling (p.k 0 → 1)
+      const k = clamp(p.k || 0);
+      arm(1, 0.35, 0.9 - k * 2.9, -1.4 + k * 1.2); arm(0, 0.5, -1.0 + k * 0.6, -0.4);
+      L(M.body.rotation, 'x', -0.12 + k * 0.28); head(0, null, null);
+      break;
+    }
+    case 'bath': {
+      // sitting in the tub, arms on the rim, splashing now and then
+      const sp = Math.max(0, Math.sin(t * 5)) * (p.splash ? 1 : 0);
+      arm(0, 1.1 + sp * 0.6, -0.3, -0.8); arm(1, 1.1 + sp * 0.6, -0.3, -0.8);
+      head(-0.15, Math.sin(t * 0.6) * 0.2, 0.12);
+      break;
+    }
   }
 }
 
@@ -239,6 +374,6 @@ export function poseYaw(c, camA) {
   const p = c.pose; if (!p) return undefined;
   if (p.yaw != null) return p.yaw;
   if (p.kind === 'lie') return camA + (p.side ? -1 : 1) * PI / 2;
-  if (['chair', 'swing', 'rock'].includes(p.kind) && p.faceCam !== false) return camA;
+  if (['chair', 'swing', 'rock', 'bath', 'gamepad', 'phone', 'puppet', 'raise', 'sip', 'wave', 'hug', 'admire', 'ear', 'shiver'].includes(p.kind) && p.faceCam !== false) return camA;
   return undefined;
 }

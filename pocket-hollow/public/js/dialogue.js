@@ -25,7 +25,7 @@ const TAG_TO_CAT = {};
 for (const [cat, list] of Object.entries(TAG_CATS)) for (const t of list) TAG_TO_CAT[t] = cat;
 export const BOND_ORDER = TAG_CATS.bond;
 export const SLOTS = ['playerName', 'itemName', 'favouriteItem', 'lastThingWeDid', 'foodMentioned', 'mood', 'timeAgo', 'weather', 'otherCharacter',
-  'memoryFact', 'playerFact', 'name', 'placeMentioned', 'nameMentioned', 'slang', 'timeOfDay', 'season', 'favColor', 'favFood', 'favThing', 'learned', 'emotionMentioned', 'spellName'];
+  'memoryFact', 'playerFact', 'name', 'placeMentioned', 'nameMentioned', 'slang', 'timeOfDay', 'season', 'favColor', 'favFood', 'favThing', 'learned', 'emotionMentioned', 'spellName', 'count', 'timeNow'];
 const SLOT_RE = /\{(\w+)\}/g;
 
 export const LIMITS = { template: 260, fragment: 15, texts: 24, long: 1400 };

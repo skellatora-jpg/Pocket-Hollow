@@ -1113,7 +1113,7 @@ export default [
       await wait(1500);
       await say('/islands', 900);
       await page.waitForSelector('.isle-card');
-      if (await page.locator('.isle-card').count() !== 6) throw new Error('map should list home + 5 islands');
+      if (await page.locator('.isle-card').count() !== 7) throw new Error('map should list home + 6 islands (grove, glade, pond, tower, cloud, arena)');
       await shot('map');
       // open the grove from the map
       await page.click('.isle-card:has-text("Mushroom grove") button');
@@ -2510,6 +2510,120 @@ export default [
       await C(() => { const g = window.__ph, c = g.world.characters[2]; c.brain.s.energy = 10; c.brain.set('sleep', 30); });
       await page.waitForFunction(() => window.__ph.world.characters[2].using?.u.kind === 'sleep', null, { timeout: 8000 });
       log('a tired friend went to the bed on her own');
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 3).join(' | '));
+    },
+  },
+  {
+    // object behaviour pass 2: living animals, and a purpose-built use for every other kind of spawnable thing
+    name: 'o2-everything',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; if (g.social) g.social.t = 9999; if (g.living) g.living.critterT = 9999; });
+      await C(() => window.__ph.chat.command('/adopt hedgewitch')); await wait(2500);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(500);
+      const warns = []; page.on('console', (m) => { if (m.type() === 'warning' && /use|pose|pet|act/i.test(m.text())) warns.push(m.text()); });
+      const spawn = (name, x, y) => C(async ([name, x, y]) => { const { resolveItem } = await import('/js/catalogue.js'); const g = window.__ph; const r = await resolveItem(name); const [it] = g.items.spawn(r.spec, 1, { x, y }); it.vx = it.vy = 0; return it.id; }, [name, x, y]);
+      const item = (id) => C((id) => { const it = window.__ph.items.live().find((i) => i.id === id); return it ? { x: it.x, y: it.y, z: it.z, unit: it.unit, st: it.P?.st, dead: it.dead, hidden: !!it.hidden, pet: it.petCount || 0, fav: it.fav || null } : null; }, id);
+      const clearAll = () => C(() => { const g = window.__ph; for (const c of g.world.characters) g.uses.stop(c); for (const i of g.items.live()) i.remove(); });
+      const look = (x, y) => C(([x, y]) => window.__ph.renderer.setView(x, y, true, 0.55), [x, y]);
+
+      // ---- animals are alive ----
+      const pets = { cat: await spawn('cat', 0.25, 0.1), bunny: await spawn('bunny', -0.25, 0.2), bird: await spawn('bird', 0, -0.25), fish: await spawn('fish', 0.35, -0.2), snail: await spawn('snail', -0.35, -0.15) };
+      const start = {}; for (const [k, id] of Object.entries(pets)) start[k] = await item(id);
+      await wait(9000);
+      let moved = 0; const report = [];
+      for (const [k, id] of Object.entries(pets)) { const a = start[k], b = await item(id); const d = Math.hypot(b.x - a.x, b.y - a.y); if (d > 0.015 || b.st !== 'look') moved++; report.push(`${k}:${b.st}/${d.toFixed(2)}`); }
+      const birdZ = (await item(pets.bird)).z, fishZ = (await item(pets.fish)).z;
+      if (moved < 4) throw new Error('animals are not doing anything: ' + report.join(' '));
+      if (!(birdZ > 0.06)) throw new Error('the bird should fly, z=' + birdZ);
+      if (!(fishZ > 0.03)) throw new Error('the fish should float in its bubble, z=' + fishZ);
+      await look(0, 0); await wait(600); await shot('pets'); log('animals: ' + report.join(' ') + ` (bird z ${birdZ.toFixed(2)})`);
+      // a hungry bunny finds a carrot
+      const carrot = await spawn('carrot', (await item(pets.bunny)).x + 0.2, (await item(pets.bunny)).y);
+      await C(([b, f]) => { const g = window.__ph, it = g.items.live().find((i) => i.id === b), food = g.items.live().find((i) => i.id === f); it.P.food = food; it.P.full = 0; g.pets.set(it, 'eat', 20); }, [pets.bunny, carrot]);
+      await page.waitForFunction((b) => { const it = window.__ph.items.live().find((i) => i.id === b); return it?.P?.nib !== undefined; }, pets.bunny, { timeout: 25000 });
+      log('bunny nibbled the carrot');
+      // petting: small ones are scooped up and cuddled
+      await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.08; c.y = it.y + 0.02; for (const o of g.world.characters) o.brain?.set('idle', 3); g.uses.start(c, it, { asked: true }); }, pets.cat);
+      await page.waitForFunction(() => ['hug', 'pat'].includes(window.__ph.world.characters[0].pose?.kind), null, { timeout: 15000 });
+      const how = await C(() => window.__ph.world.characters[0].pose.kind);
+      await wait(2500); await look((await item(pets.cat)).x, (await item(pets.cat)).y); await wait(800); await shot('pet'); 
+      await C(() => { const g = window.__ph; g.uses.stop(g.world.characters[0]); }); await wait(300);
+      if (!((await item(pets.cat)).pet >= 1)) throw new Error('the cat should remember being petted');
+      log(`petting: ${how}, the cat remembers`);
+      await clearAll(); await wait(600);
+
+      // ---- every other kind of thing ----
+      const CASES = [
+        ['potted plant', 'kneel'], ['shell', 'ear'], ['crystal', 'admire'], ['stick', null], ['campfire', 'warm'], ['rainbow', 'gaze'], ['storm cloud', 'shiver'],
+        ['puddle', 'stomp'], ['blocks', 'kneel'], ['puzzle', 'kneel'], ['toy train', 'kneel'], ['robot', null], ['dice', 'kneel'], ['slinky', 'hug'],
+        ['game controller', 'gamepad'], ['computer', 'keys'], ['television', 'chair'], ['phone', 'phone'], ['teacup', 'sip'], ['table', 'chair'], ['bookshelf', 'reach'],
+        ['door', 'knock'], ['window', 'chair'], ['clock', 'gaze'], ['sock', 'puppet'], ['bathtub', 'bath'], ['toothbrush', 'scrub'], ['towel', 'scrub'],
+        ['compass', 'hug'], ['trophy', 'raise'], ['flag', 'wave'], ['signpost', 'gaze'], ['mailbox', 'reach'], ['snowman', 'pat'], ['skeleton', null], ['mittens', null], ['hourglass', 'admire'],
+      ];
+      const kinds = {};
+      for (const [name, poseKind] of CASES) {
+        const id = await spawn(name, 0.1, 0.05); await wait(700);
+        const ok = await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.09; c.y = it.y + 0.03; for (const o of g.world.characters) o.brain?.set('idle', 3); return g.uses.start(c, it, { asked: true }) && g.uses.active.get(c.id)?.u.kind; }, id);
+        if (!ok || ok === 'carry') throw new Error(`${name}: no proper use (${ok})`);
+        kinds[ok] = (kinds[ok] || 0) + 1;
+        await page.waitForFunction(([pk]) => { const c = window.__ph.world.characters[0], st = c.using; return st && st.phase === 'use' && (!pk || c.pose?.kind === pk); }, [poseKind], { timeout: 15000 })
+          .catch(async () => { throw new Error(`${name}: wanted pose ${poseKind}, got ` + await C(() => { const c = window.__ph.world.characters[0]; return JSON.stringify({ use: c.using && [c.using.u.kind, c.using.phase, c.using.t.toFixed(1)], pose: c.pose?.kind, st: c.brain?.state }); })); });
+        await wait(1800);
+        if (['campfire', 'robot', 'bathtub', 'sock', 'trophy', 'teacup', 'game controller', 'storm cloud'].includes(name)) { await look(0.1, 0.05); await wait(500); await shot(name.replace(/ /g, '-')); }
+        await C(() => { const g = window.__ph; g.uses.stop(g.world.characters[0]); });
+        await clearAll(); await wait(300);
+      }
+      log('kinds used: ' + Object.keys(kinds).join(', '));
+
+      // ---- outcomes ---- (the other friend naps so she doesn't wander over and borrow the thing first)
+      await C(() => { const c = window.__ph.world.characters[1]; c.x = -0.5; c.y = -0.35; c.brain.set('sleep', 999); });
+      // a seed sprouts into a flower
+      const seed = await spawn('seed', 0, 0.1); await wait(600);
+      const seedOk = await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.08; c.y = it.y; window.__stops = []; const U = g.uses, st0 = U.stop.bind(U); U.stop = (cc, ...r) => { const s1 = U.active.get(cc.id); if (s1) window.__stops.push(cc.name + ' ' + s1.u.kind + '/' + s1.phase + '/' + s1.t.toFixed(1) + ' ' + new Error().stack.split('\n').slice(2, 4).join(' | ')); return st0(cc, ...r); }; return [g.uses.start(c, it, { asked: true }), g.uses.active.get(c.id)?.u.kind, it.tags]; }, seed);
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => /flower|tulip|sunflower|daisy|clover/.test(i.name)), null, { timeout: 20000 }).catch(async () => { throw new Error('no sprout ' + JSON.stringify(seedOk) + ' ' + await C(() => JSON.stringify(window.__stops))); });
+      log('the seed sprouted'); await clearAll(); await wait(300);
+      // a tent: she goes inside (hidden), then pops back out
+      const tent = await spawn('tent', -0.2, 0); await wait(600);
+      await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.1; c.y = it.y; g.uses.start(c, it, { asked: true }); window.__hid = ''; const f = () => { const h = c.hiding ? 'H' : '.'; if (!window.__hid.endsWith(h)) window.__hid += h; if (!/H\./.test(window.__hid)) requestAnimationFrame(f); }; f(); }, tent);
+      await page.waitForFunction(() => /H\./.test(window.__hid), null, { timeout: 30000 });
+      if (!(await C(() => window.__ph.world.characters[0].model.root.visible))) throw new Error('she should be visible again after the tent');
+      log('tent: hid inside, came back out'); await clearAll(); await wait(300);
+      // a toy rocket lifts off
+      const rk = await spawn('toy rocket', 0.1, 0.1); await wait(600);
+      await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.08; c.y = it.y; g.uses.start(c, it, { asked: true }); }, rk);
+      await page.waitForFunction((id) => { const it = window.__ph.items.live().find((i) => i.id === id); return it && it.z > 0.25; }, rk, { timeout: 15000 });
+      log('rocket: 3, 2, 1, liftoff'); await clearAll(); await wait(300);
+      // a basket: she gathers little things into a neat pile
+      for (const [n, x, y] of [['pebble', -0.3, 0.2], ['acorn', 0.2, 0.3], ['shell', 0.35, -0.1]]) await spawn(n, x, y);
+      const bk = await spawn('basket', 0, 0); await wait(600);
+      await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.08; c.y = it.y; g.uses.start(c, it, { asked: true }); }, bk);
+      await page.waitForFunction(() => window.__ph.world.characters[0].using?.tipped, null, { timeout: 40000 });
+      const pile = await C(() => { const g = window.__ph, st = g.world.characters[0].using; return st.got.map((o) => [o.x, o.y, o.hidden]); });
+      if (pile.length < 2 || pile.some((p) => p[2])) throw new Error('basket pile wrong ' + JSON.stringify(pile));
+      log(`basket: gathered ${pile.length} things into a pile`); await clearAll(); await wait(300);
+      // snowball: thrown at a friend, who reacts
+      await C(() => { const g = window.__ph, o = g.world.characters[1]; o.brain.wake?.(); o.anim.sleeping = false; o.x = 0.35; o.y = 0.05; o.brain.set('idle', 20); });
+      const sb = await spawn('snowball', 0, 0.05); await wait(600);
+      await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.05; c.y = it.y; g.uses.start(c, it, { asked: true }); }, sb);
+      await page.waitForFunction(() => window.__ph.world.characters[0].using?.hit, null, { timeout: 15000 });
+      log('snowball: thrown and hit a friend'); await clearAll(); await wait(300);
+      // a bird feeder brings a bird
+      const fd = await spawn('birdhouse', 0, 0); await wait(600);
+      await C((id) => { const g = window.__ph, c = g.world.characters[0], it = g.items.live().find((i) => i.id === id); c.x = it.x + 0.08; c.y = it.y; g.uses.start(c, it, { asked: true }); }, fd);
+      await page.waitForFunction(() => window.__ph.items.live().some((i) => /bird|owl|butterfly/.test(i.name) && i.name !== 'birdhouse'), null, { timeout: 20000 });
+      log('birdhouse: a bird moved in');
+      // nothing spawnable falls back to plain carrying any more, except true odds and ends
+      const audit = await C(async () => { const { CATALOGUE } = await import('/js/catalogue.js'); const { useFor } = await import('/js/uses.js'); const carry = []; for (const e of CATALOGUE) { const u = useFor({ name: e.name, key: e.name, tags: e.tags, spec: { shape: e.shape } }); if (!u || u.kind === 'carry') carry.push(e.name); } return carry; });
+      log(`catalogue items still only carried: ${audit.length} (${audit.slice(0, 12).join(', ')})`);
+      if (audit.length > 25) throw new Error('too many spawnables with no purpose-built use: ' + audit.join(', '));
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 3).join(' | '));
     },
   },
