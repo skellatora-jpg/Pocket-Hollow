@@ -454,7 +454,7 @@ export class Battle {
     try { g.market?.useBoosts?.(B); } catch (e) { console.warn('star boosts', e); }
     this.say(pick(cs), 'battle_start', {}, 'proud');
     g.audio.sfx('whoosh'); g.audio.sfx('charge', { dur: 2 });
-    if (trial) this.toast(`${trial.id}. ${trial.name} — ${trial.tip}`, '📜');
+    if (trial) this.toast(`${trial.id ? trial.id + '. ' : ''}${trial.name} — ${trial.tip}`, trial.id ? '📜' : '🌀');
     g.save.markDirty?.();
     return true;
   }
@@ -618,7 +618,7 @@ export class Battle {
   }
   hudWave() {
     const B = this.B; if (!B || !this.hudTitle) return;
-    this.hudTitle.textContent = B.trial ? `📜 ${B.trial.id}. ${B.trial.name}` : `🌀 Wave ${Math.max(1, B.wave)}`;
+    this.hudTitle.textContent = B.trial ? (B.trial.id ? `📜 ${B.trial.id}. ${B.trial.name}` : `🌀 ${B.trial.name}`) : `🌀 Wave ${Math.max(1, B.wave)}`;
   }
   renderHud() {
     const B = this.B; if (!B || !this.hud) return;

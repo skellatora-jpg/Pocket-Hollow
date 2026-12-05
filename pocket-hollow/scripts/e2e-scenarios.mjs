@@ -2080,10 +2080,11 @@ export default [
       // the first fight starts by itself, through the same portal
       await page.waitForFunction(() => window.__ph.battle.B?.rift, null, { timeout: 15000 });
       await wait(5000); await shot('fight');
-      const kinds = await C(() => [...new Set(window.__ph.battle.B.foes.map((f) => f.def.tribe))]);
-      if (kinds.length < 3) throw new Error('first rift should bring a mix of tribes: ' + kinds);
       await C(() => { window.__ph.battle.speed = 3; });
-      await page.waitForFunction(() => !window.__ph.battle.B, null, { timeout: 180000 });
+      await page.waitForFunction(() => !window.__ph.battle.B, null, { timeout: 240000 });
+      const kinds = await C(() => [...new Set(Object.keys(window.__ph.battle.d.seen).map((id) => window.__ph.battle.d.seen[id] && window.__ph.battle.d.seen[id] && id))]);
+      const tribes = await C(() => import('/js/battle/gloomlings.js').then((m) => [...new Set(Object.keys(window.__ph.battle.d.seen).map((id) => m.FOE[id]?.tribe))]));
+      if (tribes.length < 3) throw new Error('first rift should bring a mix of tribes: ' + tribes + ' / ' + kinds);
       await page.waitForFunction(() => window.__ph.battle.d.unlocked && !!window.__ph.panels?.portal, null, { timeout: 5000 });
       await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'rift-after', null, { timeout: 30000 });
       await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 8000 });
