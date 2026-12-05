@@ -245,7 +245,7 @@ export class Renderer {
     // rim: stone clusters, little trees, bushes, a fence, signpost, lanterns and a spring that spills off as a waterfall.
     // Kept clear where bridges leave (toward each island) and around the market stall and the dock.
     const rng = mulberry32(5);
-    const avoidAt = [[-1.25, -2.3], [2.2, -1.45], [-2.35, 0.15], [0.8, -3.05], [2.5, 1.05], [-0.6, 0.24], [-0.66, 0.6]].map(([x, y]) => Math.atan2(y, x));
+    const avoidAt = [[-1.25, -2.3], [2.2, -1.45], [-2.35, 0.15], [0.8, -3.05], [2.5, 1.05], [-0.6, 0.24], [-0.718, 0.652]].map(([x, y]) => Math.atan2(y, x));
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), Sc = new THREE.Vector3(), C = new THREE.Color();
     try { buildRimDecor(g, W + 0.2, { seed: 5, avoid: avoidAt, waterfall: true, waterfallAt: 0.55, lanterns: 3, trees: 7, cliffDrop: 9, scale: 1.25 }); } catch (e) { console.warn('rim decor', e); }
     // flowers + mushrooms
@@ -331,7 +331,8 @@ export class Renderer {
     let k = 0;
     for (let t = 0; t < tufts; t++) {
       const a = rng() * TAU, r = Math.sqrt(rng()) * (W - 0.4);
-      const cx = Math.cos(a) * r, cz = Math.sin(a) * r;
+      let cx = Math.cos(a) * r, cz = Math.sin(a) * r;
+      if (Math.hypot(cx + 7.18, cz - 6.52) < 1.8) { cx *= 0.6; cz *= 0.6; }   // keep the sky dock's landing clear
       for (let b = 0; b < per; b++) {
         P.set(cx + (rng() - 0.5) * 0.35, 0, cz + (rng() - 0.5) * 0.35);
         Sc.set(1, 0.35 + rng() * 0.45, 1);

@@ -2045,7 +2045,9 @@ export default [
       await inv('pemberton');
       await wait(3000); await shot('airship-in');
       await page.waitForFunction(() => window.__ph.visitors.cur?.phase === 'walk', null, { timeout: 30000 });
-      await wait(1400); await shot('gangplank');
+      await C(() => { const g = window.__ph, D = g.visitors.dockGeo(); g.renderer.setView(D.moor.x, D.moor.y, true, 0.32); }); await wait(2200); await shot('ship-close');
+      await C(() => { const g = window.__ph, D = g.visitors.dockGeo(); g.renderer.setView(D.end.x * 0.8, D.end.y * 0.8, true, 0.55); });
+      await wait(400); await shot('gangplank');
       const plank = await C(() => window.__ph.visitors.structs.dock.userData.plank.scale.z);
       if (plank < 0.5) throw new Error('gangplank did not slide out: ' + plank);
       await wait(1800); await shot('on-deck');
@@ -2134,7 +2136,7 @@ export default [
       const under = (pt) => C((pt) => { const g = window.__ph; return JSON.stringify({ c: g.world.characterAt(pt.x, pt.y)?.name || null, it: g.items.itemAt?.(pt.x, pt.y)?.name || null, pt }); }, pt);
       const spawnAt = async (name, x, y) => { await still(); await C(() => document.querySelector('.item-actions')?.classList.add('hidden')); return spawnAt0(name, x, y); };
       const spawnAt0 = (name, x, y) => C(async ([name, x, y]) => { const g = window.__ph; const { resolveItem } = await import('/js/catalogue.js'); const r = await resolveItem(name); const [it] = g.items.spawn(r.spec, 1, { x, y }); window.__it = it; return !!it; }, [name, x, y]);
-      const grabPt = async () => { await itPt(); await wait(200); const q = await itPt(); return C((p) => { const g = window.__ph; for (const [dx, dy] of [[0, 0], [0, 6], [0, -6], [5, 0], [-5, 0], [0, 12], [0, -12]]) if (g.items.itemAt(p.x + dx, p.y + dy) === window.__it) return { x: p.x + dx, y: p.y + dy }; return p; }, q); };
+      const grabPt = async () => { let q0 = await itPt(), q; for (let k = 0; k < 30; k++) { await wait(200); q = await itPt(); if (Math.hypot(q.x - q0.x, q.y - q0.y) < 1) break; q0 = q; } return C((p) => { const g = window.__ph; for (const [dx, dy] of [[0, 0], [0, 6], [0, -6], [5, 0], [-5, 0], [0, 12], [0, -12]]) if (g.items.itemAt(p.x + dx, p.y + dy) === window.__it) return { x: p.x + dx, y: p.y + dy }; return p; }, q); };
       const itPt = () => C(() => { const it = window.__it; it.vx = it.vy = 0; if ('vz' in it) it.vz = 0; return window.__ph.renderer.project(it.x, it.y, (it.z || 0) + (it.h || 0.04) * 0.5); });
       await still();
       // ---- tap a thing: Put away
@@ -2146,18 +2148,18 @@ export default [
       if (!(await C(() => window.__it.dead))) throw new Error('put away did not remove');
       log('tap → put away ok');
       // ---- drag into the basket
-      await spawnAt('teddy bear', 0.25, 0.3); await wait(1500);
+      await spawnAt('teddy bear', 0.05, 0.2); await wait(1500);
       p = await grabPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + 10, p.y + 5, { steps: 3 }); await wait(200);
       const b = await C(() => { const r = document.querySelector('.put-away-zone').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
-      if (!b.w) throw new Error('basket did not appear while dragging ' + await under(p));
+      if (!b.w) throw new Error('basket did not appear while dragging ' + await under(p) + await C((p) => { const e = document.elementFromPoint(p.x, p.y); return ' el=' + (e?.tagName + '.' + e?.className) + ' drag=' + !!window.__ph.items.drag + ' modal=' + window.__ph.ui.modalOpen + ' it=' + JSON.stringify({ d: window.__it.dead, cb: window.__it.carriedBy?.name, wb: window.__it.wornBy?.name, x: window.__it.x, y: window.__it.y, z: window.__it.z, held: window.__it.held }); }, p));
       await page.mouse.move(b.x, b.y, { steps: 12 }); await wait(250); await shot('basket'); const dbgB = await C(() => JSON.stringify({ over: document.querySelector('.put-away-zone').className, drag: !!window.__ph.items.drag, lp: window.__ph.items.lastPt })); await page.mouse.up(); await wait(600);
       if (!(await C(() => window.__it.dead))) throw new Error('basket did not tidy it away ' + dbgB);
       log('drag → basket ok');
       // ---- tap food: Feed
       await C(() => { window.__ph.world.characters[0].brain.s.hunger = 80; });
       await C(() => { const c = window.__ph.world.characters[0]; c.x = -0.45; c.y = -0.1; });
-      await spawnAt('apple', 0.2, 0.35); await wait(1500);
-      p = await itPt(); await page.mouse.click(p.x, p.y); await wait(500);
+      await spawnAt('apple', 0.05, 0.2); await wait(1500);
+      p = await grabPt(); await page.mouse.click(p.x, p.y); await wait(500);
       await page.click('.item-act:has-text("Feed")'); await wait(400);
       const st1 = await C(() => window.__ph.world.characters[0].brain.state);
       if (st1 !== 'eat') throw new Error('feed button did not make her eat: ' + st1);
@@ -2165,7 +2167,7 @@ export default [
       log('tap → feed ok');
       // ---- drag food onto her
       await still(); await wait(300);
-      await spawnAt('cookie', 0.25, 0.3); await wait(1500);
+      await spawnAt('cookie', 0.05, 0.2); await wait(1500);
       p = await grabPt();
       const cp = await C(() => { const c = window.__ph.world.characters[0]; return window.__ph.renderer.project(c.x, c.y, 0.02); });
       await page.mouse.move(p.x, p.y); await page.mouse.down(); await wait(100);
