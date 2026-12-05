@@ -102,7 +102,11 @@ export class GameShelf {
     return el('div', { class: 'pm-col' }, el('div', { class: 'pm-sec' }, el('h3', {}, 'Play with'), who), modes, info,
       el('div', { class: 'shop-grid gm-shelf' }, ...boxes),
       el('p', { class: 'pm-hint' }, `✦ Every game earns star shards; winning earns a bit more. Drag a box into the hollow to play with whoever is closest. ${n.nights ? `🎲 Game nights so far: ${n.nights}.` : 'Friends hold a game night on some evenings.'}`),
-      el('div', { class: 'shop-row' }, el('button', { class: 'pm-chip', onclick: () => { menu.close(); this.startNight(true); } }, '🎲 Start a game night')));
+      this.night ? el('div', { class: 'shop-row' },
+        el('button', { class: 'pm-chip mint', onclick: () => { menu.close(); this.night.hidden = false; this.nightBanner(); } }, '🎲 Game night is on: show it'),
+        el('button', { class: 'pm-chip', onclick: () => { menu.close(); this.leaderboard(); } }, '🏆 Scores'),
+        el('button', { class: 'pm-chip', onclick: () => { menu.close(); if (!this.active) this.endNight(); else this.g.ui.toast('Let them finish this game first 🎲'); } }, '🌙 Call it a night'))
+        : el('div', { class: 'shop-row' }, el('button', { class: 'pm-chip', onclick: () => { menu.close(); this.startNight(true); } }, '🎲 Start a game night')));
   }
   howCard(G) { this.g.ui.modal(`${G.icon} ${G.name}`, el('p', {}, G.how), { icon: G.icon }); }
   dragBox(box, G, menu) {
@@ -326,7 +330,8 @@ export class GameShelf {
   /** winner: index into players, or null. solo games pass { solo: true, score }. */
   finish({ def, mode, players, winner = null, draw = false, scores = null, solo = false, score = 0, quiet = false, coop = false, night = false, records = true }) {
     const g = this.g;
-    if (this.onFinishOnce && !night) { const f = this.onFinishOnce; this.onFinishOnce = null; setTimeout(() => { if (this.table) this.closeTable(); this.active = null; f({ winner, draw, players }); }, 2600 / (this.speed || 1)); }
+    if (this.onFinishOnce && !(night && quiet)) {   // a watched game-night match resolves too (only the quick background ones don't)
+      const f = this.onFinishOnce; this.onFinishOnce = null; setTimeout(() => { if (this.table) this.closeTable(); this.active = null; f({ winner, draw, players }); }, 2600 / (this.speed || 1)); }
     const youIdx = players.findIndex((p) => p.kind === 'you');
     const youWon = youIdx >= 0 && winner === youIdx, together = coop || (this.calm && youIdx >= 0);
     // records + practice + memories for every friend at the table
@@ -424,7 +429,9 @@ export class GameShelf {
     const m = N.matches[N.i];
     N.banner.replaceChildren(el('span', {}, m ? `🎲 Game night · ${m.a.name} vs ${m.b.name} · ${this.def(m.game).name}` : '🎲 Game night'),
       m ? el('button', { class: 'pm-chip mint', onclick: () => this.watchMatch() }, '👀 Watch') : null,
-      el('button', { class: 'pm-chip', onclick: () => this.leaderboard() }, '🏆 Scores'));
+      el('button', { class: 'pm-chip', onclick: () => this.leaderboard() }, '🏆 Scores'),
+      el('button', { class: 'pm-chip gm-night-x', 'aria-label': 'Hide the game night banner', title: 'Hide (they keep playing)', onclick: () => { N.hidden = true; N.banner.classList.add('hidden'); this.g.ui.toast('They\'ll keep playing quietly. Scores are on the 🎲 Games shelf.', { icon: '🌙' }); } }, '✕'));
+    N.banner.classList.toggle('hidden', !!N.hidden);
   }
   leaderboard() {
     const N = this.night || this.lastNight; if (!N) return;
@@ -451,7 +458,7 @@ export class GameShelf {
     this.finish({ def, mode: 'watch', players, winner, draw, quiet: true, night: true });
     return { winner, draw, players };
   }
-  async watchMatch() { const N = this.night; if (!N || N.watching) return; N.watching = true; N.t = 9999; this.speed = Math.max(this.speed, 2); }
+  async watchMatch() { const N = this.night; if (!N || N.watching) return; N.watching = true; if (!N.running) N.t = 0; this.speed = Math.max(this.speed, 2); N.banner?.classList.remove('hidden'); }
   async nightStep() {
     const N = this.night, g = this.g; if (!N || N.running) return;
     const m = N.matches[N.i];
@@ -488,7 +495,7 @@ export class GameShelf {
     const g = this.g;
     if (g.scene !== 'game') { if (this.active || this.table) this.quit(); return; }
     try { this.world?.update?.(dt); } catch (e) { console.warn('world game', e); this.world?.end?.(true); }
-    if (this.night) { if (!this.night.running) { this.night.t -= dt; if (this.night.t <= 0) this.nightStep(); } return; }
+    if (this.night) { const N = this.night; N.age = (N.age || 0) + dt; if (N.age > 480 && !this.active) { this.endNight(); return; } if (!N.running) { N.t -= dt; if (N.t <= 0) this.nightStep(); } return; }
     this.inviteT -= dt;
     if (this.inviteT <= 0) { this.inviteT = rand(80, 150) * (this.calm ? 1.6 : 1); try { this.maybeInvite(); } catch (e) { console.warn(e); } }
     this.nightT -= dt;
