@@ -181,6 +181,9 @@ export class PocketMenu {
       el('p', { class: 'pm-hint' }, `Friends unlock just by playing, or sooner with star shards (you have ${n} ✦). Up to 4 can live in the hollow at once.`),
       el('h4', {}, '🧙‍♀️ Witches & wizards'), el('div', { class: 'pm-friends' }, ...list.filter((r) => r.kind === 'witch').map(card)),
       el('h4', {}, '🐾 Familiars'), el('div', { class: 'pm-friends' }, ...list.filter((r) => r.kind === 'familiar').map(card)),
+      g.visitors ? el('h4', {}, '🛩️ Visitors') : null,
+      g.visitors ? el('p', { class: 'pm-hint' }, g.visitors.d.built.dock ? `Guests drop by now and then. You've welcomed ${g.visitors.d.visits || 0} so far.` : g.home?.d.bridge ? 'Build a sky dock and airships will start mooring here, with guests and special wares.' : 'Guests drop by now and then. Build the bridge to the cottage first, then a sky dock for airships.') : null,
+      g.visitors ? el('div', { class: 'pm-row' }, this.btn(g.visitors.d.built.dock ? '🛩️ visitor book' : '🛩️ visitor book & sky dock', () => { this.close(); g.visitors.openBook(); }, 'mint gw-vis-btn')) : null,
       el('div', { class: 'pm-row' }, this.btn('👭 open the friend book', () => F.open(), 'mint'), this.btn('💞 friendships', () => { this.bookTab = 'friends'; this.show('book'); })));
   }
 

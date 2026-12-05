@@ -2096,6 +2096,43 @@ export default [
     },
   },
   {
+    // the sky dock is easy to miss: a Visitors button in the Friends tab, and the Guide Witch mentions it once
+    name: 'v1-dockhint',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await C(() => { window.__phE2EGuide = 1; });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForSelector('.gw-story.in', { timeout: 60000 });
+      for (let k = 0; k < 16 && await C(() => !!document.querySelector('.gw-story.in')); k++) { await page.click('.gw-story-next').catch(() => {}); await wait(400); }
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && !window.__ph.hatch && !window.__ph.world.egg, null, { timeout: 40000 });
+      await C(() => { const g = window.__ph; for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; g.isles.autoT = 9999; g.arena.autoT = 9999; g.summon.autoT = 9999; });
+      await page.waitForFunction(() => !!window.__ph.guide.cur, null, { timeout: 30000 });
+      for (let k = 0; k < 12 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(300); }
+      // bridge up, enough shards, a couple of minutes in: she mentions the dock
+      await C(() => { const g = window.__ph; g.home.buildBridgeNow(); g.shards.add(120, 'test'); g.guide.playT = Math.max(g.guide.playT, 400); g.guide.lastEnd = 0; for (const id of ['shards', 'friend2', 'hungry']) g.guide.d.seen[id] = 1; });
+      await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'sky-dock', null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 8000 });
+      await wait(1500); await shot('hint-dock');
+      await page.click('.gw-bubble:not(.gw-bubble-out)').catch(() => {}); await wait(300); await page.click('.gw-bubble:not(.gw-bubble-out)').catch(() => {});
+      await page.waitForFunction(() => window.__ph.guide.cur?.i === 1 && window.__ph.guide.cur.phase === 'talk', null, { timeout: 8000 });
+      await wait(1500); await shot('hint-tab');
+      for (let k = 0; k < 6 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(300); }
+      // the button in the Friends tab opens the visitor book, where the dock can be built
+      await page.click('.pm-btn[data-tab="friends"]'); await wait(500);
+      await page.locator('.gw-vis-btn').scrollIntoViewIfNeeded(); await wait(300); await shot('friends-tab');
+      await page.click('.gw-vis-btn'); await wait(700);
+      if (!await C(() => window.__ph.ui.modalOpen)) throw new Error('visitor book should open');
+      await shot('book');
+      await page.click('button:has-text("Build · 60")'); await wait(800);
+      if (!await C(() => window.__ph.visitors.d.built.dock)) throw new Error('dock should be built');
+      log('dock hint, Friends button, visitor book, dock built ok');
+    },
+  },
+  {
     // the Summoning Arena: Professor Bramblewick, every creature's arrival, a win, and a cozy loss (poofed home to nap)
     name: 's1-summon',
     url: '/?t=0.5&weather=clear&nointro',

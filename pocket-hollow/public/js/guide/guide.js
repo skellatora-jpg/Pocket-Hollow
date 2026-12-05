@@ -244,7 +244,7 @@ export class Guide {
     this.primed = true;
     const g = this.g, fresh = (g.save.data.stats.sessions || 0) <= 1 && !this.seen('hello');
     if (fresh) return;
-    for (const b of BEATS) if (b.kind === 'unlock' && !this.seen(b.id)) { try { if (b.when(g, this)) this.d.seen[b.id] = 1; } catch { /* fine */ } }
+    for (const b of BEATS) if (b.kind === 'unlock' && !b.noPrime && !this.seen(b.id)) { try { if (b.when(g, this)) this.d.seen[b.id] = 1; } catch { /* fine */ } }
     if ((g.save.data.stats.pets || 0) > 0) for (const id of ['stuck-pat', 'stuck-chat', 'stuck-spawn', 'stuck-drag']) this.d.seen[id] = 1;
   }
   choose(step) {

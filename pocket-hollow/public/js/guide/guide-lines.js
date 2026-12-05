@@ -90,6 +90,12 @@ export const BEATS = [
     lines: [{ t: '✦ Star shards! You get them just for playing. They fall from the sky too, if you look up. Shiny, aren\'t they?', ex: 'excited', po: 'point', at: 'shards' }] },
   { id: 'friend2', kind: 'unlock', pri: 45, when: (g, G) => g.world.characters.length === 1 && (g.shards?.n || 0) >= 40 && G.playT > 360, wait: 10,
     lines: [{ t: 'The hollow has room for more friends, you know. Have a peek in 👭 Friends. No rush! Friends are patient.', ex: 'encouraging', po: 'point', at: 'tab:friends' }] },
+  // the sky dock: easy to miss, so she mentions it once the bridge is up and there are shards for it (old saves too: noPrime)
+  { id: 'sky-dock', kind: 'unlock', pri: 44, noPrime: true, when: (g, G) => !!g.home?.d?.bridge && !g.visitors?.d?.built?.dock && (g.shards?.n || 0) >= 60 && G.playT > 120, wait: 8,
+    lines: [
+      { t: 'Psst. See that empty spot off the front edge? It\'s just begging for a sky dock. Airships can\'t moor without one!', ex: 'curious', po: 'point', at: 'dock' },
+      { t: 'Have a look in 👭 Friends, under Visitors. Then wait and watch the sky… travellers bring the oddest things.', ex: 'excited', po: 'point', at: 'tab:friends' },
+    ] },
   { id: 'two-friends', kind: 'unlock', pri: 52, when: (g) => g.world.characters.length >= 2, wait: 8,
     lines: [{ t: 'Two friends! They\'ll play together now, even when you\'re not looking. Especially when you\'re not looking.', ex: 'mischievous', po: 'celebrate', at: 'corner', ent: 'pop' }] },
   { id: 'bridge', kind: 'unlock', pri: 55, when: (g) => !!g.home?.d?.bridge, wait: 3,
