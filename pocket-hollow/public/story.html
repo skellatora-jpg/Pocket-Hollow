@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story art</title>
+<style>body{margin:0;background:#1a1028;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:14px;padding:14px;font:14px system-ui;color:#f3e9ff}body.one{grid-template-columns:1fr}canvas{width:100%;aspect-ratio:2/1;border-radius:14px;display:block}</style></head>
+<body><script type="module">
+// dev gallery: every bedtime-story page, animated. ?t=seconds jumps the clock; ?only=<scene> shows one page big
+import { StoryPainter, STORY_SCENES } from './js/guide/story-art.js';
+const q = new URLSearchParams(location.search), T = +q.get('t') || 0, only = q.get('only'), ps = [];
+if (only) document.body.className = 'one';
+for (const k of STORY_SCENES.filter((k) => !only || k === only)) { const d = document.createElement('div'), cv = document.createElement('canvas'); d.append(k, cv); document.body.append(d); const p = new StoryPainter(cv); p.show(k); p.update(T); ps.push(p); }
+let last = performance.now(); const loop = (n) => { const dt = (n - last) / 1000; last = n; for (const p of ps) p.update(Math.min(dt, 0.1)); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+window.done = true;
+</script></body></html>

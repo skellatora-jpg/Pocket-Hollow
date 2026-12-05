@@ -11,6 +11,7 @@
 // Design notes and the full lore arc: docs/GUIDE_WITCH.md
 import { el } from '../ui.js';
 import { WitchArt } from './witch-art.js';
+import { StoryPainter } from './story-art.js';
 import { STORY, LORE, BEATS, RIFT_LINES, RIFT_AFTER } from './guide-lines.js';
 import { ISLES } from '../isles/isles.js';
 import { DOCK, PORTAL } from '../life/visitors.js';
@@ -171,7 +172,8 @@ export class Guide {
     this.endBeat(true);
     this.on = true; let i = -1;
     const art = new WitchArt(); art.setPose('story'); art.setExpression('story');
-    const pic = el('div', { class: 'gw-story-pic' });
+    const cv = el('canvas', { class: 'gw-scene', 'aria-hidden': 'true' });
+    const pic = el('div', { class: 'gw-story-pic' }, cv);
     const text = el('p', { class: 'gw-story-text' });
     const dots = el('div', { class: 'gw-story-dots', 'aria-hidden': 'true' }, ...STORY.map(() => el('i')));
     const next = el('button', { class: 'pill pill-mint small gw-story-next' }, 'Next ›');
@@ -182,11 +184,15 @@ export class Guide {
     this.layer.append(wrap);
     requestAnimationFrame(() => wrap.classList.add('in'));
     const S = this.story = { art, typed: 0, full: '', t: 0, done: false };
+    let painter = null;
+    try { painter = new StoryPainter(cv, { reducedMotion: !!g.settings.reducedMotion }); } catch (e) { console.warn('story art', e); }
+    S.painter = painter;
     const show = () => {
       i++;
       if (i >= STORY.length) { finish(false); return; }
       const P = STORY[i];
-      pic.replaceChildren(svgEl(sceneSvg(P.scene))); pic.classList.remove('turn'); void pic.offsetWidth; pic.classList.add('turn');
+      if (painter) { painter.resize(); painter.show(P.scene); } else pic.replaceChildren(svgEl(sceneSvg(P.scene)));
+      pic.classList.remove('turn'); void pic.offsetWidth; pic.classList.add('turn');
       S.full = P.t; S.typed = 0; text.textContent = ''; art.setExpression(P.ex || 'story'); art.talk(true);
       [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i));
       next.textContent = i === STORY.length - 1 ? 'Begin ✨' : 'Next ›';
@@ -199,7 +205,7 @@ export class Guide {
       const r = witch.getBoundingClientRect(); this.fx.poof(r.left + r.width / 2, r.top + r.height * 0.6, { kind: 'out' }); this.fx.dissolve(r); g.audio?.sfx?.('poof', { pitch: 1.5 }); g.audio?.sfx?.('sparkle');
       witch.classList.add('gw-poof-out');
       wrap.classList.remove('in'); wrap.classList.add('out');
-      setTimeout(() => { wrap.remove(); this.on = false; this.story = null; then?.(); }, 520);
+      setTimeout(() => { wrap.remove(); painter?.dispose(); this.on = false; this.story = null; then?.(); }, 520);
       document.removeEventListener('keydown', onKey);
     };
     const onKey = (e) => { if (e.key === 'Escape') finish(true); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); } };
@@ -524,6 +530,7 @@ export class Guide {
   center2(C) { const r = C.witch.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.55, r }; }
   updateStory(dt) {
     const S = this.story; S.art.update(dt);
+    if (!S.done) S.painter?.update(Math.min(dt, 0.1));
     const t = this.layer.querySelector('.gw-story-text'); if (!t || S.done) return;
     if (S.typed < S.full.length) { S.typed = Math.min(S.full.length, S.typed + dt * (this.g.settings.reducedMotion ? 400 : 40)); t.textContent = S.full.slice(0, Math.floor(S.typed)); if (S.typed >= S.full.length) S.art.talk(false); }
   }
