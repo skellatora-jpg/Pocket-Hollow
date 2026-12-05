@@ -13,6 +13,7 @@ import { rand, pick, chance, clamp, dist, TAU } from '../util.js';
 import { SPELLS, SPELL, SCHOOLS, SCHOOL_IDS, EFFECTS, MODS, ELEMENTS, OBJECT, OBJECTS, PRANKS, composeSpell, incantation, stars, MASTERY_STEPS } from './spells.js';
 import { SpellFx } from './effects.js';
 import { SpellVisuals } from './spell-visuals.js';
+import { AttackFX } from './attacks.js';
 import { SpellBook } from './spellbook.js';
 
 const RUNES = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᛁ', 'ᛃ', 'ᛇ', '✦', '☽', '✧', '❋'];
@@ -36,6 +37,7 @@ export class Magic {
     this.M = M;
     this.fx = new SpellFx(this);
     try { this.vis = new SpellVisuals(game); } catch (e) { console.warn('spell visuals', e); this.vis = null; }
+    try { this.atk = new AttackFX(game); } catch (e) { console.warn('attack fx', e); this.atk = null; }
     this.book = new SpellBook(this);
     this.casting = new Map();  // char id -> cast state (for the rune circle)
     this.autoT = new Map();
@@ -539,6 +541,7 @@ export class Magic {
   update(dt) {
     const g = this.g;
     try { this.vis?.update(dt); } catch (e) { console.warn('spell visuals', e); }
+    try { this.atk?.update(dt); } catch (e) { console.warn('attack fx', e); }
     if (g.scene !== 'game') return;
     for (const c of this.chars()) {
       const D = this.md(c), B = this.bonus(c), s = c.data.stats || {};

@@ -3,6 +3,7 @@
 // potions, tomes) and a Witches page with mana, affinities and equipment slots.
 // Locked spells show as silhouettes with a hint; page turns animate and rustle.
 import { el } from '../ui.js';
+import { ATTACKS, ATTACK_IDS } from './attacks.js';
 import { SPELLS, SPELL, SCHOOLS, SCHOOL_IDS, EFFECTS, MODS, OBJECTS, OBJECT, RARITY_COL, bonusText, unlockText, stars } from './spells.js';
 
 const KINDS = [['wand', '🪄 Wands'], ['hat', '🎩 Hats'], ['charm', '📿 Charms'], ['familiar', '🐾 Familiars'], ['cauldron', '🍲 Cauldrons'], ['crystal', '🔮 Crystal balls'], ['broom', '🧹 Brooms'], ['potion', '🧪 Potions'], ['tome', '📚 Tomes']];
@@ -18,7 +19,7 @@ export class SpellBook {
   open(arg = '') {
     const g = this.g;
     const a = String(arg || '').toLowerCase().trim();
-    if (SCHOOLS[a]) this.tab = a; else if (/treasure|object|wand|hat|shop/.test(a)) this.tab = 'treasures'; else if (/witch|friend/.test(a)) this.tab = 'witches'; else if (/recent/.test(a)) this.tab = 'recent';
+    if (SCHOOLS[a]) this.tab = a; else if (/treasure|object|wand|hat|shop/.test(a)) this.tab = 'treasures'; else if (/witch|friend/.test(a)) this.tab = 'witches'; else if (/battle|attack|fight/.test(a)) this.tab = 'battle'; else if (/recent/.test(a)) this.tab = 'recent';
     else if (a) { const s = SPELLS.find((x) => x.name.toLowerCase() === a || x.id === a); if (s) { this.tab = s.school; this.sel = s.id; this.detail = true; } }
     g.pocketMenu?.close();
     this.close(true);
@@ -48,7 +49,7 @@ export class SpellBook {
 
   render(turn = false, turnRight = false) {
     if (!this.wrap) return;
-    const tabs = [...SCHOOL_IDS.map((k) => [k, SCHOOLS[k].icon, SCHOOLS[k].name, SCHOOLS[k].col, SCHOOLS[k].shape]), ['recent', '⏱', 'Recent', '#fff1dc', '◷'], ['treasures', '🎒', 'Treasures', '#ffd27a', '❖'], ['witches', '🧙', 'Witches', '#e6dcff', '☺']];
+    const tabs = [...SCHOOL_IDS.map((k) => [k, SCHOOLS[k].icon, SCHOOLS[k].name, SCHOOLS[k].col, SCHOOLS[k].shape]), ['recent', '⏱', 'Recent', '#fff1dc', '◷'], ['battle', '⚔️', 'Battle', '#ffb38a', '✦'], ['treasures', '🎒', 'Treasures', '#ffd27a', '❖'], ['witches', '🧙', 'Witches', '#e6dcff', '☺']];
     const left = el('div', { class: 'sb-page left' + (turn ? ' turn' : '') }, ...this.leftPage());
     const right = el('div', { class: 'sb-page right' + (turn || turnRight ? ' turn' : '') }, ...this.rightPage());
     const book = el('div', { class: 'sb-book' + (this.detail ? ' show-detail' : '') },
@@ -70,6 +71,14 @@ export class SpellBook {
         el('p', { class: 'sb-sub' }, `${S.desc} · ${got} of ${list.length} spells`),
         el('div', { class: 'sb-grid' }, ...list.map((s) => this.spellChip(s))),
       ];
+    }
+    if (t === 'battle') {
+      const seen = m.M.atk || {};
+      const chip = (A) => el('button', { class: 'sb-spell' + (this.sel === A.id ? ' sel' : ''), style: `--sc:${SCHOOLS[A.school].col}`, 'aria-label': A.name, onclick: () => this.pick(A.id) },
+        el('span', { class: 'sb-shape', 'aria-hidden': 'true' }, A.icon), el('span', { class: 'sb-name' }, A.name), el('small', { class: 'sb-stars' }, A.support ? 'support' : A.big ? 'big spell' : `${seen[A.id] || 0} cast`));
+      return [el('h2', { class: 'sb-h', style: '--sc:#ffb38a' }, '⚔️ Battle spells'),
+        el('p', { class: 'sb-sub' }, 'What your friends throw at Gloomlings through the portal and in friendly arena duels. Each school has its own; a full sparkle meter unlocks the big one.'),
+        el('div', { class: 'sb-grid' }, ...ATTACK_IDS.map((id) => chip(ATTACKS[id])))];
     }
     if (t === 'recent') {
       const list = m.M.recent.map((id) => SPELL[id]).filter(Boolean);
@@ -105,9 +114,31 @@ export class SpellBook {
     const back = el('button', { class: 'pm-chip sb-back', onclick: () => { this.detail = false; this.g.audio.sfx('page'); this.render(false); } }, '← back');
     if (this.tab === 'treasures' && this.sel && OBJECT[this.sel]) return [back, ...this.objectDetail(OBJECT[this.sel])];
     if (this.tab === 'witches') { const c = this.m.chars().find((x) => x.id === this.sel) || this.m.chars()[0]; return c ? [back, ...this.witchDetail(c)] : [el('p', {}, 'No witches yet.')]; }
+    if (this.tab === 'battle') {
+      const A = ATTACKS[this.sel];
+      if (!A) return [el('div', { class: 'sb-empty' }, el('div', { class: 'sb-big', 'aria-hidden': 'true' }, '⚔️'), el('p', {}, 'Tap a battle spell to read about it, and ask a friend to show you.'))];
+      const S = SCHOOLS[A.school], how = { ball: 'Thrown', arrow: 'Thrown, very fast', shards: 'Thrown as a fan of three', slice: 'Thrown, can pass through', wave: 'Rolls along the ground, hits everything in its path', tornado: 'Wanders down the line, hits everything in its path', sky: 'Lands on a marked spot after a warning', spikes: 'Bursts up under a marked spot', meteor: 'Falls on a big marked circle', heal: 'Heals a friend', shield: 'Blocks the next spell' }[A.form];
+      return [back, el('div', { class: 'sb-big', 'aria-hidden': 'true' }, A.icon), el('h2', { class: 'sb-h', style: `--sc:${S.col}` }, A.name),
+        el('p', { class: 'sb-sub' }, `${S.shape} ${S.name} school · ${A.support ? 'support' : A.big ? 'big spell' : 'everyday spell'}`),
+        el('p', {}, A.desc), el('p', { class: 'sb-sub' }, how),
+        el('button', { class: 'pill pill-mint', onclick: () => this.showAttack(A) }, '✨ Show me')];
+    }
     const s = SPELL[this.sel];
     if (!s) return [el('div', { class: 'sb-empty' }, el('div', { class: 'sb-big', 'aria-hidden': 'true' }, '📖'), el('p', {}, 'Tap a spell (or a treasure) to read about it.'), el('p', { class: 'sb-sub' }, `${this.m.M.spells.length} of ${SPELLS.length} spells unlocked · ${this.m.starsEarned()} mastery stars · ${this.m.M.casts} spells cast`))];
     return [back, ...this.spellDetail(s)];
+  }
+  /** A friend shows the spell off: winds up and throws it at a spot on the grass in front of her. */
+  showAttack(A) {
+    const g = this.g, AF = g.magic?.atk; if (!AF) return;
+    const c = g.world.characters.filter((x) => !x.anim.sleeping && !x.visitor).sort((a, b) => (b.data.traits?.bold || 0) - (a.data.traits?.bold || 0))[0];
+    if (!c) { g.ui.toast('Everyone is asleep 🌙', { icon: '⚔️' }); return; }
+    this.close();
+    const k = c.facing || 1, to = { x: c.x + k * 0.3, y: c.y + 0.04, z: 0.03 };
+    c.stop?.(); c.lookAt?.(to.x, to.y, 4);
+    if (A.form === 'heal') { const h = AF.windup(c, A, A.wind); g.after(A.wind, () => { h.release(true); AF.heal(c); }); }
+    else if (A.form === 'shield') { const h = AF.windup(c, A, A.wind); let on = true; g.after(A.wind, () => { h.release(true); AF.shield(c, () => on); }); g.after(A.wind + 2.5, () => { on = false; }); }
+    else { const h = AF.windup(c, A, A.wind); g.after(A.wind, () => { h.release(true); AF.fly(A, AF.hand(c), to, { power: 1 }); }); }
+    try { g.speech.say(c, A.name + '!', 'excited', { hold: 1.2 }); } catch { /* fine */ }
   }
   spellDetail(s) {
     const m = this.m, g = this.g, S = SCHOOLS[s.school], E = EFFECTS[s.effect];

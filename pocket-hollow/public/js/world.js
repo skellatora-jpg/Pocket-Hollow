@@ -149,7 +149,9 @@ export class Character {
     let moving = false;
     if (this.target) {
       const dx = this.target.x - this.x, dy = this.target.y - this.y, d = Math.hypot(dx, dy);
-      if (d < 0.02) { this.target = this.route?.length ? this.route.shift() : null; }
+      // a waypoint someone keeps hovering near (two friends aiming at the same bridge end nudge each other) counts as reached after a moment
+      if (this.route?.length && d < 0.1) this.wpT = (this.wpT || 0) + dt; else this.wpT = 0;
+      if (d < 0.02 || this.wpT > 1.2) { this.wpT = 0; this.target = this.route?.length ? this.route.shift() : null; }
       else {
         const sp = this.speed * (WALK.pace || 1) * clamp(d / 0.08, 0.35, 1);
         this.vx = damp(this.vx, (dx / d) * sp, 6, dt); this.vy = damp(this.vy, (dy / d) * sp, 6, dt);

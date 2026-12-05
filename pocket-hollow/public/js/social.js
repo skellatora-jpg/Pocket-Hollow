@@ -103,6 +103,8 @@ export class Social {
     const C = this.convo, { a, b } = C, g = this.g;
     C.t += dt;
     if (!g.world.characters.includes(a) || !g.world.characters.includes(b) || a.anim.sleeping && C.kind !== 'goodnight') return this.end(true);
+    // one of them started using something (a bed, a book, a flute…): let them get on with it
+    if ([a, b].some((c) => c.using && c.brain?.state === 'use')) return this.end(true);
     // the player interrupted (picked one up to pet, or asked them to do something)
     if (a.brain.state !== 'social' || b.brain.state !== 'social') { if (C.phase !== 'after') return this.end(true); }
     if (C.phase === 'approach') {

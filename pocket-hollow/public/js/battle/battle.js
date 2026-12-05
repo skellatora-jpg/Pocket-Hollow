@@ -14,6 +14,7 @@ import { isHumanoid } from '../character-art.js';
 import { walkRegion, inHouse } from '../world.js';
 import { rand, pick, chance, clamp, dist, TAU, uid } from '../util.js';
 import { SCHOOLS, SCHOOL_IDS } from '../magic/spells.js';
+import { ATTACKS, pickAttack } from '../magic/attacks.js';
 import { ACHIEVEMENTS } from '../goals.js';
 import { EL_IDS, BEATS, WHY, mult, weakTo, MINIONS, MINI, BOSSES, FOE, FAMILIES, DIFFS, SIZES, TRIALS, TRIAL, endlessWave, waveScale, BOOSTS } from './gloomlings.js';
 
@@ -677,6 +678,8 @@ export class Battle {
       if (w.order && (w.order.t -= dt) <= 0) w.order = null;
       if (w.retreatOrder > 0) w.retreatOrder -= dt;
       if (w.shield > 0) w.shield -= dt;
+      // a real bubble dome while the shield lasts
+      if (w.shield > 0 && M?.atk && (!w.dome || w.dome.done)) { try { w.dome = M.atk.shield(c, () => this.B && w.shield > 0 && !w.ko); } catch { w.dome = { done: false }; } }
       c.brain?.set && c.brain.state !== 'use' && c.brain.set('use', 9999);
       // mana trickles back
       if (D) { const max = M.maxMana(c); D.mana = Math.min(max, D.mana + dt * (w.retreat ? 10 : 2.5 + (M.bonus(c).regen || 0) * 0.5)); }
@@ -816,23 +819,54 @@ export class Battle {
   }
   attack(w, f) {
     const g = this.g, B = this.B, c = w.c, D = g.magic?.md?.(c);
-    const el = this.chooseEl(w, f);
+    const el = this.chooseEl(w, f), A = pickAttack(el, false);
     if (D) D.mana = Math.max(0, D.mana - 4);
     w.cd = ({ front: 1.25, trick: 1.5, tinker: 1.6, support: 2.0 }[w.role] || 1.5) * (w.slowT > 0 ? 1.6 : 1) * rand(0.9, 1.15);
-    c.armTarget = 1; g.after(0.25, () => { c.armTarget = 0; });
     c.kick?.(1.08);
     const crit = chance(0.08 + (g.magic?.bonus?.(c)?.crit || 0) * 0.5);
-    B.proj.push({ kind: 'bolt', w, f, el, x: c.x + (c.facing || 1) * 0.03, y: c.y, z: c.headHeight * 0.7, spd: 0.95, dmg: this.dmgFor(w, el) * (crit ? 1.5 : 1), crit, t: 0, wob: w.muddleT > 0 ? 1 : 0 });
-    g.audio.sfx('note', { note: 72 + (EL_IDS.indexOf(el) * 2), vol: 0.04, dur: 0.3 });
+    // a short wind-up (rune circle, light gathering at the hand), then the spell flies
+    let h = null; try { h = g.magic?.atk?.windup(c, A, 0.24); } catch { h = null; }
+    if (!h) { c.armTarget = 1; g.after(0.25, () => { c.armTarget = 0; }); }
+    if (chance(0.18)) this.float(c.x, c.y, c.headHeight + 0.05, A.name, SCHOOLS[el].col, A.icon, 0.8);
+    g.after(0.24, () => {
+      h?.release?.(true);
+      if (this.B !== B || w.ko) return;
+      let T = f; if (!T || T.dead) T = B.foes.filter((x) => !x.dead).sort((a, b) => dist(a.x, a.y, c.x, c.y) - dist(b.x, b.y, c.x, c.y))[0];
+      if (!T) return;
+      this.fire(w, T, A, el, this.dmgFor(w, el) * (crit ? 1.5 : 1) * A.k, crit, false);
+    });
+  }
+  /** Sends an attack spell on its way, in the shape its form needs (thrown, rolling along the ground, or landing on a marked spot). */
+  fire(w, f, A, el, dmg, crit, big) {
+    const B = this.B, c = w.c, F = A.form;
+    const base = { w, f, el, atk: A.id, dmg, crit, t: 0, big };
+    if (F === 'sky' || F === 'spikes' || F === 'meteor') {
+      const tg = A.n ? [f, ...B.foes.filter((x) => !x.dead && x !== f).sort((a, b) => dist(a.x, a.y, f.x, f.y) - dist(b.x, b.y, f.x, f.y))].slice(0, A.n) : [f];
+      while (A.n && tg.length < A.n) tg.push(f);
+      tg.forEach((t2, i) => B.proj.push({ ...base, kind: 'strike', f: t2, x: t2.x, y: t2.y, z: 0, delay: (A.delay || 0.5) + i * 0.3, aoe: A.aoe || 0.07, dmg: A.n ? dmg / A.n * 1.4 : dmg }));
+    } else if (F === 'wave' || F === 'tornado') {
+      const dx = f.x - c.x, dy = f.y - c.y, L = Math.hypot(dx, dy) || 1;
+      B.proj.push({ ...base, kind: 'sweep', x: c.x + (dx / L) * 0.03, y: c.y + (dy / L) * 0.03, z: 0, ux: dx / L, uy: dy / L, range: Math.min(1.2, L + 0.3), went: 0, spd: A.spd || 0.7, path: A.path || 0.06, hitSet: new Set() });
+    } else {
+      const n = A.n || 1;
+      for (let i = 0; i < n; i++) B.proj.push({ ...base, kind: big ? 'big' : 'bolt', x: c.x + (c.facing || 1) * 0.03 + (i - (n - 1) / 2) * 0.02, y: c.y + (i - (n - 1) / 2) * 0.012, z: c.headHeight * 0.7 + (i % 2) * 0.012, spd: 0.95 * (A.spd || 1), dmg: n > 1 ? dmg / n * 1.25 : dmg, pierce: A.pierce || 0, aoe: A.aoe || 0.15, wob: w.muddleT > 0 ? 1 : 0, delayT: i * 0.07 });
+    }
   }
   bigSpell(w, f) {
     const g = this.g, B = this.B, c = w.c, D = g.magic?.md?.(c);
     if (D) D.mana -= 25;
-    const el = this.chooseEl(w, f);
-    B.proj.push({ kind: 'big', w, f, el, x: c.x, y: c.y, z: c.headHeight, spd: 0.6, dmg: this.dmgFor(w, el) * 2.2, t: 0, aoe: 0.15 });
-    c.armTarget = 1; g.after(0.6, () => { c.armTarget = 0; });
-    g.audio.sfx('charge', { dur: 0.5 });
-    if (chance(0.6)) this.say(c, 'battle_big', {}, 'proud');
+    const el = this.chooseEl(w, f), A = pickAttack(el, true);
+    let h = null; try { h = g.magic?.atk?.windup(c, A, 0.8); } catch { h = null; }
+    if (!h) { c.armTarget = 1; g.after(0.8, () => { c.armTarget = 0; }); g.audio.sfx('charge', { dur: 0.5 }); }
+    this.float(c.x, c.y, c.headHeight + 0.06, A.name + '!', SCHOOLS[el].col, A.icon, 1.15);
+    try { g.speech?.say?.(c, A.name + '!', 'excited', { hold: 1.1 }); } catch { /* fine */ }
+    g.after(0.8, () => {
+      h?.release?.(true);
+      if (this.B !== B || w.ko) return;
+      let T = f; if (!T || T.dead) T = B.foes.filter((x) => !x.dead)[0]; if (!T) return;
+      this.fire(w, T, A, el, this.dmgFor(w, el) * A.k, false, true);
+      if (chance(0.6)) g.after(0.5, () => this.B === B && this.say(c, 'battle_big', {}, 'proud'));
+    });
   }
   heal(w, o) {
     const g = this.g, B = this.B, D = g.magic?.md?.(w.c); if (D) D.mana -= 10;
@@ -842,7 +876,8 @@ export class Battle {
   }
   shieldFriend(w, o) {
     const g = this.g, D = g.magic?.md?.(w.c); if (D) D.mana -= 14;
-    o.shield = 4; g.particles.burst('bubble', o.c.x, o.c.y, 0.08, 2, { color: '#a9d8ff' }); g.audio.sfx('chime');
+    o.shield = 4; g.particles.burst('bubble', o.c.x, o.c.y, 0.08, 2, { color: '#a9d8ff' }); if (!g.magic?.atk) g.audio.sfx('chime');
+    try { g.magic?.atk?.windup(w.c, ATTACKS.shield, 0.3)?.release?.(true); } catch { /* fine */ }
     if (chance(0.5)) this.say(w.c, 'battle_shield', { otherCharacter: o.c.name }, 'proud');
   }
   placeTrap(w, foes) {
@@ -1128,8 +1163,17 @@ export class Battle {
   updateProj(dt) {
     const g = this.g, B = this.B;
     const mirrors = (g.items?.live?.() || []).filter((it) => !it.held && MIRROR_RE.test(it.key + ' ' + it.name));
-    const V = g.magic?.vis;
+    const V = g.magic?.vis, AF = g.magic?.atk;
     for (const p of B.proj) {
+      if (p.delayT > 0) { p.delayT -= dt; continue; }
+      const A = p.atk ? ATTACKS[p.atk] : null;
+      // attack spells get their own element-shaped visuals (fireball, wind slice, wave, lightning…)
+      if (A && AF && !p.vis) {
+        try {
+          if (p.kind === 'strike') p.vis = AF.strike(A, () => (p.done ? null : p), { delay: p.delay, power: p.big ? 1 : 0.85, onHit: () => { p.fired = true; } });
+          else p.vis = AF.shot(A, () => (p.done ? null : p), { power: p.big ? 1 : 0.75 });
+        } catch (e) { console.warn('attack fx', e); p.vis = 1; }
+      }
       // each spell in flight gets a real 3D head + ribbon trail in its school's own style
       if (V && !p.vis) {
         try {
@@ -1139,6 +1183,29 @@ export class Battle {
         } catch { p.vis = 1; }
       }
       p.t += dt;
+      if (p.kind === 'strike') {
+        // follows its target until just before it lands, so the warning ring stays honest
+        if (p.f && !p.f.dead && p.t < p.delay - 0.2) { p.x = p.f.x; p.y = p.f.y; }
+        const go = p.vis && p.vis !== 1 ? p.fired || p.t > p.delay + 1.5 : p.t >= p.delay;
+        if (!go) continue;
+        p.done = true;
+        try { AF?.impact(A, { x: p.x, y: p.y, z: 0.05 }, p.big ? 1 : 0.8); } catch { /* decoration */ }
+        let any = false;
+        for (const f of B.foes) if (!f.dead && dist(f.x, f.y, p.x, p.y) < p.aoe + f.r * 0.5) { this.damage(f, p.dmg * (f === p.f ? 1 : 0.7), p.el, p.w, { crit: p.crit, big: p.big }); any = true; }
+        if (!any) this.float(p.x, p.y, 0.05, 'missed!', '#e6eeff', '·', 0.8);
+        if (p.big) { this.shake(1); if (!this.reduced) B.hitStop = Math.max(B.hitStop, 0.07); }
+        continue;
+      }
+      if (p.kind === 'sweep') {
+        // rolls along the ground in a straight line, splashing every Gloomling it passes once
+        const st = p.spd * dt; p.x += p.ux * st; p.y += p.uy * st; p.went += st;
+        for (const f of B.foes) if (!f.dead && !p.hitSet.has(f) && dist(f.x, f.y, p.x, p.y) < p.path + f.r * 0.5) {
+          p.hitSet.add(f); this.damage(f, p.dmg * (p.hitSet.size === 1 ? 1 : 0.8), p.el, p.w, { crit: p.crit, big: p.big });
+          try { AF?.impact(A, { x: f.x, y: f.y, z: f.r }, 0.55); } catch { /* decoration */ }
+        }
+        if (p.went >= p.range || p.t > 4) p.done = true;
+        continue;
+      }
       let tx, ty, tz;
       if (p.kind === 'heal') { if (!p.to || p.to.ko && false) { p.done = true; continue; } tx = p.to.c.x; ty = p.to.c.y; tz = p.to.c.headHeight * 0.6; }
       else if (p.kind === 'enemy' || p.kind === 'reflect') { const o = p.kind === 'enemy' ? p.to : null; if (p.kind === 'enemy') { if (!o || o.ko) { p.done = true; continue; } tx = o.c.x; ty = o.c.y; tz = o.c.headHeight * 0.5; } else { if (!p.f || p.f.dead) { p.done = true; continue; } tx = p.f.x; ty = p.f.y; tz = p.f.r; } }
@@ -1151,12 +1218,17 @@ export class Battle {
       if (p.kind === 'enemy') { const mr = mirrors.find((m) => dist(m.x, m.y, p.x, p.y) < 0.06); if (mr) { p.kind = 'reflect'; p.spd = 0.8; g.audio.sfx('chime'); g.particles.burst('sparkle', p.x, p.y, p.z, 5, { color: '#e6e8ff' }); continue; } }
       if (d > 0.025) continue;
       p.done = true;
-      if (V && p.vis && p.vis !== 1 && p.kind !== 'heal') { try { const el = p.el || 'sparkle'; V.impact({ x: p.x, y: p.y, z: p.z }, [p.kind === 'enemy' ? '#8fc7ff' : SCHOOLS[el]?.col || '#fff6c8', '#fffaf0'], p.kind === 'big' ? 0.9 : 0.45, p.kind === 'enemy' ? 'dream' : el); } catch { /* decoration only */ } }
+      if (A && AF && p.vis && p.vis !== 1) { try { AF.impact(A, { x: p.x, y: p.y, z: p.z }, p.kind === 'big' ? 1 : 0.7); } catch { /* decoration */ } }
+      else if (V && p.vis && p.vis !== 1 && p.kind !== 'heal') { try { const el = p.el || 'sparkle'; V.impact({ x: p.x, y: p.y, z: p.z }, [p.kind === 'enemy' ? '#8fc7ff' : SCHOOLS[el]?.col || '#fff6c8', '#fffaf0'], p.kind === 'big' ? 0.9 : 0.45, p.kind === 'enemy' ? 'dream' : el); } catch { /* decoration only */ } }
+      if (p.kind === 'heal') { try { AF?.heal(p.to.c); } catch { /* decoration */ } }
       if (p.kind === 'heal') { const o = p.to; const hv = Math.round(28 * (g.growth?.heal(p.w) ?? 1)); if (o.ko) this.revive(o, p.w.c); else o.hp = Math.min(o.max, o.hp + hv); o.bubbleT = 0; o.rootT = 0; g.particles.burst('heart', o.c.x, o.c.y, o.c.headHeight, 4, { color: '#9fe3c8' }); this.float(o.c.x, o.c.y, o.c.headHeight + 0.03, '+' + hv, '#9fe3c8', '●'); g.audio.sfx('heart'); continue; }
       if (p.kind === 'enemy') { this.hurt(p.to, p.dmg, p.f); g.particles.burst('ripple', p.x, p.y, 0.01, 1, { color: '#a9d8ff' }); continue; }
       if (p.kind === 'reflect') { this.damage(p.f, 14, p.f.el === 'nature' ? 'sparkle' : weakTo(p.f.el), null, {}); continue; }
-      if (p.kind === 'big') { g.particles.burst('star', p.x, p.y, p.z, 12, { color: SCHOOLS[p.el].col, speed: 0.4 }); this.shake(1); for (const f of B.foes) if (!f.dead && dist(f.x, f.y, p.x, p.y) < p.aoe) this.damage(f, p.dmg * (f === p.f ? 1 : 0.7), p.el, p.w, { big: true }); continue; }
-      this.damage(p.f, p.dmg, p.el, p.w, { crit: p.crit });
+      if (p.kind === 'big') { if (!A) g.particles.burst('star', p.x, p.y, p.z, 12, { color: SCHOOLS[p.el].col, speed: 0.4 }); this.shake(1); if (!this.reduced) B.hitStop = Math.max(B.hitStop, 0.07); for (const f of B.foes) if (!f.dead && dist(f.x, f.y, p.x, p.y) < p.aoe) this.damage(f, p.dmg * (f === p.f ? 1 : 0.7), p.el, p.w, { big: true }); continue; }
+      const hitF = p.f;
+      this.damage(hitF, p.dmg, p.el, p.w, { crit: p.crit });
+      // a wind slice can whisk on into the next Gloomling
+      if (p.pierce > 0) { const nx = B.foes.filter((x) => !x.dead && x !== hitF && dist(x.x, x.y, p.x, p.y) < 0.35).sort((a, b) => dist(a.x, a.y, p.x, p.y) - dist(b.x, b.y, p.x, p.y))[0]; if (nx) { p.pierce--; p.f = nx; p.dmg *= 0.7; p.done = false; } }
     }
     B.proj = B.proj.filter((p) => !p.done);
   }
@@ -1346,7 +1418,7 @@ export class Battle {
     // witches: shields, bubbles, roots, dizzy stars, muddles
     for (const w of B.ws.values()) {
       const c = w.c, h = R.project(c.x, c.y, c.headHeight + 0.015), base = R.project(c.x, c.y, 0.01), s = base.s;
-      if (w.shield > 0) { ctx.strokeStyle = `rgba(169,216,255,${0.6 + Math.sin(t * 8) * 0.2})`; ctx.fillStyle = 'rgba(169,216,255,0.12)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(base.x, (base.y + h.y) / 2, Math.max(18, s * 0.1), 0, TAU); ctx.fill(); ctx.stroke(); }
+      if (w.shield > 0 && !(w.dome && !w.dome.done && w.dome.dome)) { ctx.strokeStyle = `rgba(169,216,255,${0.6 + Math.sin(t * 8) * 0.2})`; ctx.fillStyle = 'rgba(169,216,255,0.12)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(base.x, (base.y + h.y) / 2, Math.max(18, s * 0.1), 0, TAU); ctx.fill(); ctx.stroke(); }
       if (w.bubbleT > 0) { ctx.strokeStyle = 'rgba(159,227,224,0.9)'; ctx.fillStyle = 'rgba(159,227,224,0.2)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(base.x, (base.y + h.y) / 2, Math.max(20, s * 0.11), 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = '700 11px Fredoka, system-ui'; ctx.fillText('tap!', base.x, h.y - 12); }
       if (w.rootT > 0) { ctx.font = '15px system-ui'; ctx.fillText('🌿', base.x - 9, base.y); ctx.fillText('🌿', base.x + 9, base.y); }
       if (w.muddleT > 0) { ctx.font = '13px system-ui'; ctx.fillText('❓', h.x + 12, h.y - 4); }

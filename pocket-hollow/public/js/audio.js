@@ -151,8 +151,8 @@ export class AudioEngine {
     if (!this.ready || this.muted) return;
     try {
       const c = this.ctx, t = c.currentTime + when;
-      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t);
-      if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(Math.min(18000, f), t);
+      if (f2) o.frequency.exponentialRampToValueAtTime(Math.min(18000, Math.max(20, f2)), t + dur);
       const g = c.createGain(); g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       o.connect(g).connect(bus || this.sfxBus);
@@ -177,7 +177,7 @@ export class AudioEngine {
     try {
       const c = this.ctx, t = c.currentTime + when;
       const car = c.createOscillator(); car.type = 'sine'; car.frequency.value = f;
-      const mod = c.createOscillator(); mod.type = 'sine'; mod.frequency.value = f * 3.5;
+      const mod = c.createOscillator(); mod.type = 'sine'; mod.frequency.value = Math.min(18000, f * 3.5);
       const mg = c.createGain(); mg.gain.setValueAtTime(f * 1.8, t); mg.gain.exponentialRampToValueAtTime(1, t + dur * 0.6);
       mod.connect(mg).connect(car.frequency);
       const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -226,6 +226,21 @@ export class AudioEngine {
       case 'page': this.noise({ dur: 0.28, vol: 0.06, freq: 3200, f2: 1400, q: 0.7, type: 'highpass' }); break;
       case 'sneeze': this.noise({ dur: 0.08, vol: 0.06, freq: 2600, when: 0 }); this.tone({ f: 880 * p, f2: 300 * p, dur: 0.16, vol: 0.08, when: 0.08, type: 'triangle' }); break;
       case 'wake': this.tone({ f: 300, f2: 700, dur: 0.35, vol: 0.1, type: 'triangle', rev: 0.3 }); this.bell(MIDI(84), 0.3, 0.07, 1.4); break;
+      // attack spells: one short, soft sound per element (no harsh noise; everything stays music-box friendly)
+      case 'fire': this.noise({ dur: 0.45, vol: 0.07, freq: 500, f2: 1800, q: 0.7 }); this.tone({ f: 180 * p, f2: 420 * p, dur: 0.3, vol: 0.07, type: 'triangle' }); break;
+      case 'fireHit': this.noise({ dur: 0.4, vol: 0.09, freq: 900, f2: 200, q: 0.6, type: 'lowpass' }); this.tone({ f: 220 * p, f2: 90 * p, dur: 0.3, vol: 0.1 }); this.bell(MIDI(79 + pick(PENTA)), 0.05, 0.04, 0.8); break;
+      case 'zap': this.noise({ dur: 0.18, vol: 0.1, freq: 3200, f2: 600, q: 1.2 }); this.tone({ f: 1400 * p, f2: 240 * p, dur: 0.22, vol: 0.06, type: 'square' }); this.tone({ f: 90, f2: 50, dur: 0.4, vol: 0.12, when: 0.05 }); break;
+      case 'charge2': this.tone({ f: 600 * p, f2: 1500 * p, dur: opt.dur || 0.4, vol: 0.035, type: 'triangle', attack: 0.15 }); break;
+      case 'splash': this.noise({ dur: 0.5, vol: 0.09, freq: 1400, f2: 500, q: 0.6, type: 'lowpass' }); for (let i = 0; i < 3; i++) this.tone({ f: (700 + i * 180) * p, f2: (1100 + i * 200) * p, dur: 0.08, vol: 0.04, when: 0.08 + i * 0.07, type: 'sine' }); break;
+      case 'slice': this.noise({ dur: 0.22, vol: 0.08, freq: 2400, f2: 5200, q: 2, type: 'bandpass' }); this.tone({ f: 1800 * p, f2: 900 * p, dur: 0.12, vol: 0.025, type: 'sine' }); break;
+      case 'rumble': this.noise({ dur: 0.6, vol: 0.12, freq: 220, f2: 90, q: 0.8, type: 'lowpass' }); this.tone({ f: 70, f2: 45, dur: 0.5, vol: 0.12 }); break;
+      case 'freeze': [0, 7, 12, 19].forEach((n, i) => this.bell(MIDI(91 + n), i * 0.035, 0.035, 0.6)); this.noise({ dur: 0.2, vol: 0.05, freq: 5000, q: 1.5, type: 'highpass' }); break;
+      case 'orb': this.tone({ f: 330 * p, f2: 660 * p, dur: 0.5, vol: 0.06, type: 'sine', attack: 0.08, rev: 0.4 }); this.tone({ f: 335 * p, f2: 670 * p, dur: 0.5, vol: 0.04, type: 'sine', attack: 0.08 }); break;
+      case 'meteor': this.noise({ dur: 0.9, vol: 0.06, freq: 300, f2: 1600, q: 0.7 }); break;
+      case 'boom': this.noise({ dur: 0.7, vol: 0.13, freq: 600, f2: 80, q: 0.6, type: 'lowpass' }); this.tone({ f: 110, f2: 40, dur: 0.6, vol: 0.14 }); [0, 4, 7, 12].forEach((n, i) => this.bell(MIDI(84 + n), 0.12 + i * 0.06, 0.04, 1.2)); break;
+      case 'heal': [0, 4, 7, 11, 14].forEach((n, i) => this.bell(MIDI(79 + n), i * 0.08, 0.05, 1.4)); this.tone({ f: 400, f2: 800, dur: 0.6, vol: 0.03, type: 'sine', attack: 0.2, rev: 0.4 }); break;
+      case 'shieldUp': this.tone({ f: 500 * p, f2: 1000 * p, dur: 0.35, vol: 0.06, type: 'sine', rev: 0.5 }); this.bell(MIDI(88), 0.1, 0.05, 1.2); break;
+      case 'shieldPop': this.tone({ f: 900 * p, f2: 300 * p, dur: 0.15, vol: 0.08, type: 'triangle' }); this.noise({ dur: 0.1, vol: 0.05, freq: 3000 }); break;
     }
   }
 

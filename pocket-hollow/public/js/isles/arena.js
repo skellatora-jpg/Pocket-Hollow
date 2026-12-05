@@ -9,6 +9,7 @@ import { el } from '../ui.js';
 import { lineFor } from '../dialogue.js';
 import { remember } from '../memory.js';
 import { SCHOOLS, SCHOOL_IDS, incantation } from '../magic/spells.js';
+import { ATTACKS, pickAttack } from '../magic/attacks.js';
 import { rand, pick, chance, clamp, TAU } from '../util.js';
 
 const MAX = 100;
@@ -75,8 +76,8 @@ export class Arena {
     b ||= free.filter((x) => x !== a).sort(() => Math.random() - 0.5)[0];
     if (!a || !b || a === b) { if (asked) g.ui.toast('A duel needs two friends who are awake and free 🌿', { icon: '🏟️' }); return false; }
     for (const c of [a, b]) { try { g.home?.release?.(c); g.uses?.stop?.(c, true); } catch { /* fine */ } c.forcedSleep = false; c.anim.sleeping = false; c.anim.sitting = false; }
-    const C = o.center, side = (k) => ({ x: C.x + k * 0.27, y: C.y + 0.02 });
-    const mk = (c, k) => ({ c, k, hp: MAX, spot: side(k), cd: rand(1.2, 2), shield: 0, dodge: 0, hits: 0, casting: null });
+    const C = o.center, side = (k) => ({ x: C.x + k * (o.side || 0.27), y: C.y + 0.02 });
+    const mk = (c, k) => ({ c, k, hp: MAX, spot: side(k), cd: rand(1.2, 2), shield: 0, dodge: 0, hits: 0, casting: null, meter: 0, heals: 0 });
     // the camera goes over if you asked (this also invites everyone along), then everyone takes their places
     if (asked || g.isles?.visiting === 'arena') g.isles?.visit?.('arena');
     this.duel = { A: mk(a, -1), B: mk(b, 1), phase: 'gather', t: 0, asked, fans: [], cheerT: 4 };
@@ -152,6 +153,7 @@ export class Arena {
       return;
     }
     if (D.phase === 'fight') {
+      if (D.stopT > 0) { D.stopT -= dt; dt *= 0.15; }
       for (const f of [A, B]) {
         const o = f === A ? B : A;
         f.shield = Math.max(0, f.shield - dt); f.dodge = Math.max(0, f.dodge - dt);
@@ -161,7 +163,8 @@ export class Arena {
         if ((f.cd -= dt * speed) > 0) continue;
         f.cd = rand(1.5, 2.6);
         const r = Math.random();
-        if (r < 0.14 && f.hp < 70) this.shieldUp(f);
+        if (f.hp < 45 && f.heals < 2 && r < 0.3) this.healSelf(f);
+        else if (r < 0.14 && f.hp < 70 && !f.shield) this.shieldUp(f);
         else this.cast(f, o);
       }
       // the crowd cheers now and then
@@ -173,66 +176,106 @@ export class Arena {
       if (D.t > 9) this.stop('done');
     }
   }
-  /** Pick a school the witch is good at (affinity-weighted), charge, shout, and let it fly. */
+  /** Pick a school the witch is good at (affinity-weighted), wind up a real attack spell from it, shout, and let it fly.
+   *  Landing hits fill a sparkle meter; when it is full the next spell is that school's big one. */
   cast(f, o) {
-    const g = this.g, c = f.c, V = g.magic?.vis;
+    const g = this.g, c = f.c, AF = g.magic?.atk;
     const aff = g.magic?.md?.(c)?.aff || {};
     const ws = SCHOOL_IDS.map((k) => (aff[k] || 0.1) + 0.05);
     let r = Math.random() * ws.reduce((a, b) => a + b, 0), school = SCHOOL_IDS[0];
     for (let i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) { school = SCHOOL_IDS[i]; break; } }
-    const S = SCHOOLS[school], cols = [S.col, '#fffaf0'];
-    const crit = chance(0.08 + (aff[school] || 0) * 0.15), power = crit ? 1.45 : rand(0.9, 1.1);
-    f.casting = { school, t: 0 };
-    let h = null; try { h = V?.charge?.(c, cols, 0.7); } catch { h = null; }
+    const big = f.meter >= 100, A = pickAttack(school, big);
+    if (big) f.meter = 0;
+    const S = SCHOOLS[school], cols = A.cols;
+    const crit = !big && chance(0.08 + (aff[school] || 0) * 0.15), power = big ? 1.2 : crit ? 1.35 : rand(0.9, 1.1);
+    const wind = A.wind * (g.calm ? 1.2 : 1);
+    f.casting = { school, t: 0, A };
+    let h = null; try { h = AF?.windup(c, A, wind); } catch { h = null; }
+    if (!h) { try { h = g.magic?.vis?.charge?.(c, [S.col, '#fffaf0'], wind); } catch { h = null; } }
     c.kick?.(0.9);
-    if (chance(0.45)) { try { g.speech.say(c, incantation(c.name + c.id, school + Math.floor(this.t)), 'excited', { hold: 1.3 }); } catch { /* fine */ } }
-    g.after(0.7, () => {
+    this.float(c.x, c.y, c.headHeight + 0.075, `${A.icon} ${A.name}${big ? '!' : ''}`, S.col, big ? 1.2 : 0.85);
+    if (big) { try { g.speech.say(c, A.name + '!', 'excited', { hold: 1.4 }); } catch { /* fine */ } this.crowd(1, 0.6); }
+    else if (chance(0.4)) { try { g.speech.say(c, chance(0.5) ? A.name + '!' : incantation(c.name + c.id, school + Math.floor(this.t)), 'excited', { hold: 1.2 }); } catch { /* fine */ } }
+    g.after(wind, () => {
       f.casting = null;
       if (!this.duel || this.duel.phase !== 'fight') { h?.release?.(false); return; }
       h?.release?.(true); c.kick?.(1.15);
-      g.audio.sfx(crit ? 'crit' : 'cast', { note: SCHOOL_IDS.indexOf(school) * 2 });
-      const hand = { x: c.x + (o.c.x > c.x ? 1 : -1) * 0.03, y: c.y + 0.012, z: c.headHeight * 0.62 };
-      // the target might hop out of the way: they decide when it's fired, the spell lands where they were
-      const dodgeP = clamp(0.16 + (o.c.data?.traits?.playful || 0) * 0.08 - (o.hp < 30 ? 0.05 : 0), 0.08, 0.3);
+      if (!AF) g.audio.sfx(crit ? 'crit' : 'cast', { note: SCHOOL_IDS.indexOf(school) * 2 });
+      const toward = o.c.x > c.x ? 1 : -1;
+      const hand = { x: c.x + toward * 0.03, y: c.y + 0.012, z: c.headHeight * 0.62 };
+      // the target might hop out of the way. Spells that land on a marked spot are easier to see coming.
+      const tele = A.form === 'sky' || A.form === 'spikes' || A.form === 'meteor';
+      const dodgeP = clamp(0.16 + (tele ? 0.1 : 0) + (o.c.data?.traits?.playful || 0) * 0.08 - (o.hp < 30 ? 0.05 : 0) - (big ? 0.08 : 0), 0.06, 0.36);
       const willDodge = !o.shield && chance(dodgeP);
       const dest = { x: o.c.x, y: o.c.y, z: o.c.headHeight * 0.55 };
-      if (willDodge) g.after(0.25, () => { if (!this.duel) return; o.dodge = 0.9; const sx = clamp(o.c.x + rand(-0.1, 0.1), o.spot.x - 0.12, o.spot.x + 0.12), sy = o.spot.y + (chance(0.5) ? 0.09 : -0.09); o.c.moveTo(sx, sy, 0.45); o.c.kick?.(1.2); });
-      const land = () => this.land(f, o, school, cols, power, crit, willDodge, dest);
-      if (V) { try { V.bolt(hand, dest, cols, { power, school, onHit: land }); } catch { land(); } } else land();
+      if (willDodge) g.after(tele ? (A.delay || 0.5) * 0.45 : 0.22, () => { if (!this.duel) return; o.dodge = 0.9; const sx = clamp(o.c.x + rand(-0.1, 0.1), o.spot.x - 0.14, o.spot.x + 0.14), sy = o.spot.y + (chance(0.5) ? 0.1 : -0.1); o.c.moveTo(sx, sy, 0.5); o.c.kick?.(1.2); });
+      const land = () => this.land(f, o, A, school, power, crit, willDodge, dest);
+      if (!AF) { const V = g.magic?.vis; if (V) { try { V.bolt(hand, dest, [S.col, '#fffaf0'], { power, school, onHit: land }); } catch { land(); } } else land(); return; }
+      try {
+        AF.fly(A, hand, dest, { power, onHit: land, impact: false, lean: toward * 0.3 });
+        // a fan of shards: two more follow the first one in
+        if (A.n && A.form === 'shards') for (const k of [-1, 1]) g.after(0.06 * (k + 2), () => { if (this.duel) AF.fly(A, { ...hand, y: hand.y + k * 0.02, z: hand.z + 0.01 }, { ...dest, y: dest.y + k * 0.035 }, { power: power * 0.8, impact: true }); });
+        // a thunderstorm: two more bolts around the target
+        if (A.n && A.form === 'sky') for (const k of [1, 2]) g.after(0.3 * k, () => { if (!this.duel) return; const at = { x: dest.x + rand(-0.08, 0.08), y: dest.y + rand(-0.05, 0.05), z: 0.02 }; AF.strike(A, () => at, { power: 0.8, onHit: () => AF.impact(A, at, 0.5) }); });
+      } catch (e) { console.warn('duel spell', e); land(); }
     });
   }
-  land(f, o, school, cols, power, crit, dodged, dest) {
+  land(f, o, A, school, power, crit, dodged, dest) {
     const g = this.g, D = this.duel; if (!D || D.phase !== 'fight') return;
-    const V = g.magic?.vis;
+    const AF = g.magic?.atk, V = g.magic?.vis, S = SCHOOLS[school];
+    const boom = (at, p) => { try { if (AF) AF.impact(A, at, p); else V?.impact(at, [S.col, '#fffaf0'], p, school); } catch { /* fine */ } };
     if (dodged) {
-      try { V?.impact({ x: dest.x, y: dest.y, z: 0.02 }, cols, 0.6, school); } catch { /* fine */ }
+      boom({ x: dest.x, y: dest.y, z: 0.02 }, 0.6);
       this.float(o.c.x, o.c.y, o.c.headHeight + 0.05, 'missed!', '#e6eeff');
+      this.crowd(0.4, 0.3);
       if (chance(0.5)) this.say(o.c, 'duel_dodge', f.c);
       return;
     }
     if (o.shield > 0) {
-      try { V?.impact({ x: o.c.x, y: o.c.y, z: o.c.headHeight * 0.55 }, ['#a9d8ff', '#ffffff'], 0.7, 'dream'); } catch { /* fine */ }
-      this.float(o.c.x, o.c.y, o.c.headHeight + 0.05, 'blocked!', '#a9d8ff'); g.audio.sfx('boing', { pitch: 1.3 });
-      o.shield = 0;
+      boom({ x: o.c.x, y: o.c.y, z: o.c.headHeight * 0.55 }, 0.5);
+      this.float(o.c.x, o.c.y, o.c.headHeight + 0.05, 'blocked!', '#a9d8ff'); if (!AF) g.audio.sfx('boing', { pitch: 1.3 });
+      o.shield = 0; o.meter = Math.min(100, o.meter + 15);
       return;
     }
-    const dmg = Math.round(rand(11, 17) * power * (g.calm ? 0.8 : 1));
+    const dmg = Math.round(rand(11, 17) * power * (A.big ? 1.6 : 1) * (g.calm ? 0.8 : 1));
     o.hp = Math.max(0, o.hp - dmg); f.hits++;
-    try { V?.impact({ x: o.c.x, y: o.c.y, z: o.c.headHeight * 0.55 }, cols, power, school); } catch { /* fine */ }
-    this.float(o.c.x, o.c.y, o.c.headHeight + 0.05, (crit ? '✦ ' : '') + dmg, SCHOOLS[school].col, crit ? 1.4 : 1);
+    f.meter = Math.min(100, f.meter + (A.big ? 0 : 26)); o.meter = Math.min(100, o.meter + 12);
+    boom({ x: o.c.x, y: o.c.y, z: o.c.headHeight * 0.55 }, power);
+    this.float(o.c.x, o.c.y, o.c.headHeight + 0.05, (crit ? '✦ ' : '') + dmg, S.col, crit || A.big ? 1.4 : 1);
     o.c.kick?.(0.7); o.c.setEmotion?.('surprised', 1.2);
-    if (crit && !g.settings.reducedMotion) g.renderer.shake = Math.max(g.renderer.shake || 0, 0.6);
+    // a little knock back from the big ones, and a tiny pause so the hit lands
+    if (A.big || crit) { if (!g.settings.reducedMotion) D.stopT = 0.09; const k = o.c.x > f.c.x ? 1 : -1; o.c.moveTo(clamp(o.c.x + k * 0.06, o.spot.x - 0.14, o.spot.x + 0.14), o.c.y, 0.4); }
+    if (!AF && crit && !g.settings.reducedMotion) g.renderer.shake = Math.max(g.renderer.shake || 0, 0.6);
+    this.crowd(A.big ? 1 : crit ? 0.7 : 0.35, A.big ? 0.8 : 0.4);
     if (o.hp <= 0) { this.finish(f, o); return; }
     if (chance(0.3)) this.say(f.c, 'duel_hit', o.c); else if (chance(0.3)) g.after(0.5, () => this.duel && this.say(o.c, 'duel_ouch', f.c));
   }
   shieldUp(f) {
-    const g = this.g; f.shield = 2.6;
-    try { g.magic?.vis?.impact({ x: f.c.x, y: f.c.y, z: 0.02 }, ['#a9d8ff', '#e6f2ff'], 0.6, 'dream'); } catch { /* fine */ }
-    g.audio.sfx('chime', { pitch: 1.6 }); this.float(f.c.x, f.c.y, f.c.headHeight + 0.06, 'shield!', '#a9d8ff');
+    const g = this.g, AF = g.magic?.atk; f.shield = 2.8;
+    if (AF) { try { AF.windup(f.c, ATTACKS.shield, 0.3)?.release?.(true); AF.shield(f.c, () => !!this.duel && f.shield > 0); } catch { /* fine */ } }
+    else { try { g.magic?.vis?.impact({ x: f.c.x, y: f.c.y, z: 0.02 }, ['#a9d8ff', '#e6f2ff'], 0.6, 'dream'); } catch { /* fine */ } g.audio.sfx('chime', { pitch: 1.6 }); }
+    this.float(f.c.x, f.c.y, f.c.headHeight + 0.06, '🫧 Bubble Shield', '#a9d8ff', 0.85);
   }
+  /** A quick Healing Light on herself: the green ring, the plus signs, a little hp back. */
+  healSelf(f) {
+    const g = this.g, AF = g.magic?.atk, c = f.c; f.heals++;
+    f.casting = { heal: true };
+    let h = null; try { h = AF?.windup(c, ATTACKS.heal, 0.5); } catch { h = null; }
+    this.float(c.x, c.y, c.headHeight + 0.075, '💚 Healing Light', '#9fe3c8', 0.85);
+    g.after(0.5, () => {
+      f.casting = null; h?.release?.(true);
+      if (!this.duel || this.duel.phase !== 'fight') return;
+      const hv = Math.round(rand(16, 24)); f.hp = Math.min(MAX, f.hp + hv);
+      try { if (AF) AF.heal(c); else g.particles.burst('heart', c.x, c.y, c.headHeight, 4, { color: '#9fe3c8' }); } catch { /* fine */ }
+      this.float(c.x, c.y, c.headHeight + 0.05, '+' + hv, '#9fe3c8', 1.1);
+      c.setEmotion?.('happy', 1.5);
+    });
+  }
+  /** The puffball crowd hops (k = share of them, h = how high). */
+  crowd(k = 0.5, h = 0.5) { const o = this.objs(); for (const p of o?.crowd || []) if (Math.random() < k) p.jump = Math.max(p.jump, h * rand(0.7, 1.2)); }
   finish(w, l) {
     const g = this.g, D = this.duel; if (!D || D.phase === 'end') return;
-    D.phase = 'end'; D.t = 0; D.winner = w; D.loser = l;
+    D.phase = 'end'; D.t = 0; D.winner = w; D.loser = l; this.crowd(1, 1); this.g.after(1.6, () => this.crowd(1, 0.8));
     l.hp = 0; l.c.setEmotion?.('surprised', 3); l.c.anim.sitting = true; l.c.stop?.();
     g.particles.burst('star', l.c.x, l.c.y, l.c.headHeight, 10, { color: '#fff6c8', speed: 0.3 });
     g.after(0.8, () => { this.say(l.c, 'duel_lose', w.c); });
@@ -291,11 +334,24 @@ export class Arena {
   // ---------- look ----------
   animateSet(dt) {
     const o = this.objs(); if (!o) return;
-    const on = this.duel && this.duel.phase !== 'gather' ? 1 : 0;
-    (o.stones || []).forEach((s, i) => { s.gem.rotation.y += dt * 1.2; s.gem.position.y = 1.35 + Math.sin(this.t * 2 + i) * 0.06; s.gl.material.opacity = 0.12 + on * 0.18 + Math.sin(this.t * 3 + i) * 0.04; });
+    const D = this.duel, on = D && D.phase !== 'gather' ? 1 : 0, fight = D && D.phase === 'fight' ? 1 : 0;
+    this.onK = (this.onK || 0) + ((on ? 1 : 0) - (this.onK || 0)) * Math.min(1, dt * 2);
+    const K = this.onK;
+    (o.stones || []).forEach((s, i) => { s.gem.rotation.y += dt * (1.2 + K * 2); s.gem.position.y = (s.base || 1.35) + Math.sin(this.t * 2 + i) * 0.08; s.gl.position.y = s.gem.position.y; s.gl.material.opacity = 0.12 + K * 0.2 + Math.sin(this.t * 3 + i) * 0.04; });
     (o.banners || []).forEach((b, i) => { b.rotation.y = Math.sin(this.t * 2.2 + i * 1.3) * 0.35; });
-    if (o.edge) o.edge.material.opacity = 0.4 + on * 0.35 + Math.sin(this.t * 4) * 0.08;
+    (o.bunting || []).forEach((b, i) => { b.rotation.z = Math.sin(this.t * 3 + i * 0.7) * 0.15; });
+    if (o.edge) o.edge.material.opacity = 0.4 + K * 0.35 + Math.sin(this.t * 4) * 0.08;
+    if (o.halo) { o.halo.rotation.z += dt * 0.3; o.halo.material.opacity = K * (0.35 + Math.sin(this.t * 2) * 0.08); o.halo2.rotation.z -= dt * 0.5; o.halo2.material.opacity = K * 0.3; }
+    (o.pads || []).forEach((p, i) => { const f = D && (i ? D.B : D.A), cast = f?.casting ? 1 : 0; p.material.opacity = 0.2 + K * 0.25 + cast * (0.35 + Math.sin(this.t * 14) * 0.15); });
+    for (const p of o.crowd || []) {
+      if (p.jump > 0 && !p.jv) { p.jv = p.jump * 5; p.jump = 0; }
+      p.ph += dt * (2 + K * 3);
+      if (p.jv) { p.jy = (p.jy || 0) + p.jv * dt; p.jv -= 18 * dt; if (p.jy <= 0) { p.jy = 0; p.jv = 0; } }
+      p.g.position.y = p.y + Math.abs(Math.sin(p.ph)) * 0.06 * (0.4 + K) + (p.jy || 0);
+      p.g.scale.y = 1 + Math.sin(p.ph * 2) * 0.04;
+    }
     if (o.trophy) o.trophy.rotation.y += dt * 0.4;
+    void fight;
   }
   float(x, y, z, text, col, size = 1) { this.floats.push({ x, y, z, text, col, size, t: 0 }); }
   draw(ctx) {
@@ -309,7 +365,9 @@ export class Arena {
         ctx.fillStyle = 'rgba(43,29,51,0.6)'; ctx.beginPath(); ctx.roundRect?.(x - 2, y - 2, w + 4, h + 4, 5); ctx.fill();
         const k = f.hp / MAX; ctx.fillStyle = k > 0.5 ? '#9fe3c8' : k > 0.25 ? '#ffe39b' : '#ffb3c7'; ctx.beginPath(); ctx.roundRect?.(x, y, Math.max(0, w * k), h, 4); ctx.fill();
         ctx.font = '600 11px Fredoka, Nunito, system-ui'; ctx.fillStyle = '#fff6ea'; ctx.fillText(`✨ ${f.c.name}`, p.x, y - 5);
-        if (f.shield > 0) { const b = R.project(f.c.x, f.c.y, f.c.headHeight * 0.5), rr = Math.max(18, b.s * 0.11); ctx.strokeStyle = `rgba(169,216,255,${0.55 + Math.sin(this.t * 9) * 0.2})`; ctx.fillStyle = 'rgba(169,216,255,0.13)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x, b.y, rr, 0, TAU); ctx.fill(); ctx.stroke(); }
+        // the sparkle meter: full means the next spell is a big one
+        const mk = clamp((f.meter || 0) / 100); ctx.fillStyle = 'rgba(43,29,51,0.55)'; ctx.beginPath(); ctx.roundRect?.(x, y + h + 3, w, 3.5, 2); ctx.fill(); ctx.fillStyle = mk >= 1 ? `hsl(${(this.t * 200) % 360},90%,80%)` : '#ffe39b'; ctx.beginPath(); ctx.roundRect?.(x, y + h + 3, Math.max(0, w * mk), 3.5, 2); ctx.fill();
+        if (f.shield > 0 && !g.magic?.atk) { const b = R.project(f.c.x, f.c.y, f.c.headHeight * 0.5), rr = Math.max(18, b.s * 0.11); ctx.strokeStyle = `rgba(169,216,255,${0.55 + Math.sin(this.t * 9) * 0.2})`; ctx.fillStyle = 'rgba(169,216,255,0.13)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x, b.y, rr, 0, TAU); ctx.fill(); ctx.stroke(); }
         if (D.phase === 'end' && f === D.loser) for (let i = 0; i < 3; i++) { const a = this.t * 3 + i * 2.1, q = R.project(f.c.x, f.c.y, f.c.headHeight + 0.02); ctx.font = '14px system-ui'; ctx.fillText('⭐', q.x + Math.cos(a) * 16, q.y + Math.sin(a) * 5); }
       }
     }

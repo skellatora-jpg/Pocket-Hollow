@@ -41,7 +41,10 @@ for (const sc of list) {
       await page.goto(BASE + (sc.url || '/'), { waitUntil: 'load' });
       await wait(400);
       await sc.run({ page, view, wait, shot: (n) => page.screenshot({ path: path.join(shots, `${sc.name}-${view}-${n}.png`) }) });
-    } catch (e) { errors.push('scenario threw: ' + (e.stack || e)); }
+    } catch (e) {
+      errors.push('scenario threw: ' + (e.stack || e));
+      if (process.env.E2E_DEBUG) console.log('    state: ' + await page.evaluate(() => { const g = window.__ph; return JSON.stringify(g.world.characters.map((c) => ({ n: c.name, st: c.brain?.state, t: c.brain?.t?.toFixed?.(1), use: c.using && `${c.using.u.kind}/${c.using.phase}/${c.using.t.toFixed(1)}`, pose: c.pose?.kind, sl: c.anim.sleeping, x: +c.x.toFixed(2), y: +c.y.toFixed(2) }))); }).catch((x) => String(x)));
+    }
     const errorScreen = await page.locator('#error-screen').isVisible().catch(() => false);
     if (errorScreen) errors.push('error screen visible: ' + (await page.locator('#err-detail').textContent()));
     const real = errors.filter((e) => !/fonts\.(googleapis|gstatic)|ERR_TUNNEL|net::ERR|Failed to load resource/.test(e));

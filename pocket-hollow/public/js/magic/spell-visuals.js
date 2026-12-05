@@ -308,3 +308,5 @@ export class SpellVisuals {
   }
   clear() { for (const o of this.live) o.done = true; this.update(0); }
 }
+
+export { canvasTex, glowTex, starTex, ringTex, circleTex, leafTex, bubbleTex, shaftTex, addMat, spriteMat };

@@ -1484,12 +1484,12 @@ export default [
       await page.keyboard.press('Escape'); await wait(400);
       if (await C(() => window.__ph.world.characters.some((c) => c.brain?.state === 'use' && c.brain.dur > 999))) throw new Error('a witch is still stuck in battle mode');
       // Story Trial 1, then a boss trial
-      await C(() => window.__ph.chat.command('/portal story 1'));
+      await C(() => { window.__ph.battle.d.lastAt = 0; window.__ph.chat.command('/portal story 1'); });
       await page.waitForFunction(() => !window.__ph.battle.B, null, { timeout: 300000 });
-      if (!(await C(() => window.__ph.battle.d.trials[1] >= 1))) throw new Error('trial 1 not cleared');
+      if (!(await C(() => window.__ph.battle.d.trials[1] >= 1))) { console.log(await C(() => JSON.stringify({ trials: window.__ph.battle.d.trials, last: window.__ph.battle.d.last, toasts: [...document.querySelectorAll('.toast')].map((t) => t.textContent) }))); await shot('trial1-fail'); throw new Error('trial 1 not cleared'); }
       log(`trial 1: ${await C(() => window.__ph.battle.d.trials[1])} stars`);
       await page.waitForSelector('.bt-end', { timeout: 30000 }); await wait(800); await shot('trial-end'); await page.keyboard.press('Escape'); await wait(500);
-      await C(() => { const b = window.__ph.battle; for (let i = 1; i <= 6; i++) b.d.trials[i] ||= 1; b.d.pref.diff = 'cozy'; b.command('story 7'); });
+      await C(() => { const b = window.__ph.battle; for (let i = 1; i <= 6; i++) b.d.trials[i] ||= 1; b.d.pref.diff = 'cozy'; b.d.lastAt = 0; b.command('story 7'); });
       await page.waitForFunction(() => window.__ph.battle.B?.bossFoe, null, { timeout: 30000 });
       await page.waitForFunction(() => window.__ph.battle.B?.tele.length > 0, null, { timeout: 30000 }).catch(() => {});
       await wait(4000); await shot('boss');
@@ -2008,10 +2008,19 @@ export default [
       await wait(400);
       if (!(await C(() => !!window.__ph.arena.duel))) throw new Error('asking for a duel did not start one');
       log(`${who} started a duel when asked`);
-      await page.waitForFunction(() => ['count', 'fight'].includes(window.__ph.arena.duel?.phase), null, { timeout: 90000 }); await wait(1500); await shot('countdown');
-      await page.waitForFunction(() => window.__ph.arena.duel?.phase === 'fight' && window.__ph.magic.vis.live.some((o) => o.kind === 'bolt'), null, { timeout: 30000 });
-      await wait(250); await shot('duel-spell');
-      await page.waitForFunction(() => window.__ph.magic.vis.live.some((o) => o.kind === 'impact'), null, { timeout: 15000 }); await wait(120); await shot('duel-hit');
+      await page.waitForFunction(() => ['count', 'fight'].includes(window.__ph.arena.duel?.phase), null, { timeout: 90000 }).catch(async (e) => { await shot('gather-stuck'); console.log(await C(() => { const D = window.__ph.arena.duel; return JSON.stringify(D && { t: D.t, phase: D.phase, f: [D.A, D.B].map((f) => ({ n: f.c.name, x: +f.c.x.toFixed(3), y: +f.c.y.toFixed(3), sx: +f.spot.x.toFixed(3), sy: +f.spot.y.toFixed(3), tgt: f.c.target, st: f.c.brain?.state })) }); })); throw e; });
+      await wait(1500); await shot('countdown');
+      await page.waitForFunction(() => window.__ph.arena.duel?.phase === 'fight' && window.__ph.magic.atk.live.some((o) => o.kind === 'windup'), null, { timeout: 30000 });
+      await wait(200); await shot('duel-windup');
+      await page.waitForFunction(() => window.__ph.magic.atk.live.some((o) => o.kind === 'shot' || o.kind === 'strike'), null, { timeout: 30000 });
+      await wait(200); await shot('duel-spell');
+      await page.waitForFunction(() => window.__ph.magic.atk.live.some((o) => o.kind === 'impact'), null, { timeout: 15000 }); await wait(60); await shot('duel-hit');
+      // the sparkle meter fills with hits; a full one means a big spell
+      await C(() => { const D = window.__ph.arena.duel; if (D) { D.A.meter = 100; D.A.cd = 0; D.A.hp = Math.max(D.A.hp, 60); D.B.hp = Math.max(D.B.hp, 60); } });
+      await page.waitForFunction(() => window.__ph.magic.atk.live.some((o) => o.kind === 'windup' && o.A.big), null, { timeout: 15000 }).catch(() => {});
+      await wait(500); await shot('duel-big-windup');
+      await page.waitForFunction(() => window.__ph.magic.atk.live.some((o) => o.kind === 'impact' && o.P > 1.2), null, { timeout: 15000 }).catch(() => {});
+      await wait(80); await shot('duel-big-hit');
       await page.waitForFunction(() => window.__ph.arena.duel?.phase === 'end', null, { timeout: 180000 });
       await wait(2200); await shot('duel-end');
       const res = await C(() => ({ n: window.__ph.arena.d.duels, last: window.__ph.arena.d.last }));
@@ -2029,6 +2038,97 @@ export default [
       log(`friends start a duel on their own: ${auto}`);
       if (!auto) throw new Error('no autonomous duel');
       await C(() => window.__ph.arena.stop()); await wait(500);
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    // attack spells: every spell's wind-up, flight and impact in the arena, then the new spells inside a portal battle
+    name: 'm1-attacks',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /attack|spell|arena|battle/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); g.chat.command('/adopt alchemist'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(1200);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(800);
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); g.isles.d.open.pond = true; g.isles.openIsle('pond', true); g.isles.d.open.arena = true; g.isles.openIsle('arena', true); g.arena.autoT = 9999; });
+      await wait(4500); await C(() => { const g = window.__ph; if (g.home?.visiting) g.home.toggleVisit(false); }); await wait(1500);
+      await C(() => window.__ph.isles.visit('arena')); await wait(6000);
+      if (!(await C(() => window.__ph.isles.visiting === 'arena'))) throw new Error('camera did not go to the arena');
+      await shot('arena');
+      // two friends on the duel pads
+      const ok = await C(() => {
+        const g = window.__ph, o = g.isles.objs.arena, cs = g.world.characters.slice(0, 2); if (cs.length < 2) return false;
+        cs.forEach((c, i) => { const k = i ? 1 : -1; c.isleStay = { id: 'arena', until: Date.now() + 600000 }; c.brain?.set?.('use', 9999); c.x = o.center.x + k * o.side; c.y = o.center.y + 0.02; c.stop?.(); c.anim.sleeping = false; });
+        cs[0].lookAt(cs[1].x, cs[1].y, 999); cs[1].lookAt(cs[0].x, cs[0].y, 999);
+        return true;
+      });
+      if (!ok) throw new Error('need two friends');
+      await wait(1500); await shot('pads');
+      const spells = ['fireball', 'lightning', 'wind_slice', 'water_wave', 'rock_spikes', 'ice_shards', 'arcane_orb', 'star_arrow', 'cyclone', 'meteor'];
+      for (const id of spells) {
+        const info = await C(async (id) => {
+          const { ATTACKS } = await import('/js/magic/attacks.js');
+          const g = window.__ph, AF = g.magic.atk, A = ATTACKS[id], [a, b] = g.world.characters, o = g.isles.objs.arena;
+          [a, b].forEach((c, i) => { c.x = o.center.x + (i ? 1 : -1) * o.side; c.y = o.center.y + 0.02; c.stop?.(); c.brain?.set?.('use', 9999); });
+          a.lookAt(b.x, b.y, 999); b.lookAt(a.x, a.y, 999);
+          const h = AF.windup(a, A, A.wind);
+          window.__hit = 0;
+          setTimeout(() => { h.release(true); const hand = AF.hand(a), dest = { x: b.x, y: b.y, z: b.headHeight * 0.55 }; AF.fly(A, hand, dest, { power: 1, onHit: () => { window.__hit = performance.now(); } }); }, A.wind * 1000);
+          return { wind: A.wind, form: A.form, delay: A.delay || 0 };
+        }, id);
+        await wait(info.wind * 1000 - 120); await shot(`${id}-1-windup`);
+        const tele = ['sky', 'spikes', 'meteor'].includes(info.form);
+        await wait(tele ? info.delay * 700 + 120 : 260); await shot(`${id}-2-travel`);
+        await page.waitForFunction(() => window.__hit > 0, null, { timeout: 8000 });
+        await wait(70); await shot(`${id}-3-impact`);
+        await wait(1300);
+        const live = await C(() => window.__ph.magic.atk.live.length + window.__ph.magic.atk.puffs.length);
+        log(`${id}: ok (${live} fx left after 1.3 s)`);
+      }
+      // support: shield dome + healing light
+      await C(() => { const g = window.__ph, [a, b] = g.world.characters; window.__sh = true; g.magic.atk.shield(a, () => window.__sh); g.magic.atk.heal(b); });
+      await wait(500); await shot('support');
+      await C(() => { window.__sh = false; }); await wait(600);
+      // big spells
+      for (const id of ['solar_flare', 'thunderstorm', 'great_wave', 'moon_orb']) {
+        await C(async (id) => { const { ATTACKS } = await import('/js/magic/attacks.js'); const g = window.__ph, AF = g.magic.atk, A = ATTACKS[id], [a, b] = g.world.characters; window.__hit = 0; AF.fly(A, AF.hand(a), { x: b.x, y: b.y, z: b.headHeight * 0.55 }, { power: 1.2, onHit: () => { window.__hit = 1; } }); }, id);
+        await wait(380); await shot(`${id}-travel`);
+        await page.waitForFunction(() => window.__hit > 0, null, { timeout: 8000 }); await wait(90); await shot(`${id}-impact`);
+        await wait(1400);
+      }
+      const left = await C(() => { const AF = window.__ph.magic.atk; return { live: AF.live.length, puffs: AF.puffs.length, kids: AF.root.children.length }; });
+      log(`after the gallery: ${JSON.stringify(left)}`);
+      if (left.kids > 12) throw new Error('spell effects did not clean up: ' + JSON.stringify(left));
+      await C(() => { for (const c of window.__ph.world.characters) { c.brain?.set?.('idle', 2); c.isleStay = null; c.x = (Math.random() - 0.5) * 0.4; c.y = 0.1 + (Math.random() - 0.5) * 0.3; c.stop?.(); } window.__ph.isles.leave(true); }); await wait(2500);
+      // inside a portal battle the friends throw the same spells (wind-up, element shapes, sweeps and strikes)
+      await page.click('.pm-btn[data-tab="portal"]'); await wait(400);
+      await page.click('.pm-body button:has-text("Portal Mode")'); await wait(400);
+      await page.click('.bt-chips button:has-text("Gentle")'); await page.click('.bt-chips button:has-text("Small")');
+      await page.click('.bt-go'); await wait(500);
+      await page.waitForFunction(() => window.__ph.battle.B?.foes.filter((f) => !f.dead).length >= 2, null, { timeout: 60000 });
+      const seen = new Set();
+      for (let i = 0; i < 40 && seen.size < 4; i++) {
+        const k = await C(() => (window.__ph.battle.B?.proj || []).filter((p) => p.atk).map((p) => p.kind + ':' + p.atk));
+        k.forEach((x) => seen.add(x));
+        if (i === 6) await shot('battle-spells');
+        await wait(400);
+      }
+      // force one of each landing style so we see them in the battle too
+      await C(async () => { const { ATTACKS } = await import('/js/magic/attacks.js'); const b = window.__ph.battle, B = b.B, w = [...B.ws.values()][0], f = B.foes.find((x) => !x.dead); if (!w || !f) return; b.fire(w, f, ATTACKS.lightning, 'tinker', 5, false, false); b.fire(w, f, ATTACKS.water_wave, 'nature', 5, false, false); });
+      await wait(420); await shot('battle-strike-wave');
+      await C(() => { const b = window.__ph.battle, B = b.B, w = [...B.ws.values()][0], f = B.foes.find((x) => !x.dead); if (w && f) { window.__ph.magic.md(w.c).mana = 100; b.bigSpell(w, f); } });
+      await wait(1100); await shot('battle-big');
+      log(`battle spells seen: ${[...seen].join(', ')}`);
+      if (!seen.size) throw new Error('no attack spells in battle');
+      await C(() => window.__ph.battle.end('closed')); await wait(800);
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },
@@ -2146,7 +2246,7 @@ export default [
       await page.click('.bt-go'); await wait(500);
       await page.waitForFunction(() => window.__ph.battle.B?.proj.some((p) => p.vis && p.vis !== 1), null, { timeout: 90000 });
       await wait(250); await shot('battle-spells');
-      const n = await C(() => window.__ph.magic.vis.live.filter((o) => o.kind === 'follow').length);
+      const n = await C(() => window.__ph.magic.vis.live.filter((o) => o.kind === 'follow').length + window.__ph.magic.atk.live.filter((o) => o.kind === 'shot' || o.kind === 'strike').length);
       if (!n) throw new Error('no 3D battle spells');
       log(`battle spells in flight: ${n}`);
       await C(() => window.__ph.battle.end?.('quit')); await wait(800);
@@ -2360,7 +2460,7 @@ export default [
       const use = (who, id) => C(([who, id]) => { const g = window.__ph, c = g.world.characters[who], it = g.items.live().find((i) => i.id === id); for (const o of g.world.characters) o.brain?.set('idle', 3); return g.uses.start(c, it, { asked: true }); }, [who, id]);
       const poseOf = (who) => C((who) => { const c = window.__ph.world.characters[who]; return c.pose ? c.pose.kind : null; }, who);
       const look = (x, y) => C(([x, y]) => window.__ph.renderer.setView(x, y, true, 0.55), [x, y]);
-      const waitPose = async (who, kind, ms = 30000) => { await page.waitForFunction(([who, kind]) => window.__ph.world.characters[who].pose?.kind === kind, [who, kind], { timeout: ms }).catch(async () => { throw new Error(`no ${kind} pose: ` + await C((who) => { const c = window.__ph.world.characters[who]; return JSON.stringify({ using: c.using && { k: c.using.u.kind, ph: c.using.phase, sub: c.using.sub }, pose: c.pose, st: c.brain?.state }); }, who)); }); };
+      const waitPose = async (who, kind, ms = 30000) => { await page.waitForFunction(([who, kind]) => window.__ph.world.characters[who].pose?.kind === kind, [who, kind], { timeout: ms }).catch(async () => { throw new Error(`no ${kind} pose: ` + await C((who) => { const c = window.__ph.world.characters[who]; return JSON.stringify({ pos: [c.x, c.y], using: c.using && { k: c.using.u.kind, ph: c.using.phase, sub: c.using.sub }, pose: c.pose, st: c.brain?.state }); }, who)); }); };
       // bed: lie down under the blanket, then wake with a stretch
       const bed = await spawn('bed', -0.25, 0.15); await wait(1200);
       if (!(await use(0, bed))) throw new Error('could not start the bed');
@@ -2371,7 +2471,8 @@ export default [
       await waitPose(0, 'stretch', 8000); log('bed: lay down, slept, woke with a stretch');
       // book: held open, pages turn
       const book = await spawn('spellbook', 0.25, 0.1); await wait(1200);
-      await use(1, book); await waitPose(1, 'read');
+      const ub = await use(1, book); await wait(3000);
+      await waitPose(1, 'read');
       await page.waitForFunction(() => (window.__ph.world.characters[1].using?.pages || 0) >= 1, null, { timeout: 15000 });
       if (!(await C((id) => window.__ph.items.live().find((i) => i.id === id).hidden, book))) throw new Error('book should be in her hands, not on the ground');
       await look(0.25, 0.1); await wait(1200); await shot('read'); log('book: open in her hands, turning pages');

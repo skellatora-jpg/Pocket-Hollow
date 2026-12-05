@@ -126,6 +126,7 @@ export class Uses {
     let u = useFor(it); if (!u) return false;
     if (opts.verb && /^(pick up|carry|hold)$/.test(opts.verb) && u.verb !== 'wear') u = USES[USES.length - 1];
     if (u.kind === 'eat') { c.brain?.set('eat', 14, it); return true; }
+    { const S = g.social?.convo; if (S && (S.a === c || S.b === c)) { try { g.social.end(true); } catch { /* fine */ } } }
     if (this.busy(it) || (it.wornBy && it.wornBy !== c)) return false;
     if (it.treasured && it.nestOwner && it.nestOwner !== c.name && it.nestOwner !== 'you' && !opts.asked) return false;
     if (u.kind === 'sleep' && !opts.asked && !opts.tired && (c.brain?.s.energy ?? 70) > 55) return false;

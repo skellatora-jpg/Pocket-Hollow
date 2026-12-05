@@ -46,8 +46,8 @@ export const ISLES = [
   { id: 'cloud', name: 'Cloud island', icon: '☁️', x: 2.5, y: 1.05, r: 0.6, parent: 'main', cost: 100, tint: '#ffffff', h: 0.14, drifts: true,
     blurb: 'It only drifts in now and then. Bouncy clouds, a rainbow slide and a weather machine. Unlocking sets up the rainbow mooring so it can visit.',
     need: (g) => ['grove', 'pond', 'tower'].filter((k) => g.isles?.isOpen(k)).length >= 2, needText: 'Open two other islands first' },
-  { id: 'arena', name: 'Sparkle arena', icon: '🏟️', x: -3.3, y: -1.62, r: 0.74, parent: 'pond', cost: 90, tint: '#d6c8ec',
-    blurb: 'A round stone arena ringed with rune stones. Friends hold friendly spell duels here (whenever they like, or when you ask). Nobody gets hurt: the loser just sees stars for a moment, then everyone hugs.',
+  { id: 'arena', name: 'Sparkle arena', icon: '🏟️', x: -3.75, y: -2.1, r: 1.1, parent: 'pond', cost: 90, tint: '#d6c8ec',
+    blurb: 'A big round stone arena with crystal pillars, bunting and stands full of puffball fans. Friends hold friendly spell duels here (whenever they like, or when you ask). Nobody gets hurt: the loser just sees stars for a moment, then everyone hugs.',
     need: (g) => !!g.isles?.isOpen('pond') && (g.save.data.magic?.casts || 0) >= 15, needText: 'Open the lily pond, and let your friends cast 15 spells' },
   { id: 'glade', name: 'Secret glade', icon: '🚪', x: 3.32, y: -2.42, r: 0.42, parent: 'grove', cost: 0, tint: '#b7e6cf', secret: true,
     blurb: 'Somewhere behind the old tree in the grove…', needText: 'Find the tiny door in the grove and answer its riddle' },
@@ -159,7 +159,7 @@ export class Isles {
     if (I.id === 'tower') return [{ x: I.x - 0.05, y: I.y - 0.1, r: 0.17 }];
     if (I.id === 'grove') return [{ x: I.x + 0.12, y: I.y - 0.22, r: 0.12 }];
     if (I.id === 'cloud') return [{ x: I.x + 0.2, y: I.y - 0.18, r: 0.08 }];
-    if (I.id === 'arena') return [{ x: I.x + 0.52, y: I.y - 0.28, r: 0.05 }];
+    if (I.id === 'arena') return [{ x: I.x - 0.8, y: I.y + 0.42, r: 0.06 }];
     return [];
   }
   solidAt(I, x, y, pad = 0) { for (const s of this.solids(I)) if (Math.hypot(x - s.x, y - s.y) < s.r + pad) return s; return null; }
@@ -189,7 +189,7 @@ export class Isles {
       }[I.id] || {};
       try {
         buildRimDecor(root, R, { seed: 31 + I.id.length * 7 + Math.round(I.x * 10), avoid: [Math.atan2(par.y - I.y, par.x - I.x), ...(I.id === 'grove' ? [Math.atan2(-2.42 + 1.45, 3.32 - 2.2)] : [])], palette: PAL,
-          lanterns: I.id === 'glade' ? 1 : 2, trees: I.id === 'tower' ? 2 : I.id === 'glade' ? 2 : 3, waterfall: I.id === 'pond' || I.id === 'glade', cliffDrop: 3.4, scale: Math.max(0.6, I.r) });
+          lanterns: I.id === 'glade' ? 1 : 2, trees: I.id === 'tower' || I.id === 'glade' ? 2 : I.id === 'arena' ? 1 : 3, waterfall: I.id === 'pond' || I.id === 'glade', cliffDrop: 3.4, scale: Math.max(0.6, I.r) });
       } catch (e) { console.warn('rim decor', e); }
     }
     // locked: a soft mist sits on the island
@@ -347,61 +347,114 @@ export class Isles {
       sg.visible = false;
       this.addHot('cloud', top.x, top.y, 0.1, () => this.slide(null, true), 'rainbow slide');
     } else if (I.id === 'arena') {
-      // the duel floor: a rune disc with a glowing edge, rune stones in a ring, banners, benches and a trophy
-      const [cx, cz] = P(I.x, I.y + 0.04), FR = 0.46 * W;
-      const cv = document.createElement('canvas'); cv.width = cv.height = 512; const x = cv.getContext('2d'), c0 = 256;
-      x.fillStyle = '#e8def4'; x.beginPath(); x.arc(c0, c0, 250, 0, TAU); x.fill();
-      for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? '#ddd0ee' : '#e9dff6'; x.beginPath(); x.moveTo(c0, c0); x.arc(c0, c0, 246, (i / 12) * TAU, ((i + 1) / 12) * TAU); x.fill(); }
-      x.strokeStyle = '#b9a6dc'; x.lineWidth = 6; for (const r of [246, 170, 90]) { x.beginPath(); x.arc(c0, c0, r, 0, TAU); x.stroke(); }
-      x.strokeStyle = '#c9b0f0'; x.lineWidth = 4; x.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i * 2 * TAU) / 5; x.lineTo(c0 + Math.cos(a) * 150, c0 + Math.sin(a) * 150); } x.closePath(); x.stroke();
-      x.fillStyle = '#ffe39b'; x.beginPath(); x.arc(c0, c0, 26, 0, TAU); x.fill();
-      x.fillStyle = '#9a86c8'; x.font = '28px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      const RN = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊ'; for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; x.save(); x.translate(c0 + Math.cos(a) * 208, c0 + Math.sin(a) * 208); x.rotate(a + Math.PI / 2); x.fillText(RN[i], 0, 0); x.restore(); }
-      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(FR, 48), toon('#ffffff')); floor.material.map = tex; floor.material.needsUpdate = true;
-      floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.03, cz); f.add(floor);
-      f.add(at(cyl(FR + 0.08, FR + 0.14, 0.12, '#b8b0d6', 48, 0.02), cx, -0.02, cz));
-      o.edge = new THREE.Mesh(new THREE.TorusGeometry(FR + 0.04, 0.05, 6, 64), glowMat('#c9b0f0', 0.55)); o.edge.rotation.x = Math.PI / 2; o.edge.position.set(cx, 0.08, cz); f.add(o.edge);
-      // rune stones (gaps at the bridge and at the benches)
-      const SC = ['#ffe39b', '#ffb3c7', '#9fe3c8', '#ffc3a0', '#c9b0f0', '#a9c8ff'];
-      const bridgeA = Math.atan2(I.a.y - I.y, I.a.x - I.x); o.stones = [];
-      for (let k = 0; k < 8; k++) {
-        const a = (k / 8) * TAU + 0.2; if (Math.abs(Math.atan2(Math.sin(a - bridgeA), Math.cos(a - bridgeA))) < 0.45) continue;
-        const sx = cx + Math.cos(a) * (FR + 0.7), sz = cz + Math.sin(a) * (FR + 0.7);
-        const st = at(M(new THREE.CylinderGeometry(0.2, 0.28, 1.1, 6), '#b8b0d6', 0.025), sx, 0.55, sz); st.rotation.y = a; f.add(st);
-        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.16), new THREE.MeshBasicMaterial({ color: SC[k % 6] })); gem.position.set(sx, 1.35, sz); f.add(gem);
-        const gl = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8), glowMat(SC[k % 6], 0.15)); gl.position.copy(gem.position); f.add(gl);
-        o.stones.push({ gem, gl, base: 0.15 });
+      // the Sparkle arena: a round rune floor with two duel pads, a stone curb, eight crystal pillars hung with bunting,
+      // three tiers of stands full of little puffball spectators at the back, tall banners, an entrance arch by the bridge,
+      // a rune halo that wakes up over the floor during a duel, and the trophy podium (tap it for the duel board)
+      const C = { x: I.x, y: I.y + 0.08 }, [cx, cz] = P(C.x, C.y), FRw = 0.58, FR = FRw * W;
+      const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const x = cv.getContext('2d'), c0 = 512;
+      x.fillStyle = '#ece3f6'; x.beginPath(); x.arc(c0, c0, 506, 0, TAU); x.fill();
+      for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#e0d4f0' : '#efe7f8'; x.beginPath(); x.moveTo(c0, c0); x.arc(c0, c0, 500, (i / 16) * TAU, ((i + 1) / 16) * TAU); x.fill(); }
+      // flagstone joints in the outer band
+      x.strokeStyle = '#cdbfe3'; x.lineWidth = 4; for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU; x.beginPath(); x.moveTo(c0 + Math.cos(a) * 400, c0 + Math.sin(a) * 400); x.lineTo(c0 + Math.cos(a) * 496, c0 + Math.sin(a) * 496); x.stroke(); }
+      x.strokeStyle = '#b9a6dc'; x.lineWidth = 10; for (const r of [496, 400, 300]) { x.beginPath(); x.arc(c0, c0, r, 0, TAU); x.stroke(); }
+      x.lineWidth = 4; x.strokeStyle = '#c9b0f0'; x.beginPath(); x.arc(c0, c0, 140, 0, TAU); x.stroke();
+      // a big six-point star between the rings
+      x.strokeStyle = '#c9b0f0'; x.lineWidth = 8; for (const off of [0, Math.PI / 3]) { x.beginPath(); for (let i = 0; i <= 3; i++) { const a = off - Math.PI / 2 + (i * TAU) / 3; x.lineTo(c0 + Math.cos(a) * 296, c0 + Math.sin(a) * 296); } x.stroke(); }
+      // the two duel pads (pink on the left, blue on the right)
+      for (const [k, col] of [[-1, '#ffc6d8'], [1, '#bcd6ff']]) { const px = c0 + k * (0.36 / FRw) * 500; x.fillStyle = col; x.beginPath(); x.arc(px, c0, 70, 0, TAU); x.fill(); x.strokeStyle = '#fff6ea'; x.lineWidth = 6; x.beginPath(); x.arc(px, c0, 56, 0, TAU); x.stroke(); }
+      const sun = x.createRadialGradient(c0, c0, 0, c0, c0, 60); sun.addColorStop(0, '#fff6c8'); sun.addColorStop(1, '#ffe39b'); x.fillStyle = sun; x.beginPath(); x.arc(c0, c0, 52, 0, TAU); x.fill();
+      x.fillStyle = '#9a86c8'; x.font = '52px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const RN = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ'; for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU; x.save(); x.translate(c0 + Math.cos(a) * 448, c0 + Math.sin(a) * 448); x.rotate(a + Math.PI / 2); x.fillText(RN[i], 0, 0); x.restore(); }
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(FR, 64), toon('#ffffff')); floor.material.map = tex; floor.material.needsUpdate = true;
+      floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.065, cz); f.add(floor);
+      f.add(at(cyl(FR + 0.1, FR + 0.25, 0.1, '#b8b0d6', 64, 0.02), cx, 0.0, cz));
+      // a low stone curb with little rune lamps
+      const curb = new THREE.Mesh(new THREE.TorusGeometry(FR + 0.32, 0.16, 6, 72), toon('#cfc4e6')); curb.rotation.x = Math.PI / 2; curb.position.set(cx, 0.12, cz); outline(curb, 0.015); f.add(curb);
+      o.edge = new THREE.Mesh(new THREE.TorusGeometry(FR + 0.05, 0.06, 6, 72), glowMat('#c9b0f0', 0.55)); o.edge.rotation.x = Math.PI / 2; o.edge.position.set(cx, 0.09, cz); f.add(o.edge);
+      o.pads = [[-1, '#ffb3c7'], [1, '#a9c8ff']].map(([k, col]) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.06, 6, 40), glowMat(col, 0.3)); r.rotation.x = Math.PI / 2; r.position.set(cx + k * 0.36 * W, 0.09, cz); f.add(r); return r; });
+      // the rune halo that hovers over the floor during a duel
+      o.halo = new THREE.Mesh(new THREE.RingGeometry(FR * 0.7, FR * 0.78, 64), glowMat('#e6dcff', 0)); o.halo.rotation.x = -Math.PI / 2; o.halo.position.set(cx, 5.2, cz); f.add(o.halo);
+      o.halo2 = new THREE.Mesh(new THREE.RingGeometry(FR * 0.5, FR * 0.53, 6), glowMat('#ffe39b', 0)); o.halo2.rotation.x = -Math.PI / 2; o.halo2.position.set(cx, 5.3, cz); f.add(o.halo2);
+      const bridgeA = Math.atan2(I.b.y - C.y, I.b.x - C.x), back = -Math.PI / 2, gap = (a, b2, w) => Math.abs(Math.atan2(Math.sin(a - b2), Math.cos(a - b2))) < w;
+      // crystal pillars with bunting strung between them
+      const SC = ['#ffe39b', '#ffb3c7', '#9fe3c8', '#ffc3a0', '#c9b0f0', '#a9c8ff', '#ffe39b', '#9fe3c8'];
+      o.stones = []; const pil = [];
+      for (let k = 0; k < 10; k++) {
+        const a = (k / 10) * TAU + 0.31; if (gap(a, bridgeA, 0.42) || gap(a, Math.PI / 2, 0.75)) { pil.push(null); continue; }
+        const r = FR + 0.95, sx = cx + Math.cos(a) * r, sz = cz + Math.sin(a) * r;
+        const pg = new THREE.Group(); pg.position.set(sx, 0, sz); f.add(pg);
+        pg.add(at(cyl(0.34, 0.4, 0.22, '#b8b0d6', 8, 0.02), 0, 0.11, 0));
+        pg.add(at(cyl(0.2, 0.24, 2.0, '#ddd3ee', 10, 0.02), 0, 1.2, 0));
+        for (let j = 0; j < 4; j++) { const fl2 = at(cyl(0.035, 0.035, 1.9, '#c7bade', 4, 0), Math.cos(j * 1.57 + 0.4) * 0.21, 1.2, Math.sin(j * 1.57 + 0.4) * 0.21); pg.add(fl2); }
+        pg.add(at(cyl(0.34, 0.24, 0.24, '#b8b0d6', 8, 0.02), 0, 2.3, 0));
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshBasicMaterial({ color: SC[k % SC.length] })); gem.position.set(sx, 2.85, sz); f.add(gem);
+        const gl = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), glowMat(SC[k % SC.length], 0.15)); gl.position.copy(gem.position); f.add(gl);
+        o.stones.push({ gem, gl, base: 2.85 }); pil.push(new THREE.Vector3(sx, 2.25, sz));
       }
-      // pastel banners on poles
-      const BC = ['#ff8fa8', '#9fe3c8', '#ffe39b', '#a9c8ff'];
+      o.bunting = [];
+      const BC = ['#ff8fa8', '#9fe3c8', '#ffe39b', '#a9c8ff', '#c9b0f0'];
+      for (let k = 0; k < pil.length; k++) {
+        const p0 = pil[k], p1 = pil[(k + 1) % pil.length]; if (!p0 || !p1) continue;
+        const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(p0.clone().lerp(p1, t).add(new THREE.Vector3(0, -Math.sin(t * Math.PI) * 0.45, 0))); }
+        const curve = new THREE.CatmullRomCurve3(pts); f.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.02, 4), toon('#fff1dc')));
+        for (let i = 1; i < 8; i++) { const q = curve.getPoint(i / 8), fl3 = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.32, 3), toon(BC[(i + k) % BC.length])); fl3.position.copy(q).add(new THREE.Vector3(0, -0.15, 0)); fl3.rotation.x = Math.PI; fl3.scale.z = 0.25; fl3.lookAt(q.x + (p1.z - p0.z), q.y - 0.15, q.z - (p1.x - p0.x)); fl3.rotateX(Math.PI / 2); f.add(fl3); o.bunting.push(fl3); }
+      }
+      // three tiers of stands at the back, with cushions and a crowd of puffball spectators
+      const sector = (r0, r1, a0, a1) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r1, a0, a1, false); sh.absarc(0, 0, r0, a1, a0, true); return sh; };
+      const SA = 0.95, sa0 = Math.PI / 2 - SA, sa1 = Math.PI / 2 + SA;
+      o.crowd = [];
+      const puffCols = ['#ffd6e8', '#cfe9ff', '#e6dcff', '#d9f5e6', '#fff1c8', '#ffe0cc'];
+      const eyeMat = toon('#3a2547'), puffGeo = new THREE.SphereGeometry(0.24, 12, 9), eyeGeo = new THREE.SphereGeometry(0.035, 6, 5);
+      for (let t = 0; t < 3; t++) {
+        const r0 = FR + 1.55 + t * 0.85, r1 = r0 + 0.85, h = 0.35 + t * 0.42;
+        const geo = new THREE.ExtrudeGeometry(sector(r0, r1, sa0, sa1), { depth: h, bevelEnabled: false, curveSegments: 28 }); geo.rotateX(-Math.PI / 2);
+        const tier = new THREE.Mesh(geo, toon(t % 2 ? '#d6cbea' : '#c9bde2')); outline(tier, 0.02); tier.position.set(cx, 0, cz); f.add(tier);
+        const cg = new THREE.ExtrudeGeometry(sector(r0 + 0.12, r0 + 0.52, sa0 + 0.02, sa1 - 0.02), { depth: 0.08, bevelEnabled: false, curveSegments: 28 }); cg.rotateX(-Math.PI / 2);
+        const cush = new THREE.Mesh(cg, toon(['#ffb3c7', '#a9c8ff', '#ffe39b'][t])); cush.position.set(cx, h, cz); f.add(cush);
+        const n = (this.g.settings?.lowFx ? 5 : 9) + t * 2;
+        for (let i = 0; i < n; i++) {
+          if (chance(0.12)) continue;
+          const a = sa0 + 0.08 + ((i + 0.5) / n) * (sa1 - sa0 - 0.16), r = r0 + 0.33;
+          const pb = new THREE.Group(); pb.position.set(cx + Math.cos(a) * r, h + 0.3, cz - Math.sin(a) * r); f.add(pb);
+          const body = new THREE.Mesh(puffGeo, toon(pick(puffCols))); body.scale.set(1, 0.9, 1); outline(body, 0.012); pb.add(body);
+          for (const s2 of [-1, 1]) pb.add(at(new THREE.Mesh(eyeGeo, eyeMat), s2 * 0.08, 0.04, 0.21));
+          pb.lookAt(cx, h + 0.3, cz);
+          o.crowd.push({ g: pb, y: h + 0.3, ph: rand(TAU), jump: 0 });
+        }
+      }
+      // tall banners on poles behind the stands
       o.banners = [];
-      for (let k = 0; k < 4; k++) {
-        const a = bridgeA + Math.PI + (k - 1.5) * 0.62, bx = cx + Math.cos(a) * (FR + 1.45), bz = cz + Math.sin(a) * (FR + 1.45);
-        f.add(at(cyl(0.04, 0.05, 2.2, '#8a5f4e', 6, 0.01), bx, 1.1, bz));
-        const piv = new THREE.Group(); piv.position.set(bx, 2.05, bz); f.add(piv);
-        const flag = at(M(new THREE.ConeGeometry(0.28, 0.9, 3), BC[k], 0.01), 0, -0.3, 0.14); flag.rotation.x = Math.PI; flag.scale.z = 0.15; piv.add(flag); o.banners.push(piv);
+      for (let k = 0; k < 5; k++) {
+        const a = Math.PI / 2 + (k - 2) * 0.42, r = FR + 4.3, bx = cx + Math.cos(a) * r, bz = cz - Math.sin(a) * r;
+        f.add(at(cyl(0.05, 0.06, 3.6, '#8a5f4e', 6, 0.01), bx, 1.8, bz)); f.add(at(ball(0.09, '#ffe39b', 0), bx, 3.65, bz));
+        const piv = new THREE.Group(); piv.position.set(bx, 3.4, bz); f.add(piv);
+        const flag = at(M(new THREE.ConeGeometry(0.4, 1.4, 3), BC[k], 0.01), 0, -0.55, 0.2); flag.rotation.x = Math.PI; flag.scale.z = 0.12; piv.add(flag); o.banners.push(piv);
       }
-      // spectator benches at the back, facing the floor
+      // fans sit on a ring of cushions at the foot of the stands
       o.seats = [];
-      for (let row = 0; row < 2; row++) for (let k = -1; k <= 1; k++) {
-        const bxw = I.x + k * 0.2, byw = I.y - 0.5 - row * 0.1, [bx, bz] = P(bxw, byw);
-        const b = new THREE.Group(); b.position.set(bx, row * 0.25, bz); f.add(b);
-        b.add(at(box(1.6, 0.12, 0.45, '#c98f6a', 0.015), 0, 0.42, 0)); for (const s2 of [-0.65, 0.65]) b.add(at(box(0.1, 0.42, 0.4, '#8a5f4e', 0.01), s2, 0.21, 0));
-        if (row === 1) b.add(at(box(1.6, 0.25, 0.4, '#b8b0d6', 0.015), 0, -0.1, 0));
-        o.seats.push({ x: bxw, y: byw + 0.02 });
+      for (let i = 0; i < 8; i++) {
+        const a = back + (i - 3.5) * 0.24, sw2 = { x: C.x + Math.cos(a) * (FRw + 0.15), y: C.y + Math.sin(a) * (FRw + 0.15) }, [sx, sz] = P(sw2.x, sw2.y);
+        const cushion = at(cyl(0.32, 0.36, 0.16, pick(puffCols), 10, 0.012), sx, 0.08, sz); f.add(cushion);
+        o.seats.push({ x: sw2.x, y: sw2.y });
       }
-      // the trophy: tap it for the duel board
-      const tp = { x: I.x + 0.52, y: I.y - 0.28 }, [tx, tz] = P(tp.x, tp.y);
+      // the entrance arch where the bridge comes in, with two lanterns
+      { const ea = bridgeA, er = FRw + 0.33, ex = C.x + Math.cos(ea) * er, ey = C.y + Math.sin(ea) * er, [ax, az] = P(ex, ey);
+        const arch = new THREE.Group(); arch.position.set(ax, 0, az); arch.rotation.y = -ea + Math.PI / 2; f.add(arch);
+        for (const s2 of [-1, 1]) { arch.add(at(cyl(0.16, 0.2, 2.2, '#ddd3ee', 8, 0.02), s2 * 0.95, 1.1, 0)); arch.add(at(ball(0.2, '#fff6c8', 0), s2 * 0.95, 2.35, 0)); const lg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), glowMat('#ffe39b', 0.22)); lg.position.set(s2 * 0.95, 2.35, 0); arch.add(lg); }
+        const top = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 8, 20, Math.PI), toon('#cfc4e6')); outline(top, 0.015); top.position.y = 2.2; arch.add(top);
+        const sign = at(box(1.0, 0.36, 0.08, '#ffb3c7', 0.012), 0, 3.0, 0); arch.add(sign); arch.add(at(new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshBasicMaterial({ color: '#fff6c8' })), 0, 3.0, 0.08)); }
+      // the trophy podium: tap it for the duel board
+      const tp = { x: I.x - 0.8, y: I.y + 0.42 }, [tx, tz] = P(tp.x, tp.y);
       const tr = new THREE.Group(); tr.position.set(tx, 0, tz); f.add(tr); o.trophy = tr;
-      tr.add(at(cyl(0.32, 0.38, 0.7, '#b8b0d6', 8, 0.02), 0, 0.35, 0));
-      tr.add(at(cyl(0.08, 0.14, 0.3, '#ffcf4a', 8, 0.01), 0, 0.85, 0));
-      const cup = at(M(new THREE.SphereGeometry(0.26, 12, 8, 0, TAU, Math.PI / 2, Math.PI / 2), '#ffcf4a', 0.012), 0, 1.25, 0); cup.rotation.x = Math.PI; tr.add(cup);
-      for (const s2 of [-1, 1]) { const h = at(M(new THREE.TorusGeometry(0.1, 0.03, 6, 10), '#ffcf4a', 0.006), s2 * 0.28, 1.15, 0); h.rotation.y = Math.PI / 2; tr.add(h); }
-      tr.add(at(new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshBasicMaterial({ color: '#fff6c8' })), 0, 1.42, 0));
-      const tg = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), glowMat('#ffe39b', 0.12)); tg.position.y = 1.2; tr.add(tg);
-      o.center = { x: I.x, y: I.y + 0.04 }; o.R = 0.46;
-      this.addHot('arena', tp.x, tp.y, 0.12, () => this.g.arena?.openBoard(), 'trophy');
+      tr.add(at(cyl(0.42, 0.5, 0.3, '#b8b0d6', 8, 0.02), 0, 0.15, 0)); tr.add(at(cyl(0.32, 0.38, 0.6, '#ddd3ee', 8, 0.02), 0, 0.6, 0));
+      tr.add(at(cyl(0.08, 0.14, 0.3, '#ffcf4a', 8, 0.01), 0, 1.05, 0));
+      const cup = at(M(new THREE.SphereGeometry(0.28, 12, 8, 0, TAU, Math.PI / 2, Math.PI / 2), '#ffcf4a', 0.012), 0, 1.45, 0); cup.rotation.x = Math.PI; tr.add(cup);
+      for (const s2 of [-1, 1]) { const h = at(M(new THREE.TorusGeometry(0.1, 0.03, 6, 10), '#ffcf4a', 0.006), s2 * 0.3, 1.35, 0); h.rotation.y = Math.PI / 2; tr.add(h); }
+      tr.add(at(new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshBasicMaterial({ color: '#fff6c8' })), 0, 1.62, 0));
+      const tg = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), glowMat('#ffe39b', 0.12)); tg.position.y = 1.4; tr.add(tg);
+      o.center = C; o.R = FRw; o.side = 0.36;
+      this.addHot('arena', tp.x, tp.y, 0.14, () => this.g.arena?.openBoard(), 'trophy');
     } else if (I.id === 'glade') {
       const [px, pz] = P(I.x, I.y);
       o.pool = new THREE.Mesh(new THREE.CircleGeometry(1.2, 32), new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.75 })); o.pool.rotation.x = -Math.PI / 2; o.pool.position.set(px + 0.6, 0.04, pz - 0.6); f.add(o.pool);
@@ -435,7 +488,7 @@ export class Isles {
     if (g.home?.visiting) g.home.toggleVisit(false);
     this.visiting = id;
     const narrow = g.renderer.w / g.renderer.h < 0.9;
-    g.renderer.setView(I.x, I.y + 0.08, true, (0.35 + I.r * 0.9) * (narrow ? 0.88 : 1));
+    g.renderer.setView(I.x, I.y + (I.id === 'arena' ? 0.02 : 0.08), true, (0.35 + I.r * (I.id === 'arena' ? 0.72 : 0.9)) * (narrow ? 0.88 : 1));
     this.leaveBtn ||= el('button', { class: 'pill pill-cream isle-back', onclick: () => this.leave() }, '🌿 back to the hollow');
     this.leaveBtn.textContent = `${I.icon} ${I.name} · 🌿 back`;
     g.ui.root.append(this.leaveBtn);
