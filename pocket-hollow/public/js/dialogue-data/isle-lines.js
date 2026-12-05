@@ -533,4 +533,172 @@ isle_wander: { min: 20, lines: `
 |(playful)i'm going on a tiny quest. it's a secret quest. it's to walk over there.
 |(calm)stretching my legs. and my curiosity.
 `},
+isle_arrive_arena: { min: 20, lines: `
+|(excited)the arena! i can feel the sparkles in my boots.
+|(happy)ooh, the rune stones are humming. they remember every duel.
+|(playful)who wants a friendly duel? i'm warmed up. i did three stretches.
+|(curious)i wonder whose name is on the trophy today.
+|(proud)i've been practising my spell-shouts. very loud ones.
+|(calm)it's peaceful here when nobody is dueling. like a library for sparkles.
+|(happy)the banners are flapping! that means it's a good day for magic.
+|(playful)i'm going to sit on the benches and pretend i'm a big crowd.
+|(curious)the floor is warm. i think it's the leftover spells.
+|(excited)a spell arena on our very own island. i still can't believe it.
+|(shy)i like watching more than dueling. but maybe today…
+|(proud)last time i dodged three spells in a row. i'm telling everyone.
+|(happy)hello, arena! hello, rune stones! hello, trophy!
+|(playful)if i win today i'm going to do a victory twirl. two twirls.
+|(calm)the air tastes like stardust here. a little fizzy.
+|(curious)do you think the rune stones get dizzy too?
+|(happy)friendly duels are the best kind. everybody wins a hug.
+|(excited)my wand is wiggling. it wants to play.
+|(content)even the moss here is a bit sparkly.
+|(playful)first one to the middle is the champion of running!
+`},
+duel_challenge: { min: 16, lines: `
+|(playful){otherCharacter}! friendly duel at the arena? loser gives the winner a hug.
+|(excited){otherCharacter}, i challenge you! to a very polite magic duel!
+|(proud){otherCharacter}, my spells have been practising. want to see?
+|(playful)hey {otherCharacter}, race you to the arena. then duel you at the arena.
+|(happy){otherCharacter}! sparkle duel? best of one? best of hugs?
+|(curious){otherCharacter}, i wonder whose magic is fizzier. shall we find out?
+|(excited)duel time! {otherCharacter}, you and me, on the rune stones!
+|(proud)i bet my sparkles can out-sparkle yours, {otherCharacter}. friendly bet.
+|(playful){otherCharacter}, en garde! that means "let's play" in wand.
+|(shy)um, {otherCharacter}… would you like to duel? a gentle one?
+|(happy){otherCharacter}! the arena is calling our names. both of them.
+|(playful)i've got a new spell, {otherCharacter}. want to dodge it?
+|(excited){otherCharacter}, let's put on a show! a magic show! with dodging!
+|(proud){otherCharacter}, i've been waiting all day to say this: duel me!
+|(curious){otherCharacter}, practice duel? i want to try my new swish.
+|(happy)the benches look lonely, {otherCharacter}. let's give them something to watch.
+`},
+duel_accept: { min: 16, lines: `
+|(excited)you're on, {otherCharacter}!
+|(proud)oh, it's a duel you want? it's a duel you'll get. a nice one.
+|(playful)yes yes yes! last one there is a soggy mushroom!
+|(happy)okay! but no tickle spells. well, a few tickle spells.
+|(shy)okay… be gentle. i'll be gentle too. mostly.
+|(excited)i was hoping you'd ask!
+|(playful)deal! winner picks the next snack.
+|(proud)prepare to be dazzled, {otherCharacter}.
+|(happy)hooray! let me find my good wand hand.
+|(playful)i accept! and i'm wearing my lucky socks.
+|(curious)a duel? alright. i've been wanting to test a theory.
+|(excited)to the arena! *swishes wand dramatically*
+|(content)sure thing. may the sparkliest witch win.
+|(playful)ha! you'll never catch me. i'm very slippery.
+|(proud)i've been practising my bows. and my spells. mostly my bows.
+|(happy)let's do it! friends first, champions second.
+`},
+duel_hit: { min: 14, lines: `
+|(proud)got you!
+|(playful)boop! that one had my name on it.
+|(excited)did you see that?! right on target!
+|(playful)sparkle delivery!
+|(proud)whoosh, zing, ta-da!
+|(happy)ooh, that was a good one!
+|(playful)tag! you're sparkly!
+|(excited)bullseye! well, wand's-eye.
+|(proud)practice pays off!
+|(playful)hee, sorry! not sorry. a little sorry.
+|(happy)that one was extra fizzy.
+|(excited)yes! the swish worked!
+|(playful)catch! oh, you did. with your face.
+|(proud)and the crowd goes wild!
+`},
+duel_ouch: { min: 14, lines: `
+|(surprised)eep! that tickled!
+|(playful)ack, sparkles in my hair!
+|(surprised)whoa! nice shot!
+|(shy)hey! okay, that was a good one.
+|(playful)pfft, i meant to get hit. it's a strategy.
+|(surprised)my hat is fizzing!
+|(happy)ha! that was so pretty though.
+|(playful)hmph! revenge sparkles incoming!
+|(surprised)wah! i'm all glittery now!
+|(content)oof. fair hit.
+|(playful)i'm fine! i'm totally fine! i'm sparkly.
+|(surprised)eek, right on the nose!
+|(shy)ow-ow-ow. no, it didn't hurt. it was just surprising.
+|(playful)that's it. i'm getting serious. ish.
+`},
+duel_dodge: { min: 12, lines: `
+|(playful)missed me!
+|(proud)too slow!
+|(playful)whoosh! i'm a breeze!
+|(excited)nope! hop!
+|(playful)i saw that one coming from a mile away. a small mile.
+|(proud)dodge master!
+|(playful)ha! not today!
+|(excited)ooh, close one!
+|(playful)la la la, can't catch me!
+|(proud)i've been practising my wiggles.
+|(playful)hop, skip, and a sparkle!
+|(surprised)whoa, that went right past my ear!
+`},
+duel_win: { min: 14, lines: `
+|(proud)i won! i won! does anyone have a trophy? oh, there's a trophy!
+|(excited)victory twirl! *twirls* *twirls again*
+|(happy)that was so much fun! you were amazing too, {otherCharacter}.
+|(proud)champion of the arena! for today. maybe tomorrow too.
+|(playful)hee hee! winner gets the first cookie.
+|(happy)good duel, {otherCharacter}! you almost had me.
+|(proud)the sparkles were with me today.
+|(excited)did everyone see?! tell me everyone saw!
+|(content)phew. that was close. you're really good, {otherCharacter}.
+|(playful)i'm writing this in my diary. in big letters.
+|(proud)ta-da! *bows*
+|(happy)i'd high-five you, {otherCharacter}, but my hand is still fizzing.
+|(excited)woohoo! rematch anytime!
+|(happy)that was the best duel ever. until the next one.
+`},
+duel_lose: { min: 14, lines: `
+|(surprised)ooh… the stars are spinning. pretty, though.
+|(happy)you got me, {otherCharacter}! good duel!
+|(playful)i'm not dizzy. the island is dizzy.
+|(shy)aww. next time i'll dodge more.
+|(content)well played, {otherCharacter}. you earned that.
+|(playful)i let you win. no i didn't. you were really good.
+|(happy)that was still so much fun!
+|(surprised)wobble wobble… i see three of you. all three of you won.
+|(playful)rematch! after a nap. and a snack.
+|(content)i learned so much. mostly about getting sparkled.
+|(happy)hooray for {otherCharacter}! i mean, boo. no, hooray!
+|(shy)i'm okay! just a little glittery and a lot proud of you.
+|(playful)i'll be back, {otherCharacter}! with more swish.
+|(happy)hug? hug. good duel.
+`},
+duel_cheer: { min: 16, lines: `
+|(excited)go go go!
+|(happy)you can do it!
+|(excited)whoa, did you see that?!
+|(playful)dodge! dodge! hee!
+|(happy)so sparkly!
+|(excited)ooh, that was a big one!
+|(playful)i'm cheering for both of you!
+|(happy)yay magic!
+|(excited)best duel ever!
+|(playful)woooo!
+|(happy)careful! but also, go!
+|(excited)the crowd goes wild! the crowd is me!
+|(playful)more sparkles! more!
+|(happy)you're both amazing!
+|(curious)how did they do that? i need to learn that.
+|(excited)i can't look! i'm looking!
+`},
+duel_goodgame: { min: 12, lines: `
+|(love)good duel. you're my favourite opponent.
+|(happy)thanks for the duel! let's get snacks.
+|(content)that was lovely. same time tomorrow?
+|(love)friends first, sparkles second. always.
+|(happy)high five! careful, my hand's still fizzy.
+|(playful)hug time! winner hugs hardest.
+|(content)my magic feels all warm and happy now.
+|(happy)we should do that again. maybe with hats.
+|(love)i'm so glad we're friends.
+|(playful)you were really good! don't tell anyone i said that.
+|(happy)thank you for being gentle. and for the sparkles.
+|(content)that was the friendliest duel in the whole sky.
+`},
 }};

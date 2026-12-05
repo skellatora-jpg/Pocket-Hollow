@@ -1,6 +1,8 @@
 // Pocket Hollow — World phase W5: visitors.
 // Eleven travellers drop by now and then, each in their own way and for their own reasons.
-//  🛩️ Airship dock (buy it) → Captain Marigold, sky trader of things the normal shop never has.
+//  🛩️ Sky dock (buy it) → a wooden deck off the edge of the hollow where airships moor. Captain Marigold sails in
+//     with things the normal shop never has, and ferries airship-only guests: Sir Pemberton the explorer and
+//     Biscuit the sky-touring corgi. Nutmeg's travelling market comes by cart before the dock and by airship after.
 //  🌀 Working portal (buy it once your friends are proper witches) → Professor Hootsworth (rare spells),
 //     Jinx the jester (special minigames) and Madame Fortuna (fortunes and lucky charms).
 //  Others come when something in the hollow calls them: Pip the post-mole burrows up once you have a mailbox,
@@ -21,7 +23,7 @@ import { SPELLS, SPELL } from '../magic/spells.js';
 import { COSMETICS } from '../goals.js';
 import { rand, pick, chance, TAU, clamp, hashStr } from '../util.js';
 
-export const DOCK = { x: -0.66, y: 0.6, cost: 60, name: 'Airship dock', icon: '🛩️' };
+export const DOCK = { x: -0.66, y: 0.6, cost: 60, name: 'Sky dock', icon: '🛩️' };
 export const PORTAL = { x: 0.6, y: 0.62, cost: 80, name: 'Star portal', icon: '🌀' };
 const STAND = { x: -0.05, y: 0.42 };   // where visitors like to stand and chat
 const day = () => new Date().toISOString().slice(0, 10);
@@ -34,9 +36,31 @@ const TRADER_DECOR = [
   { id: 'windchime', name: 'Far-off wind chime', icon: '🎐', cost: 14, where: 'out', r: 0.03, visitor: true, hidden: true, desc: 'Rings with the wind from distant skies.' },
   { id: 'propeller', name: 'Spinning propeller', icon: '🌀', cost: 20, where: 'out', r: 0.04, visitor: true, hidden: true, desc: 'A real airship propeller on a post. It spins when it\'s breezy.' },
 ];
-for (const d of TRADER_DECOR) if (!DECOR.some((x) => x.id === d.id)) DECOR.push(d);
+const EXPLORER_DECOR = [
+  { id: 'explorertent', name: 'Explorer\'s tent', icon: '⛺', cost: 24, where: 'out', r: 0.06, visitor: true, hidden: true, desc: 'A little striped tent for afternoon naps and big plans.' },
+  { id: 'isleflag', name: 'Island flag', icon: '🚩', cost: 12, where: 'out', r: 0.03, visitor: true, hidden: true, desc: 'Planted by Sir Pemberton: "This hollow is VERY cozy."' },
+  { id: 'skymap', name: 'Framed sky map', icon: '🗺️', cost: 16, where: 'in', r: 0.035, visitor: true, hidden: true, desc: 'Forty-one islands, and a little heart on yours.' },
+];
+for (const d of [...TRADER_DECOR, ...EXPLORER_DECOR]) if (!DECOR.some((x) => x.id === d.id)) DECOR.push(d);
 const MK = (geo, col, ol = 0.02, opts) => { const m = new THREE.Mesh(geo, toon(col, opts)); if (ol) outline(m, ol); return m; };
 const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+DECOR_BUILDERS.explorertent = (g) => {
+  const t = at(MK(new THREE.ConeGeometry(0.6, 0.8, 4), '#ffe0a0', 0.02), 0, 0.4, 0); t.rotation.y = Math.PI / 4; g.add(t);
+  for (let i = 0; i < 4; i++) { const st = at(MK(new THREE.ConeGeometry(0.605, 0.8, 4, 1, true, i * Math.PI / 2, 0.35), '#ff8fa8', 0), 0, 0.4, 0); st.rotation.y = Math.PI / 4; g.add(st); }
+  g.add(at(MK(new THREE.PlaneGeometry(0.3, 0.45), '#7a3f62', 0), 0, 0.23, 0.31)).rotation.x = -0.45;
+  g.add(at(MK(new THREE.CylinderGeometry(0.015, 0.015, 0.35, 4), '#8a5f4e', 0), 0, 0.95, 0)); g.add(at(MK(new THREE.BoxGeometry(0.18, 0.1, 0.01), '#9fe3c8', 0.004), 0.09, 1.07, 0));
+};
+DECOR_BUILDERS.isleflag = (g, u) => {
+  g.add(at(MK(new THREE.CylinderGeometry(0.03, 0.035, 1.4, 6), '#c9c1d6', 0.01), 0, 0.7, 0)); g.add(at(MK(new THREE.SphereGeometry(0.05, 8, 6), '#ffcf4a', 0.006), 0, 1.42, 0));
+  const f = new THREE.Group(); f.position.set(0, 1.25, 0); g.add(f); u.sway?.push?.(f);
+  const cloth = at(MK(new THREE.BoxGeometry(0.5, 0.32, 0.015), '#ff8fa8', 0.006), 0.26, 0, 0); f.add(cloth);
+  f.add(at(MK(new THREE.SphereGeometry(0.06, 8, 6), '#fff1dc', 0), 0.26, 0, 0.012));
+};
+DECOR_BUILDERS.skymap = (g) => {
+  g.add(at(MK(new THREE.BoxGeometry(0.6, 0.45, 0.04), '#8a5f4e', 0.01), 0, 0.55, 0)); g.add(at(MK(new THREE.BoxGeometry(0.52, 0.37, 0.01), '#f4e6c0', 0), 0, 0.55, 0.025));
+  for (let i = 0; i < 6; i++) g.add(at(MK(new THREE.CircleGeometry(0.03 + (i % 3) * 0.012, 8), i === 3 ? '#ff8fa8' : '#9fd8a8', 0), rand(-0.2, 0.2), 0.55 + rand(-0.13, 0.13), 0.032));
+  g.add(at(MK(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 4), '#8a5f4e', 0), 0, 0.25, -0.05));
+};
 DECOR_BUILDERS.shipbottle = (g) => {
   const glass = at(new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.4, 6, 12), new THREE.MeshBasicMaterial({ color: '#dff4ff', transparent: true, opacity: 0.35, depthWrite: false })), 0, 0.2, 0); glass.rotation.z = Math.PI / 2; g.add(glass);
   g.add(at(MK(new THREE.BoxGeometry(0.3, 0.06, 0.1), '#c98f6a', 0.008), 0, 0.15, 0)); g.add(at(MK(new THREE.ConeGeometry(0.07, 0.15, 3), '#fff6ea', 0.006), 0, 0.26, 0));
@@ -112,6 +136,18 @@ export const VISITORS = [
     body: '#ffe39b', belly: '#fff6c0', ear: 'star', hat: 'none', prop: 'none',
     when: (v) => (v.g.save.data.depth?.meteors || 0) >= 1 && (v.d.lastMeteorSeen !== (v.g.save.data.depth?.meteors || 0)), whenText: 'Watch a meteor shower',
     lines: { hello: ['oof! i fell. i\'m okay! i\'m a star, we bounce.', 'hello! sorry about the crater. it\'s a small one.', 'i slipped off the sky while i was waving at you.'], idle: ['it\'s much louder down here. in a nice way.', 'i can grant one wish before i float back up. just one!', 'do you think the moon noticed i\'m gone?', 'everything down here is so soft.'], buy: ['your wish is granted! twinkle!', 'there! that\'s the best wish i\'ve granted all year.'], bye: ['i\'m getting floaty... time to go back up! bye bye!', 'look up tonight! i\'ll be the one winking.'] } },
+  { id: 'nutmeg', name: 'Nutmeg', icon: '🐿️', how: 'cart', role: 'market', rare: 0.45, kind: 'a travelling squirrel merchant with a striped market stall',
+    body: '#c98f6a', belly: '#fff1dc', ear: 'tufts', hat: 'straw', prop: 'satchel',
+    when: () => true, whenText: 'Comes by now and then',
+    lines: { hello: ['market day! market day! help me set up, would you?', 'hello hello! i\'ve brought the stall. and the acorns. mostly the stall.', 'fresh stock, fresh from very far away!'], idle: ['mind the awning, it flaps.', 'the stall folds up into a very small bag. it took me years to learn.', 'my pick of the day is only here while i am!', 'i travel the sky selling shiny things, but i always come back here.'], buy: ['lovely! wrapped with a bow.', 'a fine pick, dear.'], bye: ['time to pack up the stall! i\'ll be back, i always am.', 'off to the next island! keep saving those shards.'] } },
+  { id: 'pemberton', name: 'Sir Pemberton', icon: '🐧', how: 'airship', role: 'souvenir', kind: 'a very small penguin explorer with a very big map',
+    body: '#3f3a5e', belly: '#fff6ea', ear: 'none', hat: 'pith', prop: 'map',
+    when: (v) => !!v.d.built.dock, whenText: 'Build the sky dock',
+    lines: { hello: ['what ho, hollow! sir pemberton, explorer, at your service.', 'land ahoy! well. island ahoy. a floaty one!', 'i\'ve mapped forty-one islands. yours is the cosiest.'], idle: ['i once found an island made entirely of pillows. we don\'t talk about the pillow wars.', 'every map needs a little drawing of a snack.', 'a good explorer always packs a spare sock.', 'i do love a deck. decks are where adventures start.'], buy: ['a fine souvenir! from the far side of the sky.', 'splendid choice. that one has a story.'], bye: ['adventure calls! and so does the captain. toodle-oo!', 'onwards! there\'s a blank bit on my map that needs me.'] } },
+  { id: 'biscuit', name: 'Biscuit', icon: '🐶', how: 'airship', role: 'tour', kind: 'a sky-touring corgi with a camera and a lot of enthusiasm',
+    body: '#f0a860', belly: '#fff6ea', ear: 'fox', hat: 'beret', prop: 'camera',
+    when: (v) => !!v.d.built.dock && (v.d.visits || 0) >= 1, whenText: 'Build the sky dock and welcome one visitor',
+    lines: { hello: ['woof! hello! is this the famous hollow? it is! i\'m so excited!', 'i read about you in the sky guide! five stars! well, i gave it five stars.', 'hi hi hi! can i take a picture? i\'m going to take a picture.'], idle: ['*click* that one\'s going on my wall.', 'everyone here is so cute. it\'s a lot. in a good way.', 'my tail has been wagging since the airship landed.', 'do you think they\'d sign my guidebook?'], buy: ['yay! thank you! *tail wags*', 'best. visit. ever.'], bye: ['the airship\'s calling! i\'ll tell everyone about you!', 'bye bye! i got so many pictures!'] } },
 ];
 export const VISITOR_BY = Object.fromEntries(VISITORS.map((v) => [v.id, v]));
 
@@ -144,6 +180,11 @@ export function buildVisitor(V) {
   else if (H === 'straw') { head.add(at(MK(new THREE.CylinderGeometry(0.5, 0.5, 0.03, 16), '#e8c870', 0.01), 0, 0.3, 0)); head.add(at(MK(new THREE.CylinderGeometry(0.22, 0.26, 0.15, 12), '#e8c870'), 0, 0.37, 0)); }
   else if (H === 'feather') { head.add(at(MK(new THREE.CylinderGeometry(0.25, 0.32, 0.14, 12), '#6f4a8e'), 0, 0.33, 0)); const f = at(MK(new THREE.ConeGeometry(0.05, 0.4, 6), '#9fe3c8', 0.01), 0.2, 0.5, -0.05); f.rotation.z = -0.6; head.add(f); }
   else if (H === 'bonnet') { head.add(at(MK(new THREE.SphereGeometry(0.4, 14, 10, 0, TAU, 0, Math.PI / 2.4), '#ffd0e0'), 0, 0.04, -0.05)); head.add(at(MK(new THREE.TorusGeometry(0.06, 0.02, 6, 10), '#ff8fa8', 0.006), 0.25, -0.15, 0.22)); for (let i = 0; i < 10; i++) { const a = rand(-2.4, 2.4); const q = at(MK(new THREE.ConeGeometry(0.04, 0.16, 5), '#8a6a5a', 0), Math.sin(a) * 0.3, rand(-0.25, 0.1), -0.3 + Math.cos(a) * 0.05); q.rotation.x = -1.6; g.add(q); q.position.y += 0.6; } }
+  else if (H === 'pith') { head.add(at(MK(new THREE.SphereGeometry(0.3, 12, 8, 0, TAU, 0, Math.PI / 2), '#e8d8a8'), 0, 0.2, 0)); head.add(at(MK(new THREE.CylinderGeometry(0.42, 0.42, 0.025, 14), '#d8c890', 0.008), 0, 0.2, 0)); head.add(at(MK(new THREE.CylinderGeometry(0.31, 0.31, 0.04, 14), '#8a5f4e', 0), 0, 0.23, 0)); }
+  else if (H === 'beret') { const b = at(MK(new THREE.SphereGeometry(0.3, 12, 8), '#ff8fa8'), 0.04, 0.3, 0); b.scale.set(1.1, 0.35, 1.1); b.rotation.z = -0.25; head.add(b); head.add(at(MK(new THREE.SphereGeometry(0.03, 6, 5), '#ff8fa8', 0), 0.06, 0.42, 0)); }
+  if (V.id === 'pemberton') { for (const s of [-1, 1]) { const w = at(MK(new THREE.SphereGeometry(0.14, 8, 6), V.body, 0.015), s * 0.4, 0.45, 0); w.scale.set(0.4, 1.2, 0.8); w.rotation.z = s * 0.3; g.add(w); } head.add(at(MK(new THREE.ConeGeometry(0.06, 0.14, 6), '#ffb34a', 0.008), 0, -0.04, 0.36)).rotation.x = Math.PI / 2; }
+  if (V.id === 'nutmeg') { const tail = at(MK(new THREE.SphereGeometry(0.3, 10, 8), '#d9a07a', 0.02), 0, 0.75, -0.42); tail.scale.set(0.8, 1.5, 0.8); g.add(tail); u.tail = tail; }
+  if (V.id === 'biscuit') { const tail = at(MK(new THREE.SphereGeometry(0.1, 8, 6), V.body, 0.012), 0, 0.4, -0.42); g.add(tail); u.tail = tail; }
   // wings
   if (V.wings) for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.45, 14), new THREE.MeshBasicMaterial({ color: V.wings, transparent: true, opacity: 0.75, side: THREE.DoubleSide })); const piv = new THREE.Group(); piv.position.set(s * 0.15, 0.6, -0.25); w.position.set(s * 0.4, 0.1, 0); piv.add(w); g.add(piv); u.wings.push([piv, s]); }
   // props
@@ -157,22 +198,32 @@ export function buildVisitor(V) {
   else if (P === 'crook') { const c = at(MK(new THREE.CylinderGeometry(0.025, 0.025, 1.0, 6), '#c98f6a', 0.01), 0, 0.2, 0); arm.add(c); arm.add(at(MK(new THREE.TorusGeometry(0.1, 0.025, 6, 10, Math.PI), '#c98f6a', 0.01), -0.1, 0.7, 0)); }
   else if (P === 'lantern') { arm.add(at(MK(new THREE.CylinderGeometry(0.08, 0.1, 0.18, 6), '#ffe39b', 0.01, { emissive: '#ffcf6b', emissiveIntensity: 0.7 }), 0, 0, 0)); }
   else if (P === 'lute') { const l = at(MK(new THREE.SphereGeometry(0.14, 10, 8), '#c98f6a', 0.01), -0.3, 0, 0.12); l.scale.z = 0.5; arm.add(l); arm.add(at(MK(new THREE.BoxGeometry(0.05, 0.35, 0.03), '#8a5f4e', 0.006), -0.15, 0.12, 0.12)).rotation.z = -0.9; }
+  else if (P === 'map') { const m = at(MK(new THREE.BoxGeometry(0.34, 0.26, 0.015), '#f4e6c0', 0.006), -0.05, 0.05, 0.12); m.rotation.x = -0.5; arm.add(m); m.add(at(MK(new THREE.CircleGeometry(0.03, 8), '#ff8fa8', 0), 0.05, 0.03, 0.01)); }
+  else if (P === 'camera') { arm.add(at(MK(new THREE.BoxGeometry(0.2, 0.14, 0.1), '#3f3a5e', 0.008), -0.12, 0.02, 0.12)); arm.add(at(MK(new THREE.CylinderGeometry(0.045, 0.05, 0.06, 10), '#c9c1d6', 0.005), -0.12, 0.02, 0.19)).rotation.x = Math.PI / 2; }
   else if (P === 'pie') { arm.add(at(MK(new THREE.CylinderGeometry(0.15, 0.12, 0.07, 12), '#e8b870', 0.01), -0.1, 0, 0.05)); }
   if (V.id === 'stella') { const glow = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffe39b', transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })); glow.position.y = 0.7; g.add(glow); }
   if (V.id === 'lumen') { const glow = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff1a0', transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false })); glow.position.y = 0.6; g.add(glow); }
   g.scale.setScalar(0.95);
   return { g, u };
 }
-function buildVehicle(how) {
+function buildVehicle(how, captain = false) {
   const g = new THREE.Group();
   if (how === 'airship') {
     const env = at(MK(new THREE.SphereGeometry(1.3, 18, 12), '#ff8fa8', 0.04), 0, 2.6, 0); env.scale.set(1.7, 0.85, 0.85); g.add(env);
     for (let i = 0; i < 4; i++) { const s = at(MK(new THREE.TorusGeometry(0.75 - Math.abs(i - 1.5) * 0.14, 0.04, 6, 20), '#fff1dc', 0), -1.2 + i * 0.8, 2.6, 0); s.rotation.y = Math.PI / 2; g.add(s); }
-    g.add(at(MK(new THREE.BoxGeometry(1.6, 0.5, 0.8), '#c98f6a', 0.03), 0, 1.15, 0));
+    // an open gondola: a floor and low rails, so passengers can be seen standing in it
+    g.add(at(MK(new THREE.BoxGeometry(1.7, 0.1, 0.9), '#c98f6a', 0.03), 0, 0.93, 0));
+    for (const z of [-0.43, 0.43]) g.add(at(MK(new THREE.BoxGeometry(1.7, 0.26, 0.05), '#b57a5a', 0.015), 0, 1.1, z));
+    for (const x of [-0.83, 0.83]) g.add(at(MK(new THREE.BoxGeometry(0.05, 0.26, 0.9), '#b57a5a', 0.015), x, 1.1, 0));
+    g.add(at(MK(new THREE.CylinderGeometry(0.5, 0.42, 0.25, 12, 1, false, 0, Math.PI), '#b57a5a', 0.02), 0, 0.82, 0)).rotation.z = Math.PI;
+    const wheel = at(MK(new THREE.TorusGeometry(0.14, 0.025, 6, 12), '#8a5f4e', 0.006), 0.6, 1.32, -0.2); wheel.rotation.y = Math.PI / 2; g.add(wheel); g.userData.wheel = wheel;
+    for (const x of [-0.6, 0.6]) g.add(at(MK(new THREE.SphereGeometry(0.08, 8, 6), '#fff1b8', 0.006, { emissive: '#ffcf6b', emissiveIntensity: 0.6 }), x, 1.32, 0.43));
     for (const s of [-1, 1]) g.add(at(MK(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 4), '#8a5f4e', 0), s * 0.6, 1.8, 0));
     const fin = at(MK(new THREE.BoxGeometry(0.6, 0.6, 0.05), '#9fe3c8', 0.02), -2.1, 2.7, 0); g.add(fin);
     const prop = new THREE.Group(); prop.position.set(-2.4, 2.6, 0); g.add(prop); g.userData.prop = prop;
     for (let i = 0; i < 3; i++) { const b = at(MK(new THREE.BoxGeometry(0.06, 0.7, 0.12), '#ffcf4a', 0.01), 0, 0.35, 0); const p = new THREE.Group(); p.rotation.x = (i / 3) * TAU; p.add(b); prop.add(p); }
+    // ferrying someone else? Captain Marigold waves from the wheel
+    if (captain) { const { g: cap } = buildVisitor(VISITOR_BY.marigold); cap.scale.setScalar(0.6); cap.position.set(0.62, 0.98, -0.12); cap.rotation.y = -Math.PI / 2; g.add(cap); g.userData.captain = cap; }
   } else if (how === 'boat') {
     const hull = at(MK(new THREE.CylinderGeometry(0.75, 0.5, 0.45, 12, 1, false, 0, Math.PI), '#c98f6a', 0.03), 0, 0.25, 0); hull.rotation.z = Math.PI; hull.rotation.y = Math.PI / 2; hull.scale.x = 1.6; g.add(hull);
     g.add(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 6), '#8a5f4e', 0.01), 0, 1.1, 0)); const sail = at(MK(new THREE.ConeGeometry(0.6, 1.2, 3), '#fff6ea', 0.015), 0.25, 1.15, 0); sail.rotation.y = Math.PI / 2; sail.scale.z = 0.08; g.add(sail);
@@ -187,14 +238,44 @@ function buildVehicle(how) {
   }
   return g;
 }
+// The sky dock runs along local +z (out over the edge). Deck top at DECK_Y; the gangplank slides out at the end.
+const DECK_Y = 0.16, DECK_IN = -0.9, DECK_OUT = 3.2;
 function buildDock() {
-  const g = new THREE.Group();
-  g.add(at(MK(new THREE.BoxGeometry(1.0, 0.12, 2.4), '#c98f6a', 0.02), 0, 0.06, -0.2));
-  for (const [x, z] of [[-0.45, 0.9], [0.45, 0.9], [-0.45, -1.3], [0.45, -1.3]]) g.add(at(MK(new THREE.CylinderGeometry(0.06, 0.07, 0.9, 6), '#8a5f4e', 0.012), x, 0.4, z));
-  const mast = at(MK(new THREE.CylinderGeometry(0.06, 0.07, 2.4, 6), '#8a5f4e', 0.012), 0.45, 1.2, 0.9); g.add(mast);
-  const flag = at(MK(new THREE.BoxGeometry(0.5, 0.3, 0.02), '#ff8fa8', 0.008), 0.72, 2.2, 0.9); g.add(flag); g.userData.flag = flag;
-  const lamp = at(MK(new THREE.SphereGeometry(0.12, 10, 8), '#fff1b8', 0.01, { emissive: '#ffcf6b', emissiveIntensity: 0.5 }), -0.45, 0.95, 0.9); g.add(lamp);
-  g.add(at(MK(new THREE.TorusGeometry(0.25, 0.06, 6, 14), '#fff6ea', 0.01), 0.55, 0.4, 0.92)).rotation.y = Math.PI / 2;
+  const g = new THREE.Group(), wood = '#c98f6a', dark = '#8a5f4e', len = DECK_OUT - DECK_IN, mid = (DECK_OUT + DECK_IN) / 2;
+  // planks
+  for (let i = 0; i < 14; i++) { const z = DECK_IN + (i + 0.5) * (len / 14); g.add(at(MK(new THREE.BoxGeometry(1.4, 0.08, len / 14 - 0.03), i % 2 ? wood : '#d49a74', i === 0 ? 0.015 : 0), 0, DECK_Y - 0.04, z)); }
+  g.add(at(MK(new THREE.BoxGeometry(1.5, 0.08, len), dark, 0.02), 0, DECK_Y - 0.11, mid));
+  // posts, rails, struts underneath reaching back to the cliff
+  for (const x of [-0.68, 0.68]) {
+    for (let k = 0; k <= 5; k++) { const z = DECK_IN + 0.3 + k * (len - 0.4) / 5; g.add(at(MK(new THREE.CylinderGeometry(0.045, 0.05, 0.5, 6), dark, 0.01), x, DECK_Y + 0.25, z)); }
+    g.add(at(MK(new THREE.BoxGeometry(0.06, 0.06, len - 0.3), wood, 0.01), x, DECK_Y + 0.48, mid + 0.1));
+    g.add(at(MK(new THREE.BoxGeometry(0.04, 0.04, len - 0.3), wood, 0), x, DECK_Y + 0.26, mid + 0.1));
+    const st = at(MK(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), dark, 0.012), x * 0.8, -0.85, 1.6); st.rotation.x = -0.85; g.add(st);
+    g.add(at(MK(new THREE.CylinderGeometry(0.07, 0.05, 1.3, 6), dark, 0.012), x * 0.9, -0.55, DECK_OUT - 0.2));
+  }
+  // lantern posts at the far end
+  for (const x of [-0.68, 0.68]) {
+    g.add(at(MK(new THREE.CylinderGeometry(0.04, 0.05, 1.1, 6), dark, 0.01), x, DECK_Y + 0.55, DECK_OUT - 0.1));
+    g.add(at(MK(new THREE.SphereGeometry(0.12, 10, 8), '#fff1b8', 0.01, { emissive: '#ffcf6b', emissiveIntensity: 0.65 }), x, DECK_Y + 1.15, DECK_OUT - 0.1));
+    g.add(at(MK(new THREE.ConeGeometry(0.15, 0.12, 6), '#7a3f62', 0.006), x, DECK_Y + 1.3, DECK_OUT - 0.1));
+  }
+  // mooring bollards and a coil of rope
+  for (const x of [-0.45, 0.45]) g.add(at(MK(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 8), '#6f5a6a', 0.01), x, DECK_Y + 0.11, DECK_OUT - 0.4));
+  g.add(at(MK(new THREE.TorusGeometry(0.16, 0.05, 6, 14), '#fff1dc', 0.008), -0.35, DECK_Y + 0.04, DECK_IN + 0.6)).rotation.x = Math.PI / 2;
+  // a windsock mast with a waving flag
+  const mast = at(MK(new THREE.CylinderGeometry(0.05, 0.06, 2.2, 6), dark, 0.012), 0.68, DECK_Y + 1.1, DECK_IN + 0.3); g.add(mast);
+  const flag = at(MK(new THREE.ConeGeometry(0.14, 0.6, 8, 1, true), '#ff8fa8', 0.006), 0.68, DECK_Y + 2.0, DECK_IN + 0.3); flag.rotation.z = Math.PI / 2; flag.position.x += 0.3; g.add(flag); g.userData.flag = flag;
+  // a little sign: "Sky Dock"
+  const sc = document.createElement('canvas'); sc.width = 256; sc.height = 96; const x = sc.getContext('2d');
+  x.fillStyle = '#fff6ea'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#7a3f62'; x.font = '700 40px Fredoka, Nunito, system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Sky Dock', 128, 50);
+  const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace;
+  g.add(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 6), dark, 0.01), -0.85, 0.5, DECK_IN + 0.2));
+  const board = at(new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.26), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })), -0.85, 0.9, DECK_IN + 0.2); board.rotation.y = Math.PI; g.add(board);
+  // the gangplank: slides out to meet a moored airship
+  const plank = new THREE.Group(); plank.position.set(0, DECK_Y - 0.03, DECK_OUT); g.add(plank); g.userData.plank = plank;
+  plank.add(at(MK(new THREE.BoxGeometry(0.6, 0.05, 1.0), '#d49a74', 0.01), 0, 0, 0.5));
+  for (const x2 of [-0.3, 0.3]) plank.add(at(MK(new THREE.BoxGeometry(0.03, 0.03, 1.0), dark, 0), x2, 0.2, 0.5));
+  plank.scale.z = 0.01; plank.visible = false;
   return g;
 }
 function buildPortal() {
@@ -239,6 +320,12 @@ export class Visitors {
     }, { capture: true });
   }
 
+  /** World-space geometry of the sky dock: outward direction, side, deck ends, where the airship moors. */
+  dockGeo() {
+    const r = Math.hypot(DOCK.x, DOCK.y), o = { x: DOCK.x / r, y: DOCK.y / r }, s = { x: -o.y, y: o.x }, S = 0.085;   // 0.85 struct scale / W
+    const P = (k) => ({ x: DOCK.x + o.x * k * S, y: DOCK.y + o.y * k * S });
+    return { o, s, inner: P(DECK_IN + 0.2), end: P(DECK_OUT - 0.25), moor: P(DECK_OUT + 1.0 + 0.5), deckZ: DECK_Y * S, rot: Math.atan2(o.x, o.y) };
+  }
   // ---------- structures ----------
   canBuild(k) { const g = this.g; if (k === 'dock') return !!g.home?.d.bridge; if (k === 'portal') return (g.save.data.magic?.casts || 0) >= 10; return false; }
   buildText(k) { return k === 'dock' ? 'Build the bridge to the home island first' : 'Your friends need to cast 10 spells first'; }
@@ -255,6 +342,7 @@ export class Visitors {
   buildStruct(k, fanfare = false) {
     const g = this.g, S = k === 'dock' ? DOCK : PORTAL, obj = k === 'dock' ? buildDock() : buildPortal();
     obj.position.set(S.x * W, 0, S.y * W); obj.rotation.y = Math.atan2(S.x, S.y) + (k === 'dock' ? 0 : Math.PI);
+    obj.traverse((m) => { if (m.isMesh) m.userData.noPick = true; });
     obj.scale.setScalar(0.85);
     g.renderer.scene.add(obj); this.structs[k] = obj;
     if (fanfare) { g.particles.burst('confetti', S.x, S.y, 0.2, 20); g.audio.sfx('chime', { pitch: 1.2 }); }
@@ -270,7 +358,7 @@ export class Visitors {
     const pool = VISITORS.filter((v) => v.id !== this.d.lastId && this.eligible(v));
     if (!pool.length || !chance(0.5)) return;
     // the ones you have never met come a little more often
-    const w = pool.map((v) => (this.d.met[v.id] ? 1 : 2.5));
+    const w = pool.map((v) => (this.d.met[v.id] ? 1 : 2.5) * (v.rare || 1));
     let r = Math.random() * w.reduce((a, b) => a + b, 0), V = pool[0];
     for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) { V = pool[i]; break; } }
     this.arrive(V);
@@ -279,21 +367,22 @@ export class Visitors {
   // ---------- arrive / stay / leave ----------
   arrive(V) {
     const g = this.g; if (this.cur) return;
+    if (V.how === 'cart') V = { ...V, how: this.d.built.dock ? 'airship' : 'walk' };
     const { g: model, u } = buildVisitor(V);
     g.renderer.scene.add(model);
     const c = { visitor: true, name: V.name, x: 0, y: 0, z: 0, headHeight: 0.13, look: { voice: 0.9 + (hashStr(V.id) % 30) / 100 } };
-    const veh = buildVehicle(V.how); if (veh.children.length) g.renderer.scene.add(veh); else veh.visible = false;
+    const veh = buildVehicle(V.how, V.how === 'airship' && V.id !== 'marigold'); if (veh.children.length) g.renderer.scene.add(veh); else veh.visible = false;
     const land = this.landing(V);
-    this.cur = { V, c, model, u, veh, phase: 'in', t: 0, land, stayT: rand(150, 220), said: 0, chatT: rand(10, 18) };
+    this.cur = { V, c, model, u, veh, phase: 'in', t: 0, land, stayT: V.role === 'market' ? rand(260, 340) : rand(170, 240), said: 0, chatT: rand(10, 18) };
     this.d.visits++; this.d.lastId = V.id;
     if (V.id === 'stella') this.d.lastMeteorSeen = g.save.data.depth?.meteors || 0;
     const first = !this.d.met[V.id]; this.d.met[V.id] ||= Date.now();
-    g.ui.toast(`${V.icon} ${first ? 'Someone new is coming' : V.name + ' is coming'}… ${{ airship: 'an airship on the horizon!', portal: 'the portal is humming!', burrow: 'the ground is wiggling!', boat: 'a little sail in the clouds!', cloud: 'a fluffy cloud is drifting down!', flutter: 'a soft glow in the dark!', walk: 'footsteps on the bridge!', balloon: 'a balloon in the sky!', fall: 'a falling star!' }[V.how]}`, { icon: '🎈', ms: 3800 });
+    g.ui.toast(`${V.icon} ${first ? 'Someone new is coming' : V.name + ' is coming'}… ${{ airship: 'an airship on the horizon!', cart: 'a little cart on the bridge!', portal: 'the portal is humming!', burrow: 'the ground is wiggling!', boat: 'a little sail in the clouds!', cloud: 'a fluffy cloud is drifting down!', flutter: 'a soft glow in the dark!', walk: 'footsteps on the bridge!', balloon: 'a balloon in the sky!', fall: 'a falling star!' }[V.how]}`, { icon: '🎈', ms: 3800 });
     g.save.markDirty?.();
     this.placeAt(this.cur, 0);
   }
   landing(V) {
-    if (V.how === 'airship') return { x: DOCK.x * 0.82, y: DOCK.y * 0.82 };
+    if (V.how === 'airship') { const D = this.dockGeo(); return { x: D.moor.x, y: D.moor.y }; }
     if (V.how === 'portal') return { x: PORTAL.x * 0.85, y: PORTAL.y * 0.85 };
     if (V.how === 'walk') { const H = this.g.home; return H?.d.bridge ? { x: -0.45, y: -0.65 } : { x: 0.6, y: -0.3 }; }
     if (V.how === 'boat') return { x: -0.72, y: 0.1 };
@@ -305,7 +394,13 @@ export class Visitors {
     let x = land.x, y = land.y, z = 0, vis = true, vx = land.x, vy = land.y, vz = 0, vrot = 0;
     const far = (dx, dy, h) => { vx = land.x + dx * (1 - e); vy = land.y + dy * (1 - e); vz = h * (1 - e); };
     switch (V.how) {
-      case 'airship': far(-3.5, 2.8, 2.5); vx = DOCK.x * 1.25 + (vx - land.x); vy = DOCK.y * 1.25 + (vy - land.y); vz += 0.08; x = vx; y = vy; z = vz + 0.12; vrot = Math.atan2(-2.8, 3.5); if (k >= 1) { x = land.x; y = land.y; z = 0; } break;
+      case 'airship': {
+        // sails in along its long side, settles beside the end of the deck; leaves the other way
+        const D = this.dockGeo(), side = C.phase === 'out' ? -1 : 1, f = 1 - e;
+        vx = D.moor.x + (D.s.x * 2.6 * side + D.o.x * 0.9) * f; vy = D.moor.y + (D.s.y * 2.6 * side + D.o.y * 0.9) * f;
+        vz = D.deckZ - 0.058 + 0.9 * f * f + Math.sin((C.t || 0) * 1.6) * 0.004; vrot = D.rot + Math.sin(f * 3) * 0.15 * f;
+        x = vx - D.o.x * 0.012; y = vy - D.o.y * 0.012; z = vz + 0.058; break;
+      }
       case 'portal': vis = k > 0.6; x = PORTAL.x; y = PORTAL.y + 0.02; model.scale.setScalar(0.95 * clamp((k - 0.6) / 0.4)); if (k >= 1) { x = land.x; y = land.y; model.scale.setScalar(0.95); } break;
       case 'burrow': z = -0.14 * (1 - e); break;
       case 'boat': far(-2.6, 1.2, 0.3); x = vx; y = vy; z = vz + 0.02; vrot = Math.PI / 2; break;
@@ -318,7 +413,7 @@ export class Visitors {
     model.visible = vis;
     c.x = x; c.y = y; c.z = z; c.headHeight = z + 0.13;
     model.position.set(x * W, z * W, y * W);
-    if (veh.visible) { veh.position.set(vx * W, vz * W, vy * W); veh.rotation.y = vrot; veh.scale.setScalar(V.how === 'airship' ? 0.6 : V.how === 'balloon' ? 0.55 : 0.5); }
+    if (veh.visible) { veh.position.set(vx * W, vz * W, vy * W); veh.rotation.y = vrot; veh.scale.setScalar(V.how === 'airship' ? 0.6 : V.how === 'balloon' ? 0.55 : 0.5); C.vz = vz; }
   }
   say(kind, emotion = 'happy') { const C = this.cur; if (!C) return; const t = pick(C.V.lines[kind] || C.V.lines.idle); this.g.speech.say(C.c, t, emotion, { hold: 3.2 }); }
   update(dt) {
@@ -327,6 +422,7 @@ export class Visitors {
     for (const k in this.structs) {
       const s = this.structs[k];
       if (k === 'dock' && s.userData.flag) s.userData.flag.rotation.y = Math.sin(this.t * 3) * 0.3;
+      if (k === 'dock' && s.userData.plank) { const pl = s.userData.plank, want = this.cur?.plank ? 1 : 0; pl.scale.z += (want - pl.scale.z) * Math.min(1, dt * 3); pl.visible = pl.scale.z > 0.03; }
       if (k === 'portal') { const on = this.cur && this.cur.V.how === 'portal' && this.cur.phase !== 'stay' ? 1 : 0.15; const sw = s.userData.swirl, inn = s.userData.inner; sw.material.opacity += (on * 0.8 - sw.material.opacity) * Math.min(1, dt * 3); inn.material.opacity = sw.material.opacity * 0.8; inn.rotation.z -= dt * (1 + on * 5); }
     }
     const C = this.cur; if (!C) return;
@@ -339,8 +435,13 @@ export class Visitors {
     for (const [w, s] of u.wings) w.rotation.y = s * (0.3 + Math.sin(C.t * 12) * 0.5);
     if (u.juggle) u.juggle.position.y = 0.25 + Math.abs(Math.sin(C.t * 4)) * 0.4;
     if (C.veh.userData.prop) C.veh.userData.prop.rotation.x += dt * 12;
+    if (C.veh.userData.captain) C.veh.userData.captain.rotation.z = Math.sin(C.t * 3) * 0.08;
+    if (C.veh.userData.wheel) C.veh.userData.wheel.rotation.x = Math.sin(C.t * 0.7) * 0.6;
+    if (V.how === 'airship' && C.phase !== 'in' && C.phase !== 'out' && C.veh.visible) C.veh.position.y = (C.vz ?? 0) * W + Math.sin(this.t * 1.6) * 0.04;
+    if (u.tail) u.tail.rotation.x = Math.sin(C.t * (V.id === 'biscuit' ? 14 : 2.6)) * (V.id === 'biscuit' ? 0.5 : 0.2);
+    if (C.danceT > 0) { C.danceT -= dt; model.position.y += Math.abs(Math.sin(C.t * 9)) * 0.1; model.rotation.y += dt * 4; }
     if (C.phase === 'in') {
-      const dur = { portal: 2.4, burrow: 2.2, fall: 2.0 }[V.how] || 5;
+      const dur = { portal: 2.4, burrow: 2.2, fall: 2.0, airship: 6.5 }[V.how] || 5;
       const k = Math.min(1, C.t / dur); this.placeAt(C, k);
       if (V.how === 'burrow' && chance(dt * 12)) g.particles.burst('dust', C.land.x, C.land.y, 0.01, 2, { speed: 0.2, lift: 0.3, life: 0.6 });
       if (V.how === 'fall' && chance(dt * 30)) g.particles.spawn('sparkle', C.c.x, C.c.y, C.c.z + 0.05, { vz: 0.1, vx: 0, vy: 0, life: 0.8, size: 0.03, color: '#ffe39b' });
@@ -350,34 +451,97 @@ export class Visitors {
         if (V.how === 'fall') { g.particles.burst('star', C.land.x, C.land.y, 0.02, 14, {}); g.audio.sfx('pop'); }
         if (V.how === 'portal') { g.particles.burst('sparkle', C.c.x, C.c.y, 0.1, 18, { color: '#c9b0f0' }); g.audio.sfx('poof'); }
         if (V.how === 'burrow') g.audio.sfx('pop', { pitch: 0.7 });
+        if (V.how === 'airship') {
+          // moored: the gangplank slides out and they walk down it, along the deck and onto the island
+          const D = this.dockGeo(); C.path = [{ x: D.end.x, y: D.end.y, z: D.deckZ }, { x: D.inner.x, y: D.inner.y, z: D.deckZ }];
+          C.plank = 1; C.wait = 1.0; g.audio.sfx('boing', { pitch: 0.6 });
+          g.particles.burst('sparkle', D.end.x, D.end.y, D.deckZ + 0.03, 6, { color: '#fff1dc' });
+        }
         this.say('hello', 'joy');
         this.greetFriends();
       }
     } else if (C.phase === 'walk') {
-      const tx = STAND.x + (V.how === 'walk' ? -0.1 : 0), ty = STAND.y, dx = tx - C.c.x, dy = ty - C.c.y, d = Math.hypot(dx, dy);
-      C.walking = d > 0.02;
-      if (C.walking) { const s = Math.min(d, dt * 0.16); C.c.x += (dx / d) * s; C.c.y += (dy / d) * s; model.rotation.y = Math.atan2(dx, dy); }
-      model.position.x = C.c.x * W; model.position.z = C.c.y * W;
-      if (!C.walking || C.t > 14) { C.phase = 'stay'; C.t = 0; C.walking = false; this.talkBtn.textContent = `${V.icon} Visit ${V.name}`; this.talkBtn.classList.remove('hidden'); }
+      if ((C.wait -= dt) > 0) return;
+      const fin = this.destOf(C);
+      if (this.walkPath(C, dt, fin, 0.16) || C.t > 30) {
+        C.phase = 'stay'; C.t = 0; C.walking = false; C.roamT = rand(8, 14);
+        if (V.role === 'market') this.openStall(true);
+        this.talkBtn.textContent = V.role === 'market' ? `${V.icon} Visit Nutmeg's stall` : `${V.icon} Visit ${V.name}`; this.talkBtn.classList.remove('hidden');
+      }
     } else if (C.phase === 'stay') {
-      // face the camera (towards +z), turn towards a talking friend now and then
-      model.rotation.y += (0 - model.rotation.y) * Math.min(1, dt * 2);
-      if ((C.chatT -= dt) <= 0) { C.chatT = rand(14, 24); this.chatter(); }
+      if ((C.chatT -= dt) <= 0) { C.chatT = rand(14, 24); if (!C.goal) this.chatter(); }
       if (V.id === 'lumen' && chance(dt * 2)) g.particles.spawn('sparkle', C.c.x + rand(-0.1, 0.1), C.c.y + rand(-0.05, 0.05), rand(0.05, 0.2), { vz: 0.05, vx: 0, vy: 0, life: 1.4, size: 0.02, color: '#fff1a0' });
       if (V.id === 'nimbus' && chance(dt * 3)) g.particles.spawn('ripple', C.c.x + rand(-0.15, 0.15), C.c.y + rand(-0.1, 0.1), 0.01, { life: 0.8, size: 0.03 });
-      if (C.t >= C.stayT && !C.shopOpen) this.leave();
+      if (V.id === 'biscuit' && chance(dt * 0.15)) { g.audio.sfx('tap', { pitch: 1.8 }); g.particles.burst('sparkle', C.c.x, C.c.y, 0.12, 4, { color: '#ffffff', speed: 0.2 }); }
+      // hang around: wander over to a friend now and then for a chat (or a friend comes over), then drift back
+      if (V.role !== 'market' && !C.shopOpen) this.roam(C, dt);
+      else model.rotation.y += (0 - model.rotation.y) * Math.min(1, dt * 2);
+      const busy = C.shopOpen || (V.role === 'market' && g.market?.modal);
+      if (C.t >= C.stayT && !busy) this.leave();
     } else if (C.phase === 'back') {
-      const tx = C.land.x, ty = C.land.y, dx = tx - C.c.x, dy = ty - C.c.y, d = Math.hypot(dx, dy);
-      C.walking = d > 0.02;
-      if (C.walking) { const s = Math.min(d, dt * 0.18); C.c.x += (dx / d) * s; C.c.y += (dy / d) * s; model.rotation.y = Math.atan2(dx, dy); model.position.x = C.c.x * W; model.position.z = C.c.y * W; }
-      if (!C.walking || C.t > 14) { C.phase = 'out'; C.t = 0; if (V.how === 'portal') g.audio.sfx('poof'); }
+      if ((C.wait -= dt) > 0) return;
+      if (this.walkPath(C, dt, C.land, 0.18) || C.t > 30) {
+        C.phase = 'out'; C.t = 0; C.walking = false;
+        if (V.how === 'portal') g.audio.sfx('poof');
+        if (V.how === 'airship') { C.plank = 0; g.audio.sfx('chime', { pitch: 0.8 }); }
+      }
     } else if (C.phase === 'out') {
-      const dur = { portal: 1.6, burrow: 1.6, fall: 2.2 }[V.how] || 5;
-      const k = 1 - Math.min(1, C.t / dur);
+      const dur = { portal: 1.6, burrow: 1.6, fall: 2.2, airship: 6.5 }[V.how] || 5;
+      const k = 1 - Math.min(1, Math.max(0, C.t - (V.how === 'airship' ? 0.8 : 0)) / dur);
       if (V.how === 'fall') { C.c.z = (1 - k) * 2.5; model.position.y = C.c.z * W; g.particles.spawn('sparkle', C.c.x, C.c.y, C.c.z, { vz: -0.1, vx: 0, vy: 0, life: 0.8, size: 0.03, color: '#ffe39b' }); }
       else this.placeAt(C, k);
       if (k <= 0) this.remove();
     }
+  }
+  /** Where a visitor heads once they've arrived: Nutmeg to her stall, everyone else to the chatting spot. */
+  destOf(C) {
+    if (C.V.role === 'market') { const S = this.g.market?.stallSpot?.() || { x: -0.6, y: 0.24 }; return { x: S.x, y: S.y }; }
+    return { x: STAND.x + (C.V.how === 'walk' ? -0.1 : 0), y: STAND.y };
+  }
+  /** Walk along C.path (deck, gangplank…) and then to fin. Returns true on arrival. */
+  walkPath(C, dt, fin, spd) {
+    const tgt = C.path?.length ? C.path[0] : fin;
+    const dx = tgt.x - C.c.x, dy = tgt.y - C.c.y, d = Math.hypot(dx, dy);
+    C.walking = d > 0.015;
+    if (C.walking) { const st = Math.min(d, dt * spd); C.c.x += (dx / d) * st; C.c.y += (dy / d) * st; C.model.rotation.y = Math.atan2(dx, dy); }
+    // on the deck/gangplank they walk at deck height; on the island, on the ground
+    const tz = tgt.z ?? (C.path?.length ? C.c.z : (Math.hypot(C.c.x, C.c.y) > Math.hypot(DOCK.x, DOCK.y) - 0.05 && C.V.how === 'airship' ? this.dockGeo().deckZ : 0));
+    C.c.z += (tz - C.c.z) * Math.min(1, dt * 6); C.c.headHeight = C.c.z + 0.13;
+    C.model.position.x = C.c.x * W; C.model.position.z = C.c.y * W;
+    if (!C.walking) { if (C.path?.length) { C.path.shift(); return false; } return true; }
+    return false;
+  }
+  /** While staying: stroll to a friend for a chat, sometimes a little dance; or a friend comes over instead. */
+  roam(C, dt) {
+    const g = this.g;
+    if (C.goal) {
+      const done = this.walkPath(C, dt, C.goal, 0.13);
+      if (done || C.goalT > 12) {
+        const f = C.goal.friend; C.goal = null; C.walking = false;
+        if (f && g.world.characters.includes(f) && !f.anim.sleeping) {
+          C.model.rotation.y = Math.atan2(f.x - C.c.x, f.y - C.c.y);
+          this.chatter(f);
+          if (chance(0.3)) g.after(4, () => { if (this.cur !== C || !g.world.characters.includes(f)) return; C.danceT = 3.5; f.dance?.(4); for (let i = 0; i < 6; i++) g.after(i * 0.5, () => g.particles.spawn('note', C.c.x, C.c.y, 0.18, { vz: 0.15, vx: rand(-0.05, 0.05), vy: 0, life: 1.2, size: 0.035, color: pick(['#ffb3c7', '#9fe3c8', '#ffe39b']) })); });
+        }
+      }
+      C.goalT = (C.goalT || 0) + dt;
+      return;
+    }
+    C.model.rotation.y += (0 - C.model.rotation.y) * Math.min(1, dt * 1.5);
+    if ((C.roamT -= dt) > 0) return;
+    C.roamT = rand(16, 26);
+    const pool = g.world.characters.filter((c) => !c.anim.sleeping && Math.hypot(c.x, c.y) < 0.95 && !c.hidden && (c.brain?.state === 'idle' || c.brain?.state === 'wander'));
+    const f = pool.length ? pick(pool) : null;
+    if (f && chance(0.6)) {
+      // the visitor walks over to them
+      const side = f.x > C.c.x ? -1 : 1;
+      C.goal = { x: clamp(f.x + side * 0.12, -0.8, 0.8), y: clamp(f.y + 0.03, -0.7, 0.75), friend: f }; C.goalT = 0;
+      f.lookAt(C.c.x, C.c.y, 3);
+    } else if (f) {
+      // or a friend wanders over to say hi
+      f.brain?.set?.('idle', 10); f.moveTo(C.c.x + rand(-0.12, 0.12), C.c.y + rand(0.06, 0.1), 0.2);
+      g.after(4.5, () => { if (this.cur === C && g.world.characters.includes(f)) { f.lookAt(C.c.x, C.c.y, 4); this.chatter(f); } });
+    } else C.goal = { x: STAND.x + rand(-0.2, 0.2), y: STAND.y + rand(-0.15, 0.1) }, C.goalT = 0;
   }
   greetFriends() {
     const g = this.g, C = this.cur;
@@ -391,10 +555,10 @@ export class Visitors {
       remember(c, { what: 'visitor:' + C.V.id, clause: `${C.V.name} came to visit the hollow`, kind: 'social', valence: 0.7 });
     }));
   }
-  chatter() {
+  chatter(friend = null) {
     const g = this.g, C = this.cur; if (!C) return;
-    if (chance(0.6)) { this.say('idle', 'content'); return; }
-    const c = pick(g.world.characters.filter((x) => !x.anim.sleeping && Math.hypot(x.x - C.c.x, x.y - C.c.y) < 0.8));
+    if (!friend && chance(0.6)) { this.say('idle', 'content'); return; }
+    const c = friend || pick(g.world.characters.filter((x) => !x.anim.sleeping && Math.hypot(x.x - C.c.x, x.y - C.c.y) < 0.8));
     if (!c) { this.say('idle'); return; }
     c.lookAt(C.c.x, C.c.y, 3);
     const l = lineFor(c, 'visitor_chat', { ...g.chat.env(c), noExtras: true, otherCharacter: C.V.name });
@@ -405,11 +569,20 @@ export class Visitors {
     const g = this.g, C = this.cur; if (!C || C.phase === 'back' || C.phase === 'out') return;
     this.talkBtn.classList.add('hidden');
     this.say('bye', 'happy');
-    C.phase = 'back'; C.t = 0;
+    C.phase = 'back'; C.t = 0; C.goal = null; C.wait = 0;
+    if (C.V.role === 'market') { this.openStall(false); C.wait = 1.2; }
+    if (C.V.how === 'airship') { const D = this.dockGeo(); C.path = [{ x: D.inner.x, y: D.inner.y, z: D.deckZ }, { x: D.end.x, y: D.end.y, z: D.deckZ }]; }
     for (const c of g.world.characters.filter((x) => !x.anim.sleeping).slice(0, 2)) g.after(1.2, () => { if (!this.cur) return; const l = lineFor(c, 'visitor_bye', { ...g.chat.env(c), noExtras: true, otherCharacter: C.V.name }); if (l?.text) g.chat.say(c, l.text, l.emotion); });
+  }
+  /** Nutmeg sets her striped stall up (or packs it away); while it's up, she's behind the counter. */
+  openStall(on) {
+    const C = this.cur; if (!C) return;
+    try { this.g.market?.setHere?.(on); } catch (e) { console.warn('visitors market', e); }
+    C.model.visible = !on;
   }
   remove() {
     const g = this.g, C = this.cur; if (!C) return;
+    if (C.V.role === 'market') try { g.market?.setHere?.(false); } catch { /* fine */ }
     g.renderer.scene.remove(C.model); if (C.veh) g.renderer.scene.remove(C.veh);
     this.talkBtn.classList.add('hidden');
     this.prevMet = C.V.id;
@@ -419,6 +592,7 @@ export class Visitors {
   // ---------- stalls ----------
   openShop() {
     const g = this.g, C = this.cur; if (!C) return;
+    if (C.V.role === 'market') { g.market?.open?.(); return; }
     const V = C.V; C.shopOpen = true; g.pocketMenu?.close?.();
     const wrap = el('div', { class: 'vis-shop' });
     let m;
@@ -493,6 +667,20 @@ export class Visitors {
       const pies = ['apple pie', 'cherry pie', 'pumpkin pie', 'blueberry muffin', 'cinnamon roll', 'cookie'];
       return el('div', { class: 'shop-grid' }, ...pies.slice(seed % 3, seed % 3 + 4).map((p) => this.card('🥧', p[0].toUpperCase() + p.slice(1), 'Fresh from the balloon oven. Enough for everyone.', 3, () => { if (!this.pay(3)) return; resolveItem(p).then((r) => { if (r?.status === 'ok') g.items.spawn(r.spec, Math.max(2, g.world.characters.length), { x: STAND.x + 0.08, y: STAND.y - 0.06 }); }).catch(() => {}); this.thanks(); render(); })));
     }
+    if (V.role === 'souvenir') {
+      const H = g.home;
+      const decor = EXPLORER_DECOR.map((d) => this.card(d.icon, d.name, d.desc, d.cost, () => { if (!H?.d.bridge) { g.ui.toast('Build the bridge first so there\'s somewhere to put it', { icon: '🌉' }); return; } if (!this.pay(d.cost)) return; H.d.owned[d.id] = (H.d.owned[d.id] || 0) + 1; g.ui.toast(`${d.icon} ${d.name} is in your 🏡 decor box`, { icon: '🐧' }); this.thanks(); g.save.markDirty?.(); render(); }));
+      const pc = this.d.bought.postcard === today;
+      return el('div', { class: 'pm-col' }, this.card('🗺️', 'Hear an adventure', 'Sir Pemberton tells everyone about a faraway island.', 0, () => { close(); this.adventure(); }),
+        this.card('🖼️', 'A postcard', 'From somewhere on his map, for your 📮 (free, once a day).', 0, () => { this.d.bought.postcard = today; this.postcard(); this.thanks(); render(); }, pc),
+        el('div', { class: 'shop-grid' }, ...decor));
+    }
+    if (V.role === 'tour') {
+      const rated = this.d.bought.rate === today;
+      return el('div', { class: 'pm-col' }, this.card('⭐', 'Rate my hollow', 'Biscuit reviews your hollow for the sky guide, and leaves a tip.', 0, () => { this.d.bought.rate = today; this.rateHollow(); render(); }, rated),
+        this.card('🎾', 'Play fetch', 'Biscuit throws a ball and everyone chases it.', 0, () => { close(); this.fetchGame(); }),
+        this.card('📸', 'Group photo', 'Everyone squeezes in for a picture. A happy memory for all.', 0, () => { close(); this.groupPhoto(); }));
+    }
     if (V.role === 'wish') {
       const done = this.d.bought.wish === (g.save.data.depth?.meteors || 0);
       if (done) return el('p', { class: 'pm-hint' }, 'Stella already granted a wish this time. Twinkle!');
@@ -519,6 +707,45 @@ export class Visitors {
     const n = pick(things);
     resolveItem(n).then((r) => { if (r?.status === 'ok') { g.items.spawn(r.spec, 1, { x: STAND.x + 0.06, y: STAND.y - 0.05 }); g.ui.toast(`📦 The parcel had a ${n} in it!`, { icon: '📦' }); } }).catch(() => {});
     if (g.life) { g.life.d.mail.push({ kind: 'note', from: 'Pip the post-mole', to: 'you', text: `dear hollow,\nthank you for having a mailbox. it makes my job much easier.\nthe tunnels say hello.\n— Pip 📦`, day: day(), read: false }); g.life.syncBadge?.(); }
+  }
+  adventure() {
+    const g = this.g, C = this.cur; if (!C) return;
+    const isle = pick(['the Isle of Lost Mittens', 'Biscuit Rock', 'the Upside-down Lagoon', 'Mount Snooze', 'the Jellybean Shoals', 'Whisker Point']);
+    const lines = [`gather round! this is the tale of ${isle}.`, 'we sailed for three days, with only crumpets and courage.', 'on the third night, the fog was so thick i could only see my own beak.', 'and then... a light! a tiny lighthouse, run by a very old moth.', 'she gave us tea, and a map, and a hug. in that order.', 'and that, my friends, is why i always carry a spare teacup. the end!'];
+    for (const c of g.world.characters.filter((x) => !x.anim.sleeping && Math.hypot(x.x, x.y) < 1).slice(0, 4)) { c.brain?.set?.('idle', 30); c.moveTo(C.c.x + rand(-0.12, 0.12), C.c.y + rand(0.05, 0.12), 0.2); g.after(4, () => c.lookAt(C.c.x, C.c.y, 25)); remember(c, { what: 'visitor:pemberton', clause: `Sir Pemberton told us about ${isle}`, kind: 'social', valence: 0.8 }); }
+    C.goal = null;
+    lines.forEach((t, i) => g.after(2 + i * 4, () => { if (this.cur === C) g.speech.say(C.c, t, i === lines.length - 1 ? 'joy' : 'content', { hold: 3.4 }); }));
+    C.stayT = Math.max(C.stayT, C.t + 35); C.roamT = 40;
+  }
+  postcard() {
+    const g = this.g, place = pick(['the Isle of Lost Mittens', 'Biscuit Rock', 'the Upside-down Lagoon', 'Mount Snooze', 'the Jellybean Shoals', 'Whisker Point']);
+    if (g.life) { g.life.d.mail.push({ kind: 'postcard', from: 'Sir Pemberton', to: 'you', place, text: `Greetings from ${place}!\nthe weather is splendid and the snacks are adequate.\nyour hollow is still my favourite.\n— Sir P. 🐧`, day: day(), read: false }); g.life.syncBadge?.(); }
+    g.ui.toast(`🖼️ A postcard from ${place} is in the 📮`, { icon: '🐧' });
+  }
+  rateHollow() {
+    const g = this.g, C = this.cur; if (!C) return;
+    const lvl = g.progress?.best || g.progress?.level || 0, stars = clamp(1 + Math.round(lvl / 2.5), 1, 5), tip = 6 + lvl * 3;
+    const t = stars >= 5 ? 'FIVE STARS! the coziest hollow in the whole sky guide!' : stars >= 3 ? `${stars} stars! lovely friends, lovely views. more cozy things and it'll be five!` : `${stars} star${stars > 1 ? 's' : ''}! it's small but the friends are the best part. i'll be back to see it grow!`;
+    g.speech.say(C.c, t, 'joy', { hold: 4.5 }); C.danceT = 2.5;
+    g.shards?.add?.(tip, 'visitor'); g.ui.toast(`⭐ ${'★'.repeat(stars)}${'☆'.repeat(5 - stars)} from Biscuit, and a tip of ${tip} ✦`, { icon: '🐶', ms: 4000 });
+    for (const c of g.world.characters) if (!c.anim.sleeping) c.setEmotion?.('proud', 3);
+  }
+  fetchGame() {
+    const g = this.g, C = this.cur; if (!C) return;
+    this.say('idle', 'joy'); C.goal = null; C.roamT = 20;
+    resolveItem('ball').then((r) => { if (r?.status !== 'ok' || this.cur !== C) return; const [it] = g.items.spawn(r.spec, 1, { x: C.c.x, y: C.c.y - 0.05 }); if (!it) return; it.vx = rand(-0.6, 0.6); it.vy = rand(-0.6, -0.3);
+      for (const c of g.world.characters.filter((x) => !x.anim.sleeping).slice(0, 3)) g.after(rand(0.3, 1), () => { try { c.brain?.considerItem?.(it); } catch { /* fine */ } c.setEmotion?.('joy', 2); }); }).catch(() => {});
+    for (const c of g.world.characters) if (!c.anim.sleeping) remember(c, { what: 'visitor:biscuit', clause: 'we played fetch with Biscuit the corgi', kind: 'play', valence: 0.8 });
+  }
+  groupPhoto() {
+    const g = this.g, C = this.cur; if (!C) return;
+    const fr = g.world.characters.filter((x) => !x.anim.sleeping && Math.hypot(x.x, x.y) < 1);
+    C.goal = null; C.roamT = 20;
+    fr.forEach((c, i) => { c.brain?.set?.('idle', 12); c.moveTo(C.c.x + (i - (fr.length - 1) / 2) * 0.1, C.c.y - 0.18, 0.2); g.after(4, () => { c.lookAt(C.c.x, C.c.y, 4); c.setEmotion?.('joy', 3); }); });
+    g.after(4.5, () => { if (this.cur !== C) return; g.speech.say(C.c, 'everybody say... acorns!', 'joy', { hold: 2 }); });
+    g.after(6.2, () => { if (this.cur !== C) return; g.audio.sfx('tap', { pitch: 1.8 }); g.particles.burst('sparkle', C.c.x, C.c.y - 0.1, 0.1, 18, { color: '#ffffff', speed: 0.6 });
+      for (const c of fr) remember(c, { what: 'visitor:biscuit', clause: 'Biscuit took a group photo of all of us', kind: 'social', valence: 0.9 });
+      g.ui.toast('📸 Click! Biscuit will put it in the sky guide.', { icon: '🐶' }); });
   }
   tortugaStory() {
     const g = this.g, C = this.cur; if (!C) return;
@@ -581,11 +808,11 @@ export class Visitors {
       const st = (k, S, desc) => { const b = this.d.built[k];
         return el('div', { class: 'vis-struct' + (b ? ' got' : '') }, el('span', { class: 'vis-big' }, S.icon), el('div', {}, el('b', {}, S.name), el('small', {}, desc)),
           b ? el('small', { class: 'shop-own' }, '✓ built') : this.canBuild(k) ? el('button', { class: 'pill ' + (n >= S.cost ? 'pill-mint' : 'pill-cream'), onclick: () => { if (this.build(k)) render(); } }, `Build · ${S.cost} ✦`) : el('small', { class: 'pm-hint' }, `🔒 ${this.buildText(k)}`)); };
-      wrap.append(el('div', { class: 'pm-col' }, st('dock', DOCK, 'Sky traders can moor here.'), st('portal', PORTAL, 'A ring of stars that opens to faraway places.')));
+      wrap.append(el('div', { class: 'pm-col' }, st('dock', DOCK, 'A wooden deck off the edge of the hollow. Airships moor here, and some guests only travel by air.'), st('portal', PORTAL, 'A ring of stars that opens to faraway places.')));
       wrap.append(el('p', { class: 'pm-hint' }, this.cur ? `${this.cur.V.icon} ${this.cur.V.name} is visiting right now!` : `Visitors come by every so often. ${this.d.visits ? `${this.d.visits} visit${this.d.visits > 1 ? 's' : ''} so far.` : 'Nobody has visited yet.'}`));
       wrap.append(el('div', { class: 'vis-grid' }, ...VISITORS.map((V) => { const met = !!this.d.met[V.id], ok = this.eligible(V);
         return el('div', { class: 'vis-card2' + (met ? ' met' : '') }, el('span', { class: 'vis-big' }, met ? V.icon : '❔'), el('b', {}, met ? V.name : '???'),
-          el('small', {}, met ? V.kind : `Arrives by ${{ airship: 'airship', portal: 'portal', burrow: 'tunnel', boat: 'sky-boat', cloud: 'cloud', flutter: 'wing', walk: 'foot', balloon: 'balloon', fall: 'falling star' }[V.how]}`),
+          el('small', {}, met ? V.kind : `Arrives by ${{ airship: 'airship (needs the sky dock)', portal: 'portal', burrow: 'tunnel', boat: 'sky-boat', cloud: 'cloud', flutter: 'wing', walk: 'foot', balloon: 'balloon', fall: 'falling star', cart: 'cart (or airship, once there\'s a dock)' }[V.how]}`),
           el('small', { class: 'pm-hint' }, ok ? (met ? '🎈 may come by' : '🎈 might come soon…') : `🔒 ${V.whenText}`)); })));
     };
     render();

@@ -1,5 +1,7 @@
 // Phase 17: the star-shard economy and the Star Market.
-// Nutmeg the squirrel runs a little striped market stall at the edge of the hollow, with rotating daily stock,
+// Nutmeg the squirrel is a travelling merchant: now and then she visits (by cart, or by airship once there's a sky
+// dock) and sets up her little striped market stall for a while. Between visits her catalogue still takes orders
+// by star-post; her daily pick (20% off) and the stall-only rare finds are there only while she is. Rotating daily stock,
 // chatter, a daily pick, rarities (common, sweet, shiny, legendary), lore, previews, a wishlist, a "recently
 // unlocked" shelf, buy confirmation with a happy little stamp, and gifts you can hand to your friends (who have
 // favourites). Everything is earned by playing: no real money, no timers, no loot boxes, ever.
@@ -82,6 +84,7 @@ DECOR_BUILDERS.lanterntree = (g, u) => {
 // ---------- Nutmeg, the shopkeeper ----------
 const NUTMEG = { id: 'nutmeg', name: 'Nutmeg', icon: '🐿️', body: '#c98f6a', belly: '#fff1dc', ear: 'tufts', hat: 'straw', prop: 'satchel' };
 const NUT_LINES = {
+  away: ['(a note pinned to the catalogue) off travelling! order anything by star-post. — N.', '(a note) gone to sell shinies on far islands. back soon! — Nutmeg', '(a note in curly writing) the stall\'s packed, but the catalogue never sleeps.'],
   hello: ['welcome, welcome! mind the acorns.', 'ooh, a customer! my favourite kind of person.', 'hello again! i polished everything just for you.', 'come in, come in! well, come up. it\'s a stall.', 'fresh stock today! well. fresh-ish.'],
   idle: ['everything here was earned fair and square. that\'s the only kind of shiny i sell.', 'i keep my savings in a very small hollow log.', 'no rush, dear. browsing is free and so is chatting.', 'my tail is my best feature. second best is my prices.', 'i once traded a button for a moonbeam. good deal, that.', 'the stock changes every morning. like the weather, but tidier.', 'i\'ve put a little something aside for you. see the daily pick!', 'did you know acorns make terrible money? they keep growing into trees.'],
   buy: ['a fine choice! wrapped with a bow.', 'ooh, that one\'s been waiting for you.', 'thank you kindly! come again!', 'enjoy it! it was my favourite, don\'t tell the others.', 'sold! to the star keeper with excellent taste!', 'pop goes the purse. worth it, though.'],
@@ -108,6 +111,7 @@ export class Market {
     this.tab = 'today';
     this.t = 0; this.chatT = 0; this.jarT = 0;
     this.drops = [];
+    this.here = false; this.hereK = 0;
     this.buildStall();
     setCloth(CLOTH[M.cloth]);
     // the Shop tab gets a big market sign on top of the home-island shop
@@ -133,7 +137,7 @@ export class Market {
     }
     // tapping the stall or Nutmeg opens the market
     document.addEventListener('pointerdown', (e) => {
-      if (e.target !== game.canvas || game.scene !== 'game' || game.battle?.B || game.home?.placing || game.home?.visiting || game.isles?.at) return;
+      if (e.target !== game.canvas || !this.here || game.scene !== 'game' || game.battle?.B || game.home?.placing || game.home?.visiting || game.isles?.at) return;
       const p = game.renderer.project(STALL.x, STALL.y, 0.08);
       if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < Math.max(44, p.s * 0.09)) { this.open(); e.stopImmediatePropagation(); e.preventDefault(); }
     }, { capture: true });
@@ -141,6 +145,18 @@ export class Market {
     game.onDrawOverlay = (ctx) => { pd?.(ctx); try { this.draw(ctx); } catch (e) { console.warn('market draw', e); } };
   }
   toast(t, icon = '🐿️') { this.g.ui.toast(t, { icon }); }
+  /** Where Nutmeg stands to run the stall (just behind the counter). */
+  stallSpot() { return { x: STALL.x - 0.03, y: STALL.y - 0.04 }; }
+  /** Nutmeg arrives and the stall pops up (or she packs it away and it folds up). */
+  setHere(on) {
+    const g = this.g; on = !!on; if (this.here === on) return;
+    this.here = on;
+    g.particles.burst(on ? 'confetti' : 'sparkle', STALL.x, STALL.y, 0.12, on ? 18 : 10, { color: on ? '#ff8fa8' : '#fff1dc' });
+    g.audio.sfx(on ? 'pop' : 'poof');
+    if (on) { this.toast('🏪 Nutmeg has set up her stall! Her pick of the day is 20% off while she\'s here.'); this.M.visits = (this.M.visits || 0) + 1; }
+    else if (this.modal) this.render();
+    g.save.markDirty?.();
+  }
 
   // ================================================================= the stall in the hollow
   buildStall() {
@@ -293,7 +309,7 @@ export class Market {
     // home decor (some only Nutmeg sells)
     const H = g.home;
     if (H) for (const dd of DECOR) {
-      if (dd.hobby || dd.visitor || (dd.hidden && !dd.market) || g.progress?.shows?.(dd) === false) continue;
+      if (dd.hobby || dd.visitor || (dd.hidden && !dd.market) || (dd.market && !this.here && !H.d.owned?.[dd.id]) || g.progress?.shows?.(dd) === false) continue;
       add({ key: 'decor:' + dd.id, kind: 'decor', tab: 'home', name: dd.name, icon: dd.icon, rarity: dd.rarity || (dd.cost >= 60 ? 'shiny' : dd.cost >= 25 ? 'sweet' : 'common'), price: dd.cost, lore: dd.desc, what: dd.where === 'in' ? 'Furniture for the cottage.' : dd.where === 'out' ? 'For the garden on the home island.' : 'For the cottage or the garden.', have: () => false, count: () => H.owned?.(dd.id)?.total || 0, buy: () => { if (!H.d.bridge) { this.toast('Build the bridge to the home island first 🌉'); return false; } return H.buy(dd.id); }, decor: true });
     }
     return out;
@@ -313,15 +329,16 @@ export class Market {
     const pickIdx = out.length ? hashStr('pick' + seed) % out.length : -1;
     return { list: out, pick: out[pickIdx] || null };
   }
-  priceOf(o) { const T = this.todayCache; return T?.pick && T.pick.key === o.key ? Math.max(1, Math.round(o.price * 0.8)) : o.price; }
+  priceOf(o) { const T = this.todayCache; return this.here && T?.pick && T.pick.key === o.key ? Math.max(1, Math.round(o.price * 0.8)) : o.price; }
 
   // ================================================================= the market window
   signCard(menu) {
     const T = this.today();
     return el('div', { class: 'pm-card mk-sign' },
       el('span', { class: 'mk-nut', 'aria-hidden': 'true' }, '🐿️'),
-      el('div', {}, el('b', {}, 'Nutmeg\'s Star Market'), el('small', { class: 'pm-hint' }, T.pick ? `Today's pick: ${T.pick.icon} ${T.pick.name} (20% off)` : 'Spells, wands, hats, portal things, friends and more')),
-      el('button', { class: 'pill pill-mint pm-first', onclick: () => { menu.close(); this.open(); } }, '🏪 Visit'));
+      el('div', {}, el('b', {}, this.here ? 'Nutmeg\'s Star Market (here now!)' : 'Nutmeg\'s catalogue'),
+        el('small', { class: 'pm-hint' }, this.here ? (T.pick ? `Her stall is up! Today's pick: ${T.pick.icon} ${T.pick.name} (20% off)` : 'Her stall is up in the hollow!') : 'Nutmeg is off travelling. Order by star-post any time; her pick of the day and rare stall finds come with her visits.')),
+      el('button', { class: 'pill pill-mint pm-first', onclick: () => { menu.close(); this.open(); } }, this.here ? '🏪 Visit' : '📖 Browse'));
   }
   say(kind) { const t = pick(NUT_LINES[kind] || NUT_LINES.idle); if (this.bubble) { this.bubble.textContent = t; this.bubble.classList.remove('pop'); void this.bubble.offsetWidth; this.bubble.classList.add('pop'); } return t; }
   open(tab = 'today') {
@@ -332,8 +349,8 @@ export class Market {
     const body = el('div', { class: 'mk' });
     this.bubble = el('div', { class: 'mk-bubble' });
     this.body = body;
-    this.modal = g.ui.modal('Star Market', body, { icon: '🐿️', wide: true, onClose: () => { this.modal = null; } });
-    this.say('hello'); this.render();
+    this.modal = g.ui.modal(this.here ? 'Star Market' : 'Nutmeg\'s Catalogue', body, { icon: '🐿️', wide: true, onClose: () => { this.modal = null; } });
+    this.say(this.here ? 'hello' : 'away'); this.render();
     g.audio.sfx('chime');
     this.nut.u.head && (this.nutWave = 1.5);
   }
@@ -358,7 +375,7 @@ export class Market {
       else list = all.filter((o) => o.tab === this.tab);
       // owned things sink to the bottom; cheaper first within a rarity
       list = [...list].sort((a, b) => (a.have() ? 1 : 0) - (b.have() ? 1 : 0) || RANK[a.rarity] - RANK[b.rarity] || a.price - b.price);
-      const intro = { today: 'Fresh this morning! A little of everything, and my pick of the day is 20% off.', wish: M.wish.length ? 'Things you\'re saving up for. I\'ll let you know when you can afford one. No rush!' : 'Tap 🤍 on anything to put it on your wishlist.', magic: 'Spell pages, wands, hats, charms, familiars, tomes and potions.', wardrobe: 'Accessories, colours and whole new looks for the hollow.', portal: 'Portal looks, Gloomling lures and star boosts for fights.', friends: 'Friends who\'d love to move in. (They can also come for free when you reach their milestone.)', games: 'Table cloths for the Games Shelf.', home: 'Things for the cottage and garden, including a few only I sell.' }[this.tab];
+      const intro = { today: this.here ? 'Fresh this morning! A little of everything, and my pick of the day is 20% off.' : 'Today\'s catalogue page. My pick of the day is 20% off at the stall, next time I visit!', wish: M.wish.length ? 'Things you\'re saving up for. I\'ll let you know when you can afford one. No rush!' : 'Tap 🤍 on anything to put it on your wishlist.', magic: 'Spell pages, wands, hats, charms, familiars, tomes and potions.', wardrobe: 'Accessories, colours and whole new looks for the hollow.', portal: 'Portal looks, Gloomling lures and star boosts for fights.', friends: 'Friends who\'d love to move in. (They can also come for free when you reach their milestone.)', games: 'Table cloths for the Games Shelf.', home: 'Things for the cottage and garden, including a few only I sell.' }[this.tab];
       const extra = this.tab === 'games' ? this.clothPicker() : this.tab === 'portal' ? this.themePicker() : null;
       main = el('div', { class: 'pm-col' }, el('p', { class: 'pm-hint' }, intro), extra, list.length ? el('div', { class: 'mk-grid' }, ...list.map((o) => this.card(o))) : el('p', { class: 'pm-hint' }, this.tab === 'today' ? 'You\'ve bought everything I have! Come back tomorrow.' : 'Nothing here right now.'));
     }
@@ -371,7 +388,7 @@ export class Market {
   rarityTag(r) { const R = RARITY[r] || RARITY.common; return el('span', { class: 'mk-rar', style: `--c:${R.col}` }, `${R.shape} ${R.name}`); }
   card(o) {
     const n = this.g.shards?.n || 0, price = this.priceOf(o), have = o.have(), wish = this.M.wish.includes(o.key);
-    const isPick = this.todayCache?.pick?.key === o.key;
+    const isPick = this.here && this.todayCache?.pick?.key === o.key;
     return el('div', { class: `mk-card r-${o.rarity}` + (have ? ' owned' : ''), 'data-key': o.key },
       isPick ? el('span', { class: 'mk-pick' }, '🐿️ pick · 20% off') : null,
       el('button', { class: 'mk-open', 'aria-label': `${o.name}, ${o.rarity}, ${price} shards. Details`, onclick: () => { this.detail = o; this.render(); } },
@@ -508,7 +525,10 @@ export class Market {
       if (n.tail) n.tail.rotation.x = Math.sin(this.t * 2.6) * 0.2;
       if (n.u.head) n.u.head.rotation.z = Math.sin(this.t * 1.1) * 0.1;
       if (this.nutWave > 0) { this.nutWave -= dt; if (n.u.prop) n.u.prop.rotation.z = Math.sin(this.t * 14) * 0.6; } else if (n.u.prop) n.u.prop.rotation.z = 0;
-      this.stall.visible = g.scene === 'game';
+      this.hereK += ((this.here ? 1 : 0) - this.hereK) * Math.min(1, dt * 4);
+      const k = this.hereK, q = k - 1, back = 1 + 2.2 * q * q * q + 1.2 * q * q;   // a little overshoot as it pops up
+      this.stall.scale.setScalar(0.85 * Math.max(0.001, back));
+      this.stall.visible = g.scene === 'game' && k > 0.01;
     }
     // the star jar pours back into the wallet whenever there's room
     if ((this.jarT -= dt) <= 0) {
@@ -529,7 +549,7 @@ export class Market {
   draw(ctx) {
     this.drawDrops(ctx);
     // a little "shop" tag above the stall
-    const g = this.g; if (g.scene !== 'game' || g.battle?.B || g.home?.visiting || g.isles?.at || g.styleSys?.photo) return;
+    const g = this.g; if (!this.here || g.scene !== 'game' || g.battle?.B || g.home?.visiting || g.isles?.at || g.styleSys?.photo) return;
     const p = g.renderer.project(STALL.x, STALL.y, 0.16);
     if (p.behind) return;
     ctx.save(); ctx.font = `${Math.max(14, p.s * 0.035)}px system-ui`; ctx.textAlign = 'center'; ctx.globalAlpha = 0.85 + Math.sin(this.t * 2) * 0.15; ctx.fillText('🛍️', p.x, p.y - 4 + Math.sin(this.t * 2) * 3); ctx.restore();

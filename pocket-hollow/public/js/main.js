@@ -40,6 +40,7 @@ import { Hobbies } from './hobbies/hobbies.js';
 import { IdleLife } from './life/idle.js';
 import { Progress } from './life/progress.js';
 import { Visitors } from './life/visitors.js';
+import { Arena } from './isles/arena.js';
 import { Battle } from './battle/battle.js';
 import { Market } from './life/market.js';
 import { Growth } from './life/growth.js';
@@ -99,6 +100,7 @@ class Game {
     try { new Magic(this); } catch (e) { console.error('magic', e); }
     try { new Friends(this); } catch (e) { console.error('friends', e); }
     try { new Isles(this); const pd = this.onDrawOverlay; this.onDrawOverlay = (ctx) => { pd?.(ctx); try { this.isles?.draw(ctx); } catch (e) { console.warn(e); } }; } catch (e) { console.error('isles', e); }
+    try { new Arena(this); } catch (e) { console.error('arena', e); }
     try { new Hobbies(this); } catch (e) { console.error('hobbies', e); }
     try { new IdleLife(this); } catch (e) { console.error('life', e); }
     try { new Progress(this); } catch (e) { console.error('progress', e); }
@@ -739,6 +741,7 @@ class Game {
       try { this.select?.update(dt); this.tutorial?.update(dt); this.onFrameItemActions?.(); } catch (e) { console.warn('select', e); }
       try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
       try { this.isles?.update(dt); } catch (e) { console.warn('isles', e); }
+      try { this.arena?.update(dt); } catch (e) { console.warn('arena', e); }
       try { this.hobbies?.update(dt); } catch (e) { console.warn('hobbies', e); }
       try { this.life?.update(dt); } catch (e) { console.warn('life', e); }
       try { this.progress?.update(dt); } catch (e) { console.warn('progress', e); }

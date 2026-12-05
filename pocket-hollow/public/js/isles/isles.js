@@ -46,6 +46,9 @@ export const ISLES = [
   { id: 'cloud', name: 'Cloud island', icon: '☁️', x: 2.5, y: 1.05, r: 0.6, parent: 'main', cost: 100, tint: '#ffffff', h: 0.14, drifts: true,
     blurb: 'It only drifts in now and then. Bouncy clouds, a rainbow slide and a weather machine. Unlocking sets up the rainbow mooring so it can visit.',
     need: (g) => ['grove', 'pond', 'tower'].filter((k) => g.isles?.isOpen(k)).length >= 2, needText: 'Open two other islands first' },
+  { id: 'arena', name: 'Sparkle arena', icon: '🏟️', x: -3.3, y: -1.62, r: 0.74, parent: 'pond', cost: 90, tint: '#d6c8ec',
+    blurb: 'A round stone arena ringed with rune stones. Friends hold friendly spell duels here (whenever they like, or when you ask). Nobody gets hurt: the loser just sees stars for a moment, then everyone hugs.',
+    need: (g) => !!g.isles?.isOpen('pond') && (g.save.data.magic?.casts || 0) >= 15, needText: 'Open the lily pond, and let your friends cast 15 spells' },
   { id: 'glade', name: 'Secret glade', icon: '🚪', x: 3.32, y: -2.42, r: 0.42, parent: 'grove', cost: 0, tint: '#b7e6cf', secret: true,
     blurb: 'Somewhere behind the old tree in the grove…', needText: 'Find the tiny door in the grove and answer its riddle' },
 ];
@@ -115,7 +118,7 @@ export class Isles {
   resolve(arg) {
     const a = String(arg || '').toLowerCase();
     if (/home|cottage|house/.test(a)) return 'home';
-    return ISLES.find((I) => a && (a.includes(I.id) || I.name.toLowerCase().includes(a)))?.id || (/mushroom/.test(a) ? 'grove' : /lily|fish|dock/.test(a) ? 'pond' : /star|observ/.test(a) ? 'tower' : /secret/.test(a) ? 'glade' : null);
+    return ISLES.find((I) => a && (a.includes(I.id) || I.name.toLowerCase().includes(a)))?.id || (/mushroom/.test(a) ? 'grove' : /arena|duel|battle/.test(a) ? 'arena' : /lily|fish|dock/.test(a) ? 'pond' : /star|observ/.test(a) ? 'tower' : /secret/.test(a) ? 'glade' : null);
   }
   unlock(id) {
     const g = this.g, I = ISLE_BY[id];
@@ -156,6 +159,7 @@ export class Isles {
     if (I.id === 'tower') return [{ x: I.x - 0.05, y: I.y - 0.1, r: 0.17 }];
     if (I.id === 'grove') return [{ x: I.x + 0.12, y: I.y - 0.22, r: 0.12 }];
     if (I.id === 'cloud') return [{ x: I.x + 0.2, y: I.y - 0.18, r: 0.08 }];
+    if (I.id === 'arena') return [{ x: I.x + 0.52, y: I.y - 0.28, r: 0.05 }];
     return [];
   }
   solidAt(I, x, y, pad = 0) { for (const s of this.solids(I)) if (Math.hypot(x - s.x, y - s.y) < s.r + pad) return s; return null; }
@@ -181,6 +185,7 @@ export class Isles {
         pond: { leafA: '#6fb592', leafB: '#a8e0b8', bush: ['#5f9a83', '#7fc2a0', '#9fd8a8'], capA: '#fff1dc' },
         tower: { stone: ['#b8b0d6', '#9a90c0', '#7d74a6'], leafA: '#5d6f9e', leafB: '#8a9ad0', pine: '#4a5a86' },
         glade: { leafA: '#8fd6a8', leafB: '#c8f0b0', capA: '#ffe39b' },
+        arena: { leafA: '#9a8fd0', leafB: '#c9b0f0', bush: ['#8f84c0', '#a99ad6', '#7d74a6'], capA: '#ffe39b' },
       }[I.id] || {};
       try {
         buildRimDecor(root, R, { seed: 31 + I.id.length * 7 + Math.round(I.x * 10), avoid: [Math.atan2(par.y - I.y, par.x - I.x), ...(I.id === 'grove' ? [Math.atan2(-2.42 + 1.45, 3.32 - 2.2)] : [])], palette: PAL,
@@ -341,6 +346,62 @@ export class Isles {
       });
       sg.visible = false;
       this.addHot('cloud', top.x, top.y, 0.1, () => this.slide(null, true), 'rainbow slide');
+    } else if (I.id === 'arena') {
+      // the duel floor: a rune disc with a glowing edge, rune stones in a ring, banners, benches and a trophy
+      const [cx, cz] = P(I.x, I.y + 0.04), FR = 0.46 * W;
+      const cv = document.createElement('canvas'); cv.width = cv.height = 512; const x = cv.getContext('2d'), c0 = 256;
+      x.fillStyle = '#e8def4'; x.beginPath(); x.arc(c0, c0, 250, 0, TAU); x.fill();
+      for (let i = 0; i < 12; i++) { x.fillStyle = i % 2 ? '#ddd0ee' : '#e9dff6'; x.beginPath(); x.moveTo(c0, c0); x.arc(c0, c0, 246, (i / 12) * TAU, ((i + 1) / 12) * TAU); x.fill(); }
+      x.strokeStyle = '#b9a6dc'; x.lineWidth = 6; for (const r of [246, 170, 90]) { x.beginPath(); x.arc(c0, c0, r, 0, TAU); x.stroke(); }
+      x.strokeStyle = '#c9b0f0'; x.lineWidth = 4; x.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i * 2 * TAU) / 5; x.lineTo(c0 + Math.cos(a) * 150, c0 + Math.sin(a) * 150); } x.closePath(); x.stroke();
+      x.fillStyle = '#ffe39b'; x.beginPath(); x.arc(c0, c0, 26, 0, TAU); x.fill();
+      x.fillStyle = '#9a86c8'; x.font = '28px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const RN = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊ'; for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; x.save(); x.translate(c0 + Math.cos(a) * 208, c0 + Math.sin(a) * 208); x.rotate(a + Math.PI / 2); x.fillText(RN[i], 0, 0); x.restore(); }
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(FR, 48), toon('#ffffff')); floor.material.map = tex; floor.material.needsUpdate = true;
+      floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.03, cz); f.add(floor);
+      f.add(at(cyl(FR + 0.08, FR + 0.14, 0.12, '#b8b0d6', 48, 0.02), cx, -0.02, cz));
+      o.edge = new THREE.Mesh(new THREE.TorusGeometry(FR + 0.04, 0.05, 6, 64), glowMat('#c9b0f0', 0.55)); o.edge.rotation.x = Math.PI / 2; o.edge.position.set(cx, 0.08, cz); f.add(o.edge);
+      // rune stones (gaps at the bridge and at the benches)
+      const SC = ['#ffe39b', '#ffb3c7', '#9fe3c8', '#ffc3a0', '#c9b0f0', '#a9c8ff'];
+      const bridgeA = Math.atan2(I.a.y - I.y, I.a.x - I.x); o.stones = [];
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * TAU + 0.2; if (Math.abs(Math.atan2(Math.sin(a - bridgeA), Math.cos(a - bridgeA))) < 0.45) continue;
+        const sx = cx + Math.cos(a) * (FR + 0.7), sz = cz + Math.sin(a) * (FR + 0.7);
+        const st = at(M(new THREE.CylinderGeometry(0.2, 0.28, 1.1, 6), '#b8b0d6', 0.025), sx, 0.55, sz); st.rotation.y = a; f.add(st);
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.16), new THREE.MeshBasicMaterial({ color: SC[k % 6] })); gem.position.set(sx, 1.35, sz); f.add(gem);
+        const gl = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8), glowMat(SC[k % 6], 0.15)); gl.position.copy(gem.position); f.add(gl);
+        o.stones.push({ gem, gl, base: 0.15 });
+      }
+      // pastel banners on poles
+      const BC = ['#ff8fa8', '#9fe3c8', '#ffe39b', '#a9c8ff'];
+      o.banners = [];
+      for (let k = 0; k < 4; k++) {
+        const a = bridgeA + Math.PI + (k - 1.5) * 0.62, bx = cx + Math.cos(a) * (FR + 1.45), bz = cz + Math.sin(a) * (FR + 1.45);
+        f.add(at(cyl(0.04, 0.05, 2.2, '#8a5f4e', 6, 0.01), bx, 1.1, bz));
+        const piv = new THREE.Group(); piv.position.set(bx, 2.05, bz); f.add(piv);
+        const flag = at(M(new THREE.ConeGeometry(0.28, 0.9, 3), BC[k], 0.01), 0, -0.3, 0.14); flag.rotation.x = Math.PI; flag.scale.z = 0.15; piv.add(flag); o.banners.push(piv);
+      }
+      // spectator benches at the back, facing the floor
+      o.seats = [];
+      for (let row = 0; row < 2; row++) for (let k = -1; k <= 1; k++) {
+        const bxw = I.x + k * 0.2, byw = I.y - 0.5 - row * 0.1, [bx, bz] = P(bxw, byw);
+        const b = new THREE.Group(); b.position.set(bx, row * 0.25, bz); f.add(b);
+        b.add(at(box(1.6, 0.12, 0.45, '#c98f6a', 0.015), 0, 0.42, 0)); for (const s2 of [-0.65, 0.65]) b.add(at(box(0.1, 0.42, 0.4, '#8a5f4e', 0.01), s2, 0.21, 0));
+        if (row === 1) b.add(at(box(1.6, 0.25, 0.4, '#b8b0d6', 0.015), 0, -0.1, 0));
+        o.seats.push({ x: bxw, y: byw + 0.02 });
+      }
+      // the trophy: tap it for the duel board
+      const tp = { x: I.x + 0.52, y: I.y - 0.28 }, [tx, tz] = P(tp.x, tp.y);
+      const tr = new THREE.Group(); tr.position.set(tx, 0, tz); f.add(tr); o.trophy = tr;
+      tr.add(at(cyl(0.32, 0.38, 0.7, '#b8b0d6', 8, 0.02), 0, 0.35, 0));
+      tr.add(at(cyl(0.08, 0.14, 0.3, '#ffcf4a', 8, 0.01), 0, 0.85, 0));
+      const cup = at(M(new THREE.SphereGeometry(0.26, 12, 8, 0, TAU, Math.PI / 2, Math.PI / 2), '#ffcf4a', 0.012), 0, 1.25, 0); cup.rotation.x = Math.PI; tr.add(cup);
+      for (const s2 of [-1, 1]) { const h = at(M(new THREE.TorusGeometry(0.1, 0.03, 6, 10), '#ffcf4a', 0.006), s2 * 0.28, 1.15, 0); h.rotation.y = Math.PI / 2; tr.add(h); }
+      tr.add(at(new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshBasicMaterial({ color: '#fff6c8' })), 0, 1.42, 0));
+      const tg = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), glowMat('#ffe39b', 0.12)); tg.position.y = 1.2; tr.add(tg);
+      o.center = { x: I.x, y: I.y + 0.04 }; o.R = 0.46;
+      this.addHot('arena', tp.x, tp.y, 0.12, () => this.g.arena?.openBoard(), 'trophy');
     } else if (I.id === 'glade') {
       const [px, pz] = P(I.x, I.y);
       o.pool = new THREE.Mesh(new THREE.CircleGeometry(1.2, 32), new THREE.MeshBasicMaterial({ color: '#9fe3c8', transparent: true, opacity: 0.75 })); o.pool.rotation.x = -Math.PI / 2; o.pool.position.set(px + 0.6, 0.04, pz - 0.6); f.add(o.pool);

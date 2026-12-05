@@ -1399,7 +1399,7 @@ export default [
       await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); g.save.data.magic.casts = 12; });
       await wait(2500);
       await C(() => window.__ph.chat.command('/visitors')); await wait(500); await shot('book');
-      await page.click('.vis-struct:has-text("Airship") button'); await wait(300);
+      await page.click('.vis-struct:has-text("Sky dock") button'); await wait(300);
       await page.click('.vis-struct:has-text("portal") button'); await wait(300);
       if (!(await C(() => window.__ph.visitors.d.built.dock && window.__ph.visitors.d.built.portal))) throw new Error('structures not built');
       await page.keyboard.press('Escape'); await wait(300);
@@ -1595,7 +1595,9 @@ export default [
       log(`shards ${n0} -> ${n1}, theme ${await C(() => window.__ph.market.theme().id)}`);
       await C(() => window.__ph.battle.B && window.__ph.battle.end('closed')); await wait(2500);
       await C(() => window.__ph.ui.closeTopModal()); await wait(300);
-      // tapping the stall opens the market
+      // Nutmeg visits: her stall pops up, and tapping it opens the market
+      await C(async () => { const { VISITOR_BY } = await import('/js/life/visitors.js'); const V = window.__ph.visitors; if (!V.cur) V.arrive(VISITOR_BY.nutmeg); });
+      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }); await wait(1500);
       const p = await C(() => window.__ph.renderer.project(-0.6, 0.24, 0.08));
       await page.mouse.click(p.x, p.y); await wait(600);
       const open = await C(() => !!document.querySelector('.mk-grid'));
@@ -1941,6 +1943,180 @@ export default [
     },
   },
   {
+    // the Sparkle arena: friendly spell duels when asked (chat), from the board, and on their own
+    name: 'p24-arena',
+    url: '/?t=0.55&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /arena|isle|spell/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.arena.autoT = 9999; g.chat.command('/adopt hedgewitch'); g.chat.command('/adopt alchemist'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(1500);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(1500);
+      // locked until the pond is open and 15 spells were cast
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); });
+      await wait(1500);
+      if (await C(() => window.__ph.isles.canUnlock('arena'))) throw new Error('arena should be locked');
+      await C(() => { const g = window.__ph; g.isles.d.open.pond = true; g.isles.openIsle('pond', true); g.save.data.magic.casts = 20; });
+      await C(() => window.__ph.isles.openMap()); await wait(500); await shot('map');
+      await page.click('.isle-card:has-text("Sparkle arena") button'); await wait(500);
+      if (!(await C(() => window.__ph.isles.isOpen('arena')))) throw new Error('arena did not open');
+      await wait(6000); await shot('island');
+      await C(() => { for (const c of window.__ph.world.characters) { c.brain?.set('idle', 2); } });
+      // ask in chat
+      await C(() => window.__ph.isles.leave(true)); await wait(1500);
+      const who = await C(() => { const g = window.__ph; const c = g.world.characters[0]; g.chat.talk(c, 'can you have a magic duel?'); return c.name; });
+      await wait(400);
+      if (!(await C(() => !!window.__ph.arena.duel))) throw new Error('asking for a duel did not start one');
+      log(`${who} started a duel when asked`);
+      await page.waitForFunction(() => ['count', 'fight'].includes(window.__ph.arena.duel?.phase), null, { timeout: 90000 }); await wait(1500); await shot('countdown');
+      await page.waitForFunction(() => window.__ph.arena.duel?.phase === 'fight' && window.__ph.magic.vis.live.some((o) => o.kind === 'bolt'), null, { timeout: 30000 });
+      await wait(250); await shot('duel-spell');
+      await page.waitForFunction(() => window.__ph.magic.vis.live.some((o) => o.kind === 'impact'), null, { timeout: 15000 }); await wait(120); await shot('duel-hit');
+      await page.waitForFunction(() => window.__ph.arena.duel?.phase === 'end', null, { timeout: 180000 });
+      await wait(2200); await shot('duel-end');
+      const res = await C(() => ({ n: window.__ph.arena.d.duels, last: window.__ph.arena.d.last }));
+      if (res.n !== 1) throw new Error('duel not recorded');
+      log(`duel over: ${res.last.w} beat ${res.last.l}`);
+      await page.waitForFunction(() => !window.__ph.arena.duel, null, { timeout: 30000 });
+      // the duel board
+      await C(() => window.__ph.arena.openBoard()); await wait(400); await shot('board');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      // on their own
+      await C(() => { const g = window.__ph; for (const c of g.world.characters) c.brain?.set('idle', 2); g.arena.autoT = 0; });
+      await wait(1500);
+      let auto = await C(() => !!window.__ph.arena.duel);
+      if (!auto) { await C(() => { window.__ph.arena.autoT = 0; }); await wait(1500); auto = await C(() => !!window.__ph.arena.duel); }
+      log(`friends start a duel on their own: ${auto}`);
+      if (!auto) throw new Error('no autonomous duel');
+      await C(() => window.__ph.arena.stop()); await wait(500);
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    // the sky dock: airships moor, guests walk down the gangplank, roam and chat, and Nutmeg's market visits
+    name: 'w6-skydock',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /visitor|market/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(2000);
+      const inv = (id) => C(async (id) => { const { VISITOR_BY } = await import('/js/life/visitors.js'); const V = window.__ph.visitors; if (V.cur) V.remove(); V.arrive(VISITOR_BY[id]); }, id);
+      const stay = () => page.waitForFunction(() => window.__ph.visitors.cur?.phase === 'stay', null, { timeout: 60000 });
+      const gone = () => page.waitForFunction(() => !window.__ph.visitors.cur, null, { timeout: 60000 });
+      // before the dock: Nutmeg comes by cart over the bridge, and her stall pops up while she's here
+      if (await C(() => window.__ph.market.here)) throw new Error('stall is up before anyone visited');
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); });
+      await wait(2000); await C(() => window.__ph.home.toggleVisit(false)); await wait(1500);
+      await C(() => { const g = window.__ph; g.pocketMenu?.show?.('shop'); }); await wait(500); await shot('catalogue-away');
+      await C(() => window.__ph.pocketMenu?.close?.()); await wait(300);
+      await inv('nutmeg');
+      if (await C(() => window.__ph.visitors.cur.V.how) !== 'walk') throw new Error('nutmeg should walk in before the dock');
+      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }); await wait(1600);
+      await C(() => window.__ph.renderer.setFocus(-0.5, 0.25, true)); await wait(900); await shot('stall-up');
+      await C(() => document.querySelector('.vis-talk').click()); await wait(500);
+      if (!(await C(() => !!document.querySelector('.mk-grid')))) throw new Error('stall did not open the market');
+      await shot('market-here');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(300);
+      await C(() => window.__ph.visitors.leave()); await wait(2500);
+      if (await C(() => window.__ph.market.here)) throw new Error('stall did not pack away');
+      await gone(); log('nutmeg visited by cart, stall up and packed away');
+      // build the sky dock
+      await C(() => window.__ph.chat.command('/visitors')); await wait(500);
+      await page.click('.vis-struct:has-text("Sky dock") button'); await wait(400);
+      if (!(await C(() => !!window.__ph.visitors.d.built.dock))) throw new Error('dock not built');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(300);
+      await C(() => { const g = window.__ph; if (g.home.visiting) g.home.toggleVisit(false); g.renderer.setView(-0.75, 0.75, true, 0.75); }); await wait(2000); await shot('dock');
+      // an airship-only guest: sails in, moors, gangplank out, walks down onto the deck
+      await inv('pemberton');
+      await wait(3000); await shot('airship-in');
+      await page.waitForFunction(() => window.__ph.visitors.cur?.phase === 'walk', null, { timeout: 30000 });
+      await wait(1400); await shot('gangplank');
+      const plank = await C(() => window.__ph.visitors.structs.dock.userData.plank.scale.z);
+      if (plank < 0.5) throw new Error('gangplank did not slide out: ' + plank);
+      await wait(1800); await shot('on-deck');
+      await stay(); log('pemberton came down the gangplank');
+      await C(() => window.__ph.renderer.setView(0, 0, false));
+      await C(() => { const V = window.__ph.visitors; V.cur.roamT = 0; }); await wait(6000); await shot('roam');
+      const roamed = await C(() => { const c = window.__ph.visitors.cur.c; return Math.hypot(c.x - -0.05, c.y - 0.42) > 0.05 || !!window.__ph.visitors.cur.goal; });
+      log(`visitor roams to friends: ${roamed}`);
+      await C(() => document.querySelector('.vis-talk').click()); await wait(400); await shot('souvenirs');
+      await page.click('.vis-shop .shop-card:has-text("postcard") button'); await wait(500);
+      if (!(await C(() => window.__ph.life.d.mail.some((m) => /Pemberton/.test(m.from))))) throw new Error('no postcard');
+      await page.click('.vis-shop button:has-text("Wave goodbye")'); await wait(2500);
+      await shot('walk-back');
+      await gone(); log('pemberton sailed away');
+      // Nutmeg after the dock: by airship
+      await inv('nutmeg');
+      if (await C(() => window.__ph.visitors.cur.V.how) !== 'airship') throw new Error('nutmeg should fly in once the dock is built');
+      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }); log('nutmeg flew in and set up');
+      await C(() => window.__ph.visitors.leave()); await gone();
+      // Biscuit rates the hollow
+      await inv('biscuit'); await stay();
+      const s0 = await C(() => window.__ph.shards.n);
+      await C(() => document.querySelector('.vis-talk').click()); await wait(300);
+      await page.click('.vis-shop .shop-card:has-text("Rate my hollow") button'); await wait(800); await shot('biscuit');
+      if ((await C(() => window.__ph.shards.n)) <= s0) throw new Error('no tip from biscuit');
+      await page.keyboard.press('Escape');
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    // every school flies and lands in its own style; battle shots are real 3D spells too
+    name: 'p23-spells',
+    url: '/?t=0.8&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.games.inviteT = 9999; g.visitors.checkT = 9999; g.chat.command('/adopt hedgewitch'); for (const c of g.world.characters) { g.magic.autoT.set(c.id, 9999); c.brain?.set('idle', 60); c.stop(); c.x = -0.5; c.y = 0.2; } g.renderer.setFocus(0, 0.05, true); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(2500);
+      await C(() => { const g = window.__ph; for (const c of g.world.characters) { g.magic.autoT.set(c.id, 9999); c.brain?.set('idle', 60); c.stop(); c.x = -0.5; c.y = 0.2; } });
+      await wait(800);
+      for (const school of ['sparkle', 'mischief', 'nature', 'tinker', 'dream', 'star']) {
+        await C(async (school) => { const { SCHOOLS } = await import('/js/magic/spells.js'); const v = window.__ph.magic.vis; const S = SCHOOLS[school]; const cols = S.cols || [S.col || '#ffe39b', '#fffaf0'];
+          window.__hit = 0; v.bolt({ x: -0.45, y: 0.15, z: 0.1 }, { x: 0.4, y: 0.0, z: 0.05 }, cols, { power: 1.1, school, onHit: () => { window.__hit = 1; v.impact({ x: 0.4, y: 0, z: 0.05 }, cols, 1.1, school); } }); }, school);
+        await wait(school === 'dream' ? 520 : 420); await shot('flight-' + school);
+        await page.waitForFunction(() => window.__hit, null, { timeout: 8000 }); await wait(160); await shot('land-' + school);
+        await wait(1300);
+      }
+      log('all six schools fly and land');
+      // a real cast through magic.cast still works
+      await C(async () => { const { SPELL } = await import('/js/magic/spells.js'); const g = window.__ph, a = g.world.characters[0]; g.magic.md(a).mana = 100; window.__r = null; g.magic.cast(a, SPELL.heart_bloom, { target: a, from: 'player', force: 'ok' }).then((r) => { window.__r = r || 'done'; }); });
+      await page.waitForFunction(() => window.__r, null, { timeout: 20000 });
+      // battle projectiles are 3D now
+      await C(() => { const g = window.__ph; g.shards.add?.(500); });
+      await page.click('.pm-btn[data-tab="portal"]'); await wait(400);
+      await page.click('.pm-body button:has-text("Portal Mode")'); await wait(400);
+      await page.click('.bt-chips button:has-text("Gentle")'); await page.click('.bt-chips button:has-text("Small")');
+      await page.click('.bt-go'); await wait(500);
+      await page.waitForFunction(() => window.__ph.battle.B?.proj.some((p) => p.vis && p.vis !== 1), null, { timeout: 90000 });
+      await wait(250); await shot('battle-spells');
+      const n = await C(() => window.__ph.magic.vis.live.filter((o) => o.kind === 'follow').length);
+      if (!n) throw new Error('no 3D battle spells');
+      log(`battle spells in flight: ${n}`);
+      await C(() => window.__ph.battle.end?.('quit')); await wait(800);
+    },
+  },
+  {
     name: 'p22-items-fish',
     url: '/?t=0.45&weather=clear&nointro',
     async run({ page, wait, shot, view }) {
@@ -1955,8 +2131,10 @@ export default [
       await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.games.inviteT = 9999; g.visitors.checkT = 9999; });
       const still = () => C(() => { for (const c of window.__ph.world.characters) { c.brain?.set('idle', 60); c.stop(); c.x = -0.45; c.y = -0.1; } });
       const under = (pt) => C((pt) => { const g = window.__ph; return JSON.stringify({ c: g.world.characterAt(pt.x, pt.y)?.name || null, it: g.items.itemAt?.(pt.x, pt.y)?.name || null, pt }); }, pt);
-      const spawnAt = (name, x, y) => C(async ([name, x, y]) => { const g = window.__ph; const { resolveItem } = await import('/js/catalogue.js'); const r = await resolveItem(name); const [it] = g.items.spawn(r.spec, 1, { x, y }); window.__it = it; return !!it; }, [name, x, y]);
-      const itPt = () => C(() => { const it = window.__it; return window.__ph.renderer.project(it.x, it.y, (it.z || 0) + (it.h || 0.04) * 0.5); });
+      const spawnAt = async (name, x, y) => { await still(); await C(() => document.querySelector('.item-actions')?.classList.add('hidden')); return spawnAt0(name, x, y); };
+      const spawnAt0 = (name, x, y) => C(async ([name, x, y]) => { const g = window.__ph; const { resolveItem } = await import('/js/catalogue.js'); const r = await resolveItem(name); const [it] = g.items.spawn(r.spec, 1, { x, y }); window.__it = it; return !!it; }, [name, x, y]);
+      const grabPt = async () => { await itPt(); await wait(200); const q = await itPt(); return C((p) => { const g = window.__ph; for (const [dx, dy] of [[0, 0], [0, 6], [0, -6], [5, 0], [-5, 0], [0, 12], [0, -12]]) if (g.items.itemAt(p.x + dx, p.y + dy) === window.__it) return { x: p.x + dx, y: p.y + dy }; return p; }, q); };
+      const itPt = () => C(() => { const it = window.__it; it.vx = it.vy = 0; if ('vz' in it) it.vz = 0; return window.__ph.renderer.project(it.x, it.y, (it.z || 0) + (it.h || 0.04) * 0.5); });
       await still();
       // ---- tap a thing: Put away
       await spawnAt('cupcake', 0.25, 0.3); await wait(1500);
@@ -1968,11 +2146,11 @@ export default [
       log('tap → put away ok');
       // ---- drag into the basket
       await spawnAt('teddy bear', -0.2, 0.3); await wait(1500);
-      p = await itPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + 10, p.y + 5, { steps: 3 }); await wait(200);
+      p = await grabPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + 10, p.y + 5, { steps: 3 }); await wait(200);
       const b = await C(() => { const r = document.querySelector('.put-away-zone').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
       if (!b.w) throw new Error('basket did not appear while dragging ' + await under(p));
-      await page.mouse.move(b.x, b.y, { steps: 12 }); await wait(250); await shot('basket'); await page.mouse.up(); await wait(600);
-      if (!(await C(() => window.__it.dead))) throw new Error('basket did not tidy it away');
+      await page.mouse.move(b.x, b.y, { steps: 12 }); await wait(250); await shot('basket'); const dbgB = await C(() => JSON.stringify({ over: document.querySelector('.put-away-zone').className, drag: !!window.__ph.items.drag, lp: window.__ph.items.lastPt })); await page.mouse.up(); await wait(600);
+      if (!(await C(() => window.__it.dead))) throw new Error('basket did not tidy it away ' + dbgB);
       log('drag → basket ok');
       // ---- tap food: Feed
       await C(() => { window.__ph.world.characters[0].brain.s.hunger = 80; });
@@ -1987,11 +2165,13 @@ export default [
       // ---- drag food onto her
       await still(); await wait(300);
       await spawnAt('cookie', 0.3, 0.45); await wait(1500);
-      p = await itPt();
+      p = await grabPt();
       const cp = await C(() => { const c = window.__ph.world.characters[0]; return window.__ph.renderer.project(c.x, c.y, 0.02); });
-      await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(cp.x, cp.y, { steps: 25 }); await wait(400); await page.mouse.up(); await wait(400);
+      await page.mouse.move(p.x, p.y); await page.mouse.down(); await wait(100);
+      if (!(await C(() => !!window.__ph.items.drag))) throw new Error('could not grab the cookie ' + await under(p));
+      await page.mouse.move(cp.x, cp.y, { steps: 25 }); await wait(400); await page.mouse.up(); await wait(400);
       const st2 = await C(() => window.__ph.world.characters[0].brain.state);
-      if (st2 !== 'eat') throw new Error('dropping food on her did not feed her: ' + st2);
+      if (st2 !== 'eat') throw new Error('dropping food on her did not feed her: ' + st2 + ' ' + await C(() => JSON.stringify({ dead: window.__it.dead, it: [window.__it.x, window.__it.y], c: [window.__ph.world.characters[0].x, window.__ph.world.characters[0].y] })));
       log('drag food → eats ok');
       // ---- the pond: ask her to go fishing
       await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); });

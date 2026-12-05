@@ -203,7 +203,9 @@ Open 🗺️ (top left, once the home bridge is built) or type `/islands`. Every
 - 🪷 **Lily pond and dock**: catch-and-release fishing with 24 fish in the Pond journal, paper boats, skipping stones and frog choruses. The pond rises when it rains, and something is hidden behind the waterfall.
 - 🔭 **Starwatch tower**: on clear nights friends name constellations, which go into the Star journal (`/stargaze <new name>` renames the latest). It's the Star seer's favourite place.
 - ☁️ **Cloud island**: it only drifts in now and then. It has bouncy clouds, a rainbow slide and a weather machine.
-- Commands: `/map`, `/visit <island>`, `/fish`, `/boat`, `/stargaze`.
+- 🏟️ **Sparkle arena** (past the lily pond, after 15 spells): a rune floor ringed by glowing stones, banners and spectator benches. Friends hold **friendly spell duels** here: two of them walk out, bow, count down, and trade spells in their best schools (with shouted incantations, shields and hops to dodge) while everyone else cheers from the benches. Nobody gets hurt: when someone's sparkle runs out they just see stars for a moment, then the two meet in the middle for a hug. Duels start on their own now and then, when you ask in chat ("have a magic duel!", "duel Juniper!"), with `/duel [name] [name]`, or from the duel board (tap the trophy). Both duellists earn a little XP and you get 5 ✦; wins go on the board.
+- 🎣 **Fishing**: friends sit on the pond dock with a rod and fish when they like, or when you ask ("go fishing!", `/fish`). Play **Pond Fishing** yourself on the 🎮 Games shelf: wait for the bobber to dip, strike, and press when the marker is in the green to reel in.
+- Commands: `/map`, `/visit <island>`, `/fish`, `/boat`, `/stargaze`, `/duel`.
 
 ## Hobbies and things to do
 🛍️ Shop → 🎨 Hobbies has objects that give friends something to do: an easel (paintings you can hang on the cottage walls), a kite post (it flies only when it's windy), a journal desk and a typewriter (poems and stories), a sewing table (accessories for each other), a baking oven (burnt, perfect or "creative" depending on who bakes), a music corner (they practise for days, then give a concert), a pet bed and a bird feeder (a critter may move in for good), and a snow globe, music box and lava lamp to gaze at. Each friend picks one or two hobbies and levels them up. `/hobbies` and `/gallery` show what they've made.
@@ -225,7 +227,10 @@ The hollow keeps going while you watch:
 
 ## Visitors
 `/visitors` (or 🧺 Do → Islands → 🎈 visitors) shows who might come and how.
-- Build the 🛩️ **airship dock** (after the home bridge) for Captain Marigold, a sky trader with things the normal shop doesn't have.
+- Build the 🛩️ **sky dock** (after the home bridge): a wooden deck off the edge of the hollow with railings, lanterns, a windsock and a gangplank. Airships sail in, moor beside it, slide the gangplank out, and guests walk down the deck onto the island. They wander about, go over to chat with your friends (sometimes there's a little dance), hang around a while, then walk back aboard and sail off. Some guests only travel by air:
+  - 🛩️ Captain Marigold: a sky trader with things the normal shop doesn't have. She also ferries the others, waving from the wheel.
+  - 🐧 Sir Pemberton: an explorer with adventure stories, postcards for your 📮 and souvenirs (an explorer's tent, an island flag, a framed sky map).
+  - 🐶 Biscuit: a sky-touring corgi who rates your hollow for the sky guide (and leaves a tip), plays fetch and takes group photos.
 - Build the 🌀 **star portal** (after 10 spells) for Professor Hootsworth (rare spells), Jinx the jester (special games: find the star under the cups, higher or lower) and Madame Fortuna (fortunes and a lucky charm, in the evenings).
 - Others come when something calls them:
   - 📦 Pip the post-mole: a mailbox.
@@ -252,9 +257,9 @@ Open a portal from the 🌀 **Portal** tab (or `/portal`) and little Gloomlings 
 
 ## Nutmeg's Star Market
 
-Nutmeg the squirrel keeps a striped market stall at the front-left edge of the hollow. Tap the stall, use the 🏪 sign at the top of the Shop tab, or type `/market`.
+Nutmeg the squirrel is a **rare travelling visitor**. Now and then she comes by (pulling her cart over the bridge, or by airship once there's a sky dock) and sets up her striped market stall at the front-left edge of the hollow for a few minutes. Tap the stall or her "Visit Nutmeg's stall" pill. Between visits, her **catalogue** still takes orders by star-post (the sign at the top of the Shop tab, or `/market`). Her pick of the day (20% off) and the stall-only finds are there only while she's visiting.
 
-- **Tabs:** Today (fresh stock every morning plus Nutmeg's pick at 20% off), Magic, Wardrobe, Portal, Friends, Games, Home, Wishlist, Recent and Your things.
+- **Tabs:** Today (fresh stock every morning, plus Nutmeg's pick at 20% off while she's here), Magic, Wardrobe, Portal, Friends, Games, Home, Wishlist, Recent and Your things.
 - **What she sells:** spell pages, wands, hats, charms, familiars, tomes and potions; accessories and hollow styles; portal themes, Gloomling lures (they unlock the flappy, sneaky, sturdy and zappy families in Portal Mode) and star boosts; new friends; game-table cloths; and decor, including two pieces only she sells (the Lantern tree and the 750 ✦ Wishing Star).
 - **Rarities:** each has a shape as well as a colour: ● common, ♥ sweet, ◆ shiny, ★ legendary.
 - **Wishlist:** tap 🤍 to add something. You get a gentle note when you can afford it.
@@ -294,8 +299,11 @@ Nutmeg the squirrel keeps a striped market stall at the front-left edge of the h
 - **Welcome tour:** on a new game, Lumi the lamplighter (a little chibi guide with a star lantern) pops up after the egg hatches, tells you why the hollow exists, and points at the important buttons one by one: pat your friend, chat, Spawn, Do, Friends, the tummy meters and star shards. **Skip tour** ends it at any time; Settings has a *Welcome tour* switch and *Replay the welcome tour*.
 - **Send one friend:** tap a friend (a gold ring appears under her), then tap the grass anywhere she can walk to: only she goes there and stays a while. ✕ on the chip, Esc or a quick second tap lets go.
 - **Tummies:** small meters under the top bar show how full each friend is. Nobody can starve: a hungry friend just gets a bit glum and rumbly until fed. Tap a glowing meter to give them a snack.
+- **Tidy up and feed:** tap anything you spawned for a little chip: 🍎 *Feed* (for food) or 🗑 *Put away*. While you drag something, a 🧺 basket appears bottom-left: drop it in to tidy it away. Drop food gently on a friend and she eats it.
 - **Toys get used properly:** paper planes are thrown and glide, boomerangs curve back, spinning tops get spun, squishy toys squeezed; only balls and other round things get kicked and roll.
 - **Portal rests:** after a battle (or *Not now* on a surprise portal) the portal rests for a few minutes. A surprise portal always shows a warning first.
+- **Spells look like magic:** each school flies in its own style: sparkle stars, zig-zag confetti mischief, spiralling nature leaves, spinning tinker gears, slow wobbly dream bubbles, and big star comets. Each spell has a glowing ribbon trail and lands with a light pillar, a shockwave and a burst. Portal battles use the same 3D spells.
+- **New Game** really starts over: the page reloads into a fresh hollow with a new egg.
 - **Island edges:** every island has its own rim of stone clusters, little trees, bushes, mushrooms, fences, signposts, lanterns that glow at night, and springs that spill off the edge as waterfalls.
 
 ## Settings worth knowing
