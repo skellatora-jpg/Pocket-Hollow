@@ -1452,7 +1452,7 @@ export default [
       // the Portal tab in the menu
       await page.click('.pm-btn[data-tab="portal"]'); await wait(400); await shot('panel');
       await page.click('.pm-body button:has-text("Portal Mode")'); await wait(400); await shot('setup');
-      await page.click('.bt-tabs button:has-text("Gloomlings")'); await wait(300); await shot('guide');
+      await page.click('.bt-tabs button:has-text("Creatures")'); await wait(300); await shot('guide');
       await page.click('.bt-tabs button:has-text("Portal Mode")'); await wait(200);
       await page.click('.bt-chips button:has-text("Gentle")'); await page.click('.bt-chips button:has-text("Small")');
       const s0 = await C(() => window.__ph.shards.n);
