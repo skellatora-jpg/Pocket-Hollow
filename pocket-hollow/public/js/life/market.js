@@ -167,7 +167,7 @@ export class Market {
     for (const x of [-0.72, 0.72]) g.add(at(MK(new THREE.CylinderGeometry(0.05, 0.05, 1.7, 6), dark, 0.015), x, 0.85, -0.15));
     // striped awning
     for (let i = 0; i < 8; i++) { const s = at(MK(new THREE.BoxGeometry(0.2, 0.05, 0.9), i % 2 ? '#fff1dc' : '#ff8fa8', 0.01), -0.7 + i * 0.2, 1.72, 0.05); s.rotation.x = -0.32; g.add(s); }
-    for (let i = 0; i < 8; i++) g.add(at(MK(new THREE.ConeGeometry(0.1, 0.14, 3), i % 2 ? '#fff1dc' : '#ff8fa8', 0.006), -0.7 + i * 0.2, 1.5, 0.48)).rotation.x = Math.PI;
+    for (let i = 0; i < 8; i++) g.add(at(MK(new THREE.ConeGeometry(0.1, 0.14, 3), i % 2 ? '#fff1dc' : '#ff8fa8', 0.006), -0.7 + i * 0.2, 1.5, 0.48)).children.at(-1).rotation.x = Math.PI;
     // wares on the counter
     const wares = [['#ffe39b', 'sphere'], ['#9fe3c8', 'box'], ['#c9b0f0', 'cone'], ['#ffb3c7', 'sphere'], ['#a9c8ff', 'box']];
     wares.forEach(([col, k], i) => { const geo = k === 'sphere' ? new THREE.SphereGeometry(0.09, 10, 8) : k === 'box' ? new THREE.BoxGeometry(0.15, 0.15, 0.15) : new THREE.ConeGeometry(0.09, 0.2, 8); g.add(at(MK(geo, col, 0.008, { emissive: col, emissiveIntensity: 0.15 }), -0.55 + i * 0.27, 0.74, 0.22)); });
@@ -178,7 +178,7 @@ export class Market {
     const sc = document.createElement('canvas'); sc.width = 256; sc.height = 80; const x = sc.getContext('2d');
     x.fillStyle = '#fff6ea'; x.fillRect(0, 0, 256, 80); x.fillStyle = '#7a3f62'; x.font = '700 40px Fredoka, Nunito, system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✦ Market ✦', 128, 42);
     const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace;
-    g.add(at(new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.26), new THREE.MeshBasicMaterial({ map: tex })), 0, 1.98, 0.275)).rotation.x = -0.1;
+    g.add(at(new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.26), new THREE.MeshBasicMaterial({ map: tex })), 0, 1.98, 0.275)).children.at(-1).rotation.x = -0.1;
     // Nutmeg behind the counter
     const { g: nut, u } = buildVisitor(NUTMEG); nut.position.set(0, 0.15, -0.35); nut.scale.setScalar(0.85); g.add(nut);
     // fluffy tail

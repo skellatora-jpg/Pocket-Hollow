@@ -313,12 +313,12 @@ export class Isles {
       tw.add(at(cyl(1.35, 1.6, 0.4, '#d8cfe6', 16, 0.03), 0, 0.2, 0));
       tw.add(at(cyl(1.15, 1.3, 4.2, '#e8e0f4', 16, 0.04), 0, 2.3, 0));
       for (let k = 0; k < 4; k++) { const a = k * 1.6 + 0.4; const w = at(new THREE.Mesh(new THREE.CircleGeometry(0.22, 12), new THREE.MeshBasicMaterial({ color: '#ffe39b' })), Math.sin(a) * 1.2, 1.4 + k * 0.7, Math.cos(a) * 1.2); w.rotation.y = a; tw.add(w); (o.wins ||= []).push(w); }
-      tw.add(at(new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.1, 6, 24), toon('#c9b0f0')), 0, 4.4, 0)).rotation.x = Math.PI / 2;
+      tw.add(at(new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.1, 6, 24), toon('#c9b0f0')), 0, 4.4, 0)).children.at(-1).rotation.x = Math.PI / 2;
       const dome = M(new THREE.SphereGeometry(1.25, 16, 10, 0, TAU, 0, Math.PI / 2), '#6b5a9a', 0.04); dome.position.y = 4.4; tw.add(dome);
       tw.add(at(box(0.36, 0.1, 1.3, '#3a2547', 0), 0, 5.35, 0.45));
       const tel = new THREE.Group(); tel.position.set(0, 5.2, 0.4); tel.rotation.x = -0.7; tw.add(tel); o.tel = tel;
       tel.add(at(cyl(0.17, 0.12, 1.5, '#ffe39b', 10, 0.02), 0, 0.7, 0)); tel.add(at(cyl(0.2, 0.2, 0.1, '#c98f6a', 10, 0), 0, 1.45, 0));
-      tw.add(at(box(0.7, 1.1, 0.1, '#8a5f4e', 0.02), 0, 0.75, 1.27)).rotation.y = 0;
+      tw.add(at(box(0.7, 1.1, 0.1, '#8a5f4e', 0.02), 0, 0.75, 1.27)).children.at(-1).rotation.y = 0;
       // a bench to watch the sky from
       const bp = { x: I.x + 0.2, y: I.y + 0.2 }, [bx, bz] = P(bp.x, bp.y);
       f.add(at(box(1.2, 0.1, 0.4, '#c98f6a', 0.02), bx, 0.42, bz)); for (const s of [-1, 1]) f.add(at(box(0.08, 0.4, 0.36, '#8a5f4e', 0.01), bx + s * 0.5, 0.2, bz));

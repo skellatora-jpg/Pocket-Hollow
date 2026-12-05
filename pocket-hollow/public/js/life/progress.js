@@ -115,7 +115,7 @@ DECOR_BUILDERS.sunflowers = (g) => {
   }
 };
 DECOR_BUILDERS.paddlepool = (g, u) => {
-  g.add(at(M(new THREE.TorusGeometry(0.62, 0.12, 8, 20), '#9fd8f0', 0.015), 0, 0.12, 0)).rotation.x = Math.PI / 2;
+  g.add(at(M(new THREE.TorusGeometry(0.62, 0.12, 8, 20), '#9fd8f0', 0.015), 0, 0.12, 0)).children.at(-1).rotation.x = Math.PI / 2;
   const w = at(new THREE.Mesh(new THREE.CircleGeometry(0.6, 20), toon('#b8e6f5', { emissive: '#8fd0e6', emissiveIntensity: 0.15 })), 0, 0.14, 0); w.rotation.x = -Math.PI / 2; g.add(w); u.ripple = null;
   g.add(at(ball(0.1, '#ffe39b', 0.01), 0.2, 0.2, 0.1));
 };

@@ -104,7 +104,7 @@ const HOUSE_DEFAULT = { wall: '#fff1dc', roof: '#7a3f62', door: '#9fe3c8', inner
 
 /** Builders for decor added by other modules (hobby objects…): (group, u, rec) => void. */
 export const DECOR_BUILDERS = {};
-function buildDecor(id, rec = {}) {
+export function buildDecor(id, rec = {}) {
   const g = new THREE.Group(); const u = { glow: [], spin: [], sway: [] };
   switch (id) {
     case 'plot': {
@@ -120,7 +120,7 @@ function buildDecor(id, rec = {}) {
     }
     case 'flowerbed': {
       for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; g.add(at(M(new THREE.IcosahedronGeometry(0.14, 0), '#d8cfe6', 0.02), Math.cos(a) * 0.6, 0.08, Math.sin(a) * 0.45)); }
-      g.add(at(cyl(0.58, 0.6, 0.1, '#7a5a4e', 16, 0), 0, 0.05, 0)).scale.z = 0.78;
+      g.add(at(cyl(0.58, 0.6, 0.1, '#7a5a4e', 16, 0), 0, 0.05, 0)).children.at(-1).scale.z = 0.78;
       const cols = ['#ffb3c7', '#ffe39b', '#c9b0f0', '#ffc3a0', '#fff1dc'];
       for (let i = 0; i < 11; i++) { const a = rand(TAU), r = Math.sqrt(Math.random()) * 0.45; g.add(at(cyl(0.015, 0.015, 0.3, '#5f9a83', 5, 0), Math.cos(a) * r, 0.2, Math.sin(a) * r * 0.78)); g.add(at(ball(0.08, cols[i % 5], 0.015), Math.cos(a) * r, 0.36, Math.sin(a) * r * 0.78)); }
       break;
@@ -210,7 +210,7 @@ function buildDecor(id, rec = {}) {
     case 'birdhouse': {
       g.add(at(box(0.07, 1.0, 0.07, '#8a5f4e'), 0, 0.5, 0)); g.add(at(box(0.32, 0.32, 0.3, '#ffc3a0'), 0, 1.15, 0));
       const r = at(M(new THREE.ConeGeometry(0.3, 0.22, 4), '#7a3f62'), 0, 1.42, 0); r.rotation.y = Math.PI / 4; g.add(r);
-      g.add(at(cyl(0.05, 0.05, 0.02, '#2b1d33', 10, 0), 0, 1.18, 0.16)).rotation.x = Math.PI / 2; break;
+      g.add(at(cyl(0.05, 0.05, 0.02, '#2b1d33', 10, 0), 0, 1.18, 0.16)).children.at(-1).rotation.x = Math.PI / 2; break;
     }
     case 'mushlamp': {
       g.add(at(cyl(0.1, 0.13, 0.45, '#fff1dc', 10), 0, 0.22, 0));
@@ -286,7 +286,7 @@ function buildDecor(id, rec = {}) {
     case 'table': {
       g.add(at(cyl(0.72, 0.72, 0.08, '#d6a07a', 20), 0, 0.72, 0)); g.add(at(cyl(0.74, 0.74, 0.03, '#fff1dc', 20, 0), 0, 0.775, 0));
       g.add(at(cyl(0.08, 0.12, 0.7, '#8a5f4e', 8), 0, 0.35, 0)); g.add(at(cyl(0.35, 0.35, 0.06, '#8a5f4e', 12), 0, 0.03, 0));
-      g.add(at(ball(0.17, '#9fe3c8', 0.015), 0.1, 0.94, 0)); g.add(at(cyl(0.03, 0.02, 0.18, '#9fe3c8', 6, 0), 0.32, 0.95, 0)).rotation.z = -0.9;
+      g.add(at(ball(0.17, '#9fe3c8', 0.015), 0.1, 0.94, 0)); g.add(at(cyl(0.03, 0.02, 0.18, '#9fe3c8', 6, 0), 0.32, 0.95, 0)).children.at(-1).rotation.z = -0.9;
       for (const [x, z] of [[-0.35, 0.2], [-0.2, -0.35]]) { g.add(at(cyl(0.08, 0.06, 0.1, '#fff6ea', 10, 0.012), x, 0.84, z)); }
       break;
     }
@@ -342,7 +342,7 @@ function buildDecor(id, rec = {}) {
       g.add(at(box(1.55, 0.05, 0.3, '#fff6ea', 0), 0, 0.8, 0.44));
       for (let k = 0; k < 10; k++) if (k % 7 !== 2 && k % 7 !== 6) g.add(at(box(0.06, 0.04, 0.16, '#2b1d33', 0), -0.68 + k * 0.15 + 0.075, 0.84, 0.38));
       for (const s of [-1, 1]) g.add(at(box(0.1, 0.7, 0.1, '#3f3a6e'), s * 0.78, 0.35, 0.55));
-      g.add(at(cyl(0.12, 0.12, 0.05, '#ffe39b', 10, 0.01), 0.5, 1.48, -0.05)); g.add(at(box(0.4, 0.28, 0.04, '#fff1dc', 0.01), -0.2, 1.36, 0.1)).rotation.x = -0.3;
+      g.add(at(cyl(0.12, 0.12, 0.05, '#ffe39b', 10, 0.01), 0.5, 1.48, -0.05)); g.add(at(box(0.4, 0.28, 0.04, '#fff1dc', 0.01), -0.2, 1.36, 0.1)).children.at(-1).rotation.x = -0.3;
       break;
     }
     case 'dresser': {
@@ -355,13 +355,13 @@ function buildDecor(id, rec = {}) {
     case 'toychest': {
       g.add(at(box(1.0, 0.55, 0.6, '#ffc3a0'), 0, 0.28, 0)); const lid = at(box(1.04, 0.12, 0.64, '#ff9fb5'), 0, 0.6, -0.05); lid.rotation.x = -0.35; g.add(lid);
       g.add(at(ball(0.18, '#c9b0f0', 0.015), -0.2, 0.62, 0.05)); g.add(at(ball(0.13, '#ffe39b', 0.015), 0.25, 0.6, 0.1));
-      g.add(at(box(0.2, 0.2, 0.03, '#ffe39b', 0.01), 0, 0.3, 0.31)).rotation.z = Math.PI / 4;
+      g.add(at(box(0.2, 0.2, 0.03, '#ffe39b', 0.01), 0, 0.3, 0.31)).children.at(-1).rotation.z = Math.PI / 4;
       break;
     }
     case 'desk': {
       g.add(at(box(1.4, 0.08, 0.7, '#d6a07a'), 0, 0.75, 0));
       for (const sx of [-1, 1]) g.add(at(box(0.36, 0.72, 0.62, '#b57a5a'), sx * 0.5, 0.36, 0));
-      g.add(at(box(0.5, 0.05, 0.36, '#fff6ea', 0.01), -0.1, 0.81, 0.1)); g.add(at(cyl(0.015, 0.015, 0.3, '#3f3a6e', 4, 0), 0.25, 0.86, 0.1)).rotation.z = 1.1;
+      g.add(at(box(0.5, 0.05, 0.36, '#fff6ea', 0.01), -0.1, 0.81, 0.1)); g.add(at(cyl(0.015, 0.015, 0.3, '#3f3a6e', 4, 0), 0.25, 0.86, 0.1)).children.at(-1).rotation.z = 1.1;
       const lamp = at(glowM(new THREE.SphereGeometry(0.12, 10, 8), '#fff1b8', '#ffcf6b'), 0.48, 1.15, -0.1); g.add(lamp); u.glow.push(lamp);
       g.add(at(cyl(0.02, 0.03, 0.35, '#3f3a6e', 5, 0), 0.48, 0.96, -0.1));
       break;
@@ -377,11 +377,11 @@ function buildDecor(id, rec = {}) {
       break;
     }
     case 'clock': {
-      g.add(at(box(0.62, 2.1, 0.4, '#8a5f4e'), 0, 1.05, 0)); g.add(at(cyl(0.24, 0.24, 0.04, '#fff6ea', 18, 0.012), 0, 1.7, 0.21)).rotation.x = Math.PI / 2;
+      g.add(at(box(0.62, 2.1, 0.4, '#8a5f4e'), 0, 1.05, 0)); g.add(at(cyl(0.24, 0.24, 0.04, '#fff6ea', 18, 0.012), 0, 1.7, 0.21)).children.at(-1).rotation.x = Math.PI / 2;
       g.add(at(box(0.02, 0.16, 0.02, '#2b1d33', 0), 0, 1.75, 0.24)); g.add(at(box(0.12, 0.02, 0.02, '#2b1d33', 0), 0.05, 1.7, 0.24));
       g.add(at(box(0.4, 0.9, 0.03, '#c9a8b8', 0), 0, 0.85, 0.2));
       const pend = new THREE.Group(); pend.position.set(0, 1.25, 0.23); g.add(pend); u.pendulum = pend;
-      pend.add(at(cyl(0.012, 0.012, 0.6, '#ffe39b', 4, 0), 0, -0.3, 0)); pend.add(at(cyl(0.1, 0.1, 0.03, '#ffe39b', 12, 0.01), 0, -0.62, 0)).rotation.x = Math.PI / 2;
+      pend.add(at(cyl(0.012, 0.012, 0.6, '#ffe39b', 4, 0), 0, -0.3, 0)); pend.add(at(cyl(0.1, 0.1, 0.03, '#ffe39b', 12, 0.01), 0, -0.62, 0)).children.at(-1).rotation.x = Math.PI / 2;
       break;
     }
     case 'aquarium': {
@@ -395,7 +395,7 @@ function buildDecor(id, rec = {}) {
     }
     case 'cushions': {
       for (const [x, z, c, r] of [[-0.2, 0.05, '#c9b0f0', 0], [0.22, 0, '#ffb3c7', 0.4], [0.02, -0.3, '#9fe3c8', -0.3]]) { const p = at(box(0.55, 0.18, 0.55, c, 0.02), x, 0.1, z); p.rotation.y = r; g.add(p); }
-      g.add(at(box(0.4, 0.14, 0.4, '#ffe39b', 0.015), 0.05, 0.26, -0.25)).rotation.y = 0.6;
+      g.add(at(box(0.4, 0.14, 0.4, '#ffe39b', 0.015), 0.05, 0.26, -0.25)).children.at(-1).rotation.y = 0.6;
       break;
     }
     default: { const b = DECOR_BUILDERS[id]; if (!b) return null; b(g, u, rec); }
@@ -916,7 +916,7 @@ export class Home {
       }
     }
     if (m.u.tag) m.u.tag.material.color.set(col);
-    if (m.rec.wet && Date.now() - m.rec.wet < 90000) P.add(at(cyl(0.9, 0.9, 0.01, '#3e2924', 20, 0), 0, 0.235, 0)).scale.z = 0.72;   // freshly watered soil
+    if (m.rec.wet && Date.now() - m.rec.wet < 90000) P.add(at(cyl(0.9, 0.9, 0.01, '#3e2924', 20, 0), 0, 0.235, 0)).children.at(-1).scale.z = 0.72;   // freshly watered soil
     if (st === 3) { const sp = at(new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshBasicMaterial({ color: '#ffe39b' })), 0, 1.1, 0); P.add(sp); m.ripeSpark = sp; } else m.ripeSpark = null;
   }
   harvest(m, by = null) {

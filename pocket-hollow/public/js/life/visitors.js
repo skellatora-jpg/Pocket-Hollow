@@ -47,7 +47,7 @@ const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
 DECOR_BUILDERS.explorertent = (g) => {
   const t = at(MK(new THREE.ConeGeometry(0.6, 0.8, 4), '#ffe0a0', 0.02), 0, 0.4, 0); t.rotation.y = Math.PI / 4; g.add(t);
   for (let i = 0; i < 4; i++) { const st = at(MK(new THREE.ConeGeometry(0.605, 0.8, 4, 1, true, i * Math.PI / 2, 0.35), '#ff8fa8', 0), 0, 0.4, 0); st.rotation.y = Math.PI / 4; g.add(st); }
-  g.add(at(MK(new THREE.PlaneGeometry(0.3, 0.45), '#7a3f62', 0), 0, 0.23, 0.31)).rotation.x = -0.45;
+  g.add(at(MK(new THREE.PlaneGeometry(0.3, 0.45), '#7a3f62', 0), 0, 0.23, 0.31)).children.at(-1).rotation.x = -0.45;
   g.add(at(MK(new THREE.CylinderGeometry(0.015, 0.015, 0.35, 4), '#8a5f4e', 0), 0, 0.95, 0)); g.add(at(MK(new THREE.BoxGeometry(0.18, 0.1, 0.01), '#9fe3c8', 0.004), 0.09, 1.07, 0));
 };
 DECOR_BUILDERS.isleflag = (g, u) => {
@@ -64,7 +64,7 @@ DECOR_BUILDERS.skymap = (g) => {
 DECOR_BUILDERS.shipbottle = (g) => {
   const glass = at(new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.4, 6, 12), new THREE.MeshBasicMaterial({ color: '#dff4ff', transparent: true, opacity: 0.35, depthWrite: false })), 0, 0.2, 0); glass.rotation.z = Math.PI / 2; g.add(glass);
   g.add(at(MK(new THREE.BoxGeometry(0.3, 0.06, 0.1), '#c98f6a', 0.008), 0, 0.15, 0)); g.add(at(MK(new THREE.ConeGeometry(0.07, 0.15, 3), '#fff6ea', 0.006), 0, 0.26, 0));
-  g.add(at(MK(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 8), '#8a5f4e', 0.006), 0.36, 0.2, 0)).rotation.z = Math.PI / 2;
+  g.add(at(MK(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 8), '#8a5f4e', 0.006), 0.36, 0.2, 0)).children.at(-1).rotation.z = Math.PI / 2;
 };
 DECOR_BUILDERS.globe = (g, u) => {
   g.add(at(MK(new THREE.CylinderGeometry(0.18, 0.24, 0.12, 10), '#8a5f4e'), 0, 0.06, 0)); g.add(at(MK(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 6), '#c98f6a', 0), 0, 0.3, 0));
@@ -155,17 +155,17 @@ export const VISITOR_BY = Object.fromEntries(VISITORS.map((v) => [v.id, v]));
 export function buildVisitor(V) {
   const g = new THREE.Group(), u = { bob: null, wings: [], prop: null };
   const body = at(MK(new THREE.SphereGeometry(0.42, 16, 12), V.body, 0.03), 0, 0.42, 0); body.scale.set(1, 0.95, 0.9); g.add(body);
-  g.add(at(MK(new THREE.SphereGeometry(0.28, 12, 9), V.belly, 0), 0, 0.36, 0.2)).scale.set(1, 1.1, 0.6);
+  g.add(at(MK(new THREE.SphereGeometry(0.28, 12, 9), V.belly, 0), 0, 0.36, 0.2)).children.at(-1).scale.set(1, 1.1, 0.6);
   const head = new THREE.Group(); head.position.set(0, 0.95, 0); g.add(head); u.head = head;
   head.add(MK(new THREE.SphereGeometry(0.36, 16, 12), V.body, 0.03));
   for (const s of [-1, 1]) {
     head.add(at(MK(new THREE.SphereGeometry(0.06, 10, 8), '#2b1d33', 0), s * 0.13, 0.03, 0.31));
     head.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 5), new THREE.MeshBasicMaterial({ color: '#ffffff' })), s * 0.13 + 0.02, 0.06, 0.36));
-    head.add(at(new THREE.Mesh(new THREE.CircleGeometry(0.05, 10), new THREE.MeshBasicMaterial({ color: '#ff9fb3', transparent: true, opacity: 0.6 })), s * 0.22, -0.07, 0.3)).rotation.y = s * 0.5;
+    head.add(at(new THREE.Mesh(new THREE.CircleGeometry(0.05, 10), new THREE.MeshBasicMaterial({ color: '#ff9fb3', transparent: true, opacity: 0.6 })), s * 0.22, -0.07, 0.3)).children.at(-1).rotation.y = s * 0.5;
     const e = V.ear;
     if (e === 'round') head.add(at(MK(new THREE.SphereGeometry(0.11, 10, 8), V.body, 0.02), s * 0.25, 0.27, 0));
     else if (e === 'tufts' || e === 'pointy' || e === 'cat' || e === 'fox') { const ear = at(MK(new THREE.ConeGeometry(e === 'tufts' ? 0.07 : 0.11, e === 'fox' ? 0.3 : 0.22, 6), V.body, 0.018), s * 0.2, 0.33, 0); ear.rotation.z = -s * 0.35; head.add(ear); }
-    else if (e === 'lamb') head.add(at(MK(new THREE.SphereGeometry(0.1, 8, 6), '#e8e2f0', 0.015), s * 0.32, 0.05, 0)).scale.set(1.3, 0.6, 0.8);
+    else if (e === 'lamb') head.add(at(MK(new THREE.SphereGeometry(0.1, 8, 6), '#e8e2f0', 0.015), s * 0.32, 0.05, 0)).children.at(-1).scale.set(1.3, 0.6, 0.8);
     else if (e === 'antennae') { const a = at(MK(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 4), '#8a7a5a', 0), s * 0.1, 0.42, 0); a.rotation.z = -s * 0.3; head.add(a); head.add(at(MK(new THREE.SphereGeometry(0.04, 8, 6), '#ffe39b', 0, { emissive: '#ffcf6b', emissiveIntensity: 0.5 }), s * 0.15, 0.56, 0)); }
   }
   if (V.ear === 'star') { for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; const p = at(MK(new THREE.ConeGeometry(0.1, 0.25, 6), V.body, 0.015, { emissive: '#ffcf6b', emissiveIntensity: 0.4 }), Math.sin(a) * 0.36, Math.cos(a) * 0.36, 0); p.rotation.z = -a; head.add(p); } }
@@ -182,7 +182,7 @@ export function buildVisitor(V) {
   else if (H === 'bonnet') { head.add(at(MK(new THREE.SphereGeometry(0.4, 14, 10, 0, TAU, 0, Math.PI / 2.4), '#ffd0e0'), 0, 0.04, -0.05)); head.add(at(MK(new THREE.TorusGeometry(0.06, 0.02, 6, 10), '#ff8fa8', 0.006), 0.25, -0.15, 0.22)); for (let i = 0; i < 10; i++) { const a = rand(-2.4, 2.4); const q = at(MK(new THREE.ConeGeometry(0.04, 0.16, 5), '#8a6a5a', 0), Math.sin(a) * 0.3, rand(-0.25, 0.1), -0.3 + Math.cos(a) * 0.05); q.rotation.x = -1.6; g.add(q); q.position.y += 0.6; } }
   else if (H === 'pith') { head.add(at(MK(new THREE.SphereGeometry(0.3, 12, 8, 0, TAU, 0, Math.PI / 2), '#e8d8a8'), 0, 0.2, 0)); head.add(at(MK(new THREE.CylinderGeometry(0.42, 0.42, 0.025, 14), '#d8c890', 0.008), 0, 0.2, 0)); head.add(at(MK(new THREE.CylinderGeometry(0.31, 0.31, 0.04, 14), '#8a5f4e', 0), 0, 0.23, 0)); }
   else if (H === 'beret') { const b = at(MK(new THREE.SphereGeometry(0.3, 12, 8), '#ff8fa8'), 0.04, 0.3, 0); b.scale.set(1.1, 0.35, 1.1); b.rotation.z = -0.25; head.add(b); head.add(at(MK(new THREE.SphereGeometry(0.03, 6, 5), '#ff8fa8', 0), 0.06, 0.42, 0)); }
-  if (V.id === 'pemberton') { for (const s of [-1, 1]) { const w = at(MK(new THREE.SphereGeometry(0.14, 8, 6), V.body, 0.015), s * 0.4, 0.45, 0); w.scale.set(0.4, 1.2, 0.8); w.rotation.z = s * 0.3; g.add(w); } head.add(at(MK(new THREE.ConeGeometry(0.06, 0.14, 6), '#ffb34a', 0.008), 0, -0.04, 0.36)).rotation.x = Math.PI / 2; }
+  if (V.id === 'pemberton') { for (const s of [-1, 1]) { const w = at(MK(new THREE.SphereGeometry(0.14, 8, 6), V.body, 0.015), s * 0.4, 0.45, 0); w.scale.set(0.4, 1.2, 0.8); w.rotation.z = s * 0.3; g.add(w); } head.add(at(MK(new THREE.ConeGeometry(0.06, 0.14, 6), '#ffb34a', 0.008), 0, -0.04, 0.36)).children.at(-1).rotation.x = Math.PI / 2; }
   if (V.id === 'nutmeg') { const tail = at(MK(new THREE.SphereGeometry(0.3, 10, 8), '#d9a07a', 0.02), 0, 0.75, -0.42); tail.scale.set(0.8, 1.5, 0.8); g.add(tail); u.tail = tail; }
   if (V.id === 'biscuit') { const tail = at(MK(new THREE.SphereGeometry(0.1, 8, 6), V.body, 0.012), 0, 0.4, -0.42); g.add(tail); u.tail = tail; }
   // wings
@@ -197,9 +197,9 @@ export function buildVisitor(V) {
   else if (P === 'shell') { /* the shell is the body */ g.add(at(MK(new THREE.SphereGeometry(0.4, 12, 8, 0, TAU, 0, Math.PI / 2), '#6f8f5a', 0.025), 0, 0.42, -0.12)); }
   else if (P === 'crook') { const c = at(MK(new THREE.CylinderGeometry(0.025, 0.025, 1.0, 6), '#c98f6a', 0.01), 0, 0.2, 0); arm.add(c); arm.add(at(MK(new THREE.TorusGeometry(0.1, 0.025, 6, 10, Math.PI), '#c98f6a', 0.01), -0.1, 0.7, 0)); }
   else if (P === 'lantern') { arm.add(at(MK(new THREE.CylinderGeometry(0.08, 0.1, 0.18, 6), '#ffe39b', 0.01, { emissive: '#ffcf6b', emissiveIntensity: 0.7 }), 0, 0, 0)); }
-  else if (P === 'lute') { const l = at(MK(new THREE.SphereGeometry(0.14, 10, 8), '#c98f6a', 0.01), -0.3, 0, 0.12); l.scale.z = 0.5; arm.add(l); arm.add(at(MK(new THREE.BoxGeometry(0.05, 0.35, 0.03), '#8a5f4e', 0.006), -0.15, 0.12, 0.12)).rotation.z = -0.9; }
+  else if (P === 'lute') { const l = at(MK(new THREE.SphereGeometry(0.14, 10, 8), '#c98f6a', 0.01), -0.3, 0, 0.12); l.scale.z = 0.5; arm.add(l); arm.add(at(MK(new THREE.BoxGeometry(0.05, 0.35, 0.03), '#8a5f4e', 0.006), -0.15, 0.12, 0.12)).children.at(-1).rotation.z = -0.9; }
   else if (P === 'map') { const m = at(MK(new THREE.BoxGeometry(0.34, 0.26, 0.015), '#f4e6c0', 0.006), -0.05, 0.05, 0.12); m.rotation.x = -0.5; arm.add(m); m.add(at(MK(new THREE.CircleGeometry(0.03, 8), '#ff8fa8', 0), 0.05, 0.03, 0.01)); }
-  else if (P === 'camera') { arm.add(at(MK(new THREE.BoxGeometry(0.2, 0.14, 0.1), '#3f3a5e', 0.008), -0.12, 0.02, 0.12)); arm.add(at(MK(new THREE.CylinderGeometry(0.045, 0.05, 0.06, 10), '#c9c1d6', 0.005), -0.12, 0.02, 0.19)).rotation.x = Math.PI / 2; }
+  else if (P === 'camera') { arm.add(at(MK(new THREE.BoxGeometry(0.2, 0.14, 0.1), '#3f3a5e', 0.008), -0.12, 0.02, 0.12)); arm.add(at(MK(new THREE.CylinderGeometry(0.045, 0.05, 0.06, 10), '#c9c1d6', 0.005), -0.12, 0.02, 0.19)).children.at(-1).rotation.x = Math.PI / 2; }
   else if (P === 'pie') { arm.add(at(MK(new THREE.CylinderGeometry(0.15, 0.12, 0.07, 12), '#e8b870', 0.01), -0.1, 0, 0.05)); }
   if (V.id === 'stella') { const glow = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffe39b', transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })); glow.position.y = 0.7; g.add(glow); }
   if (V.id === 'lumen') { const glow = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), new THREE.MeshBasicMaterial({ color: '#fff1a0', transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false })); glow.position.y = 0.6; g.add(glow); }
@@ -215,7 +215,7 @@ function buildVehicle(how, captain = false) {
     g.add(at(MK(new THREE.BoxGeometry(1.7, 0.1, 0.9), '#c98f6a', 0.03), 0, 0.93, 0));
     for (const z of [-0.43, 0.43]) g.add(at(MK(new THREE.BoxGeometry(1.7, 0.26, 0.05), '#b57a5a', 0.015), 0, 1.1, z));
     for (const x of [-0.83, 0.83]) g.add(at(MK(new THREE.BoxGeometry(0.05, 0.26, 0.9), '#b57a5a', 0.015), x, 1.1, 0));
-    g.add(at(MK(new THREE.CylinderGeometry(0.5, 0.42, 0.25, 12, 1, false, 0, Math.PI), '#b57a5a', 0.02), 0, 0.82, 0)).rotation.z = Math.PI;
+    g.add(at(MK(new THREE.CylinderGeometry(0.5, 0.42, 0.25, 12, 1, false, 0, Math.PI), '#b57a5a', 0.02), 0, 0.82, 0)).children.at(-1).rotation.z = Math.PI;
     const wheel = at(MK(new THREE.TorusGeometry(0.14, 0.025, 6, 12), '#8a5f4e', 0.006), 0.6, 1.32, -0.2); wheel.rotation.y = Math.PI / 2; g.add(wheel); g.userData.wheel = wheel;
     for (const x of [-0.6, 0.6]) g.add(at(MK(new THREE.SphereGeometry(0.08, 8, 6), '#fff1b8', 0.006, { emissive: '#ffcf6b', emissiveIntensity: 0.6 }), x, 1.32, 0.43));
     for (const s of [-1, 1]) g.add(at(MK(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 4), '#8a5f4e', 0), s * 0.6, 1.8, 0));
@@ -271,7 +271,7 @@ function buildDock() {
   g.add(at(MK(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 8), '#3d2c3a', 0.012), 0.95, 0.55, DECK_IN - 0.15));
   g.add(at(MK(new THREE.BoxGeometry(0.2, 0.2, 0.2), '#3d2c3a', 0.01), 0.95, 1.18, DECK_IN - 0.15));
   g.add(at(MK(new THREE.SphereGeometry(0.085, 10, 8), '#fff1b8', 0, { emissive: '#ffcf6b', emissiveIntensity: 0.8 }), 0.95, 1.18, DECK_IN - 0.15));
-  g.add(at(MK(new THREE.ConeGeometry(0.17, 0.14, 4), '#3d2c3a', 0.01), 0.95, 1.35, DECK_IN - 0.15)).rotation.y = Math.PI / 4;
+  g.add(at(MK(new THREE.ConeGeometry(0.17, 0.14, 4), '#3d2c3a', 0.01), 0.95, 1.35, DECK_IN - 0.15)).children.at(-1).rotation.y = Math.PI / 4;
   // stepping stones leading inland, and a little "Sky Dock" sign
   [[0, -0.6, 0.3], [0.16, -1.1, 0.25], [-0.08, -1.55, 0.22]].forEach(([x, z, r]) => g.add(at(MK(new THREE.CylinderGeometry(r, r * 1.08, 0.06, 9), '#d8cfe2', 0.012), x, 0.03, DECK_IN + z + 0.3)));
   const sc = document.createElement('canvas'); sc.width = 256; sc.height = 96; const x = sc.getContext('2d');

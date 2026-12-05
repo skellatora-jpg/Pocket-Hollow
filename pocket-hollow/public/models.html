@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Model gallery</title>
+<style>html,body{margin:0;background:#4a3568;overflow:hidden;font:11px system-ui;color:#fff}#l{position:absolute;inset:0;pointer-events:none}#l span{position:absolute}</style></head><body><div id="l"></div>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module">
+// Dev page: every house decoration (?set=decor) or visitor (?set=visitors) in a grid, auto-framed. ?yaw= turns them.
+import * as THREE from 'three';
+import { DECOR, buildDecor } from './js/home.js';
+import './js/hobbies/hobbies.js';
+import { VISITORS, buildVisitor } from './js/life/visitors.js';
+const q = new URLSearchParams(location.search), set = q.get('set') || 'decor', yaw = +(q.get('yaw') || 0.5);
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false; document.body.appendChild(r.domElement);
+const list = set === 'visitors' ? VISITORS.map((V) => [V.id, () => buildVisitor(V).g]) : DECOR.map((d) => [d.id, () => { const o = buildDecor(d.id, {}); return o?.isObject3D ? o : o?.g || o?.group || o?.mesh; }]);
+const cols = Math.ceil(Math.sqrt(list.length * innerWidth / innerHeight)), rows = Math.ceil(list.length / cols), cw = innerWidth / cols, ch = innerHeight / rows;
+r.setClearColor('#5b4580'); r.clear();
+list.forEach(([id, mk], i) => {
+  const scene = new THREE.Scene(); scene.add(new THREE.HemisphereLight('#fff1f0', '#6a4a8a', 1.6)); const d = new THREE.DirectionalLight('#fff', 1.6); d.position.set(3, 6, 5); scene.add(d);
+  let o; try { o = mk(); } catch (e) { console.warn(id, e); }
+  if (!o) return; scene.add(o);
+  const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length() || 1;
+  const cam = new THREE.PerspectiveCamera(30, cw / ch, 0.01, 100); cam.position.set(c.x + Math.sin(yaw) * s * 1.7, c.y + s * 0.55, c.z + Math.cos(yaw) * s * 1.7); cam.lookAt(c);
+  const x = (i % cols) * cw, y = innerHeight - (Math.floor(i / cols) + 1) * ch;
+  r.setViewport(x, y, cw, ch); r.setScissor(x + 1, y + 1, cw - 2, ch - 2); r.setScissorTest(true); r.render(scene, cam);
+  const t = document.createElement('span'); t.textContent = id; t.style.left = x + 4 + 'px'; t.style.top = innerHeight - y - ch + 2 + 'px'; document.getElementById('l').append(t);
+});
+window.done = true;
+</script></body></html>

@@ -171,7 +171,7 @@ DECOR_BUILDERS.petbed = (g, u) => {
 DECOR_BUILDERS.birdfeeder = (g, u) => {
   const { box, cyl, at } = K;
   g.add(at(cyl(0.04, 0.05, 1.4, '#8a5f4e', 6, 0.015), 0, 0.7, 0));
-  g.add(at(box(0.6, 0.06, 0.4, '#c98f6a', 0.015), 0, 1.4, 0)); g.add(at(box(0.66, 0.06, 0.46, '#7a3f62', 0.015), 0, 1.75, 0)).rotation.z = 0.08;
+  g.add(at(box(0.6, 0.06, 0.4, '#c98f6a', 0.015), 0, 1.4, 0)); g.add(at(box(0.66, 0.06, 0.46, '#7a3f62', 0.015), 0, 1.75, 0)).children.at(-1).rotation.z = 0.08;
   for (const s of [-1, 1]) g.add(at(box(0.04, 0.35, 0.04, '#8a5f4e', 0), s * 0.26, 1.57, 0));
   for (let k = 0; k < 6; k++) g.add(at(K.ball(0.03, '#ffe39b', 0), rand(-0.2, 0.2), 1.45, rand(-0.12, 0.12)));
 };
