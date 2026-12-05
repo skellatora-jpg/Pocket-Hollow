@@ -120,6 +120,17 @@ export class Arena {
     D.t += dt;
     const { A, B } = D, speed = g.calm ? 0.75 : 1;
     for (const f of [A, B]) { if (!g.world.characters.includes(f.c)) { this.stop('gone'); return; } }
+    // fans keep their bench seats, and nobody else wanders onto the duel floor
+    if ((D.keepT = (D.keepT || 0) - dt) <= 0 && D.phase !== 'end') {
+      D.keepT = 1;
+      const o = this.objs(), Cn = o.center;
+      for (const fan of D.fans) if (!fan.sat && !fan.c.target && !fan.c.anim.sleeping) { fan.c.brain?.set?.('idle', 60); fan.c.moveTo(fan.s.x, fan.s.y, 0.3); }
+      for (const c of g.world.characters) {
+        if (c === A.c || c === B.c || D.fans.some((x) => x.c === c)) continue;
+        const dx = c.x - Cn.x, dy = c.y - Cn.y, d = Math.hypot(dx, dy);
+        if (d < o.R + 0.04 && !c.target) { const k = (o.R + 0.12) / (d || 1); c.brain?.set?.('idle', 20); c.moveTo(Cn.x + (d ? dx : 0.1) * k, Cn.y + (d ? dy : 0) * k - 0.05, 0.28); }
+      }
+    }
     if (D.phase === 'gather') {
       for (const f of [A, B]) { if (f.c.brain?.state !== 'idle') f.c.brain?.set?.('idle', 60); if (Math.hypot(f.c.x - f.spot.x, f.c.y - f.spot.y) > 0.04 && !f.c.target) f.c.moveTo(f.spot.x, f.spot.y, 0.3); }
       const there = [A, B].every((f) => Math.hypot(f.c.x - f.spot.x, f.c.y - f.spot.y) < 0.06);

@@ -2145,7 +2145,7 @@ export default [
       if (!(await C(() => window.__it.dead))) throw new Error('put away did not remove');
       log('tap → put away ok');
       // ---- drag into the basket
-      await spawnAt('teddy bear', -0.2, 0.3); await wait(1500);
+      await spawnAt('teddy bear', 0.25, 0.3); await wait(1500);
       p = await grabPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await page.mouse.move(p.x + 10, p.y + 5, { steps: 3 }); await wait(200);
       const b = await C(() => { const r = document.querySelector('.put-away-zone').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
       if (!b.w) throw new Error('basket did not appear while dragging ' + await under(p));
@@ -2164,10 +2164,11 @@ export default [
       log('tap → feed ok');
       // ---- drag food onto her
       await still(); await wait(300);
-      await spawnAt('cookie', 0.3, 0.45); await wait(1500);
+      await spawnAt('cookie', 0.25, 0.3); await wait(1500);
       p = await grabPt();
       const cp = await C(() => { const c = window.__ph.world.characters[0]; return window.__ph.renderer.project(c.x, c.y, 0.02); });
       await page.mouse.move(p.x, p.y); await page.mouse.down(); await wait(100);
+      if (!(await C(() => !!window.__ph.items.drag))) { await page.mouse.up(); await wait(300); p = await grabPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await wait(100); }
       if (!(await C(() => !!window.__ph.items.drag))) throw new Error('could not grab the cookie ' + await under(p));
       await page.mouse.move(cp.x, cp.y, { steps: 25 }); await wait(400); await page.mouse.up(); await wait(400);
       const st2 = await C(() => window.__ph.world.characters[0].brain.state);
