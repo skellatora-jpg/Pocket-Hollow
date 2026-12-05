@@ -2027,7 +2027,7 @@ export default [
       await inv('nutmeg');
       if (await C(() => window.__ph.visitors.cur.V.how) !== 'walk') throw new Error('nutmeg should walk in before the dock');
       await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }); await wait(1600);
-      await C(() => window.__ph.renderer.setFocus(-0.5, 0.25, true)); await wait(900); await shot('stall-up');
+      await C(() => { const g = window.__ph; if (g.home.visiting) g.home.toggleVisit(false); g.renderer.setView(-0.5, 0.2, true, 0.6); }); await wait(2200); await shot('stall-up'); await C(() => window.__ph.renderer.setView(0, 0, false));
       await C(() => document.querySelector('.vis-talk').click()); await wait(500);
       if (!(await C(() => !!document.querySelector('.mk-grid')))) throw new Error('stall did not open the market');
       await shot('market-here');
@@ -2040,7 +2040,7 @@ export default [
       await page.click('.vis-struct:has-text("Sky dock") button'); await wait(400);
       if (!(await C(() => !!window.__ph.visitors.d.built.dock))) throw new Error('dock not built');
       await C(() => window.__ph.ui.closeTopModal()); await wait(300);
-      await C(() => { const g = window.__ph; if (g.home.visiting) g.home.toggleVisit(false); g.renderer.setView(-0.75, 0.75, true, 0.75); }); await wait(2000); await shot('dock');
+      await C(() => { const g = window.__ph; if (g.home.visiting) g.home.toggleVisit(false); const D = g.visitors.dockGeo(); g.renderer.setView(D.end.x * 0.8, D.end.y * 0.8, true, 0.55); }); await wait(2200); await shot('dock');
       // an airship-only guest: sails in, moors, gangplank out, walks down onto the deck
       await inv('pemberton');
       await wait(3000); await shot('airship-in');
@@ -2050,6 +2050,7 @@ export default [
       if (plank < 0.5) throw new Error('gangplank did not slide out: ' + plank);
       await wait(1800); await shot('on-deck');
       await stay(); log('pemberton came down the gangplank');
+      await shot('ship-moored');
       await C(() => window.__ph.renderer.setView(0, 0, false));
       await C(() => { const V = window.__ph.visitors; V.cur.roamT = 0; }); await wait(6000); await shot('roam');
       const roamed = await C(() => { const c = window.__ph.visitors.cur.c; return Math.hypot(c.x - -0.05, c.y - 0.42) > 0.05 || !!window.__ph.visitors.cur.goal; });

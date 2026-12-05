@@ -239,7 +239,7 @@ function buildVehicle(how, captain = false) {
   return g;
 }
 // The sky dock runs along local +z (out over the edge). Deck top at DECK_Y; the gangplank slides out at the end.
-const DECK_Y = 0.16, DECK_IN = -0.9, DECK_OUT = 3.2;
+const DECK_Y = 0.16, DECK_IN = -0.9, DECK_OUT = 3.2, DOCK_SCALE = 1.15, SHIP_SCALE = 0.9, SHIP_FLOOR = 0.98 * 0.9 / 10;   // floor of the gondola above the ship origin (world units)
 function buildDock() {
   const g = new THREE.Group(), wood = '#c98f6a', dark = '#8a5f4e', len = DECK_OUT - DECK_IN, mid = (DECK_OUT + DECK_IN) / 2;
   // planks
@@ -322,9 +322,9 @@ export class Visitors {
 
   /** World-space geometry of the sky dock: outward direction, side, deck ends, where the airship moors. */
   dockGeo() {
-    const r = Math.hypot(DOCK.x, DOCK.y), o = { x: DOCK.x / r, y: DOCK.y / r }, s = { x: -o.y, y: o.x }, S = 0.085;   // 0.85 struct scale / W
+    const r = Math.hypot(DOCK.x, DOCK.y), o = { x: DOCK.x / r, y: DOCK.y / r }, s = { x: -o.y, y: o.x }, S = DOCK_SCALE / W;
     const P = (k) => ({ x: DOCK.x + o.x * k * S, y: DOCK.y + o.y * k * S });
-    return { o, s, inner: P(DECK_IN + 0.2), end: P(DECK_OUT - 0.25), moor: P(DECK_OUT + 1.0 + 0.5), deckZ: DECK_Y * S, rot: Math.atan2(o.x, o.y) };
+    return { o, s, inner: P(DECK_IN + 0.2), end: P(DECK_OUT - 0.25), moor: P(DECK_OUT + 1.0 + (0.9 * SHIP_SCALE * 10 / 2) / (DOCK_SCALE * 10) * 1.0 + 0.05), deckZ: DECK_Y * S, rot: Math.atan2(o.x, o.y) };
   }
   // ---------- structures ----------
   canBuild(k) { const g = this.g; if (k === 'dock') return !!g.home?.d.bridge; if (k === 'portal') return (g.save.data.magic?.casts || 0) >= 10; return false; }
@@ -343,7 +343,7 @@ export class Visitors {
     const g = this.g, S = k === 'dock' ? DOCK : PORTAL, obj = k === 'dock' ? buildDock() : buildPortal();
     obj.position.set(S.x * W, 0, S.y * W); obj.rotation.y = Math.atan2(S.x, S.y) + (k === 'dock' ? 0 : Math.PI);
     obj.traverse((m) => { if (m.isMesh) m.userData.noPick = true; });
-    obj.scale.setScalar(0.85);
+    obj.scale.setScalar(k === 'dock' ? DOCK_SCALE : 0.85);
     g.renderer.scene.add(obj); this.structs[k] = obj;
     if (fanfare) { g.particles.burst('confetti', S.x, S.y, 0.2, 20); g.audio.sfx('chime', { pitch: 1.2 }); }
   }
@@ -398,8 +398,8 @@ export class Visitors {
         // sails in along its long side, settles beside the end of the deck; leaves the other way
         const D = this.dockGeo(), side = C.phase === 'out' ? -1 : 1, f = 1 - e;
         vx = D.moor.x + (D.s.x * 2.6 * side + D.o.x * 0.9) * f; vy = D.moor.y + (D.s.y * 2.6 * side + D.o.y * 0.9) * f;
-        vz = D.deckZ - 0.058 + 0.9 * f * f + Math.sin((C.t || 0) * 1.6) * 0.004; vrot = D.rot + Math.sin(f * 3) * 0.15 * f;
-        x = vx - D.o.x * 0.012; y = vy - D.o.y * 0.012; z = vz + 0.058; break;
+        vz = D.deckZ - SHIP_FLOOR + 0.9 * f * f + Math.sin((C.t || 0) * 1.6) * 0.004; vrot = D.rot + Math.sin(f * 3) * 0.15 * f;
+        x = vx - D.o.x * 0.012; y = vy - D.o.y * 0.012; z = vz + SHIP_FLOOR; break;
       }
       case 'portal': vis = k > 0.6; x = PORTAL.x; y = PORTAL.y + 0.02; model.scale.setScalar(0.95 * clamp((k - 0.6) / 0.4)); if (k >= 1) { x = land.x; y = land.y; model.scale.setScalar(0.95); } break;
       case 'burrow': z = -0.14 * (1 - e); break;
@@ -413,7 +413,7 @@ export class Visitors {
     model.visible = vis;
     c.x = x; c.y = y; c.z = z; c.headHeight = z + 0.13;
     model.position.set(x * W, z * W, y * W);
-    if (veh.visible) { veh.position.set(vx * W, vz * W, vy * W); veh.rotation.y = vrot; veh.scale.setScalar(V.how === 'airship' ? 0.6 : V.how === 'balloon' ? 0.55 : 0.5); C.vz = vz; }
+    if (veh.visible) { veh.position.set(vx * W, vz * W, vy * W); veh.rotation.y = vrot; veh.scale.setScalar(V.how === 'airship' ? SHIP_SCALE : V.how === 'balloon' ? 0.55 : 0.5); C.vz = vz; }
   }
   say(kind, emotion = 'happy') { const C = this.cur; if (!C) return; const t = pick(C.V.lines[kind] || C.V.lines.idle); this.g.speech.say(C.c, t, emotion, { hold: 3.2 }); }
   update(dt) {
