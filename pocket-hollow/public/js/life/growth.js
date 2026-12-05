@@ -446,7 +446,7 @@ export class Growth {
       chip('Games', '🎲', () => g.pocketMenu?.show('games')),
       chip('Spellbook', '📖', () => g.chat.command('/spellbook')),
       chip('Market', '🐿️', () => g.market?.open()),
-      chip('Portal', '🌀', () => g.battle?.openSetup()),
+      !g.battle?.locked && chip('Portal', '🌀', () => g.battle?.openSetup()),
       chip('Grimoire', '📕', () => this.open()));
     m.buttons.after(this.menuRow);
   }

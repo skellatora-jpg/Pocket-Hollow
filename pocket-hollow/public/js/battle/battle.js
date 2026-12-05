@@ -16,7 +16,7 @@ import { rand, pick, chance, clamp, dist, TAU, uid } from '../util.js';
 import { SCHOOLS, SCHOOL_IDS } from '../magic/spells.js';
 import { ATTACKS, pickAttack } from '../magic/attacks.js';
 import { ACHIEVEMENTS } from '../goals.js';
-import { EL_IDS, BEATS, WHY, mult, weakTo, MINIONS, MINI, BOSSES, FOE, FAMILIES, DIFFS, SIZES, TRIALS, TRIAL, endlessWave, waveScale, BOOSTS } from './gloomlings.js';
+import { EL_IDS, BEATS, WHY, mult, weakTo, MINIONS, MINI, BOSSES, FOE, FAMILIES, TRIBES, DIFFS, SIZES, TRIALS, TRIAL, endlessWave, waveScale, BOOSTS } from './gloomlings.js';
 
 const R_ARENA = 0.8;
 const LAMP_RE = /lamp|lantern|candle|torch|light|glow/;
@@ -31,6 +31,8 @@ const EDGES = { back: -Math.PI / 2, left: Math.PI, right: 0, front: Math.PI / 2 
 const MK = (geo, col, ol = 0.04, opts) => { const m = new THREE.Mesh(geo, toon(col, opts)); if (ol) outline(m, ol); return m; };
 const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
 const BA = (g) => (g.save.data.battle ||= {});
+/** The very first fight, when the portal tears open: a gentle mix of every kind of Tangle creature. */
+const RIFT = { id: 0, name: 'The First Rift', goal: 'defeat', waves: [[['wisp', 1], ['burr', 1], ['mouse', 1]], [['puddle', 1], ['owlet', 1], ['candle', 1], ['jack', 1]]], tip: 'Shoo them home! Bop them with magic and they poof back through the portal.' };
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 // ---------- awards ----------
@@ -60,29 +62,56 @@ export function buildFoe(def) {
   const g = new THREE.Group(), body = new THREE.Group(), u = { body, wings: [], spin: [] };
   g.add(body);
   const c1 = def.col, c2 = def.col2, sh = def.shape;
+  const put = (m) => { body.add(m); return m; };   // add() returns the parent, so chain on the child instead
   const blob = (sy = 0.85) => { const b = MK(new THREE.SphereGeometry(1, 18, 14), c1); b.scale.set(1, sy, 1); b.position.y = sy; body.add(b); return b; };
   switch (sh) {
-    case 'rock': { const b = MK(new THREE.DodecahedronGeometry(1, 0), c1, 0.05); b.position.y = 0.85; b.scale.set(1.05, 0.85, 1); body.add(b); for (let i = 0; i < 3; i++) body.add(at(MK(new THREE.DodecahedronGeometry(0.22, 0), c2, 0.02), rand(-0.6, 0.6), 1.5 + rand(0, 0.15), rand(-0.3, 0.3))); eyes(body, 1.0, 0.82); break; }
-    case 'bat': { blob(0.8); eyes(body, 0.95, 0.85); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.9, 3), new THREE.MeshBasicMaterial({ color: c2, side: THREE.DoubleSide })); const p = new THREE.Group(); p.position.set(s * 0.8, 0.9, -0.1); w.rotation.z = s > 0 ? -0.3 : Math.PI + 0.3; w.position.x = s * 0.6; p.add(w); body.add(p); u.wings.push([p, s]); } for (const s of [-1, 1]) body.add(at(MK(new THREE.ConeGeometry(0.22, 0.5, 4), c1, 0.02), s * 0.45, 1.65, 0)); break; }
-    case 'sock': { const b = MK(new THREE.CapsuleGeometry(0.62, 1.0, 6, 14), c1); b.position.y = 1.1; body.add(b); body.add(at(MK(new THREE.CapsuleGeometry(0.5, 0.5, 6, 12), c1, 0.03), 0.45, 0.45, 0)).rotation.z = Math.PI / 2; for (let i = 0; i < 2; i++) body.add(at(MK(new THREE.TorusGeometry(0.63, 0.09, 6, 18), c2, 0), 0, 1.5 + i * 0.3, 0)).rotation.x = Math.PI / 2; eyes(body, 1.25, 0.58, 0.25, 0.13); break; }
+    case 'rock': { const b = MK(new THREE.DodecahedronGeometry(1, 0), c1, 0.05); b.position.y = 0.85; b.scale.set(1.05, 0.85, 1); body.add(b); for (let i = 0; i < 3; i++) put(at(MK(new THREE.DodecahedronGeometry(0.22, 0), c2, 0.02), rand(-0.6, 0.6), 1.5 + rand(0, 0.15), rand(-0.3, 0.3))); eyes(body, 1.0, 0.82); break; }
+    case 'bat': { blob(0.8); eyes(body, 0.95, 0.85); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.9, 3), new THREE.MeshBasicMaterial({ color: c2, side: THREE.DoubleSide })); const p = new THREE.Group(); p.position.set(s * 0.8, 0.9, -0.1); w.rotation.z = s > 0 ? -0.3 : Math.PI + 0.3; w.position.x = s * 0.6; p.add(w); body.add(p); u.wings.push([p, s]); } for (const s of [-1, 1]) put(at(MK(new THREE.ConeGeometry(0.22, 0.5, 4), c1, 0.02), s * 0.45, 1.65, 0)); break; }
+    case 'sock': { const b = MK(new THREE.CapsuleGeometry(0.62, 1.0, 6, 14), c1); b.position.y = 1.1; body.add(b); put(at(MK(new THREE.CapsuleGeometry(0.5, 0.5, 6, 12), c1, 0.03), 0.45, 0.45, 0)).rotation.z = Math.PI / 2; for (let i = 0; i < 2; i++) put(at(MK(new THREE.TorusGeometry(0.63, 0.09, 6, 18), c2, 0), 0, 1.5 + i * 0.3, 0)).rotation.x = Math.PI / 2; eyes(body, 1.25, 0.58, 0.25, 0.13); break; }
     case 'wisp': { const b = at(new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: c1 })), 0, 0.9, 0); body.add(b); const halo = at(new THREE.Mesh(new THREE.SphereGeometry(1.45, 16, 12), new THREE.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.35, depthWrite: false })), 0, 0.9, 0); body.add(halo); u.glow = halo; eyes(body, 1.0, 0.86); break; }
-    case 'mug': { const b = MK(new THREE.CylinderGeometry(0.85, 0.75, 1.5, 16), c1); b.position.y = 0.75; body.add(b); body.add(at(MK(new THREE.TorusGeometry(0.4, 0.13, 8, 14), c1, 0.03), 0.95, 0.8, 0)); body.add(at(MK(new THREE.CylinderGeometry(0.8, 0.8, 0.08, 16), '#8a5f4e', 0), 0, 1.47, 0)); eyes(body, 0.95, 0.8); break; }
-    case 'slug': { const b = MK(new THREE.CapsuleGeometry(0.6, 1.2, 6, 14), c1); b.rotation.x = Math.PI / 2; b.position.set(0, 0.6, -0.2); body.add(b); const h = MK(new THREE.SphereGeometry(0.7, 14, 10), c1); h.position.set(0, 1.0, 0.45); body.add(h); for (const s of [-1, 1]) { body.add(at(MK(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 6), c1, 0.02), s * 0.3, 1.8, 0.5)); body.add(at(MK(new THREE.SphereGeometry(0.13, 8, 6), c2, 0.02), s * 0.3, 2.1, 0.5)); } eyes(body, 1.05, 1.1, 0.27, 0.13); break; }
-    case 'snow': { const b = MK(new THREE.SphereGeometry(1, 16, 12), c1); b.position.y = 0.8; body.add(b); body.add(at(MK(new THREE.SphereGeometry(0.62, 14, 10), c2), 0, 1.85, 0)); body.add(at(MK(new THREE.ConeGeometry(0.12, 0.5, 8), '#ff9a3d', 0.02), 0, 1.85, 0.75)).rotation.x = Math.PI / 2; eyes(body, 2.05, 0.52, 0.22, 0.1); break; }
-    case 'bun': { blob(0.8); for (const s of [-1, 1]) body.add(at(MK(new THREE.CapsuleGeometry(0.2, 0.8, 4, 8), c1, 0.03), s * 0.35, 1.9, -0.1)).rotation.z = s * -0.2; body.add(at(MK(new THREE.SphereGeometry(0.3, 10, 8), c2, 0.02), 0, 0.6, -0.95)); eyes(body, 1.0, 0.86); break; }
+    case 'mug': { const b = MK(new THREE.CylinderGeometry(0.85, 0.75, 1.5, 16), c1); b.position.y = 0.75; body.add(b); put(at(MK(new THREE.TorusGeometry(0.4, 0.13, 8, 14), c1, 0.03), 0.95, 0.8, 0)); put(at(MK(new THREE.CylinderGeometry(0.8, 0.8, 0.08, 16), '#8a5f4e', 0), 0, 1.47, 0)); eyes(body, 0.95, 0.8); break; }
+    case 'slug': { const b = MK(new THREE.CapsuleGeometry(0.6, 1.2, 6, 14), c1); b.rotation.x = Math.PI / 2; b.position.set(0, 0.6, -0.2); body.add(b); const h = MK(new THREE.SphereGeometry(0.7, 14, 10), c1); h.position.set(0, 1.0, 0.45); body.add(h); for (const s of [-1, 1]) { put(at(MK(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 6), c1, 0.02), s * 0.3, 1.8, 0.5)); put(at(MK(new THREE.SphereGeometry(0.13, 8, 6), c2, 0.02), s * 0.3, 2.1, 0.5)); } eyes(body, 1.05, 1.1, 0.27, 0.13); break; }
+    case 'snow': { const b = MK(new THREE.SphereGeometry(1, 16, 12), c1); b.position.y = 0.8; body.add(b); put(at(MK(new THREE.SphereGeometry(0.62, 14, 10), c2), 0, 1.85, 0)); put(at(MK(new THREE.ConeGeometry(0.12, 0.5, 8), '#ff9a3d', 0.02), 0, 1.85, 0.75)).rotation.x = Math.PI / 2; eyes(body, 2.05, 0.52, 0.22, 0.1); break; }
+    case 'bun': { blob(0.8); for (const s of [-1, 1]) put(at(MK(new THREE.CapsuleGeometry(0.2, 0.8, 4, 8), c1, 0.03), s * 0.35, 1.9, -0.1)).rotation.z = s * -0.2; put(at(MK(new THREE.SphereGeometry(0.3, 10, 8), c2, 0.02), 0, 0.6, -0.95)); eyes(body, 1.0, 0.86); break; }
     case 'twig': { const b = MK(new THREE.CylinderGeometry(0.55, 0.75, 1.6, 8), c2); b.position.y = 0.8; body.add(b); for (let i = 0; i < 4; i++) { const l = at(MK(new THREE.SphereGeometry(0.4, 8, 6), c1, 0.02), Math.cos(i * 1.6) * 0.5, 1.7 + (i % 2) * 0.2, Math.sin(i * 1.6) * 0.5); l.scale.set(1, 0.5, 1); body.add(l); } eyes(body, 1.0, 0.68, 0.25, 0.13); break; }
-    case 'ghost': { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.8, 0.9, 8, 16), new THREE.MeshToonMaterial({ color: c1, transparent: true, opacity: 0.85 })); b.position.y = 1.1; body.add(b); u.fade = b; for (let i = 0; i < 4; i++) body.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.5, 6), b.material), Math.cos(i * 1.57) * 0.55, 0.25, Math.sin(i * 1.57) * 0.55)).rotation.x = Math.PI; eyes(body, 1.3, 0.78); break; }
-    case 'crab': { blob(0.6); for (const s of [-1, 1]) { const cl = at(MK(new THREE.SphereGeometry(0.38, 10, 8), c1, 0.03), s * 1.15, 0.8, 0.3); cl.scale.set(1, 0.7, 0.6); body.add(cl); u.spin.push(cl); for (let i = 0; i < 2; i++) body.add(at(MK(new THREE.CylinderGeometry(0.06, 0.06, 0.6, 5), c1, 0.01), s * (0.6 + i * 0.25), 0.2, -0.2)).rotation.z = s * 0.8; } for (const s of [-1, 1]) body.add(at(MK(new THREE.SphereGeometry(0.17, 8, 6), '#ffffff', 0.02), s * 0.3, 1.4, 0.4)); eyes(body, 0.8, 0.8); break; }
-    case 'cloud': { for (const [x, y, s] of [[0, 0.9, 0.9], [-0.7, 0.7, 0.6], [0.7, 0.7, 0.6], [-0.35, 1.4, 0.55], [0.4, 1.35, 0.6]]) body.add(at(MK(new THREE.SphereGeometry(s, 14, 10), c1, 0.03), x, y, 0)); eyes(body, 1.0, 0.85); if (def.beh === 'dash') body.add(at(MK(new THREE.ConeGeometry(0.15, 0.6, 4), c2, 0.02), 0.9, 0.2, 0)).rotation.z = 0.4; break; }
-    case 'moth': { blob(0.85); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.9, 12), new THREE.MeshBasicMaterial({ color: c2, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })); const p = new THREE.Group(); p.position.set(s * 0.5, 1.0, -0.4); w.position.x = s * 0.7; p.add(w); body.add(p); u.wings.push([p, s]); } for (const s of [-1, 1]) body.add(at(MK(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 4), '#6b5aa3', 0.01), s * 0.25, 1.85, 0.2)).rotation.z = s * -0.4; eyes(body, 1.0, 0.86); break; }
-    case 'jelly': { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14, 0, TAU, 0, Math.PI / 2), new THREE.MeshToonMaterial({ color: c1, transparent: true, opacity: 0.85 })); b.scale.set(1, 1.2, 1); body.add(b); body.add(at(new THREE.Mesh(new THREE.CircleGeometry(1, 18), b.material), 0, 0.01, 0)).rotation.x = -Math.PI / 2; body.add(at(MK(new THREE.SphereGeometry(0.2, 8, 6), '#ff6b8a', 0.02), 0, 1.3, 0)); u.wobble = b; eyes(body, 0.6, 0.9); break; }
+    case 'ghost': { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.8, 0.9, 8, 16), new THREE.MeshToonMaterial({ color: c1, transparent: true, opacity: 0.85 })); b.position.y = 1.1; body.add(b); u.fade = b; for (let i = 0; i < 4; i++) put(at(new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.5, 6), b.material), Math.cos(i * 1.57) * 0.55, 0.25, Math.sin(i * 1.57) * 0.55)).rotation.x = Math.PI; eyes(body, 1.3, 0.78); break; }
+    case 'crab': { blob(0.6); for (const s of [-1, 1]) { const cl = at(MK(new THREE.SphereGeometry(0.38, 10, 8), c1, 0.03), s * 1.15, 0.8, 0.3); cl.scale.set(1, 0.7, 0.6); body.add(cl); u.spin.push(cl); for (let i = 0; i < 2; i++) put(at(MK(new THREE.CylinderGeometry(0.06, 0.06, 0.6, 5), c1, 0.01), s * (0.6 + i * 0.25), 0.2, -0.2)).rotation.z = s * 0.8; } for (const s of [-1, 1]) put(at(MK(new THREE.SphereGeometry(0.17, 8, 6), '#ffffff', 0.02), s * 0.3, 1.4, 0.4)); eyes(body, 0.8, 0.8); break; }
+    case 'cloud': { for (const [x, y, s] of [[0, 0.9, 0.9], [-0.7, 0.7, 0.6], [0.7, 0.7, 0.6], [-0.35, 1.4, 0.55], [0.4, 1.35, 0.6]]) put(at(MK(new THREE.SphereGeometry(s, 14, 10), c1, 0.03), x, y, 0)); eyes(body, 1.0, 0.85); if (def.beh === 'dash') put(at(MK(new THREE.ConeGeometry(0.15, 0.6, 4), c2, 0.02), 0.9, 0.2, 0)).rotation.z = 0.4; break; }
+    case 'moth': { blob(0.85); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.9, 12), new THREE.MeshBasicMaterial({ color: c2, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })); const p = new THREE.Group(); p.position.set(s * 0.5, 1.0, -0.4); w.position.x = s * 0.7; p.add(w); body.add(p); u.wings.push([p, s]); } for (const s of [-1, 1]) put(at(MK(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 4), '#6b5aa3', 0.01), s * 0.25, 1.85, 0.2)).rotation.z = s * -0.4; eyes(body, 1.0, 0.86); break; }
+    case 'jelly': { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14, 0, TAU, 0, Math.PI / 2), new THREE.MeshToonMaterial({ color: c1, transparent: true, opacity: 0.85 })); b.scale.set(1, 1.2, 1); body.add(b); put(at(new THREE.Mesh(new THREE.CircleGeometry(1, 18), b.material), 0, 0.01, 0)).rotation.x = -Math.PI / 2; put(at(MK(new THREE.SphereGeometry(0.2, 8, 6), '#ff6b8a', 0.02), 0, 1.3, 0)); u.wobble = b; eyes(body, 0.6, 0.9); break; }
     case 'imp': { blob(0.8); const hat = MK(new THREE.ConeGeometry(0.7, 1.3, 10), c2, 0.03); hat.position.set(0, 2.0, 0); hat.rotation.z = 0.25; body.add(hat); eyes(body, 1.0, 0.86); break; }
-    case 'pup': { blob(0.75); for (const s of [-1, 1]) body.add(at(MK(new THREE.SphereGeometry(0.32, 10, 8), c2, 0.02), s * 0.75, 1.3, 0)).scale.set(0.6, 1.2, 0.6); const t = at(MK(new THREE.CapsuleGeometry(0.12, 0.5, 4, 6), c1, 0.02), 0, 0.9, -1.0); t.rotation.x = -0.6; body.add(t); u.tail = t; eyes(body, 0.95, 0.82); break; }
-    case 'sprout': { blob(0.8); body.add(at(MK(new THREE.CylinderGeometry(0.06, 0.06, 0.6, 5), '#7fb069', 0.01), 0, 1.9, 0)); for (const s of [-1, 1]) { const l = at(MK(new THREE.SphereGeometry(0.3, 8, 6), c2, 0.02), s * 0.3, 2.2, 0); l.scale.set(1, 0.35, 0.6); body.add(l); } eyes(body, 0.95, 0.85); break; }
-    case 'kit': { blob(0.8); for (const s of [-1, 1]) body.add(at(MK(new THREE.ConeGeometry(0.3, 0.7, 4), c1, 0.02), s * 0.5, 1.75, 0)); const t = at(MK(new THREE.ConeGeometry(0.4, 1.3, 8), c2, 0.02), 0, 0.8, -1.1); t.rotation.x = -1.2; body.add(t); u.tail = t; eyes(body, 0.95, 0.85); break; }
-    default: { const b = blob(0.9); if (sh === 'drop') { body.add(at(MK(new THREE.ConeGeometry(0.62, 1.0, 14), c1, 0.03), 0, 1.85, 0)); b.scale.set(1, 0.85, 1); } eyes(body, 0.95, 0.88); }
+    case 'pup': { blob(0.75); for (const s of [-1, 1]) put(at(MK(new THREE.SphereGeometry(0.32, 10, 8), c2, 0.02), s * 0.75, 1.3, 0)).scale.set(0.6, 1.2, 0.6); const t = at(MK(new THREE.CapsuleGeometry(0.12, 0.5, 4, 6), c1, 0.02), 0, 0.9, -1.0); t.rotation.x = -0.6; body.add(t); u.tail = t; eyes(body, 0.95, 0.82); break; }
+    case 'sprout': { blob(0.8); put(at(MK(new THREE.CylinderGeometry(0.06, 0.06, 0.6, 5), '#7fb069', 0.01), 0, 1.9, 0)); for (const s of [-1, 1]) { const l = at(MK(new THREE.SphereGeometry(0.3, 8, 6), c2, 0.02), s * 0.3, 2.2, 0); l.scale.set(1, 0.35, 0.6); body.add(l); } eyes(body, 0.95, 0.85); break; }
+    case 'kit': { blob(0.8); for (const s of [-1, 1]) put(at(MK(new THREE.ConeGeometry(0.3, 0.7, 4), c1, 0.02), s * 0.5, 1.75, 0)); const t = at(MK(new THREE.ConeGeometry(0.4, 1.3, 8), c2, 0.02), 0, 0.8, -1.1); t.rotation.x = -1.2; body.add(t); u.tail = t; eyes(body, 0.95, 0.85); break; }
+    // ---- Bramblings ----
+    case 'burr': { blob(0.85); for (let i = 0; i < 22; i++) { const a = i * 2.4, e = Math.acos(1 - 2 * ((i + 0.5) / 22)); const d = new THREE.Vector3(Math.sin(e) * Math.cos(a), Math.cos(e) * 0.85, Math.sin(e) * Math.sin(a)); if (d.z > 0.55 && Math.abs(d.y) < 0.4) continue; const sp = MK(new THREE.ConeGeometry(0.13, 0.42, 5), c2, 0.015); sp.position.copy(d).multiplyScalar(1.02).add(new THREE.Vector3(0, 0.85, 0)); sp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); body.add(sp); } eyes(body, 0.95, 0.86); break; }
+    case 'flytrap': { put(at(MK(new THREE.CylinderGeometry(0.6, 0.45, 0.6, 12), '#c98d5e'), 0, 0.3, 0)); put(at(MK(new THREE.CylinderGeometry(0.62, 0.62, 0.12, 12), '#a86e44', 0.02), 0, 0.62, 0)); put(at(MK(new THREE.CylinderGeometry(0.08, 0.1, 0.7, 6), '#5f9a4e', 0.015), 0, 0.95, 0)); const head = new THREE.Group(); head.position.set(0, 1.45, 0.1); body.add(head); for (const s of [-1, 1]) { const j = MK(new THREE.SphereGeometry(0.55, 14, 10, 0, TAU, 0, Math.PI / 2), c1, 0.025); j.rotation.x = s > 0 ? 0.25 : Math.PI - 0.25; j.scale.set(1, 0.7, 1); head.add(j); for (let i = 0; i < 5; i++) { const t = at(MK(new THREE.ConeGeometry(0.05, 0.18, 4), '#fff6ea', 0), Math.cos(i / 4 * Math.PI) * 0.45, s * 0.04, Math.sin(i / 4 * Math.PI) * 0.45); t.rotation.x = s > 0 ? Math.PI : 0; head.add(t); } u.spin.push(j); } head.add(at(MK(new THREE.SphereGeometry(0.28, 10, 8), c2, 0), 0, 0, 0.05)); eyes(head, 0.42, 0.42, 0.22, 0.11); for (const s of [-1, 1]) { const l = at(MK(new THREE.SphereGeometry(0.3, 8, 6), '#7fb069', 0.015), s * 0.38, 0.95, 0); l.scale.set(1, 0.25, 0.55); l.rotation.z = s * -0.5; body.add(l); } break; }
+    case 'dandelion': { put(at(MK(new THREE.CylinderGeometry(0.06, 0.08, 1.1, 6), '#7fb069', 0.015), 0, 0.55, 0)); const pf = at(new THREE.Mesh(new THREE.SphereGeometry(0.75, 14, 10), new THREE.MeshToonMaterial({ color: c1, transparent: true, opacity: 0.75 })), 0, 1.55, 0); body.add(pf); for (let i = 0; i < 26; i++) { const a = i * 2.4, e = Math.acos(1 - 2 * ((i + 0.5) / 26)); put(at(new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 4), new THREE.MeshBasicMaterial({ color: '#ffffff' })), Math.sin(e) * Math.cos(a) * 0.95, 1.55 + Math.cos(e) * 0.95, Math.sin(e) * Math.sin(a) * 0.95)); } put(at(MK(new THREE.SphereGeometry(0.35, 10, 8), c2, 0.02), 0, 1.55, 0.5)); eyes(body, 1.6, 0.82, 0.16, 0.08); for (const s of [-1, 1]) { const l = at(MK(new THREE.SphereGeometry(0.28, 8, 6), '#8fd47a', 0.015), s * 0.3, 0.2, 0); l.scale.set(1, 0.25, 0.5); body.add(l); } break; }
+    case 'hedgehog': { const b = MK(new THREE.SphereGeometry(1, 16, 12), c1); b.scale.set(1, 0.75, 1.15); b.position.y = 0.7; body.add(b); for (let i = 0; i < 30; i++) { const a = rand(-2.6, 2.6) + Math.PI, e = rand(0.2, 1.4); const d = new THREE.Vector3(Math.sin(e) * Math.sin(a), Math.cos(e), Math.sin(e) * Math.cos(a)); if (d.z > 0.3) continue; const sp = MK(new THREE.ConeGeometry(0.1, 0.55, 4), i % 3 ? '#6a4a32' : '#7fb069', 0.012); sp.position.set(d.x * 1.0, 0.7 + d.y * 0.75, d.z * 1.15); sp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); body.add(sp); } const face = MK(new THREE.SphereGeometry(0.55, 12, 10), c2, 0.02); face.position.set(0, 0.6, 0.85); face.scale.set(1, 0.85, 0.8); body.add(face); put(at(MK(new THREE.SphereGeometry(0.12, 8, 6), '#2b1d33', 0), 0, 0.55, 1.33)); eyes(body, 0.78, 1.15, 0.22, 0.1); for (let i = 0; i < 3; i++) put(at(MK(new THREE.SphereGeometry(0.1, 6, 4), '#ff6b8a', 0.01), rand(-0.5, 0.5), 1.45, rand(-0.6, 0))); break; }
+    case 'toadstool': { const st = MK(new THREE.CylinderGeometry(0.45, 0.6, 0.9, 12), c2); st.position.y = 0.45; body.add(st); const cap = MK(new THREE.SphereGeometry(1, 18, 12, 0, TAU, 0, Math.PI / 2), c1, 0.03); cap.scale.set(1.05, 0.7, 1.05); cap.position.y = 0.85; body.add(cap); for (let i = 0; i < 7; i++) { const a = i * 0.9, e = 0.45 + (i % 3) * 0.3; put(at(MK(new THREE.SphereGeometry(0.13, 8, 6), '#fff6ea', 0), Math.sin(e) * Math.cos(a) * 1.02, 0.85 + Math.cos(e) * 0.72, Math.sin(e) * Math.sin(a) * 1.02)); } eyes(body, 0.55, 0.6, 0.2, 0.1); break; }
+    // ---- Clockwork Critters ----
+    case 'mouse': { const b = MK(new THREE.SphereGeometry(0.8, 14, 10), c1); b.scale.set(0.85, 0.75, 1.25); b.position.y = 0.6; body.add(b); for (const s of [-1, 1]) { const e = MK(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 14), c1, 0.02); e.rotation.x = Math.PI / 2; e.position.set(s * 0.45, 1.25, 0.25); body.add(e); put(at(MK(new THREE.CylinderGeometry(0.26, 0.26, 0.09, 12), '#ffb3c7', 0), s * 0.45, 1.25, 0.3)).rotation.x = Math.PI / 2; } put(at(MK(new THREE.SphereGeometry(0.1, 8, 6), '#ff8fae', 0.01), 0, 0.6, 1.03)); eyes(body, 0.8, 0.85, 0.22, 0.1); const key = new THREE.Group(); key.position.set(0, 1.15, -0.4); body.add(key); key.add(at(MK(new THREE.CylinderGeometry(0.05, 0.05, 0.4, 6), c2, 0.01), 0, 0, 0)); for (const s of [-1, 1]) key.add(at(MK(new THREE.TorusGeometry(0.18, 0.06, 6, 12), c2, 0.01), s * 0.2, 0.22, 0)); (u.turn ||= []).push(key); const t = at(MK(new THREE.TorusGeometry(0.4, 0.04, 6, 14, Math.PI * 1.2), '#ff8fae', 0), 0, 0.5, -1.05); t.rotation.y = Math.PI / 2; body.add(t); break; }
+    case 'cogbug': { const sh = MK(new THREE.SphereGeometry(0.9, 16, 10, 0, TAU, 0, Math.PI / 2), c1, 0.03); sh.scale.set(1, 0.8, 1.15); sh.position.y = 0.4; body.add(sh); const gear = new THREE.Group(); gear.position.set(0, 1.05, -0.1); gear.rotation.x = Math.PI / 2; body.add(gear); gear.add(MK(new THREE.TorusGeometry(0.4, 0.12, 6, 16), c2, 0.015)); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; gear.add(at(MK(new THREE.BoxGeometry(0.16, 0.16, 0.16), c2, 0.01), Math.cos(a) * 0.55, Math.sin(a) * 0.55, 0)); } (u.turn2 ||= []).push(gear); const hd = MK(new THREE.SphereGeometry(0.4, 12, 8), '#6b5a4a', 0.02); hd.position.set(0, 0.45, 0.95); body.add(hd); eyes(body, 0.55, 1.28, 0.16, 0.08); for (let i = 0; i < 6; i++) { const s = i < 3 ? -1 : 1, z = -0.4 + (i % 3) * 0.45; const l = at(MK(new THREE.CylinderGeometry(0.05, 0.04, 0.5, 5), '#6b5a4a', 0.01), s * 0.9, 0.2, z); l.rotation.z = s * 1.0; body.add(l); u.spin.push(l); } break; }
+    case 'jackbox': { put(at(MK(new THREE.BoxGeometry(1.2, 0.9, 1.2), c1, 0.03), 0, 0.45, 0)); for (const [x, z] of [[0, 0.61], [0.61, 0]]) { const d = at(MK(new THREE.BoxGeometry(x ? 0.02 : 0.5, 0.5, x ? 0.5 : 0.02), c2, 0), x, 0.45, z); body.add(d); } const lid = MK(new THREE.BoxGeometry(1.25, 0.1, 1.25), c2, 0.02); lid.position.set(0, 0.95, -0.55); lid.rotation.x = -1.2; body.add(lid); const spring = MK(new THREE.TorusGeometry(0.22, 0.05, 6, 14), '#c9c2d6', 0.01); for (let i = 0; i < 3; i++) put(at(spring.clone(), 0, 1.0 + i * 0.15, 0)).rotation.x = Math.PI / 2; const hd = MK(new THREE.SphereGeometry(0.55, 14, 10), '#fff1dc', 0.025); hd.position.y = 1.85; body.add(hd); u.wobble = hd; const hat = MK(new THREE.ConeGeometry(0.4, 0.6, 8), c2, 0.02); hat.position.y = 2.5; hat.rotation.z = 0.3; body.add(hat); put(at(MK(new THREE.SphereGeometry(0.1, 8, 6), '#ffe39b', 0), 0.18, 2.78, 0)); eyes(body, 1.9, 0.48, 0.2, 0.1); break; }
+    case 'kettle': { const b = MK(new THREE.SphereGeometry(0.85, 16, 12), c1); b.scale.set(1, 0.85, 1); b.position.y = 0.72; body.add(b); put(at(MK(new THREE.CylinderGeometry(0.4, 0.5, 0.18, 14), c1, 0.02), 0, 1.4, 0)); put(at(MK(new THREE.SphereGeometry(0.14, 8, 6), c2, 0.01), 0, 1.55, 0)); const sp = MK(new THREE.CylinderGeometry(0.08, 0.16, 0.7, 8), c1, 0.02); sp.position.set(0.85, 0.95, 0); sp.rotation.z = -0.9; body.add(sp); const h = MK(new THREE.TorusGeometry(0.45, 0.07, 6, 14, Math.PI), '#6b5a4a', 0.015); h.position.set(0, 1.45, 0); h.rotation.y = Math.PI / 2; body.add(h); const steam = at(new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.6, depthWrite: false })), 1.3, 1.35, 0); body.add(steam); u.glow = steam; eyes(body, 0.8, 0.82, 0.25, 0.11); break; }
+    case 'drummer': { put(at(MK(new THREE.CylinderGeometry(0.45, 0.5, 1.0, 12), c1), 0, 0.85, 0)); for (const s of [-1, 1]) put(at(MK(new THREE.CylinderGeometry(0.15, 0.15, 0.4, 8), '#2b2b4a', 0.015), s * 0.22, 0.2, 0)); const hd = MK(new THREE.SphereGeometry(0.42, 12, 10), '#fff1dc', 0.02); hd.position.y = 1.65; body.add(hd); const hat = MK(new THREE.CylinderGeometry(0.35, 0.38, 0.6, 12), '#2b2b4a', 0.02); hat.position.y = 2.15; body.add(hat); put(at(MK(new THREE.SphereGeometry(0.09, 6, 4), c2, 0), 0, 2.15, 0.36)); const dr = MK(new THREE.CylinderGeometry(0.42, 0.42, 0.4, 14), c2, 0.02); dr.position.set(0, 0.85, 0.6); dr.rotation.x = Math.PI / 2; body.add(dr); for (const s of [-1, 1]) { const st = at(MK(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 5), '#c98d5e', 0.01), s * 0.3, 1.3, 0.7); st.rotation.x = 0.8; body.add(st); u.spin.push(st); } (u.turn ||= []).push(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 5), '#ffcf4a', 0.01), 0, 0.95, -0.55)); body.add(u.turn[u.turn.length - 1]); eyes(body, 1.7, 0.38, 0.15, 0.08); break; }
+    // ---- Mistfolk ----
+    case 'owl': { const b = MK(new THREE.SphereGeometry(0.85, 16, 12), c1); b.scale.set(1, 1.1, 0.95); b.position.y = 0.95; body.add(b); const bel = MK(new THREE.SphereGeometry(0.6, 12, 10), c2, 0); bel.position.set(0, 0.8, 0.4); bel.scale.set(1, 1.1, 0.6); body.add(bel); for (const s of [-1, 1]) { put(at(MK(new THREE.ConeGeometry(0.18, 0.4, 4), c1, 0.015), s * 0.5, 1.95, 0)); put(at(MK(new THREE.CircleGeometry(0.28, 14), '#fff6ea', 0), s * 0.28, 1.25, 0.8)); const w = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), toon(c1)); w.scale.set(0.3, 0.9, 0.7); const p = new THREE.Group(); p.position.set(s * 0.8, 1.0, 0); w.position.x = s * 0.15; p.add(w); body.add(p); u.wings.push([p, s]); } put(at(MK(new THREE.ConeGeometry(0.09, 0.22, 4), '#ffcf4a', 0.01), 0, 1.05, 0.88)).rotation.x = Math.PI / 2 + 0.3; eyes(body, 1.25, 0.86, 0.28, 0.12); put(at(MK(new THREE.ConeGeometry(0.4, 0.5, 10), '#6b5aa3', 0.02), 0.1, 2.15, 0)).rotation.z = 0.3; break; }
+    case 'fish': { const b = MK(new THREE.SphereGeometry(0.75, 16, 12), c1); b.scale.set(0.8, 0.9, 1.3); b.position.y = 0.9; body.add(b); put(at(MK(new THREE.SphereGeometry(0.55, 12, 8), '#e6f0ff', 0), 0, 0.72, 0.35)).scale.set(0.9, 0.6, 1); const tl = MK(new THREE.ConeGeometry(0.5, 0.7, 4), c1, 0.02); tl.position.set(0, 0.9, -1.15); tl.rotation.x = -Math.PI / 2; tl.scale.z = 0.25; body.add(tl); u.tail = tl; for (const s of [-1, 1]) { const f = MK(new THREE.ConeGeometry(0.2, 0.4, 3), c1, 0.01); f.position.set(s * 0.6, 0.75, 0.1); f.rotation.z = s * 1.6; body.add(f); u.spin.push(f); } const rod = MK(new THREE.TorusGeometry(0.45, 0.035, 5, 12, Math.PI * 0.9), '#2b3a6e', 0.01); rod.position.set(0, 1.55, 0.6); rod.rotation.y = Math.PI / 2; body.add(rod); const lt = at(new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshBasicMaterial({ color: c2 })), 0, 1.6, 1.05); body.add(lt); const halo = at(new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 8), new THREE.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.35, depthWrite: false })), 0, 1.6, 1.05); body.add(halo); u.glow = halo; eyes(body, 1.05, 0.88, 0.3, 0.12); break; }
+    case 'cat': { const mat = new THREE.MeshToonMaterial({ color: c1, transparent: true, opacity: 0.85 }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.75, 14, 10), mat); b.scale.set(0.85, 0.8, 1.15); b.position.y = 0.65; body.add(b); u.fade = b; const hd = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), mat); hd.position.set(0, 1.35, 0.45); body.add(hd); for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.4, 4), mat); e.position.set(s * 0.32, 1.85, 0.4); body.add(e); for (let i = 0; i < 2; i++) { const wh = at(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 3), new THREE.MeshBasicMaterial({ color: '#ffffff' })), s * 0.45, 1.25 - i * 0.07, 0.9); wh.rotation.z = Math.PI / 2 + s * (0.1 - i * 0.2); body.add(wh); } } const tl = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.9, 4, 8), mat); tl.position.set(0, 1.0, -0.95); tl.rotation.x = -0.5; body.add(tl); u.tail = tl; for (let i = 0; i < 4; i++) put(at(new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), new THREE.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.25, depthWrite: false })), Math.cos(i * 1.6) * 0.7, 0.25, Math.sin(i * 1.6) * 0.7)); eyes(body, 1.4, 0.95, 0.2, 0.1); break; }
+    case 'snail': { const b = MK(new THREE.CapsuleGeometry(0.4, 1.3, 6, 12), '#e6dcff'); b.rotation.x = Math.PI / 2; b.position.set(0, 0.35, 0.1); body.add(b); const hd = MK(new THREE.SphereGeometry(0.42, 12, 10), '#e6dcff', 0.02); hd.position.set(0, 0.75, 0.85); body.add(hd); for (const s of [-1, 1]) { put(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 5), '#e6dcff', 0.01), s * 0.18, 1.3, 0.9)); put(at(new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff6a8' })), s * 0.18, 1.58, 0.9)); } const shell = new THREE.Group(); shell.position.set(0, 1.05, -0.25); body.add(shell); for (let i = 0; i < 4; i++) { const r = 0.7 - i * 0.16; shell.add(at(MK(new THREE.TorusGeometry(r, 0.15 - i * 0.02, 8, 20), i % 2 ? c2 : c1, 0.015), 0, 0, i * 0.05)); } shell.add(MK(new THREE.SphereGeometry(0.5, 12, 10), c2, 0)); for (let i = 0; i < 8; i++) shell.add(at(new THREE.Mesh(new THREE.OctahedronGeometry(0.06), new THREE.MeshBasicMaterial({ color: '#fff6c8' })), rand(-0.5, 0.5), rand(-0.5, 0.5), 0.35)); (u.turn2 ||= []).push(shell); eyes(body, 0.8, 1.2, 0.17, 0.08); break; }
+    // ---- Embers ----
+    case 'newt': { const b = MK(new THREE.CapsuleGeometry(0.35, 1.2, 6, 12), c1); b.rotation.x = Math.PI / 2; b.position.y = 0.4; body.add(b); const hd = MK(new THREE.SphereGeometry(0.45, 12, 10), c1, 0.02); hd.scale.set(1.1, 0.75, 1.1); hd.position.set(0, 0.5, 0.9); body.add(hd); const tl = MK(new THREE.ConeGeometry(0.3, 1.2, 8), c1, 0.02); tl.position.set(0, 0.35, -1.3); tl.rotation.x = -Math.PI / 2; body.add(tl); u.tail = tl; for (const [x, z] of [[-1, 0.4], [1, 0.4], [-1, -0.4], [1, -0.4]]) put(at(MK(new THREE.SphereGeometry(0.16, 8, 6), c1, 0.01), x * 0.42, 0.12, z)); for (let i = 0; i < 4; i++) put(at(new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 4), new THREE.MeshBasicMaterial({ color: c2 })), (i % 2 ? 0.15 : -0.15), 0.72, 0.5 - i * 0.35)); eyes(body, 0.7, 1.2, 0.22, 0.1); break; }
+    case 'candle': { const b = MK(new THREE.CylinderGeometry(0.5, 0.55, 1.4, 14), c1); b.position.y = 0.7; body.add(b); for (let i = 0; i < 3; i++) { const d = MK(new THREE.CapsuleGeometry(0.08, 0.3, 4, 6), c1, 0.01); d.position.set(Math.cos(i * 2.2) * 0.5, 1.15 - i * 0.12, Math.sin(i * 2.2) * 0.5); body.add(d); } put(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 0.2, 5), '#2b1d33', 0), 0, 1.5, 0)); const fl = at(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.6, 10), new THREE.MeshBasicMaterial({ color: c2 })), 0, 1.85, 0); body.add(fl); u.wobble = fl; const halo = at(new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffe39b', transparent: true, opacity: 0.3, depthWrite: false })), 0, 1.8, 0); body.add(halo); u.glow = halo; put(at(MK(new THREE.CylinderGeometry(0.75, 0.75, 0.1, 16), '#ffcf4a', 0.02), 0, 0.05, 0)); eyes(body, 0.95, 0.52, 0.2, 0.1); break; }
+    case 'match': { put(at(MK(new THREE.BoxGeometry(0.4, 1.5, 0.4), c1, 0.02), 0, 0.75, 0)); const hd = MK(new THREE.SphereGeometry(0.4, 12, 10), c2, 0.02); hd.scale.set(1, 1.2, 1); hd.position.y = 1.7; body.add(hd); const sp = at(new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffe39b', transparent: true, opacity: 0.4, depthWrite: false })), 0, 2.15, 0); body.add(sp); u.glow = sp; for (const s of [-1, 1]) { const a = at(MK(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 4), '#2b1d33', 0), s * 0.35, 0.95, 0); a.rotation.z = s * 0.9; body.add(a); u.spin.push(a); } eyes(body, 1.7, 0.4, 0.15, 0.08); break; }
+    case 'toad': { const b = MK(new THREE.SphereGeometry(1, 16, 12), c1); b.scale.set(1.15, 0.65, 1); b.position.y = 0.6; body.add(b); for (const s of [-1, 1]) { put(at(MK(new THREE.SphereGeometry(0.32, 12, 10), c1, 0.02), s * 0.5, 1.1, 0.45)); put(at(MK(new THREE.SphereGeometry(0.32, 10, 8), c1, 0.02), s * 0.95, 0.2, 0.4)).scale.set(1, 0.4, 1.3); } for (let i = 0; i < 6; i++) put(at(new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 4), new THREE.MeshBasicMaterial({ color: c2 })), Math.cos(i * 1.1) * 0.75, 0.95, Math.sin(i * 1.1) * 0.5 - 0.2)); const m = MK(new THREE.TorusGeometry(0.4, 0.04, 5, 14, Math.PI), '#2b1d33', 0); m.position.set(0, 0.65, 0.95); m.rotation.z = Math.PI; body.add(m); eyes(body, 1.15, 0.72, 0.5, 0.13); break; }
+    case 'bug': { const b = MK(new THREE.SphereGeometry(0.6, 14, 10), '#4a6a5a'); b.scale.set(0.9, 0.85, 1.1); b.position.y = 0.9; body.add(b); const bt = at(new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), new THREE.MeshBasicMaterial({ color: c2 })), 0, 0.75, -0.6); body.add(bt); const halo = at(new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 10), new THREE.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.3, depthWrite: false })), 0, 0.75, -0.6); body.add(halo); u.glow = halo; for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.55, 12), new THREE.MeshBasicMaterial({ color: '#e6f4ff', side: THREE.DoubleSide, transparent: true, opacity: 0.7 })); w.scale.set(0.6, 1, 1); const p = new THREE.Group(); p.position.set(s * 0.3, 1.35, -0.1); w.position.x = s * 0.4; w.rotation.x = -0.4; p.add(w); body.add(p); u.wings.push([p, s]); put(at(MK(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 4), '#2b1d33', 0), s * 0.18, 1.55, 0.5)).rotation.z = s * -0.4; } eyes(body, 1.0, 0.82, 0.22, 0.11); break; }
+    // ---- big ones ----
+    case 'bear': { const b = MK(new THREE.SphereGeometry(1, 16, 12), c1); b.scale.set(1, 0.9, 0.9); b.position.y = 0.95; body.add(b); const hd = MK(new THREE.SphereGeometry(0.62, 14, 10), c1, 0.03); hd.position.set(0, 1.95, 0.25); body.add(hd); for (const s of [-1, 1]) { put(at(MK(new THREE.SphereGeometry(0.22, 10, 8), c1, 0.02), s * 0.5, 2.45, 0.15)); put(at(MK(new THREE.SphereGeometry(0.32, 10, 8), c1, 0.02), s * 0.75, 0.3, 0.35)); } put(at(MK(new THREE.SphereGeometry(0.28, 10, 8), '#d6b48a', 0.015), 0, 1.82, 0.78)); put(at(MK(new THREE.SphereGeometry(0.1, 8, 6), '#2b1d33', 0), 0, 1.9, 1.04)); for (let i = 0; i < 14; i++) { const l = at(MK(new THREE.SphereGeometry(rand(0.18, 0.3), 8, 6), i % 3 ? c2 : '#7fb069', 0.012), rand(-0.9, 0.9), rand(0.7, 1.7), rand(-0.8, 0.2)); l.scale.y = 0.6; body.add(l); } for (let i = 0; i < 4; i++) put(at(MK(new THREE.SphereGeometry(0.1, 6, 4), '#ff8fae', 0), rand(-0.6, 0.6), 1.75, rand(-0.6, 0))); eyes(body, 2.05, 0.75, 0.24, 0.11); break; }
+    case 'tortoise': { const sh = MK(new THREE.SphereGeometry(1, 16, 10, 0, TAU, 0, Math.PI / 2), c1, 0.03); sh.scale.set(1.15, 0.9, 1.25); sh.position.y = 0.35; body.add(sh); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; put(at(MK(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 6), c2, 0.01), Math.cos(a) * 0.65, 0.95, Math.sin(a) * 0.65)).rotation.x = 0.4 * Math.sin(a); } const gear = new THREE.Group(); gear.position.y = 1.3; body.add(gear); gear.add(MK(new THREE.CylinderGeometry(0.35, 0.35, 0.15, 12), '#b8b0c8', 0.015)); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; gear.add(at(MK(new THREE.BoxGeometry(0.14, 0.14, 0.14), '#b8b0c8', 0.01), Math.cos(a) * 0.42, 0, Math.sin(a) * 0.42)); } (u.turn ||= []).push(gear); const hd = MK(new THREE.SphereGeometry(0.42, 12, 10), '#9fb08a', 0.02); hd.position.set(0, 0.6, 1.35); body.add(hd); for (const [x, z] of [[-0.8, 0.7], [0.8, 0.7], [-0.8, -0.7], [0.8, -0.7]]) put(at(MK(new THREE.CylinderGeometry(0.22, 0.25, 0.45, 8), '#9fb08a', 0.015), x, 0.22, z)); eyes(body, 0.7, 1.7, 0.18, 0.09); break; }
+    default: { const b = blob(0.9); if (sh === 'drop') { put(at(MK(new THREE.ConeGeometry(0.62, 1.0, 14), c1, 0.03), 0, 1.85, 0)); b.scale.set(1, 0.85, 1); } eyes(body, 0.95, 0.88); }
   }
-  if (def.mini || def.boss) { const cr = new THREE.Group(); cr.position.y = def.shape === 'snow' ? 2.55 : def.shape === 'slug' ? 1.9 : 2.0; for (let i = 0; i < 5; i++) cr.add(at(MK(new THREE.ConeGeometry(0.14, 0.4, 4), '#ffcf4a', 0.02), Math.cos(i / 5 * TAU) * 0.35, 0.15, Math.sin(i / 5 * TAU) * 0.35)); cr.add(at(MK(new THREE.TorusGeometry(0.38, 0.08, 6, 16), '#ffcf4a', 0.02), 0, 0, 0)).rotation.x = Math.PI / 2; body.add(cr); }
+  if (def.mini || def.boss) { const cr = new THREE.Group(); cr.position.y = def.shape === 'snow' ? 2.55 : def.shape === 'slug' ? 1.9 : def.shape === 'bear' ? 2.7 : def.shape === 'tortoise' ? 1.6 : 2.0; for (let i = 0; i < 5; i++) cr.add(at(MK(new THREE.ConeGeometry(0.14, 0.4, 4), '#ffcf4a', 0.02), Math.cos(i / 5 * TAU) * 0.35, 0.15, Math.sin(i / 5 * TAU) * 0.35)); cr.add(at(MK(new THREE.TorusGeometry(0.38, 0.08, 6, 16), '#ffcf4a', 0.02), 0, 0, 0)).rotation.x = Math.PI / 2; body.add(cr); }
   // shadow
   const sh2 = new THREE.Mesh(new THREE.CircleGeometry(1, 16), new THREE.MeshBasicMaterial({ color: '#2b1d33', transparent: true, opacity: 0.22, depthWrite: false }));
   sh2.rotation.x = -Math.PI / 2; sh2.position.y = 0.02; g.add(sh2); u.shadow = sh2;
@@ -107,6 +136,9 @@ export class Battle {
     d.poofs ||= 0; d.rounds ||= 0; d.best ||= 0; d.bestCombo ||= 0; d.wins ||= 0;
     d.pref ||= { family: 'mixed', size: 'small', diff: 'gentle', edge: 'right' };
     d.pref.helpMode ||= 'play';
+    // the portal is a story unlock now (the Guide Witch's spell goes wrong); older saves that already used it keep it
+    if (d.unlocked == null) d.unlocked = (d.rounds || 0) > 0 || Object.keys(d.trials).length > 0 || (!!window.__phE2E && !/[?&]rift\b/.test(location.search));   // older tests expect an open portal
+    d.playS ||= 0;
     this.d = d;
     this.B = null;      // the running battle
     this.t = 0;
@@ -122,7 +154,7 @@ export class Battle {
       if (cmd === 'gloomlings' || cmd === 'bestiary') { this.openSetup('guide'); return true; }
       return prev ? prev(cmd, arg, ...a) : false;
     };
-    (game.panels ||= {}).portal = (menu) => this.panel(menu);
+    if (d.unlocked) (game.panels ||= {}).portal = (menu) => this.panel(menu);
     // plain-language orders while a battle is on: "heal Mochi", "everyone attack the rock", "shield!"
     const chat = game.chat, orig = chat.talk.bind(chat);
     chat.talk = async (text) => { try { if (this.B && this.order(text)) return; } catch (e) { console.warn('battle order', e); } return orig(text); };
@@ -147,6 +179,7 @@ export class Battle {
   // ================================================================= setup
   command(arg) {
     const a = String(arg || '').trim().toLowerCase();
+    if (this.locked) { this.toast('There\'s no portal here… yet. The night sky is all stitched up tight 🌌', '🌙'); return; }
     if (!a) { if (this.B) this.toast('A portal is already open! 🌀'); else this.openSetup(); return; }
     if (/^(close|stop|end|shut)/.test(a)) { if (this.B) this.end('closed'); else this.toast('No portal is open'); return; }
     if (/^next/.test(a)) { if (this.B?.between) this.nextWave(); return; }
@@ -156,6 +189,89 @@ export class Battle {
     if (/^(guide|gloom|bestiary|chart)/.test(a)) { this.openSetup('guide'); return; }
     this.openSetup();
   }
+  // ================================================================= the first rift (how the portal arrives)
+  // The night sky over the hollow is wrapped in the Hush: a soft blanket of starlight that keeps the Tangle out
+  // (the knotty, noisy place where lost things and left-over wishes go). Early on, the Guide Witch tries a spell to
+  // make the stars twinkle brighter for everyone, catches a thread of the Hush on her wand, and pulls it loose. A star
+  // portal tears open and Tangle creatures tumble through. After that the portal can be opened on purpose, and
+  // it still wobbles open by itself now and then. See RIFT_LINES in guide/guide-lines.js for her explanation.
+  get locked() { return !this.d.unlocked; }
+  /** Early-ish in the game: about ten minutes in, once the hollow has a little life to it. */
+  riftReady() {
+    const g = this.g, d = this.d, S = g.save.data;
+    if (!this.fighters().length || g.world.egg || g.hatch) return false;
+    const busy = (S.magic?.casts || 0) >= 3 || !!g.home?.d?.bridge || (g.progress?.level || 0) >= 2 || g.world.characters.length >= 2;
+    return (d.playS >= 8 * 60 && busy) || d.playS >= 25 * 60;
+  }
+  riftTick(dt) {
+    const g = this.g, d = this.d;
+    if (g.scene === 'game' && !document.hidden) d.playS += dt;
+    if (this.preview) { this.previewTick(dt); return; }
+    if ((this.rT = (this.rT || 0) + dt) < 2) return; this.rT = 0;
+    if (d.riftAt || !this.riftReady()) return;
+    if (g.ui.modalOpen || g.games?.busy?.() || g.home?.visiting || g.isles?.visiting || g.arena?.duel || g.summon?.S || g.minigames?.active) return;
+    const G = g.guide;
+    if (G?.enabled && !G.cur && !G.on && G.done && !G.silent()) { G.riftBeat?.(); return; }   // she tells it herself
+    if (!G?.enabled && d.playS >= 9 * 60) this.riftWithoutGuide();
+  }
+  /** The tear itself: a crack of light, the ring spins open, and little faces peek through. */
+  riftOpen(edge = 'back') {
+    const g = this.g; if (this.preview || this.B) return;
+    this.d.riftAt = Date.now(); this.d.riftEdge = edge; g.save.markDirty?.();
+    const ang = EDGES[edge], at = { x: Math.cos(ang) * 0.72, y: Math.sin(ang) * 0.72 };
+    const pm = buildPortalRing(g.market?.theme?.() || {}); pm.position.set(at.x * W, 0, at.y * W); pm.rotation.y = Math.atan2(-at.x, -at.y); pm.scale.setScalar(0.01);
+    g.renderer.scene.add(pm);
+    const peek = ['wisp', 'burr', 'mouse', 'owlet'].map((id, i) => { const { g: m, u } = buildFoe(FOE[id]); const a = ang + Math.PI + (i - 1.5) * 0.35; m.position.set((at.x + Math.cos(a) * 0.05) * W, 0, (at.y + Math.sin(a) * 0.05) * W); m.scale.setScalar(0.001); m.rotation.y = Math.atan2(-at.x, -at.y); g.renderer.scene.add(m); return { m, u, r: FOE[id].r, d: 1.2 + i * 0.5, ph: i }; });
+    this.preview = { pm, at, t: 0, peek, edge };
+    g.audio.sfx('crit'); g.audio.sfx('charge', { dur: 1.6, pitch: 0.55 });
+    if (!g.settings.reducedMotion) g.renderer.shake = Math.max(g.renderer.shake || 0, 0.7);
+    g.particles.burst('star', at.x, at.y, 0.15, 24, { color: '#fff6c8' });
+    for (const c of this.fighters()) g.after(rand(0.3, 1.2), () => { try { c.stop?.(); c.lookAt?.(at.x, at.y, 12); c.emote?.('!'); c.setEmotion?.('surprised', 3); c.jump?.(0.4); } catch { /* fine */ } });
+    const c = this.fighters()[0]; if (c) g.after(1.6, () => { try { g.speech.say(c, pick(['w-what was THAT?', 'the sky just went *rip*!', 'is that… a hole in the stars?', 'something\'s peeking out!']), 'surprised'); } catch { /* fine */ } });
+  }
+  previewTick(dt) {
+    const g = this.g, P = this.preview; P.t += dt;
+    const ud = P.pm.userData; P.pm.scale.setScalar(Math.min(1.1, P.pm.scale.x + dt * 0.7)); ud.inn.rotation.z -= dt * 2.4; ud.ring.rotation.z += dt * 0.4; ud.sw.material.opacity = 0.7 + Math.sin(P.t * 3) * 0.15;
+    if (Math.random() < dt * 6) g.particles.spawn?.('sparkle', P.at.x + rand(-0.06, 0.06), P.at.y + rand(-0.03, 0.03), rand(0.05, 0.25), { color: pick(['#c9b0f0', '#ffe9a8', '#a8e6cf']), life: 0.9, vz: 0.05 });
+    for (const k of P.peek) {   // they peek out, look around, giggle, duck back in
+      const ph = (P.t - k.d) % 4.5, s = P.t < k.d ? 0 : ph < 0.4 ? ph / 0.4 : ph < 2.6 ? 1 : ph < 3 ? 1 - (ph - 2.6) / 0.4 : 0;
+      k.m.scale.setScalar(Math.max(0.001, (k.r || 0.03) * W * 1.35 * s)); k.m.rotation.z = Math.sin(P.t * 4 + k.ph) * 0.2;
+      if (ph > 0.4 && ph < 0.45 && P.t > k.d) g.audio.sfx('giggle', { pitch: 1.4 + k.ph * 0.15, vol: 0.4 });
+    }
+    // if nothing starts the fight (guide closed, scene left), it starts by itself after a while
+    if (P.t > 70 && !g.guide?.cur) this.riftGo();
+  }
+  clearPreview() {
+    const P = this.preview; if (!P) return; this.preview = null;
+    for (const k of P.peek) k.m.parent?.remove(k.m);
+    if (!P.keep) P.pm.parent?.remove(P.pm);
+  }
+  /** Shoo them home: the very first fight (a gentle one, with a bit of every kind of Tangle creature). */
+  riftGo() {
+    const P = this.preview; if (!P || this.B) return;
+    for (const k of P.peek) k.m.parent?.remove(k.m);
+    P.peek = [];
+    if (!this.start({ mode: 'trial', rift: true, edge: P.edge, diff: 'cozy', size: 'small' })) { this.clearPreview(); this.d.riftAt = 0; }
+  }
+  riftWithoutGuide() {
+    const g = this.g; this.riftOpen(pick(['back', 'left', 'right']));
+    g.after(2.5, () => g.ui.toast('🌀 A star portal tore open in the night sky! Tangle creatures are peeking through. Shoo them home with magic!', { icon: '🌀', ms: 6000 }));
+    g.after(8, () => this.riftGo());
+  }
+  /** After the first fight the portal belongs to the hollow: the Portal tab opens and surprise portals can come. */
+  unlock(won) {
+    const g = this.g, d = this.d; if (d.unlocked) return;
+    d.unlocked = true; d.lastAt = Date.now(); this.nextSurpriseAt = 0;
+    (g.panels ||= {}).portal = (menu) => this.panel(menu);
+    g.pocketMenu?.refreshLocks?.();
+    g.save.markDirty?.();
+    g.after(1.5, () => {
+      g.ui.toast(won ? '🌀 You shooed them all home! The star portal now lives in the 🌀 Portal tab.' : '🌀 They got sleepy and went home. The star portal now lives in the 🌀 Portal tab.', { icon: '🌀', ms: 6000 });
+      g.audio.sfx('hatch');
+    });
+    g.after(4, () => g.guide?.riftAfter?.(won));
+  }
+
   // ================================================================= cooldown + surprise portals
   cooldownLeft() {
     const last = this.d.lastAt || 0; if (!last) return 0;
@@ -163,6 +279,7 @@ export class Battle {
   }
   surpriseTick(dt) {
     const g = this.g;
+    if (this.locked) { this.riftTick(dt); return; }
     if (this.warning) { this.warnTick(dt); return; }
     if (g.settings.surprisePortals === false || this.calm || g.scene !== 'game') return;
     if ((this.sT = (this.sT || 0) + dt) < 2) return; this.sT = 0;
@@ -182,7 +299,7 @@ export class Battle {
       el('div', { class: 'portal-warn-sigil', 'aria-hidden': 'true' }, el('span', {}, '✦')),
       el('div', { class: 'portal-warn-text' },
         el('b', {}, 'The stars are stirring…'),
-        el('span', {}, `A portal is shimmering open on the ${EDGE_NAME[edge]} of the hollow. Gloomlings are peeking through!`)),
+        el('span', {}, `A portal is shimmering open on the ${EDGE_NAME[edge]} of the hollow. Tangle creatures are peeking through!`)),
       el('div', { class: 'portal-warn-btns' },
         el('button', { class: 'pill pill-mint small', onclick: () => this.acceptWarning() }, '✨ Shoo them home'),
         el('button', { class: 'pill pill-cream small', onclick: () => this.cancelWarning() }, 'Not now')),
@@ -216,28 +333,29 @@ export class Battle {
   panel(menu) {
     const g = this.g, d = this.d, done = Object.keys(d.trials).length;
     return el('div', { class: 'pm-col' },
-      el('p', { class: 'pm-hint' }, 'Open a star portal and the Gloomlings tumble out. Your witches shoo them home with magic; you help with the Star Meter. Nobody gets hurt.'),
+      el('p', { class: 'pm-hint' }, 'Open a star portal and Tangle creatures tumble out: Gloomlings, Bramblings, Clockwork Critters, Mistfolk and Embers. Your witches shoo them home with magic; you help with the Star Meter. Nobody gets hurt.'),
       el('div', { class: 'pm-row' },
         el('button', { class: 'pill pill-mint pm-first', onclick: () => { menu.close(); this.openSetup('endless'); } }, this.cooldownLeft() > 0 ? `🌙 Portal resting · ${fmtWait(this.cooldownLeft())}` : '🌀 Portal Mode'),
         el('button', { class: 'pill pill-peach', onclick: () => { menu.close(); this.openSetup('trials'); } }, `📜 Story Trials (${done}/${TRIALS.length})`),
-        el('button', { class: 'pill pill-cream', onclick: () => { menu.close(); this.openSetup('guide'); } }, '📚 Gloomling guide')),
+        el('button', { class: 'pill pill-cream', onclick: () => { menu.close(); this.openSetup('guide'); } }, '📚 Creature guide')),
       el('p', { class: 'pm-hint' }, `Best wave: ${d.best || '—'} · Gloomlings poofed: ${d.poofs} · Bosses calmed: ${Object.keys(d.bosses).length}/${BOSSES.length}`));
   }
   unlockedTrial() { let n = 1; for (const t of TRIALS) if (this.d.trials[t.id]) n = Math.max(n, t.id + 1); return Math.min(n, TRIALS.length); }
   openSetup(tab = 'endless') {
     const g = this.g, d = this.d, P = d.pref;
+    if (this.locked) { this.command(''); return; }
     if (this.B) { this.toast('A portal is already open! 🌀'); return; }
     let m = null;
     const chips = (list, key, label) => el('div', { class: 'bt-chips', role: 'group', 'aria-label': label },
       ...list.map((o) => el('button', { class: 'pm-chip' + (P[key] === o.id ? ' on' : ''), 'aria-pressed': String(P[key] === o.id), title: o.desc || '', onclick: () => { P[key] = o.id; g.save.markDirty?.(); render(); } }, `${o.icon ? o.icon + ' ' : ''}${o.name}`)));
     const body = el('div', { class: 'bt-setup' });
     const render = () => {
-      const tabs = el('div', { class: 'bt-tabs' }, ...[['endless', '🌀 Portal Mode'], ['trials', '📜 Story Trials'], ['guide', '📚 Gloomlings']].map(([id, n]) => el('button', { class: 'pm-chip' + (tab === id ? ' on' : ''), onclick: () => { tab = id; render(); } }, n)));
+      const tabs = el('div', { class: 'bt-tabs' }, ...[['endless', '🌀 Portal Mode'], ['trials', '📜 Story Trials'], ['guide', '📚 Creatures']].map(([id, n]) => el('button', { class: 'pm-chip' + (tab === id ? ' on' : ''), onclick: () => { tab = id; render(); } }, n)));
       let inner;
       if (tab === 'endless') {
         inner = el('div', { class: 'pm-col' },
           el('p', { class: 'pm-hint' }, 'Endless waves, a little bigger each time. Every 5th wave brings a mini-boss, every 10th a boss. Stop whenever you like.'),
-          el('h4', {}, 'Who comes through'), chips(Object.entries(FAMILIES).filter(([id]) => g.market?.familyOpen?.(id) ?? true).map(([id, f]) => ({ id, ...f })), 'family', 'Gloomling family'),
+          el('h4', {}, 'Who comes through'), chips(Object.entries(FAMILIES).filter(([id]) => g.market?.familyOpen?.(id) ?? true).map(([id, f]) => ({ id, ...f })), 'family', 'Creature tribe'),
           g.market?.lockedFamilies?.().length ? el('p', { class: 'pm-hint' }, `🔒 ${g.market.lockedFamilies().map((f) => f.icon + ' ' + f.name).join(', ')}: lures at Nutmeg's Star Market`) : null,
           el('h4', {}, 'Wave size'), chips(SIZES, 'size', 'Wave size'),
           el('h4', {}, 'How tricky'), chips(DIFFS, 'diff', 'Difficulty'),
@@ -269,8 +387,10 @@ export class Battle {
         inner = el('div', { class: 'pm-col' },
           el('h4', {}, 'The element circle'),
           el('div', { class: 'bt-chart' }, ...EL_IDS.map((e) => el('div', { class: 'bt-chart-row' }, el('span', { class: 'bt-el', style: `--c:${SCHOOLS[e].col}` }, `${SCHOOLS[e].shape} ${SCHOOLS[e].name}`), ' beats ', el('span', { class: 'bt-el', style: `--c:${SCHOOLS[BEATS[e]].col}` }, `${SCHOOLS[BEATS[e]].shape} ${SCHOOLS[BEATS[e]].name}`), el('small', {}, ` (${WHY[e]})`)))),
-          el('h4', {}, `Gloomlings met: ${Object.keys(d.seen).length}/${MINIONS.length + MINI.length + BOSSES.length}`),
-          el('div', { class: 'bt-foes' }, ...[...MINIONS, ...MINI, ...BOSSES].map(card)));
+          el('h4', {}, `Creatures met: ${Object.keys(d.seen).length}/${MINIONS.length + MINI.length + BOSSES.length}`),
+          ...Object.entries(TRIBES).flatMap(([id, T]) => { const fs = MINIONS.filter((f) => f.tribe === id), n = fs.filter((f) => seen(f.id)).length;
+            return [el('h4', { class: 'bt-tribe' }, `${T.icon} ${T.name} `, el('small', {}, `${n}/${fs.length}`)), n ? el('p', { class: 'pm-hint' }, T.blurb) : null, el('div', { class: 'bt-foes' }, ...fs.map(card))]; }),
+          el('h4', { class: 'bt-tribe' }, '⭐ Big ones'), el('div', { class: 'bt-foes' }, ...[...MINI, ...BOSSES].map(card)));
       }
       body.replaceChildren(tabs, inner);
     };
@@ -288,12 +408,13 @@ export class Battle {
     if (g.isles?.at) { this.toast('Head back to the hollow first 🌿'); return false; }
     const cs = this.fighters();
     if (!cs.length) { this.toast('You need a witch friend to open a portal'); return false; }
+    if (this.locked && !opts.rift) { this.command(''); return false; }
     const rest = this.cooldownLeft();
-    if (rest > 0 && !opts.surprise) { this.toast(`The portal is resting ✨ It can open again in ${fmtWait(rest)}`, '🌙'); return false; }
+    if (rest > 0 && !opts.surprise && !opts.rift) { this.toast(`The portal is resting ✨ It can open again in ${fmtWait(rest)}`, '🌙'); return false; }
     this.cancelWarning(true);
     const P = this.d.pref, mode = opts.mode || 'endless';
     P.spectate = P.helpMode === 'watch'; P.oneButton = P.helpMode === 'one';
-    const trial = mode === 'trial' ? TRIAL[clamp(opts.trial || 1, 1, TRIALS.length)] : null;
+    const trial = opts.rift ? RIFT : mode === 'trial' ? TRIAL[clamp(opts.trial || 1, 1, TRIALS.length)] : null;
     if (trial && trial.id > this.unlockedTrial()) { this.toast('Clear the trial before that one first 📜'); return false; }
     const diff = DIFFS.find((x) => x.id === (opts.diff || P.diff)) || DIFFS[1];
     const effDiff = this.calm ? { ...diff, spd: diff.spd * 0.85, dmg: diff.dmg * 0.8 } : diff;
@@ -308,8 +429,10 @@ export class Battle {
       hitStop: 0, flower: null, treasure: null, items: new Map(), musicT: 0, bossDown: false, ended: false,
     };
     // the portal
-    const pm = buildPortalRing(g.market?.theme?.() || {}); pm.position.set(portal.x * W, 0, portal.y * W); pm.rotation.y = Math.atan2(-portal.x, -portal.y); pm.scale.setScalar(0.01);
-    g.renderer.scene.add(pm); B.portalMesh = pm;
+    let pm = this.preview?.pm;
+    if (pm && opts.rift) { this.preview.keep = true; this.preview = null; }
+    else { this.clearPreview(); pm = buildPortalRing(g.market?.theme?.() || {}); pm.position.set(portal.x * W, 0, portal.y * W); pm.rotation.y = Math.atan2(-portal.x, -portal.y); pm.scale.setScalar(0.01); g.renderer.scene.add(pm); }
+    B.portalMesh = pm; B.rift = !!opts.rift;
     // witches: stop what they're doing and gather on the main island
     const back = { x: -portal.x * 0.4, y: -portal.y * 0.4 };
     cs.forEach((c, i) => {
@@ -426,7 +549,7 @@ export class Battle {
       if (T) {
         const par = T.time || (T.goal === 'boss' ? 170 : 75 * T.waves.length);
         stars = 1 + (B.kos === 0 ? 1 : 0) + (B.t <= par * 1.1 || T.goal === 'survive' ? 1 : 0);
-        const prev = d.trials[T.id] || 0; d.trials[T.id] = Math.max(prev, stars);
+        const prev = T.id ? d.trials[T.id] || 0 : 1; if (T.id) d.trials[T.id] = Math.max(prev, stars);
         bonus = Math.round((8 + T.id * 0.8) * B.diff.shards) + (prev ? 0 : 10) + (stars > prev ? (stars - prev) * 3 : 0);
       } else bonus = Math.round(B.wave * 3 * B.diff.shards);
       if (B.bossFoe?.def.boss && B.kos === 0) d.flawless = true;
@@ -453,6 +576,7 @@ export class Battle {
     try { g.growth?.onBattleEnd(summary, B); } catch (e) { console.warn('growth', e); }
     this.B = null;
     g.save.markDirty?.();
+    if (B.rift) { this.unlock(won); return; }
     this.g.after(1.4, () => this.showEnd(summary));
   }
   showEnd(S) {
@@ -1063,6 +1187,8 @@ export class Battle {
     if (f.u.shadow) { f.u.shadow.position.y = -(f.z + fly) / (f.r * 1.35 * (f.small ? 0.6 : 1)) + 0.02; }
     for (const [p, s] of f.u.wings) p.rotation.y = s * Math.sin(f.t * 18) * 0.6;
     for (const sp of f.u.spin) sp.rotation.z = Math.sin(f.t * 10) * 0.4;
+    for (const sp of f.u.turn || []) sp.rotation.y = f.t * 4;
+    for (const sp of f.u.turn2 || []) sp.rotation.z = f.t * 2;
     if (f.u.tail) f.u.tail.rotation.y = Math.sin(f.t * 12) * 0.5;
     if (f.u.wobble) { const k = 1 + Math.sin(f.t * 9) * 0.06; f.u.wobble.scale.set(k, 1.2 / k, k); }
     if (f.u.glow) f.u.glow.material.opacity = 0.25 + Math.sin(f.t * 8) * 0.12 + (f.wind > 0 ? 0.3 : 0);

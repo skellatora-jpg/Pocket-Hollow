@@ -11,7 +11,7 @@
 // Design notes and the full lore arc: docs/GUIDE_WITCH.md
 import { el } from '../ui.js';
 import { WitchArt } from './witch-art.js';
-import { STORY, LORE, BEATS } from './guide-lines.js';
+import { STORY, LORE, BEATS, RIFT_LINES, RIFT_AFTER } from './guide-lines.js';
 import { ISLES } from '../isles/isles.js';
 import { DOCK, PORTAL } from '../life/visitors.js';
 
@@ -277,6 +277,20 @@ export class Guide {
     this.startBeat(first ? BEATS.find((b) => b.id === 'hello-again') : { ...q, id: q.id, summoned: true, lines: [{ t: pick(['You called? Oh! Hello!', 'Poof! Here I am. What were we doing?', 'Did somebody say my name? Well, you don\'t know it. Did somebody think it?']), ex: 'excited', po: 'wave', at: 'corner' }, ...q.lines.map((l) => ({ ...l, at: undefined }))] });
   }
 
+  // ---------- the first rift (battle/battle.js decides when; she tells it) ----------
+  /** Her spell to make the stars twinkle brighter snags a thread of the Hush and tears the sky open. */
+  riftBeat() {
+    if (this.cur) return;
+    const lines = RIFT_LINES.map((l) => ({ ...l }));   // copies, so each line's `do` runs once per telling
+    this.startBeat({ id: 'rift', kind: 'story', lines, done: (g) => g.after(0.8, () => g.battle?.riftGo()) });
+  }
+  /** Once the first fight is over: how the portal works from now on. */
+  riftAfter(won) {
+    if (!this.enabled) return;
+    const go = () => { if (this.cur || this.silent()) { this.g.after(2, go); return; } this.startBeat({ id: 'rift-after', kind: 'story', lines: RIFT_AFTER(won).map((l) => ({ ...l })) }); };
+    go();
+  }
+
   // ---------- one appearance ----------
   startBeat(b) {
     const g = this.g;
@@ -313,6 +327,7 @@ export class Guide {
       C.box.classList.toggle('pointing', !!this.targetOf(C.at));
       this.layout();
       g.ui.announce?.(`${this.name}: ${C.full}`);
+      if (L.do && !L.did) { L.did = true; try { L.do(g, this); } catch (e) { console.warn('guide line', e); } }
     };
     if (first) { C.at = at || 'corner'; const free = ['corner', 'edge', 'top', 'hang'].includes(C.at); this.appear(L.ent && (free || L.ent !== 'peek') ? L.ent : (free && Math.random() < 0.14 ? pick(['fall', 'peek', 'portal']) : 'poof'), go, L); return; }
     if (at && at !== C.at) { C.at = at; this.teleport(go); return; }
@@ -355,6 +370,7 @@ export class Guide {
       if (at.startsWith('tab:')) return elRect(`.pm-btn[data-tab="${at.slice(4)}"]`);
       if (at === 'dock') return world(DOCK.x, DOCK.y, 0.04);
       if (at === 'portal') return world(PORTAL.x, PORTAL.y, 0.08);
+      if (at === 'rift') { const P = g.battle?.preview; return P ? world(P.at.x, P.at.y, 0.1) : null; }
       if (at.startsWith('isle:')) {
         let id = at.slice(5); if (id === 'any') id = ['grove', 'pond', 'tower', 'cloud', 'arena'].find((k) => g.isles?.isOpen?.(k));
         const I = ISLES.find((x) => x.id === id); return I ? world(I.x, I.y, 0.1) : null;
@@ -491,6 +507,7 @@ export class Guide {
     this.cur = null; this.lastEnd = this.playT;
     const g = this.g;
     try { C.b.lore?.after?.(g, this); } catch { /* fine */ }
+    try { C.b.done?.(g, this, hurried); } catch (e) { console.warn('guide beat', e); }
     if (C.b.kind === 'hello') this.d.met = 1;   // after the first meeting she's 'the Guide Witch' (her real name comes much later)
     g.save.markDirty?.();
     if (instant) { C.box.remove(); return; }

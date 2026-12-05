@@ -2042,6 +2042,59 @@ export default [
     },
   },
   {
+    // the first rift: the portal is locked until the Guide Witch's star spell tears the sky, she explains, the first fight, unlock
+    name: 'r1-rift',
+    url: '/?t=0.5&weather=clear&nointro&rift',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await C(() => { window.__phE2EGuide = 1; });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForSelector('.gw-story.in', { timeout: 60000 });
+      for (let k = 0; k < 16 && await C(() => !!document.querySelector('.gw-story.in')); k++) { await page.click('.gw-story-next').catch(() => {}); await wait(400); }
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && !window.__ph.hatch && !window.__ph.world.egg, null, { timeout: 40000 });
+      await C(() => { const g = window.__ph; for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; g.isles.autoT = 9999; g.arena.autoT = 9999; g.summon.autoT = 9999; });
+      // locked at first: no Portal panel, commands refuse
+      if (await C(() => !window.__ph.battle.locked || !!window.__ph.panels?.portal)) throw new Error('portal should start locked');
+      if (await C(() => window.__ph.battle.start({ mode: 'endless' })) !== false) throw new Error('start should refuse while locked');
+      // say hello first
+      await page.waitForFunction(() => !!window.__ph.guide.cur, null, { timeout: 30000 });
+      for (let k = 0; k < 12 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(300); }
+      await page.waitForFunction(() => !window.__ph.guide.cur && window.__ph.guide.done, null, { timeout: 10000 });
+      // not yet: too early in the game
+      await wait(3000);
+      if (await C(() => !!window.__ph.battle.preview || window.__ph.guide.cur?.b.id === 'rift')) throw new Error('rift came too early');
+      // time passes (about 25 minutes of play)
+      await C(() => { window.__ph.battle.d.playS = 26 * 60; });
+      await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'rift', null, { timeout: 30000 });
+      await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 8000 });
+      await wait(1500); await shot('spell');
+      for (let k = 0; k < 8 && await C(() => !window.__ph.battle.preview); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(500); }
+      await page.waitForFunction(() => !!window.__ph.battle.preview, null, { timeout: 8000 });
+      await wait(4500); await shot('rip');
+      for (let k = 0; k < 3; k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(400); }
+      await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(1800); await shot('explain');
+      for (let k = 0; k < 14 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(400); }
+      // the first fight starts by itself, through the same portal
+      await page.waitForFunction(() => window.__ph.battle.B?.rift, null, { timeout: 15000 });
+      await wait(5000); await shot('fight');
+      const kinds = await C(() => [...new Set(window.__ph.battle.B.foes.map((f) => f.def.tribe))]);
+      if (kinds.length < 3) throw new Error('first rift should bring a mix of tribes: ' + kinds);
+      await C(() => { window.__ph.battle.speed = 3; });
+      await page.waitForFunction(() => !window.__ph.battle.B, null, { timeout: 180000 });
+      await page.waitForFunction(() => window.__ph.battle.d.unlocked && !!window.__ph.panels?.portal, null, { timeout: 5000 });
+      await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'rift-after', null, { timeout: 30000 });
+      await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 8000 });
+      await wait(1500); await shot('after');
+      for (let k = 0; k < 10 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(400); }
+      if (await C(() => !!window.__ph.save.data.battle.trials[0])) throw new Error('rift should not write a trial');
+      await page.click('.pm-btn[data-tab="portal"]'); await wait(500); await shot('portal-tab');
+      log('locked, rift beat, first fight, unlocked ok');
+    },
+  },
+  {
     // the Summoning Arena: Professor Bramblewick, every creature's arrival, a win, and a cozy loss (poofed home to nap)
     name: 's1-summon',
     url: '/?t=0.5&weather=clear&nointro',

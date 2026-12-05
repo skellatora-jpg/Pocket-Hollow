@@ -46,10 +46,53 @@ export const MINIONS = [
   { id: 'comet', name: 'Comet Kit', el: 'star', hp: 26, spd: 0.16, dmg: 7, r: 0.03, col: '#cfe4ff', col2: '#ffe39b', shape: 'kit', beh: 'dash', desc: 'A speedy little star-fox. Telegraphs its zooms with a sparkly line.' },
   { id: 'lint', name: 'Lint Bunny', el: 'sparkle', hp: 16, spd: 0.12, dmg: 3, r: 0.026, col: '#e6e0f0', col2: '#ffffff', shape: 'bun', beh: 'snack', desc: 'Made of fluff from under the sofa. Rolls towards cushions.' },
 ];
+// ---------- the other Tangle folk ----------
+// The Gloomlings aren't the only things living in the Tangle (the knotty space outside the Hush). Lost things and
+// leftover wishes grow into all sorts of creatures out there. They come through the star portal too.
+export const TRIBES = {
+  gloom: { name: 'Gloomlings', icon: '🌑', blurb: 'Grumbly little mischief-makers, grown from wishes that went a bit sour.' },
+  bramble: { name: 'Bramblings', icon: '🌿', blurb: 'Prickly plant creatures from gardens somebody wished for and then forgot to water.' },
+  clock: { name: 'Clockwork Critters', icon: '⚙️', blurb: 'Wind-up toys that nobody wound. They ticked off into the Tangle to find someone who would.' },
+  mist: { name: 'Mistfolk', icon: '🌫️', blurb: 'Soft, drifty things made from dreams people forgot the moment they woke up.' },
+  ember: { name: 'Embers', icon: '🕯️', blurb: 'Warm, sparky creatures from birthday-candle wishes. They tickle more than they singe.' },
+};
+const TF = (tribe, list) => list.map((m) => ({ ...m, tribe }));
+MINIONS.push(
+  ...TF('bramble', [
+    { id: 'burr', name: 'Burr Ball', el: 'nature', hp: 30, spd: 0.1, dmg: 6, r: 0.032, col: '#9fc46a', col2: '#e7f2b8', shape: 'burr', beh: 'hop', desc: 'A round prickly seed that bounces at witches and sticks to their capes.' },
+    { id: 'snap', name: 'Snapdragon', el: 'nature', hp: 40, spd: 0.05, dmg: 7, r: 0.036, col: '#7fc47a', col2: '#ff8fae', shape: 'flytrap', beh: 'root', desc: 'A potted chomper that nibbles at boots and holds a witch still for a moment.' },
+    { id: 'pollen', name: 'Pollen Puffer', el: 'sparkle', hp: 18, spd: 0.09, dmg: 3, r: 0.03, col: '#fff6c8', col2: '#a9d98a', shape: 'dandelion', beh: 'muddle', fly: 1, desc: 'A drifting dandelion clock. Its fluff makes witches sneeze and aim funny.' },
+    { id: 'hedge', name: 'Thornback', el: 'nature', hp: 80, spd: 0.04, dmg: 9, r: 0.045, col: '#a47a5a', col2: '#f2d6b8', shape: 'hedgehog', beh: 'tank', desc: 'A grumpy hedgehog of brambles. Curls up and shrugs off little spells.' },
+    { id: 'puffcap', name: 'Puffcap', el: 'dream', hp: 36, spd: 0.05, dmg: 4, r: 0.034, col: '#ff8f8f', col2: '#fff6ea', shape: 'toadstool', beh: 'sleepy', desc: 'A spotty toadstool that puffs sleepy spores around itself.' },
+  ]),
+  ...TF('clock', [
+    { id: 'mouse', name: 'Wind-up Mouse', el: 'tinker', hp: 22, spd: 0.14, dmg: 6, r: 0.028, col: '#c9c2d6', col2: '#ffcf4a', shape: 'mouse', beh: 'dash', desc: 'Whirrs in a straight line until its key runs down. Watch for the arrow.' },
+    { id: 'cogbug', name: 'Cog Beetle', el: 'tinker', hp: 46, spd: 0.06, dmg: 6, r: 0.036, col: '#d9a55a', col2: '#fff1dc', shape: 'cogbug', beh: 'reflect', desc: 'Its shiny brass shell bounces some spells right back.' },
+    { id: 'jack', name: 'Boing Box', el: 'mischief', hp: 34, spd: 0.08, dmg: 7, r: 0.034, col: '#ff9aa8', col2: '#9fe3c8', shape: 'jackbox', beh: 'hop', desc: 'A jack-in-the-box that springs about going "boing!" and bumps witches.' },
+    { id: 'kettle', name: 'Kettle Kit', el: 'tinker', hp: 30, spd: 0.05, dmg: 4, r: 0.032, col: '#a9c8ff', col2: '#fff6ea', shape: 'kettle', beh: 'shoot', desc: 'Toots little puffs of warm steam from a distance. Smells like tea.' },
+    { id: 'drummer', name: 'Tin Drummer', el: 'tinker', hp: 38, spd: 0.09, dmg: 5, r: 0.032, col: '#e86a6a', col2: '#ffe39b', shape: 'drummer', beh: 'knock', desc: 'Marches about drumming and knocking everything over in time.' },
+  ]),
+  ...TF('mist', [
+    { id: 'owlet', name: 'Hush Owlet', el: 'dream', hp: 26, spd: 0.08, dmg: 3, r: 0.03, col: '#b8a6d6', col2: '#fff1dc', shape: 'owl', beh: 'sleepy', fly: 1, desc: 'Hoots a soft lullaby. Witches nearby get very yawny.' },
+    { id: 'lanternfish', name: 'Lantern Fish', el: 'star', hp: 16, spd: 0.1, dmg: 9, r: 0.028, col: '#6fa0d6', col2: '#fff6a8', shape: 'fish', beh: 'fizz', fly: 1, desc: 'Swims through the air with a little light. It flashes like a sparkler when it gets close.' },
+    { id: 'fogcat', name: 'Fog Cat', el: 'dream', hp: 26, spd: 0.1, dmg: 5, r: 0.03, col: '#dcd6ee', col2: '#9b8fc4', shape: 'cat', beh: 'blink', desc: 'Half there, half not. Spells drift through it when it goes misty.' },
+    { id: 'snail', name: 'Nebula Snail', el: 'star', hp: 34, spd: 0.03, dmg: 3, r: 0.034, col: '#c9b8ff', col2: '#5b4a8a', shape: 'snail', beh: 'mend', desc: 'Carries a little galaxy on its back and patches up its friends. Very, very slow.' },
+  ]),
+  ...TF('ember', [
+    { id: 'newt', name: 'Cinder Newt', el: 'sparkle', hp: 26, spd: 0.15, dmg: 7, r: 0.03, col: '#ff9a5a', col2: '#ffe39b', shape: 'newt', beh: 'dash', desc: 'A quick, glowy newt that scoots in straight lines leaving warm sparkles.' },
+    { id: 'candle', name: 'Candle Imp', el: 'mischief', hp: 14, spd: 0.1, dmg: 9, r: 0.027, col: '#fff1dc', col2: '#ffb35c', shape: 'candle', beh: 'fizz', desc: 'A little candle with a cheeky flame. Pops like a party popper.' },
+    { id: 'match', name: 'Match Mite', el: 'mischief', hp: 7, spd: 0.14, dmg: 2, r: 0.017, col: '#f2d6b8', col2: '#ff6b6b', shape: 'match', beh: 'swarm', desc: 'Tiny matchstick folk. They always come in little gangs of three.' },
+    { id: 'toad', name: 'Lava Toad', el: 'sparkle', hp: 42, spd: 0.07, dmg: 7, r: 0.038, col: '#e86a4a', col2: '#ffcf4a', shape: 'toad', beh: 'hop', desc: 'A warm, squat toad with glowing spots. Its hops make the floor go "plap".' },
+    { id: 'glowbug', name: 'Glowbug', el: 'sparkle', hp: 12, spd: 0.13, dmg: 3, r: 0.022, col: '#9fe3a0', col2: '#fff6a8', shape: 'bug', beh: 'erratic', fly: 1, desc: 'Zigzags about with a blinking bottom. Loves lamps.' },
+  ]),
+);
+for (const m of MINIONS) m.tribe ||= 'gloom';
 export const MINI = [
   { id: 'bigrock', name: 'Big Grumble', el: 'tinker', hp: 320, spd: 0.03, dmg: 14, r: 0.075, col: '#988a82', col2: '#d6ccc4', shape: 'rock', beh: 'tank', mini: true, attacks: ['slam', 'slam', 'wave'], desc: 'The grumpiest rock of all. Its stomps make the ground wobble.' },
   { id: 'queenpip', name: 'Queen Puddle', el: 'dream', hp: 260, spd: 0.04, dmg: 9, r: 0.07, col: '#6fb0f0', col2: '#cfe9ff', shape: 'drop', beh: 'split', mini: true, attacks: ['summon', 'rain', 'slam'], adds: 'puddle', desc: 'Wears a tiny crown. Every bop sends little pips splashing out.' },
   { id: 'capboop', name: 'Captain Boop', el: 'mischief', hp: 240, spd: 0.09, dmg: 9, r: 0.065, col: '#7a5fb0', col2: '#ffb3c7', shape: 'bat', beh: 'erratic', fly: 1, mini: true, attacks: ['summon', 'line', 'line'], adds: 'bat', desc: 'Leads the Boop Bat squadron. Swoops in straight lines.' },
+  { id: 'bramblebear', name: 'Old Bramblebear', el: 'nature', hp: 330, spd: 0.03, dmg: 14, r: 0.08, col: '#8a6a4a', col2: '#9fc46a', shape: 'bear', beh: 'tank', mini: true, tribe: 'bramble', attacks: ['slam', 'wave', 'summon'], adds: 'burr', desc: 'A huge sleepy bear made of hedges. Burrs fall off it when it stomps.' },
+  { id: 'tortoise', name: 'Clockwork Tortoise', el: 'tinker', hp: 300, spd: 0.025, dmg: 12, r: 0.075, col: '#d9a55a', col2: '#a9c8ff', shape: 'tortoise', beh: 'reflect', mini: true, tribe: 'clock', attacks: ['line', 'slam', 'summon'], adds: 'mouse', desc: 'Ticks very slowly and very loudly. Wind-up mice ride on its shell.' },
   { id: 'soupfrog', name: 'Sir Soupsalot', el: 'nature', hp: 280, spd: 0.04, dmg: 10, r: 0.07, col: '#9fe3c8', col2: '#fff1dc', shape: 'bun', beh: 'hop', mini: true, attacks: ['slam', 'rain', 'wave'], desc: 'A frog who fell in a soup pot and liked it. Splashes everywhere.' },
 ];
 export const BOSSES = [
@@ -60,6 +103,7 @@ export const BOSSES = [
   { id: 'frost', name: 'Frostbelle', el: 'nature', hp: 780, spd: 0.04, dmg: 11, r: 0.1, col: '#cfe9ff', col2: '#ffffff', shape: 'snow', boss: true, phases: [['wave', 'rain', 'summon'], ['line', 'wave', 'rain'], ['rain', 'rain', 'wave', 'line']], adds: 'chum', desc: 'A snow-lady who wants the whole hollow to be a skating rink.' },
   { id: 'gloom', name: 'The Great Gloom', el: 'star', hp: 1000, spd: 0.035, dmg: 13, r: 0.115, col: '#5b4a8a', col2: '#ffe39b', shape: 'ghost', fly: 1, boss: true, phases: [['slam', 'line', 'summon'], ['rain', 'wave', 'line', 'summon'], ['wave', 'rain', 'line', 'slam', 'summon']], adds: 'gnat', desc: 'Where all the Gloomlings come from. Secretly just lonely.' },
 ];
+for (const m of [...MINI, ...BOSSES]) m.tribe ||= 'gloom';
 export const ALL = [...MINIONS, ...MINI, ...BOSSES];
 export const FOE = Object.fromEntries(ALL.map((m) => [m.id, m]));
 
@@ -71,6 +115,11 @@ export const FAMILIES = {
   sneaky: { name: 'Sneaky ones', icon: '🧦', ids: ['sock', 'hat', 'crab', 'lint', 'moth', 'mug'] },
   sturdy: { name: 'Sturdy ones', icon: '🪨', ids: ['rock', 'pup', 'mug', 'twig', 'chum', 'bun'] },
   zappy: { name: 'Zappy ones', icon: '⚡', ids: ['tot', 'sprout', 'comet', 'wisp', 'gnat', 'jelly'] },
+  gloom: { name: 'Only Gloomlings', icon: '🌑', ids: MINIONS.filter((m) => m.tribe === 'gloom').map((m) => m.id) },
+  bramble: { name: 'Bramblings', icon: '🌿', ids: MINIONS.filter((m) => m.tribe === 'bramble').map((m) => m.id), tribe: 'bramble' },
+  clock: { name: 'Clockwork Critters', icon: '⚙️', ids: MINIONS.filter((m) => m.tribe === 'clock').map((m) => m.id), tribe: 'clock' },
+  mist: { name: 'Mistfolk', icon: '🌫️', ids: MINIONS.filter((m) => m.tribe === 'mist').map((m) => m.id), tribe: 'mist' },
+  ember: { name: 'Embers', icon: '🕯️', ids: MINIONS.filter((m) => m.tribe === 'ember').map((m) => m.id), tribe: 'ember' },
 };
 export const DIFFS = [
   { id: 'cozy', name: 'Easy Cozy', icon: '🧸', hp: 0.6, spd: 0.75, dmg: 0.45, count: 0.8, shards: 1.25, desc: 'Slower Gloomlings, softer bumps, extra shards.' },
@@ -117,6 +166,12 @@ export const TRIALS = [
   T(30, 'The Big Rescue', 'rescue', [[['sock', 3], ['hat', 3], ['crab', 2], ['pup', 2]]], { tip: 'So many sneaky ones. Point your witches at the carrier!' }),
   T(31, 'Bodyguards', 'protect', [[['rock', 2], ['comet', 2]], [['tot', 2], ['pup', 3]], [['bigrock', 1]]], { tip: 'The last wave has a mini-boss. Keep the flower safe!' }),
   T(32, 'The Great Gloom', 'boss', [[['gnat', 4]]], { boss: 'gloom', tip: 'The very last trial. It just wants some friends.' }),
+  T(33, 'Overgrown', 'protect', [[['burr', 3], ['snap', 1]], [['pollen', 3], ['hedge', 1]], [['puffcap', 2], ['burr', 3]]], { tip: 'Bramblings! Snapdragons hold witches still, so free them quickly.' }),
+  T(34, 'Old Bramblebear', 'boss', [[['burr', 3]]], { boss: 'bramblebear', tip: 'He drops burrs when he stomps. Nature magic barely tickles him.' }),
+  T(35, 'Toy Box Trouble', 'defeat', [[['mouse', 3], ['jack', 2]], [['cogbug', 2], ['drummer', 2]], [['kettle', 2], ['mouse', 3]]], { tip: 'Cog Beetles bounce spells back. Mix up your magic!' }),
+  T(36, 'Clockwork Tortoise', 'boss', [[['mouse', 2]]], { boss: 'tortoise', tip: 'Slow, loud and very shiny. Watch for its long charge.' }),
+  T(37, 'Lullaby Fog', 'survive', [[['owlet', 2], ['fogcat', 2]], [['lanternfish', 3], ['snail', 1]], [['owlet', 2], ['fogcat', 3]]], { time: 100, tip: 'Owlets make witches drowsy. Pop the Nebula Snail before it patches everyone up.' }),
+  T(38, 'Birthday Sparks', 'defeat', [[['match', 6]], [['candle', 3], ['newt', 2]], [['toad', 2], ['glowbug', 4]]], { tip: 'Embers! Candle Imps pop when they get close. Keep your distance.' }),
 ];
 export const TRIAL = Object.fromEntries(TRIALS.map((t) => [t.id, t]));
 
@@ -128,7 +183,7 @@ export function endlessWave(n, family, sizeN, diff) {
   for (let i = 0; i < count; i++) {
     const id = ids[Math.floor(Math.random() * ids.length)];
     out.push(id);
-    if (id === 'gnat') { out.push('gnat', 'gnat'); i += 1; }
+    if (FOE[id]?.beh === 'swarm') { out.push(id, id); i += 1; }
   }
   if (n % 10 === 0) out.push(BOSSES[(n / 10 - 1) % BOSSES.length].id);
   else if (n % 5 === 0) out.push(MINI[(n / 5 - 1) % MINI.length].id);

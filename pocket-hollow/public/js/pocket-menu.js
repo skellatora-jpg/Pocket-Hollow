@@ -19,7 +19,7 @@ const TABS = [
   { id: 'book', icon: '📖', label: 'Book' },
   { id: 'games', icon: '🎮', label: 'Games', soon: 'The Games Shelf is on its way' },
   { id: 'magic', icon: '🪄', label: 'Magic', soon: 'Magic is stirring' },
-  { id: 'portal', icon: '🌀', label: 'Portal', soon: 'The star portal is still closed' },
+  { id: 'portal', icon: '🌀', label: 'Portal', soon: 'There\'s no portal in the sky… yet' },
   { id: 'style', icon: '🎨', label: 'Style', soon: 'Dress-up is waking up' },
   { id: 'shop', icon: '🛍️', label: 'Shop', soon: 'The star-shard market is opening' },
 ];

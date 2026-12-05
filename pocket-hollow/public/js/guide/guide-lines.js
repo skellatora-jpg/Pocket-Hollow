@@ -119,3 +119,26 @@ export const BEATS = [
   { id: 'q-fact', kind: 'quirk', repeat: true, pri: 5, when: (g, G) => G.playT > 1200, lines: [{ t: 'Magic fact: spells cast on a Tuesday sparkle 4% more. I made that up. But maybe!', ex: 'mischievous', po: 'cast', at: 'edge' }] },
   { id: 'q-thanks', kind: 'quirk', repeat: true, pri: 5, when: (g, G) => G.playT > 1500, lines: [{ t: 'Where was I? Oh! Right. You\'re doing lovely. That was it. Bye!', ex: 'encouraging', po: 'wave', at: 'corner' }] },
 ];
+
+// ---- the first rift ----------------------------------------------------------------------------------------
+// The lore: the pocket is wrapped in the Hush, a soft blanket of night woven from starlight. Outside it is the
+// Tangle: where lost things and left-over wishes drift (odd socks, wound-down toys, half-finished birthday wishes,
+// the last puff of a dandelion). Out there they slowly grow into little creatures: Gloomlings, Bramblings, Clockwork
+// Critters, Mistfolk and Embers. They're not bad! Just noisy and grabby, and they knot up the hollow's magic
+// (flowers droop, spells fizzle). A bop of magic untangles them, and they poof home as confetti, shaking loose a
+// few star shards. Her spell pulled a thread of the Hush loose, and she can't quite sew it shut, so now and then
+// the portal wobbles open again. Shown once, triggered by battle.riftTick (about 8–25 minutes in).
+export const RIFT_LINES = [
+  { t: 'Ooh, perfect timing! I\'ve been practising a spell to make the stars twinkle brighter. For everyone! Watch this!', ex: 'excited', po: 'wandUp', at: 'corner', ent: 'poof' },
+  { t: 'Twinkle, twinkle, extra sparkle… and a little SWISH—', ex: 'determined', po: 'cast' },
+  { t: '…oh. Oh no. That wasn\'t a twinkle. That was a *rip*.', ex: 'surprised', po: 'look', do: (g) => g.battle?.riftOpen(['back', 'left', 'right'][Math.floor(Math.random() * 3)]) },
+  { t: 'See, our pocket is wrapped in the Hush: a soft blanket of night that keeps everything cozy and quiet. My wand snagged a thread of it. And pulled.', ex: 'embarrassed', po: 'explain', at: 'corner' },
+  { t: 'Outside the Hush is the Tangle. Lost socks, wound-down toys, unfinished wishes… they drift there and grow into little creatures.', ex: 'story', po: 'read' },
+  { t: 'Gloomlings, Bramblings, Clockwork Critters, Mistfolk, Embers… They\'re not mean! Just noisy and grabby. And they knot up our magic: flowers droop, spells fizzle.', ex: 'concerned', po: 'explain' },
+  { t: (g) => `So we shoo them home! A bop of magic untangles them and they poof back as confetti. ${friend(g)} can do it. Ready? Here they come!`, ex: 'determined', po: 'point', at: 'rift' },
+];
+export const RIFT_AFTER = (won) => [
+  { t: won ? 'You did it! All tucked back in the Tangle. And look, they shook loose some star shards. Funny little things.' : 'Phew. They got sleepy and wandered home by themselves. That counts! Mostly!', ex: won ? 'celebrating' : 'embarrassed', po: won ? 'celebrate' : 'think', at: 'corner', ent: 'poof' },
+  { t: 'Bad news: I can\'t quite sew that thread shut. So the portal will wobble open now and then. Sorry!', ex: 'embarrassed', po: 'explain' },
+  { t: 'Good news: you can open it yourself too, whenever you feel brave. It\'s in the Portal tab. Different creatures every time!', ex: 'excited', po: 'point', at: 'tab:portal' },
+];

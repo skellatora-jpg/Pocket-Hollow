@@ -251,7 +251,12 @@ export class Market {
 
   // ================================================================= portal things (used by battle.js)
   theme() { return THEME[this.M.theme] || THEME.starry; }
-  familyOpen(id) { return FREE_FAMILIES.includes(id) || this.M.lures.includes(id) || !FAMILIES[id]; }
+  familyOpen(id) {
+    const f = FAMILIES[id]; if (FREE_FAMILIES.includes(id) || this.M.lures.includes(id) || !f) return true;
+    // a whole tribe opens up once you've met one of them through the portal (no lure needed)
+    if (f.tribe) { const seen = this.g.save.data.battle?.seen || {}; return f.ids.some((x) => seen[x]); }
+    return false;
+  }
   lockedFamilies() { return Object.entries(FAMILIES).filter(([id]) => !this.familyOpen(id)).map(([, f]) => f); }
   /** Chips in the portal setup: which star boosts to take along this time. */
   boostPicker() {
