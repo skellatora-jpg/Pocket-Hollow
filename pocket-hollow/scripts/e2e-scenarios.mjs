@@ -2113,7 +2113,7 @@ export default [
       await page.waitForFunction(() => !!window.__ph.guide.cur, null, { timeout: 30000 });
       for (let k = 0; k < 12 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(300); }
       // bridge up, enough shards, a couple of minutes in: she mentions the dock
-      await C(() => { const g = window.__ph; g.home.buildBridgeNow(); g.shards.add(120, 'test'); g.guide.playT = Math.max(g.guide.playT, 400); g.guide.lastEnd = 0; for (const id of ['shards', 'friend2', 'hungry']) g.guide.d.seen[id] = 1; });
+      await C(() => { const g = window.__ph; g.shards.add(150, 'test'); g.home.buildBridgeNow(); g.guide.playT = Math.max(g.guide.playT, 400); g.guide.lastEnd = 0; for (const id of ['shards', 'friend2', 'hungry']) g.guide.d.seen[id] = 1; });
       const other = [];
       for (let k = 0; k < 200 && await C(() => window.__ph.guide.cur?.b.id !== 'sky-dock'); k++) {
         const id = await C(() => window.__ph.guide.cur?.b.id);
