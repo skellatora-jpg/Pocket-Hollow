@@ -1128,7 +1128,16 @@ export class Battle {
   updateProj(dt) {
     const g = this.g, B = this.B;
     const mirrors = (g.items?.live?.() || []).filter((it) => !it.held && MIRROR_RE.test(it.key + ' ' + it.name));
+    const V = g.magic?.vis;
     for (const p of B.proj) {
+      // each spell in flight gets a real 3D head + ribbon trail in its school's own style
+      if (V && !p.vis) {
+        try {
+          const el = p.kind === 'heal' ? 'nature' : p.el || 'sparkle', col = p.kind === 'enemy' ? '#8fc7ff' : p.kind === 'heal' ? '#9fe3c8' : p.kind === 'reflect' ? '#e6e8ff' : SCHOOLS[el]?.col || '#fff6c8';
+          const cols = [col, p.kind === 'enemy' ? '#5f7fd0' : '#fffaf0'];
+          p.vis = V.follow(() => (p.done ? null : p), cols, { school: p.kind === 'enemy' ? 'dream' : el, power: p.kind === 'big' ? 1.5 : p.kind === 'enemy' ? 0.6 : 0.85 });
+        } catch { p.vis = 1; }
+      }
       p.t += dt;
       let tx, ty, tz;
       if (p.kind === 'heal') { if (!p.to || p.to.ko && false) { p.done = true; continue; } tx = p.to.c.x; ty = p.to.c.y; tz = p.to.c.headHeight * 0.6; }
@@ -1142,6 +1151,7 @@ export class Battle {
       if (p.kind === 'enemy') { const mr = mirrors.find((m) => dist(m.x, m.y, p.x, p.y) < 0.06); if (mr) { p.kind = 'reflect'; p.spd = 0.8; g.audio.sfx('chime'); g.particles.burst('sparkle', p.x, p.y, p.z, 5, { color: '#e6e8ff' }); continue; } }
       if (d > 0.025) continue;
       p.done = true;
+      if (V && p.vis && p.vis !== 1 && p.kind !== 'heal') { try { const el = p.el || 'sparkle'; V.impact({ x: p.x, y: p.y, z: p.z }, [p.kind === 'enemy' ? '#8fc7ff' : SCHOOLS[el]?.col || '#fff6c8', '#fffaf0'], p.kind === 'big' ? 0.9 : 0.45, p.kind === 'enemy' ? 'dream' : el); } catch { /* decoration only */ } }
       if (p.kind === 'heal') { const o = p.to; const hv = Math.round(28 * (g.growth?.heal(p.w) ?? 1)); if (o.ko) this.revive(o, p.w.c); else o.hp = Math.min(o.max, o.hp + hv); o.bubbleT = 0; o.rootT = 0; g.particles.burst('heart', o.c.x, o.c.y, o.c.headHeight, 4, { color: '#9fe3c8' }); this.float(o.c.x, o.c.y, o.c.headHeight + 0.03, '+' + hv, '#9fe3c8', '●'); g.audio.sfx('heart'); continue; }
       if (p.kind === 'enemy') { this.hurt(p.to, p.dmg, p.f); g.particles.burst('ripple', p.x, p.y, 0.01, 1, { color: '#a9d8ff' }); continue; }
       if (p.kind === 'reflect') { this.damage(p.f, 14, p.f.el === 'nature' ? 'sparkle' : weakTo(p.f.el), null, {}); continue; }
@@ -1326,6 +1336,7 @@ export class Battle {
     }
     // spells in flight
     for (const p of B.proj) {
+      if (p.vis && p.vis !== 1) continue;
       const q = R.project(p.x, p.y, p.z), col = p.kind === 'heal' ? '#9fe3c8' : p.kind === 'enemy' ? '#8fc7ff' : p.kind === 'reflect' ? '#e6e8ff' : SCHOOLS[p.el]?.col || '#fff6c8';
       const r = p.kind === 'big' ? 10 : p.kind === 'enemy' ? 4.5 : 6;
       const gr = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 2.4); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.35, col); gr.addColorStop(1, 'rgba(255,255,255,0)');

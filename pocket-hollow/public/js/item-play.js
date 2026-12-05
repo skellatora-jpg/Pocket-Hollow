@@ -185,11 +185,12 @@ export function installItems(g) {
   };
   g.dragItem = (px, py) => { if (!sys.drag) return false; sys.moveDrag(px, py); sys.lastPt = { x: px, y: py }; basketEl().classList.toggle('over', overBasket(px, py)); return true; };
   g.dropItem = () => {
+    const inBasket = !!(sys.lastPt && overBasket(sys.lastPt.x, sys.lastPt.y));
     const res = sys.endDrag(); basketEl().classList.add('hidden'); if (!res) return false;
     if (canHover) hoverEl().classList.add('hidden');
     const { it, moved, speed } = res;
     // dropped into the basket: tidied away
-    if (moved >= 6 && sys.lastPt && overBasket(sys.lastPt.x, sys.lastPt.y)) { putAway(it); return true; }
+    if (moved >= 6 && inBasket) { putAway(it); return true; }
     g.save.data.flags ||= {}; if (moved >= 6) g.save.data.flags.dragged = true;
     if (moved < 6) {        // a tap on an item: it wiggles and everyone looks; on touch, show its name briefly
       if (false) { const lbl = hoverEl(); const p = g.renderer.project(it.x, it.y, it.z + it.h); lbl.textContent = `${it.emoji || ''} ${it.name}${it.treasured ? ' ♡' : ''}`; lbl.style.left = p.x + 'px'; lbl.style.top = (p.y - 16) + 'px'; lbl.classList.remove('hidden'); clearTimeout(hideT); hideT = setTimeout(() => lbl.classList.add('hidden'), 1600); }

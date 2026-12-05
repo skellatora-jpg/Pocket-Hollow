@@ -266,7 +266,7 @@ export class Magic {
       const applyNow = () => { this.fx.apply({ caster: c, target: opts.target, item: opts.item, spell, power }); };
       const hand = { x: c.x + (c.facing || 1) * 0.032, y: c.y + 0.015, z: (c.headHeight || 0.2) * 0.62 };
       if (this.vis && dest && dist(hand.x, hand.y, dest.x, dest.y) > 0.06) {
-        try { this.vis.bolt(hand, dest, cols, { power, onHit: () => { this.vis.impact(dest, cols, power); applyNow(); } }); } catch (e) { console.warn('spell visuals', e); applyNow(); }
+        try { this.vis.bolt(hand, dest, cols, { power, school: spell.school, onHit: () => { this.vis.impact(dest, cols, power, spell.school); applyNow(); } }); } catch (e) { console.warn('spell visuals', e); applyNow(); }
       } else {
         try { this.vis?.impact(dest || { x: c.x, y: c.y, z: (c.headHeight || 0.2) * 0.5 }, cols, power); } catch (e) { console.warn('spell visuals', e); }
         applyNow();
