@@ -240,12 +240,34 @@ const B = {
   spoon(c) { const g = new THREE.Group(); const h = M(cyl(0.03, 0.03, 0.6, 6), c, 0.012); h.rotation.z = Math.PI / 2; g.add(at(h, 0.12, 0.05)); const b = M(sphere(0.14), c, 0.012); b.scale.set(1.3, 0.3, 0.9); g.add(at(b, -0.3, 0.06)); return g; },
   drum(c) { const g = new THREE.Group(); g.add(at(M(cyl(0.4, 0.4, 0.4, 18), c), 0, 0.2)); g.add(at(M(cyl(0.41, 0.41, 0.03, 18), '#fff6f0', 0), 0, 0.41)); for (let i = 0; i < 6; i++) { const z = M(box(0.03, 0.4, 0.03), '#ffe39b', 0); const a = (i / 6) * TAU; g.add(at(z, Math.cos(a) * 0.4, 0.2, Math.sin(a) * 0.4)); } return g; },
   guitar(c) { const g = new THREE.Group(); const b1 = M(sphere(0.28), c); b1.scale.z = 0.35; g.add(at(b1, 0, 0.3)); const b2 = M(sphere(0.2), c); b2.scale.z = 0.35; g.add(at(b2, 0, 0.6)); g.add(at(M(box(0.08, 0.5, 0.06), '#a1673d', 0.01), 0, 0.96)); g.add(at(M(cyl(0.08, 0.08, 0.02, 12), INK, 0), 0, 0.36, 0.11).rotateX(Math.PI / 2)); return g; },
+  bed(c) {
+    // long enough for a witch to lie in: headboard at −x, footboard at +x, mattress, quilt, pillow
+    const g = new THREE.Group(), wood = '#a1673d';
+    g.add(at(M(box(2.2, 0.22, 1.0), wood, 0.014), 0, 0.2));
+    g.add(at(M(box(2.1, 0.14, 0.94), '#fff6ea', 0.01), 0, 0.37));
+    g.add(at(M(box(1.35, 0.06, 0.98), c, 0.012), 0.36, 0.45));
+    g.add(at(M(box(0.1, 0.95, 1.06), wood, 0.014), -1.1, 0.48)); g.add(at(M(box(0.1, 0.6, 1.06), wood, 0.014), 1.1, 0.3));
+    for (const z of [-0.5, 0.5]) { g.add(at(M(sphere(0.08), wood, 0.01), -1.1, 0.98, z)); g.add(at(M(sphere(0.07), wood, 0.01), 1.1, 0.62, z)); }
+    const pil = M(sphere(0.3), '#ffffff', 0.01); pil.scale.set(0.8, 0.35, 1.25); g.add(at(pil, -0.76, 0.5));
+    g.userData.seatH = 0.44; g.userData.pillow = true;
+    return g;
+  },
+  swing(c) {
+    // A-frame with a top bar; the seat hangs from a pivot group so it can really swing (items.js sets swingA)
+    const g = new THREE.Group(), wood = '#a1673d';
+    for (const sx of [-1, 1]) for (const d of [-1, 1]) { const leg = M(cyl(0.035, 0.045, 1.8), wood, 0.012); leg.rotation.x = -d * 0.2; g.add(at(leg, sx * 0.58, 0.86, d * 0.18)); }
+    const bar = M(cyl(0.05, 0.05, 1.3, 10), wood, 0.012); bar.rotation.z = Math.PI / 2; g.add(at(bar, 0, 1.7));
+    const seat = new THREE.Group(); seat.position.y = 1.68; g.add(seat); g.userData.swingSeat = seat;
+    for (const sx of [-1, 1]) { seat.add(at(M(cyl(0.012, 0.012, 1.18, 5), '#fff1dc', 0), sx * 0.27, -0.59)); seat.add(at(M(torus(0.03, 0.012), '#fff1dc', 0), sx * 0.27, -0.02)); }
+    seat.add(at(M(box(0.66, 0.06, 0.28), c, 0.012), 0, -1.2));
+    return g;
+  },
   emoji: null, // fallback, see emojiSprite
 };
 // catalogue shape name -> builder
 const ALIAS = {
   cylinder: 'macaron', berry: 'berry', spiral: 'ring', bucket: 'bucket', palette: 'disc', board: 'disc', comet: 'star', planet: 'ball', bolt: 'bolt', cone: 'pine',
-  sofa: 'seat', chair: 'seat', table: 'seat', bed: 'seat', bench: 'seat', door: 'frame', mirror: 'frame', piano: 'seat', swing: 'seat', slide: 'cube', hammock: 'blanket',
+  sofa: 'seat', chair: 'seat', table: 'seat', bed: 'bed', bench: 'seat', door: 'frame', mirror: 'frame', piano: 'seat', swing: 'swing', slide: 'cube', hammock: 'blanket',
   owl: 'bird', penguin: 'bird', cat: 'critter', dog: 'critter', bunny: 'critter', mouse: 'critter', fox: 'critter', deer: 'critter', pig: 'critter', cow: 'critter', sheep: 'critter',
   horse: 'critter', elephant: 'critter', giraffe: 'critter', unicorn: 'critter', dragon: 'critter', hedgehog: 'critter', duck: 'duck', bird: 'bird',
   mic: 'lollipop', harp: 'frame', trumpet: 'bell', tv: 'frame', laptop: 'book', camera: 'box', controller: 'cushion', pinwheel: 'flower',

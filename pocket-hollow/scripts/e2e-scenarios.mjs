@@ -2339,4 +2339,77 @@ export default [
       log(`forward ${Math.hypot(fwd.dx, fwd.dy).toFixed(2)} · side ${side.dx.toFixed(2)} · twist ${twist.dyaw.toFixed(0)}° zoom ×${twist.zoom.toFixed(2)}`);
     },
   },
+  {
+    // object behaviour: bed, book, flute (+ listeners), skipping rope (+ cheering), swing, chair — each with its own pose
+    name: 'o1-objects',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; if (g.social) g.social.t = 9999; });
+      await C(() => window.__ph.chat.command('/adopt hedgewitch')); await wait(2500);
+      await C(() => window.__ph.chat.command('/adopt alchemist')); await wait(2500);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(500);
+      const warns = []; page.on('console', (m) => { if (m.type() === 'warning' && /use|pose|seek/i.test(m.text())) warns.push(m.text()); });
+      const spawn = (name, x, y) => C(async ([name, x, y]) => { const { resolveItem } = await import('/js/catalogue.js'); const g = window.__ph; const r = await resolveItem(name); const [it] = g.items.spawn(r.spec, 1, { x, y }); it.vx = it.vy = 0; return it.id; }, [name, x, y]);
+      const use = (who, id) => C(([who, id]) => { const g = window.__ph, c = g.world.characters[who], it = g.items.live().find((i) => i.id === id); for (const o of g.world.characters) o.brain?.set('idle', 3); return g.uses.start(c, it, { asked: true }); }, [who, id]);
+      const poseOf = (who) => C((who) => { const c = window.__ph.world.characters[who]; return c.pose ? c.pose.kind : null; }, who);
+      const look = (x, y) => C(([x, y]) => window.__ph.renderer.setView(x, y, true, 0.55), [x, y]);
+      const waitPose = async (who, kind, ms = 30000) => { await page.waitForFunction(([who, kind]) => window.__ph.world.characters[who].pose?.kind === kind, [who, kind], { timeout: ms }).catch(async () => { throw new Error(`no ${kind} pose: ` + await C((who) => { const c = window.__ph.world.characters[who]; return JSON.stringify({ using: c.using && { k: c.using.u.kind, ph: c.using.phase, sub: c.using.sub }, pose: c.pose, st: c.brain?.state }); }, who)); }); };
+      // bed: lie down under the blanket, then wake with a stretch
+      const bed = await spawn('bed', -0.25, 0.15); await wait(1200);
+      if (!(await use(0, bed))) throw new Error('could not start the bed');
+      await waitPose(0, 'lie'); await look(-0.25, 0.15); await wait(1500);
+      if (!(await C(() => window.__ph.world.characters[0].anim.sleeping))) throw new Error('not asleep in bed');
+      await shot('bed');
+      await C(() => { const c = window.__ph.world.characters[0]; c.using.dur = c.using.t + 0.2; });
+      await waitPose(0, 'stretch', 8000); log('bed: lay down, slept, woke with a stretch');
+      // book: held open, pages turn
+      const book = await spawn('spellbook', 0.25, 0.1); await wait(1200);
+      await use(1, book); await waitPose(1, 'read');
+      await page.waitForFunction(() => (window.__ph.world.characters[1].using?.pages || 0) >= 1, null, { timeout: 15000 });
+      if (!(await C((id) => window.__ph.items.live().find((i) => i.id === id).hidden, book))) throw new Error('book should be in her hands, not on the ground');
+      await look(0.25, 0.1); await wait(1200); await shot('read'); log('book: open in her hands, turning pages');
+      // flute: to the lips, notes, and friends come and listen
+      await C(() => { const c = window.__ph.world.characters[1]; if (c.using) window.__ph.uses.stop(c); });
+      const flute = await spawn('flute', 0.05, -0.2); await wait(1200);
+      await C(() => { const g = window.__ph; for (const c of g.world.characters) { g.uses.stop(c); c.x = 0.05 + (c === g.world.characters[0] ? 0 : (Math.random() - 0.5) * 0.4); c.y = -0.1; } });
+      await wait(500); await use(0, flute); await waitPose(0, 'flute');
+      await page.waitForFunction(() => window.__ph.world.characters.some((c) => c.pose?.kind === 'listen'), null, { timeout: 25000 }).catch(async (e) => { console.log('      listeners?', await C(() => { const g = window.__ph, st = g.world.characters[0].using; return JSON.stringify({ t: st?.t, dur: st?.dur, watch: (st?.watch || []).map((w) => ({ n: w.c.name, at: w.at, st: w.c.brain.state, d: Math.hypot(w.c.x - w.spot.x, w.c.y - w.spot.y) })), chars: g.world.characters.map((c) => ({ n: c.name, st: c.brain?.state, say: !!g.speech.sayingFor(c), using: c.using?.u.kind, sl: c.anim.sleeping, x: c.x.toFixed(2), y: c.y.toFixed(2) })) }); })); throw e; });
+      await look(0.05, -0.15); await wait(1800); await shot('flute'); log('flute: playing, a friend sat down to listen');
+      await C(() => { const g = window.__ph; g.uses.stop(g.world.characters[0]); }); await wait(800);
+      if (await C(() => window.__ph.world.characters.some((c) => c.pose?.kind === 'listen'))) throw new Error('listeners did not get up when the music stopped');
+      // skipping rope: hops on the beat, counts
+      const rope = await spawn('jump rope', -0.1, 0.35); await wait(1200);
+      await use(2, rope); await waitPose(2, 'skip');
+      await page.waitForFunction(() => (window.__ph.world.characters[2].using?.count || 0) >= 3 || window.__ph.world.characters[2].using?.tangle > 0, null, { timeout: 20000 });
+      await look(-0.1, 0.35); await wait(400); await shot('skip'); log('rope: skipping on the beat');
+      await C(() => { const g = window.__ph; g.uses.stop(g.world.characters[2]); });
+      // swing: the seat really swings and she rides it
+      const sw = await spawn('swing', 0.35, -0.3); await wait(1200);
+      await use(1, sw); await waitPose(1, 'swing');
+      await wait(6000);
+      const sa = await C((id) => { const it = window.__ph.items.live().find((i) => i.id === id), c = window.__ph.world.characters[1]; return { a: it.swingA, z: c.z, A: c.using?.A }; }, sw);
+      if (!(sa.A > 0.1)) throw new Error('swing is not swinging ' + JSON.stringify(sa));
+      await look(0.35, -0.3); await wait(1000); await shot('swing'); log(`swing: amplitude ${sa.A.toFixed(2)}`);
+      await C(() => { const g = window.__ph; g.uses.stop(g.world.characters[1]); });
+      // chair: approach from the front, turn, hop up, sit
+      const ch = await spawn('chair', -0.4, -0.25); await wait(1200);
+      await use(0, ch); await waitPose(0, 'chair');
+      await look(-0.4, -0.25); await wait(1500); await shot('chair'); log('chair: turned round and hopped up');
+      await C(() => { const g = window.__ph; for (const c of g.world.characters) g.uses.stop(c); });
+      await wait(500);
+      if (await C(() => window.__ph.world.characters.some((c) => c.pose && c.poseBy === 'use'))) throw new Error('a pose stayed on after stopping');
+      // a tired friend heads for the bed by herself
+      await C(() => { const g = window.__ph, c = g.world.characters[2]; c.brain.s.energy = 10; c.brain.set('sleep', 30); });
+      await page.waitForFunction(() => window.__ph.world.characters[2].using?.u.kind === 'sleep', null, { timeout: 8000 });
+      log('a tired friend went to the bed on her own');
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 3).join(' | '));
+    },
+  },
 ];

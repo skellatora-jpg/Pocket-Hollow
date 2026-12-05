@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { toon, outline, canvasTex, W } from './render.js';
 import { clamp, damp, angleLerp, TAU, pick, lighten, darken, rgba, lerp } from './util.js';
+import { applyPose, poseYaw } from './poses.js';
 
 export const FAMILIAR_SPECIES = ['puff', 'bun', 'mochi', 'drop', 'moth', 'bear'];
 export const FRIEND_SPECIES = ['hedgewitch', 'alchemist', 'starseer', 'wizard'];
@@ -685,6 +686,7 @@ export class CharacterModel {
     else if (c.lookAtPt) want = Math.atan2(c.lookAtPt.x - c.x, c.lookAtPt.y - c.y);
     else want = Math.atan2(camera.position.x - X, camera.position.z - Z) + Math.sin(this.t * 0.4) * 0.2;
     if (c.action && c.action.type === 'dance') want = this.yaw + (a.facing > 0 ? 0.08 : -0.08) * 60 * dt;
+    { const py = c.pose ? poseYaw(c, Math.atan2(camera.position.x - X, camera.position.z - Z)) : undefined; if (py !== undefined) want = py; }
     this.yaw = angleLerp(this.yaw, want, 1 - Math.exp(-7 * dt));
     this.root.rotation.y = this.yaw;
     // squash & stretch + lean (gentler on the tall humanoids)
@@ -744,6 +746,8 @@ export class CharacterModel {
       P.charm.rotation.z = 0.8 + Math.sin(this.t * 2.2) * 0.25 + vxl * 1.2;
       P.star.rotation.y = this.t * 1.2;
     }
+    // object poses: bed, book, instruments, rope, swing, chair… (poses.js)
+    try { applyPose(this, c, dt); } catch (e) { if (!this.poseErr) { this.poseErr = 1; console.warn('pose', e); } }
     // spell poses (phase 15): upside-down floats, shrink/grow, wobbles, spins
     const mp = c.magicPose;
     if (mp) {

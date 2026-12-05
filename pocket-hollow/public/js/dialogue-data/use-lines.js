@@ -86,6 +86,146 @@ use_bounce: { min: 12, lines: `
 |(happy)i'm a bouncing witch now.
 |(playful)whoa, that was a big one!
 `},
+use_skip: { min: 12, lines: `
+|(joy)one, two, three, four…!
+|(playful)watch my feet! they're very fast feet.
+|(happy)skip, skip, skip, skip!
+|(joy)i can do it with my eyes closed. almost.
+|(content)there's a rhythm to it. tap, swish, tap, swish.
+|(playful)bet i can beat my record!
+|(happy)the {itemName} goes round and i go up!
+|(joy)hop! hop! hop!
+|(playful)double speed! no, single speed. single is plenty.
+|(happy)my hat stays on if i'm careful.
+|(content)skipping is just jumping with a friend.
+|(joy)count with me!
+`},
+use_skip_trip: { min: 12, lines: `
+|(surprised)oof! my foot caught it.
+|(shy)hehe… that one didn't count.
+|(playful)the {itemName} tripped me. on purpose, i think.
+|(surprised)whoops! tangled!
+|(shy)untangle, untangle…
+|(playful)ok, ok. again. properly this time.
+|(thinking)i was thinking about cake and forgot to jump.
+|(surprised)eep!
+|(shy)nobody saw that. right?
+|(playful)that was a practice skip.
+|(happy)fell over! still fun!
+|(thinking)hmm. my legs and the rope disagree.
+`},
+use_skip_cheer: { min: 12, lines: `
+|(joy)go {otherCharacter}, go!
+|(happy)ooh, that's a lot of skips!
+|(playful)faster! faster!
+|(joy)you're so bouncy, {otherCharacter}!
+|(happy)i'm counting! keep going!
+|(content)you look like a little spring.
+|(joy)new record! is it a new record?
+|(playful)can i have a turn after?
+|(happy)tap, swish, tap, swish!
+|(joy)wow!
+|(content)that looks fun.
+|(playful)don't trip, don't trip, don't trip…
+`},
+use_rock: { min: 12, lines: `
+|(content)rock-a-bye… rock-a-bye…
+|(sleepy)this is very soothing.
+|(happy)creak, creak. i like the creak.
+|(content)back… and forth… and back…
+|(sleepy)i could stay here all afternoon.
+|(happy)giddy-up, slowly!
+|(content)this is how grandmas think, i think.
+|(sleepy)my eyes keep closing.
+|(happy)the {itemName} has a nice rhythm.
+|(content)everything feels gentle from here.
+|(playful)rocking at maximum speed. which is slow.
+|(content)mmm. rocky.
+`},
+use_listen: { min: 12, lines: `
+|(happy)ooh, play another one!
+|(content)that's pretty, {otherCharacter}.
+|(joy)i know this one! i don't know this one.
+|(content)*sways*
+|(happy)music makes the hollow feel warm.
+|(sleepy)that's a lullaby tune…
+|(joy)encore! encore!
+|(content)i could listen all day.
+|(happy)you're getting so good, {otherCharacter}!
+|(playful)i'll be the audience. clap clap.
+|(content)hmm-hmm-hmm…
+|(happy)my toes are tapping by themselves.
+`},
+use_music_miss: { min: 12, lines: `
+|(shy)that note was… creative.
+|(surprised)oops! wrong one!
+|(playful)that squeak was on purpose. it's jazz.
+|(shy)hehe. my fingers slipped.
+|(thinking)hmm, how does the next bit go?
+|(shy)let me try that part again.
+|(playful)the {itemName} made that noise, not me.
+|(surprised)eek!
+|(thinking)practice, practice…
+|(shy)nobody heard that.
+|(happy)getting there!
+|(thinking)one more time, slower.
+`},
+use_push: { min: 12, lines: `
+|(playful)and… push!
+|(happy)ready, {otherCharacter}? wheee!
+|(joy)higher!
+|(playful)underdog! no, that's too high. normal push.
+|(happy)one big push coming up!
+|(content)i'll give you a little push.
+|(joy)up you go!
+|(playful)whoosh!
+|(happy)hold on tight!
+|(content)gentle ones, ok?
+|(joy)you're flying!
+|(playful)my turn next?
+`},
+use_wake: { min: 12, lines: `
+|(sleepy)mmmh… what a good nap.
+|(sleepy)*big stretch*
+|(content)i dreamed about clouds.
+|(sleepy)five more minutes… no, i'm up.
+|(happy)morning! or afternoon. whatever it is!
+|(sleepy)*yaaawn*
+|(content)that bed is very comfy.
+|(happy)fully charged!
+|(sleepy)where am i? oh. bed. right.
+|(content)i feel brand new.
+|(sleepy)my hair is all squished.
+|(happy)ok! what did i miss?
+`},
+use_bed_tired: { min: 12, lines: `
+|(sleepy)i'm so sleepy… bed time.
+|(sleepy)*yawn* the {itemName} is calling me.
+|(sleepy)just a little nap…
+|(content)night night, everyone.
+|(sleepy)my eyes are too heavy.
+|(sleepy)going to the {itemName}. don't wake me.
+|(content)a nap in a real bed! fancy.
+|(sleepy)i'll be right back. in my dreams.
+|(sleepy)tuck, tuck, tuck…
+|(content)cosy time.
+|(sleepy)so… tired…
+|(sleepy)zzz… almost.
+`},
+use_read_learn: { min: 12, lines: `
+|(surprised)oh! i didn't know that!
+|(thinking)so that's how it works…
+|(happy)i learned something!
+|(surprised)there's a whole spell in here!
+|(thinking)hmm, i'll try that later.
+|(happy)this {itemName} is full of good ideas.
+|(content)words are a kind of magic too.
+|(surprised)wait, read that again… oh!
+|(thinking)note to self: remember this bit.
+|(happy)my brain feels bigger.
+|(content)what a nice chapter.
+|(joy)i get it now!
+`},
 use_swing: { min: 12, lines: `
 |(happy)wheee! back and forth!
 |(content)swinging is like flying slowly.

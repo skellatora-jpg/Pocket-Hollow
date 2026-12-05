@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pose sheet</title>
+<style>html,body{margin:0;background:#4a3568;overflow:hidden;font:14px sans-serif;color:#fff1dc}#l{position:fixed;inset:0;pointer-events:none}#l span{position:absolute;transform:translateX(-50%);background:#0006;padding:2px 6px;border-radius:6px}</style></head><body><div id="l"></div>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module">
+// Dev page: every object pose on the main witch. ?yaw=0.6 turns the camera, ?t=1.3 picks the animation moment.
+import * as THREE from 'three';
+import { CharacterModel, defaultLook } from './js/character-art.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); document.body.appendChild(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#5b4580');
+scene.add(new THREE.HemisphereLight('#fff1f0', '#6a4a8a', 1.6)); const d = new THREE.DirectionalLight('#fff', 1.6); d.position.set(3, 6, 5); scene.add(d);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(900, 40), new THREE.MeshToonMaterial({ color: '#8fc9a4' })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 200);
+const q = new URLSearchParams(location.search); const yaw = +(q.get('yaw') || 0.35), T = +(q.get('t') || 1.3);
+const POSES = [
+  ['lie', { kind: 'lie', col: '#c9b0f0' }, { sleeping: true }], ['stretch', { kind: 'stretch', t: 1 }], ['read', { kind: 'read', col: '#5b6fd6', flip: 0.5 }, { sitting: true }],
+  ['flute', { kind: 'flute', col: '#e6e8ff' }], ['trumpet', { kind: 'trumpet' }], ['recorder', { kind: 'recorder', col: '#ffe39b' }],
+  ['strum', { kind: 'strum', col: '#c98d4e' }, { sitting: true }], ['violin', { kind: 'violin', col: '#a1673d' }], ['drum', { kind: 'drum' }],
+  ['keys', { kind: 'keys' }], ['shake', { kind: 'shake' }], ['sing', { kind: 'sing', swell: 0.6 }],
+  ['listen', { kind: 'listen' }, { sitting: true }], ['skip', { kind: 'skip', col: '#ff8fae', ph: 4.6 }], ['skip-b', { kind: 'skip', col: '#ff8fae', ph: 0.4 }], ['swing', { kind: 'swing', a: 0.4, v: 0.5 }, { sitting: true }],
+  ['rock', { kind: 'rock', a: 0.2 }, { sitting: true }], ['chair lean', { kind: 'chair', var: 'lean' }, { sitting: true }], ['chair feet', { kind: 'chair', var: 'feet' }, { sitting: true }],
+  ['push', { kind: 'push', k: 1 }],
+];
+const only = (q.get('only') || '').split(',').filter(Boolean); if (only.length) for (let i = POSES.length - 1; i >= 0; i--) if (!only.includes(POSES[i][0].replace(' ', '-'))) POSES.splice(i, 1);
+const cols = Math.min(7, POSES.length), rows = Math.ceil(POSES.length / cols);
+const models = POSES.map(([name, pose, an], i) => {
+  const look = defaultLook(q.get('sp') || 'witch'); const m = new CharacterModel(look, scene);
+  const c = { x: i * 3, y: 0, vx: 0, vy: 0, z: 0, ground: 0, emotion: 'happy', action: null, lookAtPt: null, pose,
+    anim: { squash: 1, lean: 0, facing: 1, lookX: 0, lookY: 0, blink: 0, eyes: 'normal', mouth: 'smile', blush: 0.4, z: an?.z || 0, walk: 0, walking: false, arm: 0, armWave: 0, sleeping: !!an?.sleeping, sitting: !!an?.sitting, scale: 1 } };
+  return { m, c, name };
+});
+const camAt = (c) => { const X = c.x * 10, Z = c.y * 10; cam.position.set(X + Math.sin(yaw) * 9, 4.2, Z + Math.cos(yaw) * 9); cam.lookAt(X, 1.1, Z); };
+const steps = Math.round(T * 60);
+for (let k = 0; k < steps; k++) for (const { m, c } of models) { camAt(c); m.update(c, 1 / 60, cam); }
+const cw = innerWidth / cols, ch = innerHeight / rows; cam.aspect = cw / ch; cam.updateProjectionMatrix();
+r.setScissorTest(true); r.autoClear = false; r.clear();
+const L = document.getElementById('l');
+models.forEach(({ c, name }, i) => {
+  const cx = (i % cols) * cw, cy = Math.floor(i / cols) * ch;
+  r.setViewport(cx, innerHeight - cy - ch, cw, ch); r.setScissor(cx, innerHeight - cy - ch, cw, ch);
+  camAt(c); r.render(scene, cam);
+  const s = document.createElement('span'); s.textContent = name; s.style.left = (cx + cw / 2) + 'px'; s.style.top = (cy + 6) + 'px'; L.appendChild(s);
+});
+window.done = true;
+</script></body></html>

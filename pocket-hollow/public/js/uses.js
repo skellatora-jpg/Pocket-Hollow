@@ -6,6 +6,8 @@ import { lineFor } from './dialogue.js';
 import { resolveItem } from './catalogue.js';
 import { remember, noteItemOpinion } from './memory.js';
 import { rand, pick, chance, clamp, dist } from './util.js';
+import { beginAct, tickAct, stopAct, seekBed } from './use-acts.js';
+import { W as WU } from './render.js';
 
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
 const W = (s) => new RegExp(`\\b(${s})s?\\b`);
@@ -16,13 +18,15 @@ export const USES = [
   { kind: 'wear_ears', re: W('headphones|earmuffs'), verb: 'wear', pool: 'use_wear', at: 0.82, dur: [30, 60], music: true },
   { kind: 'wear_neck', re: W('scarf|necklace|ribbon|bow tie|bow|medal|amulet|cape|bandana'), verb: 'wear', pool: 'use_wear', at: 0.5, dur: [45, 90] },
   { kind: 'umbrella', re: W('umbrella|parasol'), verb: 'hold', pool: 'use_umbrella', at: 1.35, dur: [20, 40] },
-  { kind: 'sleep', re: W('bed|hammock|sleeping bag|cot|crib|nest|egg nest'), verb: 'nap in', pool: 'use_sleep', perch: 0.45, dur: [14, 24] },
-  { kind: 'sit', re: W('chair|armchair|sofa|couch|bench|beanbag|stool|throne|log|stepping stone|cushion|pillow|rug|pouf|mushroom'), verb: 'sit on', pool: 'use_sit', perch: 0.5, dur: [8, 14] },
+  { kind: 'rock', re: W('rocking chair|rocking horse|rocker'), verb: 'rock on', pool: 'use_rock', perch: 0.5, dur: [12, 22] },
+  { kind: 'skip', re: W('jump rope|skipping rope|skip rope|jumprope|skipping'), verb: 'skip with', pool: 'use_skip', dur: [10, 16] },
+  { kind: 'sleep', re: W('bed|hammock|sleeping bag|cot|crib|nest|egg nest'), verb: 'nap in', pool: 'use_sleep', perch: 0.45, dur: [18, 32] },
+  { kind: 'sit', re: W('chair|armchair|sofa|couch|bench|beanbag|stool|throne|log|stepping stone|cushion|pillow|rug|pouf|mushroom'), verb: 'sit on', pool: 'use_sit', perch: 0.5, dur: [12, 22] },
   { kind: 'bounce', re: W('trampoline|bouncy castle|bounce house|space hopper'), verb: 'bounce on', pool: 'use_bounce', perch: 0.4, dur: [6, 10] },
-  { kind: 'swing', re: W('swing|rocking horse|rocking chair'), verb: 'swing on', pool: 'use_swing', perch: 0.45, dur: [8, 12] },
+  { kind: 'swing', re: W('swing|tire swing|tree swing'), verb: 'swing on', pool: 'use_swing', perch: 0.45, dur: [12, 20] },
   { kind: 'slide', re: W('slide|slide'), verb: 'slide down', pool: 'use_slide', perch: 0.85, dur: [5, 7] },
-  { kind: 'read', re: W('book|spellbook|notebook|letter|map|scroll|newspaper|comic|diary|postcard'), verb: 'read', pool: 'use_read', dur: [9, 14] },
-  { kind: 'music', re: W('drum|guitar|piano|trumpet|flute|violin|harp|ukulele|xylophone|tambourine|maracas|recorder|cello|banjo|accordion|keyboard|microphone|bell|music box|radio|triangle'), verb: 'play', pool: 'use_music', dur: [7, 11] },
+  { kind: 'read', re: W('book|spellbook|notebook|letter|map|scroll|newspaper|comic|diary|postcard|storybook|novel'), verb: 'read', pool: 'use_read', dur: [12, 20] },
+  { kind: 'music', re: W('drum|bongo|guitar|piano|trumpet|horn|flute|piccolo|whistle|pipe|violin|fiddle|harp|ukulele|uke|lute|xylophone|tambourine|maracas|recorder|cello|banjo|accordion|keyboard|microphone|mic|bell|music box|radio|triangle|saxophone|trombone'), verb: 'play', pool: 'use_music', dur: [12, 20] },
   { kind: 'water', re: W('watering can|hose'), verb: 'water the flowers with', pool: 'use_water', dur: [8, 12] },
   { kind: 'cuddle', re: W('teddy bear|teddy|doll|plush|plushie|stuffed animal|nesting doll|toy bunny|blanket'), verb: 'cuddle', pool: 'use_cuddle', dur: [7, 11] },
   { kind: 'ride', re: W('broom|broomstick|magic carpet'), verb: 'ride', pool: 'use_ride', at: 0.08, dur: [7, 10] },
@@ -107,7 +111,7 @@ export class Uses {
       if (it.held || it.carriedBy || it.wornBy || this.busy(it) || this.outfits.some((o) => o.it === it)) continue;
       const u = useFor(it); if (!u || u.kind === 'eat') continue;
       if (cmd === 'wear' && u.verb !== 'wear') continue;
-      if (cmd === 'sit' && !['sit', 'sleep', 'swing'].includes(u.kind)) continue;
+      if (cmd === 'sit' && !['sit', 'sleep', 'swing', 'rock'].includes(u.kind)) continue;
       if (cmd === 'read' && u.kind !== 'read') continue;
       if (cmd === 'ride' && !['ride', 'skate'].includes(u.kind)) continue;
       const d = dist(c.x, c.y, it.x, it.y); if (d < bd) { bd = d; best = it; }
@@ -124,7 +128,7 @@ export class Uses {
     if (u.kind === 'eat') { c.brain?.set('eat', 14, it); return true; }
     if (this.busy(it) || (it.wornBy && it.wornBy !== c)) return false;
     if (it.treasured && it.nestOwner && it.nestOwner !== c.name && it.nestOwner !== 'you' && !opts.asked) return false;
-    if (u.kind === 'sleep' && !opts.asked && (c.brain?.s.energy ?? 70) > 55) return false;
+    if (u.kind === 'sleep' && !opts.asked && !opts.tired && (c.brain?.s.energy ?? 70) > 55) return false;
     if (u.kind === 'umbrella' && !opts.asked && g.weather !== 'rain') return false;
     // keep wearing the hat while doing something else
     const cur = this.active.get(c.id);
@@ -132,14 +136,20 @@ export class Uses {
     this.stop(c, true);
     if (c.anim.sleeping) c.brain?.wake();
     const dur = rand(...u.dur) * (opts.asked ? 1 : 0.85);
-    const st = { c, it, u, t: 0, dur, phase: 'go', beat: 0, asked: !!opts.asked };
+    const st = { c, it, u, t: 0, dur, phase: 'go', beat: 0, asked: !!opts.asked, tired: !!opts.tired };
     this.active.set(c.id, st);
     c.using = st;
     c.brain?.set('use', dur + 12);
     // walk over (wearing/holding things that were dropped on you needs no walk)
     if (opts.offered) st.phase = 'begin';
-    else c.moveTo(it.x + (u.perch ? 0 : 0.06), it.y + (u.perch ? 0.005 : 0.03), 0.26);
+    else { const sp = this.goSpot(st); c.moveTo(sp.x, sp.y, 0.26); }
     return true;
+  }
+  /** Where to stand to start: chairs are approached from the front (she turns round and hops up). */
+  goSpot(st) {
+    const { it, u } = st;
+    if (u.kind === 'sit') { const p = this.g.renderer.camera.position, a = Math.atan2(p.x - it.x * WU, p.z - it.y * WU); return { x: it.x + Math.sin(a) * 0.09, y: it.y + Math.cos(a) * 0.09 }; }
+    return { x: it.x + (u.perch ? 0 : 0.06), y: it.y + (u.perch ? 0.005 : 0.03) };
   }
   begin(st) {
     const { c, it, u } = st, g = this.g;
@@ -153,8 +163,8 @@ export class Uses {
     } else if (['read', 'cuddle', 'light', 'water', 'carry', 'paint', 'bubbles', 'look', 'crystal', 'photo', 'kick', 'throw', 'spin', 'squeeze'].includes(u.kind) && it.tags?.size !== 'large' && u.kind !== 'kick') {
       it.carry(c, st.dur + 2);
     }
-    if (u.perch) { c.x = it.x; c.y = it.y + 0.004; c.ground = Math.max(0.01, it.h * u.perch); c.vz = 0.5; c.z = Math.max(c.z, 0.01); if (u.kind !== 'bounce') c.anim.sitting = true; }
-    if (u.kind === 'sleep') { g.after(1, () => { if (c.using === st) { c.forcedSleep = true; c.anim.sleeping = true; c.brain?.set('use', st.dur + 2); } }); }
+    if (u.perch && !['sit', 'swing'].includes(u.kind)) { c.x = it.x; c.y = it.y + 0.004; c.ground = Math.max(0.01, it.h * u.perch); c.vz = 0.5; c.z = Math.max(c.z, 0.01); if (u.kind !== 'bounce') c.anim.sitting = true; }
+    try { beginAct(this, st); } catch (e) { console.warn('use begin', e); }
     if (u.kind === 'read') c.anim.sitting = true;
     if (u.pool && (st.asked || (chance(0.75) && !g.speech.sayingFor(c)))) this.say(c, u.pool, it);
     noteItemOpinion(c, it.name, 0.15);
@@ -163,6 +173,7 @@ export class Uses {
     g.save.data.flags.uses = (g.save.data.flags.uses || 0) + 1;
   }
   tick(st, dt) {
+    try { if (tickAct(this, st, dt)) return; } catch (e) { console.warn('use act', e); }
     const { c, it, u } = st, g = this.g, P = g.particles;
     st.beat -= dt;
     const every = (s) => { if (st.beat <= 0) { st.beat = s; return true; } return false; };
@@ -272,6 +283,7 @@ export class Uses {
     const st = this.active.get(c.id); if (!st) return;
     const { it, u } = st, g = this.g;
     this.active.delete(c.id); c.using = null;
+    try { stopAct(this, st); } catch (e) { console.warn('use stop', e); }
     if (it.wornBy === c) { it.wornBy = null; it.vz = 0.35; it.vx = (c.facing || 1) * 0.12; }
     if (st.unit0) it.unit = st.unit0;
     if (it.carriedBy === c) it.carriedBy = null;
@@ -298,6 +310,7 @@ export class Uses {
   update(dt) {
     const g = this.g;
     this.updateOutfits();
+    try { seekBed(this); } catch (e) { console.warn('seek bed', e); }
     for (const st of [...this.active.values()]) {
       const { c, it } = st;
       try {
@@ -305,12 +318,12 @@ export class Uses {
         if (it.held || !g.world.characters.includes(c) || c.brain?.state === 'flee' || (c.brain?.state !== 'use' && !(st.u.kind === 'sleep' && c.anim.sleeping))) { this.stop(c); continue; }
         st.t += dt;
         if (st.phase === 'go') {
-          if (st.u.kind !== 'kick') c.moveTo(it.x + (st.u.perch ? 0 : 0.06), it.y + (st.u.perch ? 0.005 : 0.03), 0.26);
+          if (st.u.kind !== 'kick') { const sp = this.goSpot(st); c.moveTo(sp.x, sp.y, 0.26); }
           const d = dist(c.x, c.y, it.x, it.y);
           if (d < (st.u.perch ? 0.1 : 0.12) || (c.arrived(0.04) && d < 0.2) || (st.t > 5 && d < 0.25) || st.u.kind === 'kick' && st.t > 0.1) this.begin(st);
           else if (st.t > 9) { this.stop(c); continue; }
         } else {
-          if (st.u.perch && st.u.kind !== 'slide') { c.x = it.x; c.y = it.y + 0.004; c.stop(); it.vx = it.vy = 0; }
+          if (st.u.perch && !['slide', 'swing'].includes(st.u.kind) && !(st.u.kind === 'sit' && st.sub !== 'sit')) { c.x = it.x; c.y = it.y + 0.004; c.stop(); it.vx = it.vy = 0; }
           this.tick(st, dt);
           if (st.t > st.dur || (st.u.kind === 'open' && st.opened && st.t > 2.5)) this.stop(c);
         }

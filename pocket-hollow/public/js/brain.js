@@ -165,6 +165,7 @@ export class Brain {
       if (!brave) { this.scare(item.x, item.y, item); return 'flee'; }
     }
     if (fresh) c.emote(tags.scary ? '!' : '?');
+    if (c.using && this.state === 'use') return 'busy';   // busy with something (asked to, or mid-nap/swing/song): just a curious look
     if (tags.edible && this.s.hunger > 35) { this.set('eat', 12, item); return 'eat'; }
     if (tags.toy || tags.bouncy) { this.set('play', rand(6, 10), item); return 'play'; }
     this.set('investigate', 7, item);

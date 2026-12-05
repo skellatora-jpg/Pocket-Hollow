@@ -100,7 +100,9 @@ export class Item {
     const k = this.unit * (rm ? Math.min(1, Math.max(0, this.pop)) : easeBack(this.pop)) * Math.max(0.02, this.shrinkK) * (this.magicK ?? 1) * Math.max(0, this.fade) * (this.held ? 1.08 : 1);
     m.scale.set(k * (1 + this.squash * 0.5), k * (1 - this.squash), k * (1 + this.squash * 0.5));
     if (m.userData.sprite) { m.userData.sprite.material.opacity = Math.max(0, this.fade); }
-    m.visible = k > 0.001;
+    m.visible = k > 0.001 && !this.hidden;               // hidden while a friend holds it as a posed prop
+    if (m.userData.swingSeat) m.userData.swingSeat.rotation.x = this.swingA || 0;   // the swing seat swings
+    if (this.tilt !== undefined) m.rotation.x = this.tilt;                           // rocking chairs and horses rock
   }
   /** Rough screen-space hit test. */
   containsScreen(px, py, r) {
