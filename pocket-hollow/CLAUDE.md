@@ -427,3 +427,21 @@ Nicer pond shore; bigger garden plots tended by friends (sometimes shards or Mix
 - Sky dock + visitors ✅ `life/visitors.js`: deck with gangplank (`dockGeo()`), airship with open gondola (+ Marigold at the wheel when ferrying), path walking on/off the deck, roaming + chatting/dancing with friends, new guests Pemberton (souvenir) and Biscuit (tour), Nutmeg (`how: 'cart'` → walk or airship, rare). `life/market.js`: stall only while she's here (`setHere`), catalogue otherwise. e2e `w6-skydock` (and `p17-market`, `w5-visitors` updated).
 - Sparkle arena ✅ `isles/isles.js` arena island (parent pond) + `isles/arena.js` duels (gather → countdown → fight → hug), chat/`/duel`/board/autonomous starts, duel lines in `dialogue-data/isle-lines.js`. e2e `p24-arena`.
 
+
+## Standing rule from the user: OBJECT BEHAVIOUR PHILOSOPHY (summarised; applies to every new object)
+Pocket Hollow is not a decoration simulator. Every new item, furniture piece, tool, toy, instrument, structure or
+appliance is a real thing in the world. For each one ask: "If this existed, how would a witch interact with it?"
+and implement the answer: the animations (purpose-built, never a generic "hold item" or "sit" stand-in), the AI
+behaviour and pathfinding to use it, the needs it satisfies, social reactions from nearby witches, visual feedback
+and sounds. Objects should create emergent behaviour (a flute attracts listeners, a campfire gathers a group, a bed
+becomes someone's favourite spot, a book inspires learning magic). Validation test for every object: what would a
+witch do with it, which animations/sounds/AI/needs/social interactions/emergent stories does it need, and would a
+player expect it to be usable? If yes, build it. Examples given: bed (walk to, get in, lie down, sleep, dream, wake),
+flute (pick up, hold to mouth, play real notes, others listen, happiness, idle practice), skipping rope, chair,
+book (read, turn pages, learn), swing (sit, swing at different speeds, social).
+
+## The Guide Witch (user request, replaces the old Lumi tour and hint pills)
+A 2D chibi witch (silver hair, violet eyes, big black hat with a violet bow, star wand) that only the player can see.
+She poofs in and out (never slides), points at things, tells a skippable bedtime story on a new hollow, nudges only
+when the player seems stuck or something new opens, and drips lore that slowly reveals she is Vesper, the hollow's
+edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.

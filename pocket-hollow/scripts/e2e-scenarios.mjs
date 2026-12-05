@@ -291,19 +291,6 @@ export default [
       await page.click('.menu-btn.big');
       await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
       await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
-      // first hint: pat her
-      await page.waitForSelector('.hint', { timeout: 60000 });
-      const h1 = await page.innerText('.hint');
-      console.log('      hint:', h1.replace(/\s+/g, ' '));
-      if (!/pat/.test(h1)) throw new Error('first hint should be about petting: ' + h1);
-      await shot('hint');
-      // petting completes it, then the chat hint follows
-      const c = await page.evaluate(() => { const g = window.__ph, ch = g.world.characters[0]; const p = g.renderer.project(ch.x, ch.y, ch.headHeight * 0.5); return [p.x, p.y]; });
-      await page.mouse.click(c[0], c[1]);
-      await page.waitForFunction(() => window.__ph.save.data.flags.hints?.pet, null, { timeout: 20000 });
-      await page.waitForFunction(() => /hello/i.test(document.querySelector('.hint')?.innerText || ''), null, { timeout: 60000 });
-      await page.click('.hint-x');
-      await page.waitForFunction(() => window.__ph.save.data.flags.hints?.chat, null, { timeout: 5000 });
       // a broken thing in the world must not take the game down
       const t0 = await page.evaluate(() => { const g = window.__ph; g.world.items.push({ kind: 'junk', dead: false, update() { throw new Error('test junk'); }, sync() { throw new Error('test junk'); } }); return g.time; });
       await wait(1500);
@@ -1911,35 +1898,81 @@ export default [
     },
   },
   {
-    name: 'p21-tour',
+    // the Guide Witch: bedtime story on a new hollow, poofs in to say hello, points, sits on the chat bar, lore, notebook
+    name: 'p21-guide',
     url: '/?t=0.45&weather=clear&nointro',
     async run({ page, wait, shot, view }) {
       const C = (fn, a) => page.evaluate(fn, a);
       const log = (m) => console.log(`   · ${view} ${m}`);
-      await C(() => { window.__phE2ETutorial = 1; });
+      await C(() => { window.__phE2EGuide = 1; });
       await page.mouse.click(300, 400); await wait(2600);
       await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
       await page.click('.menu-btn.big');
-      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
-      await C(() => { const g = window.__ph; for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; });
-      await page.waitForSelector('.tut.in', { timeout: 30000 });
-      const n = await C(() => window.__ph.tutorial.list.length);
-      log('tour steps: ' + n);
-      const want = { 1: 'lore', 4: 'pat', 5: 'chat', 6: 'spawn', 8: 'tummy', 9: 'shards' };
-      for (let i = 1; i <= n; i++) {
-        await wait(view === 'phone' ? 2600 : 2200);
-        if (want[i]) await shot('tour-' + i + '-' + want[i]);
-        if (i === 4) { const p = await C(() => { const c = window.__ph.world.characters[0]; c.brain?.set('idle', 30); c.stop(); return window.__ph.renderer.project(c.x, c.y, c.headHeight * 0.5); }); await page.mouse.click(p.x, p.y); await page.waitForFunction((k) => window.__ph.tutorial.i >= k, i, { timeout: 8000 }).catch(async (e) => { console.log(await C((pt) => { const g = window.__ph; const el = document.elementFromPoint(pt.x, pt.y); return JSON.stringify({ i: g.tutorial.i, patted: g.tutorial.patted, pets: g.save.data.stats.pets, under: el && (el.className || el.tagName), at: !!g.world.characterAt(pt.x, pt.y), pt }); }, p)); throw e; }); log('patting moved the tour on'); continue; }
-        if (i < n) await page.click('.tut-next'); else await page.click('.tut-next');
-      }
-      await page.waitForFunction(() => !window.__ph.tutorial.on, null, { timeout: 5000 });
-      if (await C(() => window.__ph.save.data.flags.tutorialDone) !== 'done') throw new Error('tour not marked done');
-      // replay from settings, then skip
-      await C(() => window.__ph.tutorial.replay()); await page.waitForSelector('.tut.in'); await wait(600);
-      await page.click('.tut-skip'); await wait(600);
-      if (await C(() => window.__ph.save.data.flags.tutorialDone) !== 'skipped') throw new Error('skip not recorded');
-      if (await C(() => !!document.querySelector('.tut'))) throw new Error('tour still showing after skip');
-      log('replay + skip ok');
+      // the bedtime story comes first, before the egg hatches
+      await page.waitForSelector('.gw-story.in', { timeout: 60000 });
+      await wait(1400); await shot('story-1');
+      if (await C(() => window.__ph.world.characters.length)) throw new Error('egg hatched before the story');
+      for (let k = 0; k < 16 && await C(() => !!document.querySelector('.gw-story.in')); k++) { await page.click('.gw-story-next').catch(() => {}); await wait(450); if (k === 4) await shot('story-3'); }
+      await page.waitForFunction(() => !document.querySelector('.gw-story'), null, { timeout: 5000 });
+      if (await C(() => window.__ph.save.data.guide.story) !== 'done') throw new Error('story not recorded');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && !window.__ph.hatch, null, { timeout: 30000 });
+      await C(() => { const g = window.__ph; for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.visitors.checkT = 9999; g.isles.autoT = 9999; });
+      // she poofs in to say hello
+      await page.waitForFunction(() => !!window.__ph.guide.cur, null, { timeout: 30000 });
+      await wait(180); await shot('poof-in');
+      await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 5000 });
+      await wait(1600); await shot('hello');
+      const nm = await C(() => document.querySelector('.gw-name').textContent);
+      if (nm !== '???') throw new Error('she should be a mystery at first: ' + nm);
+      for (let k = 0; k < 4 && await C(() => window.__ph.guide.cur?.i === 0); k++) { await page.click('.gw-bubble', { timeout: 2000 }).catch(() => {}); await wait(250); }
+      await page.waitForFunction(() => window.__ph.guide.cur?.i === 1 && window.__ph.guide.cur.phase === 'talk', null, { timeout: 5000 });
+      await wait(1800); await shot('point-friend');
+      const pose = await C(() => ({ pose: window.__ph.guide.cur.art.pose, pt: document.querySelector('.gw').classList.contains('pointing') }));
+      if (pose.pose !== 'point' || !pose.pt) throw new Error('not pointing at her friend: ' + JSON.stringify(pose));
+      for (let k = 0; k < 4 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(250); }
+      await page.waitForFunction(() => !window.__ph.guide.cur, null, { timeout: 5000 });
+      await wait(250); await shot('poof-out');
+      log('story, hello, point, poof out ok');
+      // stuck: not chatting → she sits on the chat bar
+      await C(() => { const g = window.__ph, G = g.guide; g.save.data.stats.pets = 1; g.save.data.stats.messages = 0; G.playT = 200; G.lastEnd = -999; });
+      await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'stuck-chat' && window.__ph.guide.cur.phase === 'talk', null, { timeout: 20000 });
+      await wait(1500); await shot('sit-chat');
+      const near = await C(() => { const w = document.querySelector('.gw-witch').getBoundingClientRect(), c = document.querySelector('.chat-wrap, .chat-bar').getBoundingClientRect(); return w.bottom > c.top - 140 && w.top < c.bottom; });
+      if (!near) throw new Error('should be by the chat bar');
+      await C(() => window.__ph.guide.endBeat(true));
+      log('stuck nudge pops up by the chat bar');
+      // lore: the first crumb, with her book
+      await C(() => { const g = window.__ph, G = g.guide; g.save.data.stats.pets = 5; g.save.data.stats.messages = 3; g.save.data.stats.itemsSpawned = 1; (g.save.data.flags ||= {}).dragged = 1; G.d.seen['stuck-look'] = 1; G.d.seen.shards = 1; G.d.seen.hungry = 1; G.d.seen.friend2 = 1; G.d.seen.games = 1; G.lastEnd = -999; G.lastLore = -999; });
+      await page.waitForFunction(() => window.__ph.guide.cur?.b.kind === 'lore' && window.__ph.guide.cur.phase === 'talk', null, { timeout: 30000 });
+      await wait(1500); await shot('lore');
+      await C(() => window.__ph.guide.endBeat(true));
+      if (!(await C(() => window.__ph.save.data.guide.lore.includes('l1-eggs')))) throw new Error('lore not remembered');
+      log('lore crumb told and kept');
+      // unlock news: the bridge (portal entrance)
+      await C(() => { const g = window.__ph; g.guide.lastEnd = -999; g.shards.add(500, 'test'); g.home.buildBridgeNow(); });
+      await wait(400); await C(() => { while (window.__ph.ui.closeTopModal()); if (window.__ph.home.visiting) window.__ph.home.toggleVisit(false); });
+      await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'bridge', null, { timeout: 30000 });
+      await wait(450); await shot('portal-entrance');
+      await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 5000 }); await wait(1200); await shot('bridge');
+      await C(() => window.__ph.guide.endBeat(true));
+      // she stays quiet while a menu is open
+      await C(() => { const g = window.__ph; g.guide.lastEnd = -999; g.guide.d.seen['two-friends'] = 0; g.ui.modal('Test', document.createElement('div')); });
+      await C(() => { const g = window.__ph; g.world.characters.length < 2 && g.adopt?.(); });
+      await wait(9000);
+      if (await C(() => !!window.__ph.guide.cur)) throw new Error('she popped in over a menu');
+      await C(() => { while (window.__ph.ui.closeTopModal()); });
+      log('quiet while a menu is open');
+      // /guide calls her over; the notebook lists what she said
+      await C(() => { const g = window.__ph; g.guide.endBeat(true); g.onCommand('guide'); });
+      await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 8000 }); await wait(1200); await shot('summoned');
+      await C(() => { window.__ph.guide.endBeat(true); window.__ph.onCommand('notebook'); }); await wait(700); await shot('notebook');
+      if (!(await C(() => /Why friends hatch/.test(document.querySelector('.gw-notebook')?.textContent || '')))) throw new Error('notebook missing the lore');
+      await C(() => { while (window.__ph.ui.closeTopModal()); });
+      // turned off in settings: silence
+      await C(() => { const g = window.__ph; g.settings.tutorial = false; g.guide.lastEnd = -999; g.guide.d.seen.magic = 0; g.save.data.magic = { ...(g.save.data.magic || {}), casts: 3 }; });
+      await wait(8000);
+      if (await C(() => !!window.__ph.guide.cur)) throw new Error('she appeared while turned off');
+      log('notebook, summon, off switch ok');
     },
   },
   {

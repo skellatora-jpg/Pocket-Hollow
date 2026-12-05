@@ -61,7 +61,7 @@ const isNight = (g) => { try { return g.nightness?.() > 0.6 || (g.clockDayT && M
 /** The beats. Ordered roughly by when they become relevant, but `when` is what really decides. */
 export const BEATS = [
   // ---- first meeting (new hollow) --------------------------------------------------------------------
-  { id: 'hello', kind: 'hello', pri: 100, when: (g) => g.world.characters.length > 0 && !g.hatch && !!g.save.data.created && (g.save.data.stats.sessions || 0) <= 1, wait: 2.5,
+  { id: 'hello', kind: 'hello', pri: 100, when: (g) => g.world.characters.length > 0 && !g.hatch && !!g.save.data.created && (g.save.data.stats.sessions || 0) <= 1, wait: 5,
     lines: [
       { t: 'Oh! Hello! You can see me? …Huh. Nobody else can.', ex: 'surprised', po: 'wave', at: 'corner', ent: 'fall' },
       { t: (g) => `That\'s ${friend(g)}. She just hatched! Try giving her a pat. Everybody likes pats. I think.`, ex: 'happy', po: 'point', at: 'friend' },
@@ -76,7 +76,7 @@ export const BEATS = [
   { id: 'stuck-pat', kind: 'stuck', pri: 60, when: (g, G) => G.seen('hello') && (S(g).pets || 0) === 0 && G.since('hello') > 25, wait: 3,
     lines: [{ t: () => `Psst. ${tap()[0].toUpperCase() + tap().slice(1)} her! Right on the head. She won\'t mind.`, ex: 'mischievous', po: 'point', at: 'friend' }] },
   { id: 'stuck-chat', kind: 'stuck', pri: 58, when: (g, G) => (S(g).pets || 0) > 0 && (S(g).messages || 0) === 0 && G.playT > 70, wait: 5,
-    lines: [{ t: 'You can talk to her, you know. Type down here. She understands more than you\'d think!', ex: 'encouraging', po: 'sit', at: 'chat' }] },
+    lines: [{ t: 'You can talk to her, you know. Type down here. She understands more than you\'d think!', ex: 'encouraging', po: 'point', at: 'chat' }] },
   { id: 'stuck-spawn', kind: 'stuck', pri: 56, when: (g, G) => (S(g).messages || 0) > 0 && (S(g).itemsSpawned || 0) === 0 && G.playT > 150, wait: 5,
     lines: [{ t: 'Ooh, the 🎁 button makes things appear. Apples, hats, a rubber duck… I once made a teapot by accident.', ex: 'excited', po: 'point', at: 'tab:spawn' }] },
   { id: 'stuck-drag', kind: 'stuck', pri: 50, when: (g, G) => (S(g).itemsSpawned || 0) > 0 && !flags(g).dragged && G.playT > 240, wait: 6,

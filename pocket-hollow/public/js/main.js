@@ -20,9 +20,8 @@ import { ensureMemory, remember, applyTimeAway, pickCallback, markCallbackUsed }
 import { timeAgoText } from './util.js';
 import { installItems } from './item-play.js';
 import { Social, relation, friendLabel } from './social.js';
-import { Hints } from './hints.js';
 import { Selection } from './select.js';
-import { Tutorial } from './tutorial.js';
+import { Guide } from './guide/guide.js';
 import { Living } from './living.js';
 import { Interact } from './interact.js';
 import { Uses } from './uses.js';
@@ -84,7 +83,7 @@ class Game {
     try { installItems(this); } catch (e) { console.error('items', e); }
     this.social = new Social(this);
     this.friendLabel = friendLabel; this.relation = relation;
-    this.hints = new Hints(this);
+    this.hints = { update() {}, hide() {} };   // the Guide Witch (guide/guide.js) took over hints
     try { this.living = new Living(this); } catch (e) { console.error('living', e); }
     try { this.interact = new Interact(this); } catch (e) { console.error('interact', e); }
     try { new Uses(this); } catch (e) { console.error('uses', e); }
@@ -96,7 +95,7 @@ class Game {
     try { new Minigames(this); } catch (e) { console.error('minigames', e); }
     try { new GameShelf(this); } catch (e) { console.error('games', e); }
     try { this.select = new Selection(this); } catch (e) { console.error('select', e); }
-    try { new Tutorial(this); } catch (e) { console.error('tutorial', e); }
+    try { new Guide(this); } catch (e) { console.error('guide', e); }
     try { new Magic(this); } catch (e) { console.error('magic', e); }
     try { new Friends(this); } catch (e) { console.error('friends', e); }
     try { new Isles(this); const pd = this.onDrawOverlay; this.onDrawOverlay = (ctx) => { pd?.(ctx); try { this.isles?.draw(ctx); } catch (e) { console.warn(e); } }; } catch (e) { console.error('isles', e); }
@@ -357,7 +356,7 @@ class Game {
     this.hud.classList.remove('hidden');
     this.updateAmbience();
     this.chat.show(true);
-    if (!this.world.characters.length) { this.startHatch(); return; }
+    if (!this.world.characters.length) { if (this.guide) this.guide.maybeStory(() => this.startHatch()); else this.startHatch(); return; }
     const c = this.world.characters[0];
     c.brain?.set('idle', 6);
     c.moveTo(0, 0.32, 0.32);
@@ -442,7 +441,6 @@ class Game {
       this.after(1.3, () => this.speech.say(c, '…!', 'surprised', { hold: 0.8 }));
       this.after(2.8, () => { c.setEmotion('happy', 2); this.chat.say(c, `oh! hello. i'm ${c.name}. is this… home?`, 'happy'); remember(c, { what: 'hatched', clause: 'i hatched and you were the first thing i saw', kind: 'care', valence: 0.9 }); this.onHatched?.(c); });
       this.after(5, () => { this.hatch = null; });
-      this.after(4.2, () => { try { this.tutorial?.maybeStart(); } catch (e) { console.warn('tutorial', e); } });
     }
   }
 
@@ -726,7 +724,6 @@ class Game {
       if (this.scene === 'game') this.chat.update(dt);
       if (Math.floor(this.time / 5) !== Math.floor((this.time - dt) / 5)) this.smart?.tick();
       try { this.social.update(dt); } catch (e) { console.warn('social', e); }
-      try { this.hints.update(dt); } catch (e) { console.warn('hints', e); }
       try { this.living?.update(dt); } catch (e) { console.warn('living', e); }
       try { this.interact?.update(dt); } catch (e) { console.warn('interact', e); }
       try { this.uses?.update(dt); } catch (e) { console.warn('uses', e); }
@@ -738,7 +735,7 @@ class Game {
       try { this.depth?.update(dt); } catch (e) { console.warn('depth', e); }
       try { this.minigames?.update(dt); } catch (e) { console.warn('minigames', e); }
       try { this.games?.update(dt); } catch (e) { console.warn('games', e); }
-      try { this.select?.update(dt); this.tutorial?.update(dt); this.onFrameItemActions?.(); } catch (e) { console.warn('select', e); }
+      try { this.select?.update(dt); this.guide?.update(dt); this.onFrameItemActions?.(); } catch (e) { console.warn('select', e); }
       try { this.magic?.update(dt); this.friends?.update(dt); } catch (e) { console.warn('magic', e); }
       try { this.isles?.update(dt); } catch (e) { console.warn('isles', e); }
       try { this.arena?.update(dt); } catch (e) { console.warn('arena', e); }
