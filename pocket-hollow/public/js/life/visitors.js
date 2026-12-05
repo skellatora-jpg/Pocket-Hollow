@@ -23,8 +23,8 @@ import { SPELLS, SPELL } from '../magic/spells.js';
 import { COSMETICS } from '../goals.js';
 import { rand, pick, chance, TAU, clamp, hashStr } from '../util.js';
 
-export const DOCK = { x: -0.718, y: 0.652, cost: 60, name: 'Sky dock', icon: '🛩️' };
-export const PORTAL = { x: 0.6, y: 0.62, cost: 80, name: 'Star portal', icon: '🌀' };
+export const DOCK = { x: 0.455, y: 0.856, cost: 60, name: 'Sky dock', icon: '🛩️' };
+export const PORTAL = { x: 0.8, y: -0.08, cost: 80, name: 'Star portal', icon: '🌀' };
 const STAND = { x: -0.05, y: 0.42 };   // where visitors like to stand and chat
 const day = () => new Date().toISOString().slice(0, 10);
 
@@ -241,38 +241,44 @@ function buildVehicle(how, captain = false) {
 // The sky dock runs along local +z (out over the edge). Deck top at DECK_Y; the gangplank slides out at the end.
 const DECK_Y = 0.24, DECK_IN = -0.4, DECK_OUT = 3.2, DOCK_SCALE = 1.15, SHIP_SCALE = 0.9, SHIP_FLOOR = 0.98 * 0.9 / 10;   // floor of the gondola above the ship origin (world units)
 function buildDock() {
-  const g = new THREE.Group(), wood = '#c98f6a', dark = '#8a5f4e', len = DECK_OUT - DECK_IN, mid = (DECK_OUT + DECK_IN) / 2;
-  // planks
-  for (let i = 0; i < 14; i++) { const z = DECK_IN + (i + 0.5) * (len / 14); g.add(at(MK(new THREE.BoxGeometry(1.4, 0.08, len / 14 - 0.03), i % 2 ? wood : '#d49a74', i === 0 ? 0.015 : 0), 0, DECK_Y - 0.04, z)); }
-  g.add(at(MK(new THREE.BoxGeometry(1.5, 0.08, len), dark, 0.02), 0, DECK_Y - 0.11, mid));
-  // posts, rails, struts underneath reaching back to the cliff
-  for (const x of [-0.68, 0.68]) {
-    for (let k = 0; k <= 5; k++) { const z = DECK_IN + 0.3 + k * (len - 0.4) / 5; g.add(at(MK(new THREE.CylinderGeometry(0.045, 0.05, 0.5, 6), dark, 0.01), x, DECK_Y + 0.25, z)); }
-    g.add(at(MK(new THREE.BoxGeometry(0.06, 0.06, len - 0.3), wood, 0.01), x, DECK_Y + 0.48, mid + 0.1));
-    g.add(at(MK(new THREE.BoxGeometry(0.04, 0.04, len - 0.3), wood, 0), x, DECK_Y + 0.26, mid + 0.1));
+  // Modelled on a little lake jetty: planks across, a side beam with visible thickness, a post-and-rail fence each
+  // side, chunky rope-wrapped mooring posts with pennants at the far end, and a lantern post on the island side.
+  const g = new THREE.Group(), wood = '#c98f6a', dark = '#8a5f4e', post = '#7a4a3a', len = DECK_OUT - DECK_IN, mid = (DECK_OUT + DECK_IN) / 2;
+  const n = 12;
+  for (let i = 0; i < n; i++) { const z = DECK_IN + (i + 0.5) * (len / n); g.add(at(MK(new THREE.BoxGeometry(1.36, 0.07, len / n - 0.035), i % 2 ? wood : '#d49a74', 0.012), 0, DECK_Y - 0.035, z)); }
+  for (const x of [-0.66, 0.66]) g.add(at(MK(new THREE.BoxGeometry(0.1, 0.16, len), dark, 0.014), x, DECK_Y - 0.1, mid));
+  for (let k = 0; k < 3; k++) g.add(at(MK(new THREE.BoxGeometry(1.3, 0.08, 0.1), dark, 0.01), 0, DECK_Y - 0.16, DECK_IN + 0.5 + k * (len - 1) / 2));
+  // fence: posts and a top rail each side (stops short of the far end, where the mooring posts are)
+  for (const x of [-0.64, 0.64]) {
+    const z0 = DECK_IN + 0.12, z1 = DECK_OUT - 0.55;
+    for (let k = 0; k <= 4; k++) g.add(at(MK(new THREE.CylinderGeometry(0.055, 0.06, 0.5, 8), post, 0.012), x, DECK_Y + 0.25, z0 + k * (z1 - z0) / 4));
+    g.add(at(MK(new THREE.BoxGeometry(0.07, 0.07, z1 - z0 + 0.1), wood, 0.012), x, DECK_Y + 0.48, (z0 + z1) / 2));
+    g.add(at(MK(new THREE.BoxGeometry(0.05, 0.05, z1 - z0), wood, 0), x, DECK_Y + 0.27, (z0 + z1) / 2));
   }
-  // a neat frame under the deck (cross beams) instead of long dangling struts
-  for (let k = 0; k <= 4; k++) g.add(at(MK(new THREE.BoxGeometry(1.5, 0.1, 0.1), dark, 0.01), 0, DECK_Y - 0.2, DECK_IN + 0.4 + k * (len - 0.6) / 4));
-  for (const x of [-0.6, 0.6]) g.add(at(MK(new THREE.BoxGeometry(0.1, 0.1, len - 0.3), dark, 0.01), x, DECK_Y - 0.26, mid + 0.1));
-  // a stone landing where the deck meets the island
-  g.add(at(MK(new THREE.CylinderGeometry(0.85, 0.9, 0.1, 12), '#c9bfd6', 0.015), 0, 0.03, DECK_IN + 0.1));
-  // short lantern posts at the far end (kept low so they read as upright from the high camera)
-  for (const x of [-0.68, 0.68]) {
-    g.add(at(MK(new THREE.CylinderGeometry(0.04, 0.05, 0.5, 6), dark, 0.01), x, DECK_Y + 0.5, DECK_OUT - 0.1));
-    g.add(at(MK(new THREE.SphereGeometry(0.11, 10, 8), '#fff1b8', 0.01, { emissive: '#ffcf6b', emissiveIntensity: 0.65 }), x, DECK_Y + 0.82, DECK_OUT - 0.1));
-    g.add(at(MK(new THREE.ConeGeometry(0.14, 0.12, 6), '#7a3f62', 0.006), x, DECK_Y + 0.96, DECK_OUT - 0.1));
+  // chunky mooring posts at the far corners, rope wrapped round, a pennant on each
+  const flags = [];
+  for (const x of [-0.66, 0.66]) {
+    g.add(at(MK(new THREE.CylinderGeometry(0.12, 0.13, 1.0, 10), post, 0.016), x, DECK_Y - 0.05, DECK_OUT - 0.12));
+    g.add(at(MK(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 10), '#9a6a52', 0), x, DECK_Y + 0.46, DECK_OUT - 0.12));
+    for (const dy of [0.12, 0.2]) { const r = at(MK(new THREE.TorusGeometry(0.135, 0.028, 6, 14), '#f3e6cf', 0.006), x, DECK_Y + dy, DECK_OUT - 0.12); r.rotation.x = Math.PI / 2; g.add(r); }
+    const pg = new THREE.Group(); pg.position.set(x + Math.sign(x) * 0.12, DECK_Y + 0.3, DECK_OUT - 0.12); g.add(pg);
+    const tri = new THREE.Shape(); tri.moveTo(0, 0.1); tri.lineTo(0.3, 0); tri.lineTo(0, -0.1); tri.closePath();
+    const pen = new THREE.Mesh(new THREE.ShapeGeometry(tri), new THREE.MeshToonMaterial({ color: '#ff8fa8', side: THREE.DoubleSide }));
+    pen.rotation.y = x < 0 ? Math.PI : 0; pg.add(pen); flags.push(pg);
   }
-  // mooring bollards and a coil of rope
-  for (const x of [-0.45, 0.45]) g.add(at(MK(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 8), '#6f5a6a', 0.01), x, DECK_Y + 0.11, DECK_OUT - 0.4));
-  g.add(at(MK(new THREE.TorusGeometry(0.16, 0.05, 6, 14), '#fff1dc', 0.008), -0.35, DECK_Y + 0.04, DECK_IN + 0.6)).rotation.x = Math.PI / 2;
-  // a little pennant on the far lantern
-  const flag = at(MK(new THREE.ConeGeometry(0.08, 0.32, 8, 1, true), '#ff8fa8', 0.006), 0.68, DECK_Y + 0.92, DECK_OUT - 0.1); flag.rotation.z = Math.PI / 2; flag.position.x += 0.18; g.add(flag); g.userData.flag = flag;
-  // a little sign: "Sky Dock"
+  g.userData.flag = flags[0]; g.userData.flags = flags;
+  // a lantern post on the island just beside where the dock starts
+  g.add(at(MK(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 8), '#3d2c3a', 0.012), 0.95, 0.55, DECK_IN - 0.15));
+  g.add(at(MK(new THREE.BoxGeometry(0.2, 0.2, 0.2), '#3d2c3a', 0.01), 0.95, 1.18, DECK_IN - 0.15));
+  g.add(at(MK(new THREE.SphereGeometry(0.085, 10, 8), '#fff1b8', 0, { emissive: '#ffcf6b', emissiveIntensity: 0.8 }), 0.95, 1.18, DECK_IN - 0.15));
+  g.add(at(MK(new THREE.ConeGeometry(0.17, 0.14, 4), '#3d2c3a', 0.01), 0.95, 1.35, DECK_IN - 0.15)).rotation.y = Math.PI / 4;
+  // stepping stones leading inland, and a little "Sky Dock" sign
+  [[0, -0.6, 0.3], [0.16, -1.1, 0.25], [-0.08, -1.55, 0.22]].forEach(([x, z, r]) => g.add(at(MK(new THREE.CylinderGeometry(r, r * 1.08, 0.06, 9), '#d8cfe2', 0.012), x, 0.03, DECK_IN + z + 0.3)));
   const sc = document.createElement('canvas'); sc.width = 256; sc.height = 96; const x = sc.getContext('2d');
   x.fillStyle = '#fff6ea'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#7a3f62'; x.font = '700 40px Fredoka, Nunito, system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Sky Dock', 128, 50);
   const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace;
-  g.add(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6), dark, 0.01), -0.85, 0.3, DECK_IN + 0.2));
-  const board = at(new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.26), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })), -0.85, 0.62, DECK_IN + 0.2); board.rotation.x = -0.9; board.rotation.order = 'YXZ'; board.rotation.y = Math.PI; g.add(board);
+  g.add(at(MK(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6), dark, 0.01), -0.95, 0.3, DECK_IN - 0.1));
+  const board = at(new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.26), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })), -0.95, 0.62, DECK_IN - 0.1); board.rotation.order = 'YXZ'; board.rotation.y = Math.PI; board.rotation.x = -0.5; g.add(board);
   // the gangplank: slides out to meet a moored airship
   const plank = new THREE.Group(); plank.position.set(0, DECK_Y - 0.03, DECK_OUT); g.add(plank); g.userData.plank = plank;
   plank.add(at(MK(new THREE.BoxGeometry(0.6, 0.05, 1.0), '#d49a74', 0.01), 0, 0, 0.5));
@@ -423,7 +429,7 @@ export class Visitors {
     if ((this.checkT -= dt) <= 0) { this.checkT = 45; try { this.schedule(); } catch (e) { console.warn('visitors', e); } }
     for (const k in this.structs) {
       const s = this.structs[k];
-      if (k === 'dock' && s.userData.flag) s.userData.flag.rotation.y = Math.sin(this.t * 3) * 0.3;
+      if (k === 'dock' && s.userData.flags) s.userData.flags.forEach((f, i) => { f.rotation.y = Math.sin(this.t * 3 + i * 1.7) * 0.35; });
       if (k === 'dock' && s.userData.plank) { const pl = s.userData.plank, want = this.cur?.plank ? 1 : 0; pl.scale.z += (want - pl.scale.z) * Math.min(1, dt * 3); pl.visible = pl.scale.z > 0.03; }
       if (k === 'portal') { const on = this.cur && this.cur.V.how === 'portal' && this.cur.phase !== 'stay' ? 1 : 0.15; const sw = s.userData.swirl, inn = s.userData.inner; sw.material.opacity += (on * 0.8 - sw.material.opacity) * Math.min(1, dt * 3); inn.material.opacity = sw.material.opacity * 0.8; inn.rotation.z -= dt * (1 + on * 5); }
     }
