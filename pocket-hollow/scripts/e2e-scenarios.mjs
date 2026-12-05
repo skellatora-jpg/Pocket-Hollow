@@ -2114,7 +2114,14 @@ export default [
       for (let k = 0; k < 12 && await C(() => !!window.__ph.guide.cur); k++) { await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 2000 }).catch(() => {}); await wait(300); }
       // bridge up, enough shards, a couple of minutes in: she mentions the dock
       await C(() => { const g = window.__ph; g.home.buildBridgeNow(); g.shards.add(120, 'test'); g.guide.playT = Math.max(g.guide.playT, 400); g.guide.lastEnd = 0; for (const id of ['shards', 'friend2', 'hungry']) g.guide.d.seen[id] = 1; });
-      await page.waitForFunction(() => window.__ph.guide.cur?.b.id === 'sky-dock', null, { timeout: 60000 });
+      const other = [];
+      for (let k = 0; k < 200 && await C(() => window.__ph.guide.cur?.b.id !== 'sky-dock'); k++) {
+        const id = await C(() => window.__ph.guide.cur?.b.id);
+        if (id) { if (!other.includes(id)) other.push(id); await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 1500 }).catch(() => {}); }
+        await wait(400);
+      }
+      if (await C(() => window.__ph.guide.cur?.b.id !== 'sky-dock')) throw new Error('no sky-dock beat; saw ' + other.join(',') + ' ' + JSON.stringify(await C(() => ({ seen: window.__ph.guide.d.seen['sky-dock'], when: (() => { const g = window.__ph; return [!!g.home?.d?.bridge, !g.visitors?.d?.built?.dock, g.shards?.n, g.guide.playT]; })() }))));
+      if (other.length) log('other beats first: ' + other.join(','));
       await page.waitForFunction(() => window.__ph.guide.cur?.phase === 'talk', null, { timeout: 8000 });
       await wait(1500); await shot('hint-dock');
       await page.click('.gw-bubble:not(.gw-bubble-out)').catch(() => {}); await wait(300); await page.click('.gw-bubble:not(.gw-bubble-out)').catch(() => {});
