@@ -35,7 +35,7 @@ export class Arena {
   /** Friends who could duel right now (awake, not busy, and actually magical). */
   free() {
     const g = this.g;
-    return g.world.characters.filter((c) => c.brain && !c.anim.sleeping && !c.using && !c.action && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !g.home?.sitters?.has(c) && g.isles?.fishing?.c !== c && !c.visitor);
+    return g.world.characters.filter((c) => c.brain && !c.anim.sleeping && !c.using && !c.action && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !g.home?.sitters?.has(c) && g.isles?.fishing?.c !== c && !c.visitor && !(g.summon?.S && (g.summon.S.c === c || g.summon.S.fans.some((f) => f.c === c))));
   }
   byName(s) { const n = String(s || '').toLowerCase().trim(); return n ? this.g.world.characters.find((c) => c.name.toLowerCase() === n || c.name.toLowerCase().startsWith(n)) : null; }
 
@@ -69,7 +69,7 @@ export class Arena {
   start(a = null, b = null, { asked = false } = {}) {
     const g = this.g, o = this.objs();
     if (!this.open || !o) { if (asked) g.ui.toast('🏟️ The arena isn\'t open yet', { icon: '🔒' }); return false; }
-    if (this.duel) { if (asked) g.ui.toast('A duel is already going on! 🏟️', { icon: '✨' }); return false; }
+    if (this.duel || g.summon?.S) { if (asked) g.ui.toast(this.duel ? 'A duel is already going on! 🏟️' : 'A summoning is going on! 🔮', { icon: '✨' }); return false; }
     if (g.battle?.B) { if (asked) g.ui.toast('Not while the portal is open 🌀', { icon: '🏟️' }); return false; }
     const free = this.free();
     a ||= free.sort((x, y) => (y.data.traits?.bold || 0) - (x.data.traits?.bold || 0))[0];
@@ -334,7 +334,7 @@ export class Arena {
   // ---------- look ----------
   animateSet(dt) {
     const o = this.objs(); if (!o) return;
-    const D = this.duel, on = D && D.phase !== 'gather' ? 1 : 0, fight = D && D.phase === 'fight' ? 1 : 0;
+    const D = this.duel, SS = this.g.summon?.S, on = (D && D.phase !== 'gather') || (SS && SS.phase !== 'gather') ? 1 : 0, fight = D && D.phase === 'fight' ? 1 : 0;
     this.onK = (this.onK || 0) + ((on ? 1 : 0) - (this.onK || 0)) * Math.min(1, dt * 2);
     const K = this.onK;
     (o.stones || []).forEach((s, i) => { s.gem.rotation.y += dt * (1.2 + K * 2); s.gem.position.y = (s.base || 1.35) + Math.sin(this.t * 2 + i) * 0.08; s.gl.position.y = s.gem.position.y; s.gl.material.opacity = 0.12 + K * 0.2 + Math.sin(this.t * 3 + i) * 0.04; });

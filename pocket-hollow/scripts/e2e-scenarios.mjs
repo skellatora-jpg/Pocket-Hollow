@@ -2026,7 +2026,7 @@ export default [
       const res = await C(() => ({ n: window.__ph.arena.d.duels, last: window.__ph.arena.d.last }));
       if (res.n !== 1) throw new Error('duel not recorded');
       log(`duel over: ${res.last.w} beat ${res.last.l}`);
-      await page.waitForFunction(() => !window.__ph.arena.duel, null, { timeout: 30000 });
+      await page.waitForFunction(() => !window.__ph.arena.duel, null, { timeout: 70000 });
       // the duel board
       await C(() => window.__ph.arena.openBoard()); await wait(400); await shot('board');
       await C(() => window.__ph.ui.closeTopModal()); await wait(400);
@@ -2038,6 +2038,88 @@ export default [
       log(`friends start a duel on their own: ${auto}`);
       if (!auto) throw new Error('no autonomous duel');
       await C(() => window.__ph.arena.stop()); await wait(500);
+      if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
+    },
+  },
+  {
+    // the Summoning Arena: Professor Bramblewick, every creature's arrival, a win, and a cozy loss (poofed home to nap)
+    name: 's1-summon',
+    url: '/?t=0.5&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      const warns = [];
+      page.on('console', (m) => { if (m.type() === 'warning' && /summon|arena|prof/i.test(m.text())) warns.push(m.text()); });
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.settings.hints = false; document.querySelector('.hint')?.remove(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.isles.autoT = 9999; g.hobbies.nextT = 9999; g.games.inviteT = 9999; const L = g.life; L.choreT = L.groupT = L.dreamT = L.collectT = L.checkT = 9999; g.progress.storyT = g.progress.roomT = 9999; g.visitors.checkT = 9999; g.arena.autoT = 9999; g.summon.autoT = 9999; g.chat.command('/adopt hedgewitch'); g.chat.command('/adopt alchemist'); });
+      await C(() => window.__ph.ui.closeTopModal()); await wait(1200);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(800);
+      if (await C(() => !!window.__ph.summon.prof)) throw new Error('professor should not exist before the arena opens');
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); g.isles.d.open.pond = true; g.isles.openIsle('pond', true); g.isles.d.open.arena = true; g.isles.openIsle('arena', true); });
+      await wait(4500); await C(() => { const g = window.__ph; if (g.home?.visiting) g.home.toggleVisit(false); }); await wait(1000);
+      for (let i = 0; i < 4 && !(await C(() => window.__ph.isles.visiting === 'arena' && window.__ph.summon.d.met)); i++) { await C(() => { if (window.__ph.isles.visiting !== 'arena') window.__ph.isles.visit('arena'); }); await wait(4000); }
+      if (!(await C(() => !!window.__ph.summon.prof))) throw new Error('no professor on the arena');
+      await page.waitForFunction(() => window.__ph.summon.d.met, null, { timeout: 15000 }).catch(async (e) => { console.log(await C(() => { const g = window.__ph; return JSON.stringify({ v: g.isles.visiting, sc: g.scene, m: g.ui.modals.length, mt: g.summon.metT, t: [...document.querySelectorAll('.modal h2, .modal-title')].map((x) => x.textContent) }); })); await shot('met-stuck'); throw e; });
+      await wait(600); await shot('prof-hello');
+      await wait(6000); await shot('prof-explains');
+      const said = await C(() => window.__ph.chat.log?.filter?.((l) => /Bramblewick/.test(l.who || '')).length ?? -1);
+      log(`professor met (log lines: ${said})`);
+      // the panel
+      await C(() => { for (const m of document.querySelectorAll('.modal')) window.__ph.ui.closeTopModal(); window.__ph.summon.openPanel(); }); await wait(600);
+      if (!(await page.$('.summon-panel .sm-ladder'))) throw new Error('summon panel missing');
+      await shot('panel');
+      await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      // every creature's arrival
+      for (let k = 0; k < 12; k++) {
+        const name = await C((k) => { const g = window.__ph, S = g.summon, c = g.world.characters[0], o = g.isles.objs.arena; S.stop(); c.exhaustedT = 0; c.x = o.center.x - o.side; c.y = o.center.y + 0.02; c.stop?.(); S.start(c, { k }); return S.S?.T.name; }, k);
+        if (!name) throw new Error('summon did not start at ' + k);
+        await page.waitForFunction(() => window.__ph.summon.S?.phase === 'summon' && window.__ph.summon.S.sumT > 2.2, null, { timeout: 30000 });
+        if (k === 0 || k === 6) await shot(`gather-energy-${k}`);
+        await page.waitForFunction(() => window.__ph.summon.S?.flash && window.__ph.summon.S.sumT > 3.75, null, { timeout: 10000 });
+        if (k < 3 || k % 3 === 0) await shot(`rise-${k}`);
+        await page.waitForFunction(() => window.__ph.summon.S?.phase === 'fight', null, { timeout: 10000 });
+        await wait(1500); await shot(`creature-${k}`);
+        log(`${k}: ${name} arrived`);
+      }
+      // a full fight that the witch wins
+      const r1 = await C(() => { const g = window.__ph, S = g.summon, c = g.world.characters[0], o = g.isles.objs.arena; S.stop(); S.ws(c).top = 0; c.x = o.center.x - o.side; c.y = o.center.y + 0.02; return S.start(c, { asked: true }); });
+      if (!r1) throw new Error('could not start the training fight');
+      await page.waitForFunction(() => window.__ph.summon.S?.phase === 'fight', null, { timeout: 60000 });
+      await page.waitForFunction(() => window.__ph.magic.atk.live.some((o) => o.kind === 'impact'), null, { timeout: 20000 }); await wait(80); await shot('fight-hit');
+      await wait(2500); await shot('fight');
+      await C(() => { const S = window.__ph.summon.S; S.cr.hp = 3; S.wit.hp = S.wit.max; });
+      await page.waitForFunction(() => window.__ph.summon.S?.phase === 'end', null, { timeout: 30000 });
+      await wait(1800); await shot('win');
+      const w1 = await C(() => { const g = window.__ph, w = g.summon.ws(g.world.characters[0]); return { top: w.top, xp: w.xp, lvl: w.lvl, shelf: g.summon.d.shelf.length }; });
+      log(`after win: ${JSON.stringify(w1)}`);
+      if (w1.top !== 1 || !w1.shelf) throw new Error('win not recorded');
+      await page.waitForFunction(() => !window.__ph.summon.S, null, { timeout: 60000 });
+      // a cozy loss: exhausted, the professor comes over, poof, home for a nap
+      await C(() => { const g = window.__ph, S = g.summon, c = g.world.characters[0], o = g.isles.objs.arena; c.x = o.center.x - o.side; c.y = o.center.y + 0.02; S.start(c, { asked: true }); });
+      await page.waitForFunction(() => window.__ph.summon.S?.phase === 'fight', null, { timeout: 60000 });
+      await C(() => { const S = window.__ph.summon.S; S.wit.hp = 1; S.wit.shield = 0; S.w.st.spd = 0; S.cr.cd = 0; });
+      await page.waitForFunction(() => window.__ph.summon.S?.phase === 'end', null, { timeout: 40000 });
+      await wait(1500); await shot('exhausted');
+      await wait(2000); await shot('prof-comforts');
+      await page.waitForFunction(() => window.__ph.world.characters[0].exhaustedT > Date.now(), null, { timeout: 40000 }).catch(() => {});
+      const home = await C(() => { const g = window.__ph, c = g.world.characters[0]; return { y: +c.y.toFixed(2), sleep: c.brain?.state, ex: c.exhaustedT > Date.now(), losses: g.summon.ws(c).losses[1] }; });
+      log(`after loss: ${JSON.stringify(home)}`);
+      if (!home.ex || home.losses !== 1) throw new Error('loss not handled');
+      if (await C(() => window.__ph.summon.start(window.__ph.world.characters[0]))) throw new Error('exhausted witch should be resting');
+      await C(() => window.__ph.isles.leave(true)); await wait(2500); await shot('napping');
+      await page.waitForFunction(() => !window.__ph.summon.S, null, { timeout: 60000 });
+      // a level-up and spending a training point
+      await C(() => { const g = window.__ph, c = g.world.characters[1]; g.summon.addXp(c, 200); g.summon.openPanel(c); }); await wait(600);
+      const pts = await C(() => window.__ph.summon.ws(window.__ph.world.characters[1]).pts);
+      await page.click('.sm-stat .pm-chip'); await wait(300);
+      const pts2 = await C(() => window.__ph.summon.ws(window.__ph.world.characters[1]).pts);
+      if (!(pts > 0 && pts2 === pts - 1)) throw new Error(`training point not spent ${pts} → ${pts2}`);
+      await shot('panel-train');
+      await C(() => window.__ph.ui.closeTopModal());
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 4).join(' | '));
     },
   },

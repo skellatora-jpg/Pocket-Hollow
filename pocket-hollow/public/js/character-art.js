@@ -61,12 +61,13 @@ function faceTexture(look, a, style) {
   const eyes = a.sleeping ? 'closed' : a.eyes || 'normal', mouth = a.sleeping ? 'sleep' : a.mouth || 'smile';
   const blushStep = Math.round(clamp(a.blush ?? 0.3) * 3);
   const munch = mouth === 'munch' ? Math.round(Math.abs(Math.sin((a.munch || 0) * 12)) * 2) : 0;
-  const key = `${style}|${look.eyeStyle || ''}|${look.eyeColor}|${look.skin}|${eyes}|${mouth}|${blinkStep}|${lx}|${ly}|${blushStep}|${munch}`;
+  const he = HE_SPECIES.has(look.species) || !!look.he;
+  const key = `${style}|${he ? 'he' : ''}|${look.eyeStyle || ''}|${look.eyeColor}|${look.skin}|${eyes}|${mouth}|${blinkStep}|${lx}|${ly}|${blushStep}|${munch}`;
   let tex = faceCache.get(key);
   if (tex) { faceCache.delete(key); faceCache.set(key, tex); return tex; }
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d');
-  paintFace(g, { eyes, mouth, blink: [0, 0.55, 1][blinkStep], lx: lx / 2, ly, blush: blushStep / 3, munch: munch / 2, eyeColor: look.eyeColor || '#e0913a', skin: look.skin || '#ffe4d6', style, estyle: look.eyeStyle || 'classic' });
+  paintFace(g, { eyes, mouth, blink: [0, 0.55, 1][blinkStep], lx: lx / 2, ly, blush: blushStep / 3, munch: munch / 2, eyeColor: look.eyeColor || '#e0913a', skin: look.skin || '#ffe4d6', style, he, estyle: look.eyeStyle || 'classic' });
   tex = canvasTex(c);
   faceCache.set(key, tex);
   if (faceCache.size > 160) { const k = faceCache.keys().next().value; faceCache.get(k).dispose(); faceCache.delete(k); }
@@ -75,9 +76,11 @@ function faceTexture(look, a, style) {
 
 function paintFace(g, f) {
   const anime = f.style === 'witch';
-  const ex = anime ? 74 : 70, ey = anime ? 98 : 104, rx = anime ? 30 : 22, ry = anime ? 38 : 26;
+  let ex = anime ? 74 : 70, ey = anime ? 98 : 104, rx = anime ? 30 : 22, ry = anime ? 38 : 26;
+  // boys get narrower, calmer eyes set a touch lower, proper straight brows and only a hint of blush
+  if (f.he) { ex -= 2; ey += 8; rx *= 0.86; ry *= 0.68; }
   // blush
-  const bA = 0.25 + f.blush * 0.5;
+  const bA = f.he ? 0.08 + f.blush * 0.3 : 0.25 + f.blush * 0.5;
   for (const s of [-1, 1]) {
     const bx = 128 + s * (anime ? 84 : 80), by = anime ? 160 : 150;
     const gr = g.createRadialGradient(bx, by, 2, bx, by, 26);
@@ -89,9 +92,13 @@ function paintFace(g, f) {
   for (const s of [-1, 1]) {
     const x = 128 + s * ex + f.lx * 7, y = ey + f.ly * 5;
     g.strokeStyle = INK; g.fillStyle = INK;
+    if (f.he && f.eyes !== 'sad' && f.eyes !== 'grumpy') {
+      const lift = f.eyes === 'wide' ? 8 : f.eyes === 'happy' ? 4 : 0;
+      g.lineWidth = 10; g.beginPath(); g.moveTo(x - s * rx * 0.95, y - ry - 20 - lift); g.quadraticCurveTo(x, y - ry - 27 - lift, x + s * rx * 1.05, y - ry - 22 - lift); g.stroke();
+    }
     switch (f.eyes) {
       case 'happy': g.lineWidth = 9; g.beginPath(); g.arc(x, y + 14, rx * 0.85, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); break;
-      case 'closed': g.lineWidth = 8; g.beginPath(); g.arc(x, y - 6, rx * 0.8, Math.PI * 0.18, Math.PI * 0.82); g.stroke(); if (anime) { g.beginPath(); g.moveTo(x + s * rx * 0.75, y + 8); g.lineTo(x + s * rx * 1.05, y + 2); g.stroke(); } break;
+      case 'closed': g.lineWidth = 8; g.beginPath(); g.arc(x, y - 6, rx * 0.8, Math.PI * 0.18, Math.PI * 0.82); g.stroke(); if (anime && !f.he) { g.beginPath(); g.moveTo(x + s * rx * 0.75, y + 8); g.lineTo(x + s * rx * 1.05, y + 2); g.stroke(); } break;
       case 'heart': heart(g, x, y + 6, rx * 1.25, '#ff5f8a'); break;
       case 'sleepy':
         eyeShape(g, x, y + 10, rx, ry * 0.55, f, s, anime);
@@ -136,17 +143,24 @@ function eyeShape(g, x, y, rx, ry, f, s, anime, wide) {
     g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill();
     g.fillStyle = 'rgba(43,29,51,0.85)'; g.beginPath(); g.ellipse(x + f.lx * 4, y - ry * 0.05, rx * (wide ? 0.32 : 0.45), ry * (wide ? 0.35 : 0.5), 0, 0, TAU); g.fill();
     g.fillStyle = '#ffffff';
+    if (f.he) {
+      // one small, square-ish catchlight; a straight heavy upper lid; no lash flick
+      g.beginPath(); g.ellipse(x - rx * 0.3, y - ry * 0.32, rx * 0.22, ry * 0.2, -0.3, 0, TAU); g.fill();
+      g.strokeStyle = INK; g.lineWidth = 10;
+      g.beginPath(); g.moveTo(x - rx * 1.08, y - ry * 0.62); g.quadraticCurveTo(x, y - ry * 1.18, x + rx * 1.08, y - ry * 0.62); g.stroke();
+    } else {
     g.beginPath(); g.ellipse(x - rx * 0.35, y - ry * 0.42, rx * 0.34, ry * 0.28, -0.3, 0, TAU); g.fill();
     g.beginPath(); g.arc(x + rx * 0.4, y + ry * 0.4, rx * 0.15, 0, TAU); g.fill();
     g.globalAlpha = 0.6; g.beginPath(); g.arc(x + rx * 0.1, y + ry * 0.62, rx * 0.08, 0, TAU); g.fill(); g.globalAlpha = 1;
     g.strokeStyle = INK; g.lineWidth = 9;
     g.beginPath(); g.ellipse(x, y + 2, rx * 1.08, ry * 1.02, 0, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
     g.lineWidth = 6; g.beginPath(); g.moveTo(x + s * rx * 0.95, y - ry * 0.55); g.lineTo(x + s * rx * 1.3, y - ry * 0.78); g.stroke();
+    }
     g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, rx * 0.95, ry * 0.98, 0, Math.PI * 0.3, Math.PI * 0.7); g.stroke();
     if (es === 'starry') { g.fillStyle = '#fff6c8'; starPath(g, x + f.lx * 4, y + ry * 0.05, rx * 0.42, rx * 0.18); g.fill(); }
     if (es === 'heart') heart(g, x + rx * 0.3, y + ry * 0.3, rx * 0.5, '#ffd6e4');
     if (es === 'gentle') { g.lineWidth = 4; g.beginPath(); g.moveTo(x - rx * 0.8, y + ry * 1.25); g.quadraticCurveTo(x, y + ry * 1.45, x + rx * 0.8, y + ry * 1.25); g.stroke(); }
-    if (es === 'lashes') { g.lineWidth = 5; for (const k of [0.55, 0.85]) { g.beginPath(); g.moveTo(x + s * rx * k, y - ry * (1.05 - k * 0.3)); g.lineTo(x + s * rx * (k + 0.3), y - ry * (1.3 - k * 0.3)); g.stroke(); } }
+    if (es === 'lashes' && !f.he) { g.lineWidth = 5; for (const k of [0.55, 0.85]) { g.beginPath(); g.moveTo(x + s * rx * k, y - ry * (1.05 - k * 0.3)); g.lineTo(x + s * rx * (k + 0.3), y - ry * (1.3 - k * 0.3)); g.stroke(); } }
   } else {
     g.fillStyle = INK; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x - rx * 0.3, y - ry * 0.4, rx * 0.38, ry * 0.36, 0, 0, TAU); g.fill();

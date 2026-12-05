@@ -1244,3 +1244,23 @@ body.photo-mode .gw-layer { display: none; }
 .paz-icon { font-size: 28px; }
 .paz-text { font-size: 13px; opacity: .9; }
 
+
+/* summoning circle panel */
+.summon-panel { gap: 10px; }
+.summon-panel .pm-chip.dim { opacity: .5; }
+.sm-card { background: rgba(255, 241, 220, .1); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.sm-bar { height: 8px; border-radius: 6px; background: rgba(255, 241, 220, .15); overflow: hidden; }
+.sm-bar i { display: block; height: 100%; background: linear-gradient(90deg, #c9b0f0, #ffe39b); border-radius: 6px; }
+.sm-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; margin-top: 4px; }
+.sm-stat { display: flex; align-items: center; gap: 6px; }
+.sm-stat span { flex: 1; }
+.sm-stat .pm-chip { padding: 0 10px; min-height: 26px; }
+.sm-next { align-items: center; text-align: center; }
+.sm-big { font-size: 40px; line-height: 1; }
+.sm-ladder { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.sm-step { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 241, 220, .12); font-size: 18px; }
+.sm-step.won { background: rgba(159, 227, 200, .4); }
+.sm-step.locked { opacity: .45; }
+.sm-step.next { box-shadow: 0 0 0 3px #ffcf4a; }
+.sm-shelf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sm-prize { background: rgba(255, 227, 155, .18); color: var(--cream); border-radius: 10px; padding: 3px 9px; font-size: .9em; }
