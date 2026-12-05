@@ -261,7 +261,7 @@ export class Battle {
   /** After the first fight the portal belongs to the hollow: the Portal tab opens and surprise portals can come. */
   unlock(won) {
     const g = this.g, d = this.d; if (d.unlocked) return;
-    d.unlocked = true; d.lastAt = Date.now(); this.nextSurpriseAt = 0;
+    d.unlocked = true; d.lastAt = 0; this.nextSurpriseAt = Date.now() + 15 * 60 * 1000;   // open it yourself right away; no surprise visit for a good while
     (g.panels ||= {}).portal = (menu) => this.panel(menu);
     g.pocketMenu?.refreshLocks?.();
     g.save.markDirty?.();
