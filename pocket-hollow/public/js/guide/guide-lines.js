@@ -93,7 +93,7 @@ export const BEATS = [
   // the sky dock: easy to miss, so she mentions it once the bridge is up and there are shards for it (old saves too: noPrime)
   { id: 'sky-dock', kind: 'unlock', pri: 44, noPrime: true, when: (g, G) => !!g.home?.d?.bridge && !g.visitors?.d?.built?.dock && (g.shards?.n || 0) >= 60 && G.playT > 120, wait: 8,
     lines: [
-      { t: 'Psst. See that empty spot off the front edge? It\'s just begging for a sky dock. Airships can\'t moor without one!', ex: 'curious', po: 'point', at: 'dock' },
+      { t: 'Psst. The front edge of the hollow is just begging for a sky dock. Airships float right past without one! Such a shame.', ex: 'curious', po: 'point', at: 'dock' },
       { t: 'Have a look in 👭 Friends, under Visitors. Then wait and watch the sky… travellers bring the oddest things.', ex: 'excited', po: 'point', at: 'tab:friends' },
     ] },
   { id: 'two-friends', kind: 'unlock', pri: 52, when: (g) => g.world.characters.length >= 2, wait: 8,

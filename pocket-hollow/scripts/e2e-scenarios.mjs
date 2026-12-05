@@ -2118,6 +2118,7 @@ export default [
       for (let k = 0; k < 200 && await C(() => window.__ph.guide.cur?.b.id !== 'sky-dock'); k++) {
         const id = await C(() => window.__ph.guide.cur?.b.id);
         if (id) { if (!other.includes(id)) other.push(id); await page.click('.gw-bubble:not(.gw-bubble-out)', { timeout: 1500 }).catch(() => {}); }
+        else await C(() => { window.__ph.guide.lastEnd = -999; });   // skip her cooldown between beats (headless runs slow)
         await wait(400);
       }
       if (await C(() => window.__ph.guide.cur?.b.id !== 'sky-dock')) throw new Error('no sky-dock beat; saw ' + other.join(',') + ' ' + JSON.stringify(await C(() => ({ seen: window.__ph.guide.d.seen['sky-dock'], when: (() => { const g = window.__ph; return [!!g.home?.d?.bridge, !g.visitors?.d?.built?.dock, g.shards?.n, g.guide.playT]; })() }))));
