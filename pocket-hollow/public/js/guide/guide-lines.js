@@ -81,8 +81,8 @@ export const BEATS = [
     lines: [{ t: 'Ooh, the 🎁 button makes things appear. Apples, hats, a rubber duck… I once made a teapot by accident.', ex: 'excited', po: 'point', at: 'tab:spawn' }] },
   { id: 'stuck-drag', kind: 'stuck', pri: 50, when: (g, G) => (S(g).itemsSpawned || 0) > 0 && !flags(g).dragged && G.playT > 240, wait: 6,
     lines: [{ t: () => `You can pick things up! ${touch() ? 'Press and drag' : 'Drag'} them. Throw them, even. Gently. Mostly gently.`, ex: 'mischievous', po: 'cast', at: 'corner' }] },
-  { id: 'stuck-look', kind: 'stuck', pri: 30, when: (g, G) => G.playT > 420 && Math.abs(g.renderer.orbit?.yaw || 0) < 5, wait: 8,
-    lines: [{ t: () => touch() ? 'Drag the sky to spin the hollow round. Pinch to zoom! It\'s a bit dizzy-making. In a nice way.' : 'Drag the sky to spin the hollow round. Scroll to zoom! It\'s a bit dizzy-making. In a nice way.', ex: 'happy', po: 'pointUp', at: 'top' }] },
+  { id: 'stuck-look', kind: 'stuck', pri: 30, when: (g, G) => G.playT > (touch() ? 150 : 420) && Math.abs(g.renderer.orbit?.yaw || 0) < 5 && Math.hypot(g.renderer.orbit?.tpx || 0, g.renderer.orbit?.tpy || 0) < 0.05, wait: 8,
+    lines: [{ t: () => touch() ? 'Slide one finger to wander about. Twist two fingers to spin the hollow round, pinch to zoom! A bit dizzy-making. In a nice way.' : 'Drag the sky to spin the hollow round. Scroll to zoom! It\'s a bit dizzy-making. In a nice way.', ex: 'happy', po: 'pointUp', at: 'top' }] },
   // ---- something became relevant ------------------------------------------------------------------
   { id: 'hungry', kind: 'unlock', pri: 70, when: (g) => g.world.characters.some((c) => (c.brain?.s?.hunger || 0) > 70), wait: 4,
     lines: [{ t: 'See that little glowing tummy? Somebody\'s peckish. Tap it for a snack. Nobody ever gets hurt here, but hungry is sad.', ex: 'concerned', po: 'point', at: 'tummy' }] },

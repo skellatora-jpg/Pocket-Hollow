@@ -542,7 +542,7 @@ class Game {
     if (this.scene === 'game') {
       this.pointers.set(e.pointerId, { x, y });
       try { this.canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
-      if (this.pointers.size === 2) { const [a, b] = [...this.pointers.values()]; this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; if (this.down) this.down.drag = true; return; }
+      if (this.pointers.size === 2) { const [a, b] = [...this.pointers.values()]; this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, ang: Math.atan2(b.y - a.y, b.x - a.x) }; if (this.down) this.down.drag = true; return; }
       const p = this.renderer.unproject(x, y);
       const sendable = this.select?.active && walkRegion(p.x, p.y) !== 'out';
       this.down = { ground: Math.hypot(p.x, p.y) <= 1 || sendable ? p : null, x0: x, y0: y, lx: x, ly: y, t0: performance.now(), drag: false, pending: true };
@@ -556,12 +556,22 @@ class Game {
     if (this.pinch && this.pointers.size >= 2) {
       const [a, b] = [...this.pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d > 10 && this.pinch.d > 10) this.renderer.zoomBy(this.pinch.d / d);
-      this.pinch.d = d; return;
+      // two fingers together: slide to move the camera, twist to turn it
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, ang = Math.atan2(b.y - a.y, b.x - a.x), P = this.pinch;
+      if (P.mx !== undefined) {
+        this.renderer.dragPan(P.mx, P.my, mx, my);
+        let da = ang - P.ang; if (da > Math.PI) da -= Math.PI * 2; if (da < -Math.PI) da += Math.PI * 2;
+        if (Math.abs(da) < 0.5 && d > 60) this.renderer.orbitBy((da * 180) / Math.PI, 0);
+      }
+      P.d = d; P.mx = mx; P.my = my; P.ang = ang; return;
     }
     const d0 = this.down;
     if (d0 && d0.pending && this.scene === 'game') {
       if (!d0.drag && Math.hypot(e.clientX - d0.x0, e.clientY - d0.y0) > 9 && !d0.following) d0.drag = true;
-      if (d0.drag) {
+      if (d0.drag && e.pointerType !== 'mouse') {
+        // touch: drag the world like a map (forward, back, left, right); twist/pinch with two fingers to turn/zoom
+        this.renderer.dragPan(d0.lx, d0.ly, e.clientX, e.clientY);
+      } else if (d0.drag) {
         this.renderer.orbitBy(-(e.clientX - d0.lx) * 0.35, (e.clientY - d0.ly) * 0.18);
         this.canvas.style.cursor = 'grabbing';
       }

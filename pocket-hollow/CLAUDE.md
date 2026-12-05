@@ -445,3 +445,4 @@ A 2D chibi witch (silver hair, violet eyes, big black hat with a violet bow, sta
 She poofs in and out (never slides), points at things, tells a skippable bedtime story on a new hollow, nudges only
 when the player seems stuck or something new opens, and drips lore that slowly reveals she is Vesper, the hollow's
 edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
+- Touch camera ✅ (user: phones need an easy way to move the camera, but no intrusive panel): one finger drags the world like a map (`Renderer.dragPan`, ground stays under the finger), two fingers twist to turn, pinch to zoom and slide to pan; mouse drag still orbits, WASD/QE still work. The Guide Witch's 'look around' nudge teaches the gestures on touch screens. e2e `p25-touchcam`.

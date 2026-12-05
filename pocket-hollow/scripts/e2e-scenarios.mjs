@@ -625,7 +625,7 @@ export default [
         }
       };
       await buyAt('Fountain', H - 0.4, V + 0.55);
-      await buyAt('Garden plot', H - 0.52, V + 0.3);
+      await buyAt('Garden plot', H - 0.15, V + 0.75);   // front of the garden: clear of the fountain and of the phone HUD
       await buyAt('Lamp post', H + 0.3, V + 0.38);
       await buyAt('Garden bench', H + 0.68, V + 0.1);
       await buyAt('Blossom tree', H + 0.62, V - 0.5);
@@ -2099,7 +2099,7 @@ export default [
       // Nutmeg after the dock: by airship
       await inv('nutmeg');
       if (await C(() => window.__ph.visitors.cur.V.how) !== 'airship') throw new Error('nutmeg should fly in once the dock is built');
-      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }); log('nutmeg flew in and set up');
+      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }).catch(async (e) => { console.log('      nutmeg stuck', await C(() => { const C = window.__ph.visitors.cur; return C && JSON.stringify({ ph: C.phase, t: C.t, wait: C.wait, x: C.x, y: C.y, z: C.z, path: C.path, ship: C.ship && { x: C.ship.position?.x, z: C.ship.position?.z } }); })); throw e; }); log('nutmeg flew in and set up');
       await C(() => window.__ph.visitors.leave()); await gone();
       // Biscuit rates the hollow
       await inv('biscuit'); await stay();
@@ -2206,7 +2206,9 @@ export default [
       await page.mouse.move(p.x, p.y); await page.mouse.down(); await wait(100);
       if (!(await C(() => !!window.__ph.items.drag))) { await page.mouse.up(); await wait(300); p = await grabPt(); await page.mouse.move(p.x, p.y); await page.mouse.down(); await wait(100); }
       if (!(await C(() => !!window.__ph.items.drag))) throw new Error('could not grab the cookie ' + await under(p));
-      await page.mouse.move(cp.x, cp.y, { steps: 25 }); await wait(400); await page.mouse.up(); await wait(400);
+      await page.mouse.move(cp.x, cp.y, { steps: 25 }); await wait(300);
+      const cp2 = await C(() => { const c = window.__ph.world.characters[0]; return window.__ph.renderer.project(c.x, c.y, 0.02); });   // she may have shuffled
+      await page.mouse.move(cp2.x, cp2.y, { steps: 6 }); await wait(400); await page.mouse.up(); await wait(400);
       const st2 = await C(() => window.__ph.world.characters[0].brain.state);
       if (st2 !== 'eat') throw new Error('dropping food on her did not feed her: ' + st2 + ' ' + await C(() => JSON.stringify({ dead: window.__it.dead, it: [window.__it.x, window.__it.y], c: [window.__ph.world.characters[0].x, window.__ph.world.characters[0].y] })));
       log('drag food → eats ok');
@@ -2233,9 +2235,10 @@ export default [
       await C(() => window.__ph.games.start('fishing', 'play'));
       await page.waitForSelector('.mg-layer canvas');
       await wait(1200); await shot('fishing-game');
-      await C(() => { const P = window.__ph.minigames.active.P; P.you.phase = 'bite'; P.you.t = 0; });
-      await page.keyboard.press('Space'); await wait(100);
-      for (let k = 0; k < 3; k++) { await C(() => { window.__ph.minigames.active.P.you.mk = 0.5; }); await page.keyboard.press('Space'); await wait(120); }
+      // set the state and press in the same tick, so a slow frame can't drift the marker out of the zone
+      const sp = () => dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+      await C(`(() => { const P = window.__ph.minigames.active.P; P.you.phase = 'bite'; P.you.t = 0; (${sp})(); })()`); await wait(100);
+      for (let k = 0; k < 3; k++) { await C(`(() => { window.__ph.minigames.active.P.you.mk = 0.5; (${sp})(); })()`); await wait(120); }
       await wait(500); await shot('fishing-catch');
       const caught = await C(() => window.__ph.minigames.active?.youN || 0);
       if (caught < 1) throw new Error('reeling in did not land a fish');
@@ -2283,6 +2286,57 @@ export default [
       const again = await C(() => ({ n: window.__ph.world.characters.length, bridge: !!window.__ph.home.d.bridge }));
       if (again.n !== 1 || again.bridge) throw new Error('old hollow came back after reload: ' + JSON.stringify(again));
       log('new game starts from the very beginning');
+    },
+  },
+  {
+    // phone camera, no on-screen panel: one finger drags the world like a map, two fingers twist to turn and pinch to zoom
+    name: 'p25-touchcam',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => window.__ph.ui.closeTopModal()); await wait(1500);
+      if (await C(() => !!document.querySelector('.cam-pad, .cp-panel'))) throw new Error('there should be no camera panel');
+      await shot('before');
+      // synthetic touch pointers on open moss (characters ignored so the gesture never pets anyone)
+      const gesture = (steps) => C((steps) => {
+        const g = window.__ph, cv = g.canvas, o = g.renderer.orbit, a0 = { px: o.tpx, py: o.tpy, ty: o.ty, tz: o.tz };
+        const ca = g.world.characterAt, gi = g.tryGrabItem; g.world.characterAt = () => null; g.tryGrabItem = () => false;
+        const ev = (type, id, x, y) => cv.dispatchEvent(new PointerEvent(type, { pointerId: id, clientX: x, clientY: y, bubbles: true, pointerType: 'touch', isPrimary: id === 11 }));
+        const W = innerWidth / 2, H = innerHeight * 0.55;
+        for (const [i, f] of steps.entries()) { const pts = f.map(([x, y]) => [W + x, H + y]); if (i === 0) pts.forEach(([x, y], k) => ev('pointerdown', 11 + k, x, y)); else pts.forEach(([x, y], k) => ev('pointermove', 11 + k, x, y)); if (i === steps.length - 1) pts.forEach(([x, y], k) => ev('pointerup', 11 + k, x, y)); }
+        g.world.characterAt = ca; g.tryGrabItem = gi;
+        return { dx: o.tpx - a0.px, dy: o.tpy - a0.py, dyaw: o.ty - a0.ty, zoom: o.tz / a0.tz, sent: !!g.select?.active };
+      }, steps);
+      // one finger down the screen = walk forward (the ground follows the finger), no turning
+      const fwd = await gesture(Array.from({ length: 12 }, (_, i) => [[0, i * 10]]));
+      if (Math.hypot(fwd.dx, fwd.dy) < 0.15) throw new Error('one-finger drag did not move the camera ' + JSON.stringify(fwd));
+      if (Math.abs(fwd.dyaw) > 0.01) throw new Error('one-finger touch drag should not spin ' + JSON.stringify(fwd));
+      // ground stays under the finger: dragging down moves toward the back (−y in the default view)
+      if (!(fwd.dy < 0)) throw new Error('drag down should move forward/away ' + JSON.stringify(fwd));
+      // sideways
+      const side = await gesture(Array.from({ length: 12 }, (_, i) => [[-i * 10, 0]]));
+      if (!(side.dx > 0.1)) throw new Error('drag left should move right ' + JSON.stringify(side));
+      await wait(900); await shot('moved');
+      // two fingers: twist turns, spread zooms in
+      const twist = await gesture(Array.from({ length: 10 }, (_, i) => { const t = i * 0.04, r = 70 + i * 4; return [[-r * Math.cos(t), -r * Math.sin(t)], [r * Math.cos(t), r * Math.sin(t)]]; }));
+      if (Math.abs(twist.dyaw) < 8) throw new Error('two-finger twist did not turn ' + JSON.stringify(twist));
+      if (!(twist.zoom < 0.95)) throw new Error('spreading two fingers did not zoom in ' + JSON.stringify(twist));
+      await wait(900); await shot('turned');
+      // a plain tap still works as a tap (no camera move)
+      const tap = await gesture([[[0, 0]], [[2, 1]]]);
+      if (Math.hypot(tap.dx, tap.dy) > 0.001) throw new Error('a tap moved the camera');
+      // mouse drag still orbits on desktop
+      const m0 = await C(() => window.__ph.renderer.orbit.ty);
+      const vw = await C(() => [innerWidth, innerHeight]);
+      await page.mouse.move(vw[0] * 0.15, vw[1] * 0.12); await page.mouse.down(); await page.mouse.move(vw[0] * 0.15 + 120, vw[1] * 0.12, { steps: 6 }); await page.mouse.up();
+      if (Math.abs((await C(() => window.__ph.renderer.orbit.ty)) - m0) < 10) throw new Error('mouse drag should still orbit');
+      log(`forward ${Math.hypot(fwd.dx, fwd.dy).toFixed(2)} · side ${side.dx.toFixed(2)} · twist ${twist.dyaw.toFixed(0)}° zoom ×${twist.zoom.toFixed(2)}`);
     },
   },
 ];

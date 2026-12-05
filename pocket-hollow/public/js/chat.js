@@ -137,7 +137,7 @@ export class ChatSystem {
           ['/picnic · /campfire · /conga · /nappile · /tea · /story', 'start a group activity or routine'],
           ['/sendhome [thing] · /bringback [thing]', 'carry spawned things between the islands'],
           ['/movedecor', 'pick up furniture or decor and put it down anywhere, on either island'],
-          ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'], ['W A S D', 'slide the camera around'], ['/cast <anything>', 'ask for a spell: /cast make it snow, /cast tiny hat on Pip'], ['/spellbook', 'the spellbook: spells, treasures, wands and hats'], ['🔊 corner button', 'music and sound volume'],
+          ['drag the moss or sky', 'turn the camera around the island'], ['scroll / pinch', 'zoom in and out'], ['touch: drag · twist · pinch', 'one finger moves around, two fingers twist to turn and pinch to zoom'], ['Q / E, arrows', 'rotate and tilt (R or double-click resets)'], ['W A S D', 'slide the camera around'], ['/cast <anything>', 'ask for a spell: /cast make it snow, /cast tiny hat on Pip'], ['/spellbook', 'the spellbook: spells, treasures, wands and hats'], ['🔊 corner button', 'music and sound volume'],
           ['`', 'toggle the dialogue debug panel']].map(([a, b]) => el('div', { class: 'help-row' }, el('code', {}, a), el('span', {}, b)))), { icon: '💬' }),
       memories: () => {
         if (!c) return;

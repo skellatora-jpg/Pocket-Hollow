@@ -444,6 +444,14 @@ export class Renderer {
     o.tpx += fx * fwd + rx * right; o.tpy += fz * fwd + rz * right;
     const d = Math.hypot(o.tpx, o.tpy), max = 2.2; if (d > max) { o.tpx *= max / d; o.tpy *= max / d; }
   }
+  /** Touch drag: keep the ground under the finger (screen from → to), like moving a map. */
+  dragPan(x0, y0, x1, y1) {
+    const a = this.unproject(x0, y0), b = this.unproject(x1, y1); if (!a || !b || a.x === 99 || b.x === 99) return;
+    let dx = a.x - b.x, dy = a.y - b.y; const m = Math.hypot(dx, dy); if (!isFinite(m)) return;
+    if (m > 0.35) { dx *= 0.35 / m; dy *= 0.35 / m; }   // far toward the horizon a pixel is a lot of ground
+    const o = this.orbit; o.tpx += dx; o.tpy += dy;
+    const d = Math.hypot(o.tpx, o.tpy), max = 2.2; if (d > max) { o.tpx *= max / d; o.tpy *= max / d; }
+  }
   setOrbitEnabled(on) { this.orbit.on = on; if (!on) this.resetOrbit(); }
   /** Gently push the camera in on a speaking character. */
   setView(x, y, on, zoom = 0.9) { if (on) { this.view.x = x; this.view.y = y; this.view.zoom = zoom; } this.view.target = on ? 1 : 0; }
