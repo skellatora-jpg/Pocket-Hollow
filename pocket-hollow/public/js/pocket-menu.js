@@ -1,4 +1,4 @@
-import { ROSTER } from './friends.js';
+import { ROSTER, HOLLOW_MAX } from './friends.js';
 // In-game menu: a row of buttons above the chat that opens bottom sheets, so nothing needs typing.
 // Every action goes through the same slash commands the chat uses (g.chat.command), so behaviour stays in one place.
 import { el } from './ui.js';
@@ -166,11 +166,11 @@ export class PocketMenu {
 
   // ---------- 👭 friends (witches + familiars who can come and live here) ----------
   friendsPanel() {
-    const g = this.g, F = g.friends, n = g.shards?.n || 0, full = this.chars().length >= 4;
+    const g = this.g, F = g.friends, n = g.shards?.n || 0, full = this.chars().length >= HOLLOW_MAX;
     if (!F) return el('div', { class: 'pm-col' }, this.btn('👭 who might come?', () => this.cmd('/adopt'), 'mint'));
     const card = (r) => {
       const un = F.isUnlocked(r.id), here = F.here(r.id), p = F.progress(r);
-      const status = here ? '💗 lives here' : un ? (full ? 'ready · hollow is full' : '✨ ready to welcome') : r.goal ? `🌱 ${Math.round(p * 100)}% · or ${r.cost} ✦` : `${r.cost} ✦`;
+      const back = F.awayOf?.(r.id), status = here ? '💗 lives here' : un ? (back ? (full ? `🏡 ${back.name} · hollow is full` : `🏡 ${back.name} · welcome back`) : full ? 'ready · hollow is full' : '✨ ready to welcome') : r.goal ? `🌱 ${Math.round(p * 100)}% · or ${r.cost} ✦` : `${r.cost} ✦`;
       return el('button', { class: 'pm-friend' + (un ? '' : ' locked') + (here ? ' here' : '') + (un && !here && !full ? ' ready' : ''), style: { '--fc': r.col }, 'aria-label': `${un ? r.name : 'Locked friend'}: ${status}`, onclick: () => F.open(r.id) },
         el('span', { class: 'pm-friend-ico', 'aria-hidden': 'true' }, un ? r.icon : '❔'),
         el('b', {}, un ? r.name : '???'),
@@ -179,7 +179,10 @@ export class PocketMenu {
     };
     const list = ROSTER.filter((r) => r.id !== 'witch');
     return el('div', { class: 'pm-col' },
-      el('p', { class: 'pm-hint' }, `Friends unlock just by playing, or sooner with star shards (you have ${n} ✦). Up to 4 can live in the hollow at once.`),
+      el('p', { class: 'pm-hint' }, `Friends unlock just by playing, or sooner with star shards (you have ${n} ✦). Up to ${HOLLOW_MAX} can live in the hollow at once — send someone home for a while to make room, and welcome them back any time.`),
+      el('h4', {}, `🏡 Living here now (${this.chars().length}/${HOLLOW_MAX})`),
+      el('div', { class: 'pm-friends' }, ...this.chars().map((c) => { const r = ROSTER.find((x) => x.id === c.look?.species); return el('div', { class: 'pm-friend here pm-resident', style: { '--fc': r?.col || '#c9b0f0' } },
+        el('span', { class: 'pm-friend-ico', 'aria-hidden': 'true' }, r?.icon || '🐾'), el('b', {}, c.name), this.chars().length > 1 ? el('button', { class: 'pm-chip pm-sendhome', 'aria-label': `Send ${c.name} home for a while`, onclick: () => F.sendHome(c) }, '👋 send home') : el('small', {}, '💗 looking after the hollow')); })),
       el('h4', {}, '🧙‍♀️ Witches & wizards'), el('div', { class: 'pm-friends' }, ...list.filter((r) => r.kind === 'witch').map(card)),
       el('h4', {}, '🐾 Familiars'), el('div', { class: 'pm-friends' }, ...list.filter((r) => r.kind === 'familiar').map(card)),
       g.visitors ? el('h4', {}, '🛩️ Visitors') : null,

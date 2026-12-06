@@ -76,6 +76,7 @@ export class Social {
   }
 
   start(a, b, kind = null) {
+    if (a.busyWith || b.busyWith) return;   // never pull someone off a job (fishing, an errand…)
     kind = kind || this.pickKind(a, b);
     const side = a.x < b.x ? -1 : 1;
     const spot = { x: clamp(b.x + side * 0.14, -0.8, 0.8), y: b.y + rand(-0.02, 0.02) };

@@ -3013,4 +3013,69 @@ export default [
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 3).join(' | '));
     },
   },
+  {
+    // more friends at once (8), sending one home and welcoming her back as herself; fishing only ever happens at the pond
+    name: 'f2-friends-fish',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal?.(); g.settings.hints = false; for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; if (g.visitors) g.visitors.nextT = 99999; });
+      // fill the hollow up to 8
+      for (const id of ['hedgewitch', 'alchemist', 'starseer', 'wizard', 'puff', 'bun', 'mochi', 'drop']) { await C((id) => window.__ph.friends.arrive(id), id); await wait(250); }
+      const n = await C(() => window.__ph.world.characters.length);
+      log('friends living here: ' + n);
+      if (n !== 8) throw new Error('expected 8 friends, got ' + n);
+      await wait(1500); await shot('eight');
+      // the friends tab lists who lives here with a send-home button each
+      await page.click('.pm-btn[data-tab="friends"]'); await page.waitForSelector('.pm-resident'); await wait(400);
+      if (await C(() => document.querySelectorAll('.pm-resident').length) !== 8) throw new Error('residents list wrong');
+      await shot('friends-tab');
+      // send the alchemist home (whatever she's doing, free her first)
+      const who = await C(() => { const g = window.__ph, c = g.world.characters.find((c) => c.look.species === 'alchemist'); c.busyWith = null; c.using = null; c.action = null; if (g.social.convo) g.social.convo = null; return { id: c.id, name: c.name, mem: (c.data.memory?.events || []).length }; });
+      await C(() => { const g = window.__ph, c = g.world.characters.find((c) => c.look.species === 'alchemist'); if (!g.friends.sendHome(c)) throw new Error('send home refused'); });
+      await page.waitForFunction((id) => !window.__ph.world.characters.some((c) => c.id === id), who.id, { timeout: 25000 });
+      if (!(await C(() => !!window.__ph.friends.awayOf('alchemist')))) throw new Error('away record missing');
+      log(`${who.name} went home`);
+      await wait(400); await shot('sent-home');
+      // she comes back as herself
+      await C(() => window.__ph.friends.arrive('alchemist'));
+      const back = await C(() => { const c = window.__ph.world.characters.find((c) => c.look.species === 'alchemist'); return c && { id: c.id, name: c.name }; });
+      if (!back || back.id !== who.id || back.name !== who.name) throw new Error('did not come back as herself: ' + JSON.stringify(back));
+      if (await C(() => window.__ph.friends.awayOf('alchemist'))) throw new Error('still listed as away');
+      log(`${back.name} came back, same friend`);
+      await C(() => window.__ph.pocketMenu.close());
+      // fishing: every spot is on the pond island, and nobody casts from anywhere else
+      await C(() => { const g = window.__ph; g.shards.add(900, 'test'); g.home.buildBridgeNow(); });
+      await wait(1200);
+      await C(() => { document.querySelector('.modal-x, .modal-close')?.click(); window.__ph.isles.unlock('pond'); });
+      await page.waitForFunction(() => window.__ph.isles.isWalkable('pond'), null, { timeout: 15000 });
+      const spots = await C(() => { const I = window.__ph.isles, out = []; for (let k = 0; k < 40; k++) { const s = I.fishSpot(window.__ph.world.characters[0]); out.push([s.dock, I.regionOf({ x: s.x, y: s.y })]); } return out; });
+      const bad = spots.filter((s) => s[1] !== 'pond');
+      log(`fishing spots: ${spots.filter((s) => s[0]).length} dock, ${spots.filter((s) => !s[0]).length} shore, ${bad.length} off-pond`);
+      if (bad.length) throw new Error('fishing spot off the pond: ' + JSON.stringify(bad));
+      if (!spots.some((s) => !s[0])) throw new Error('no shore spots ever chosen');
+      const casts = [];
+      for (const shore of [true, false]) {
+        await C((shore) => { const g = window.__ph, I = g.isles; const orig = I.fishSpot.bind(I); I.fishSpot = (c) => { let s; for (let k = 0; k < 30; k++) { s = orig(c); if (!s.dock === shore) break; } I.fishSpot = orig; return s; };
+          const c = g.world.characters.find((c) => !c.anim.sleeping) || g.world.characters[0]; c.anim.sleeping = false; c.busyWith = null; c.using = null; c.action = null; c.x = 0.3; c.y = 0.2; c.route = null; c.target = null; I.goFish(c); if (I.fishing) I.fishing.bite = 2; }, shore);
+        let seen = false;
+        for (let k = 0; k < 240 && !seen; k++) {
+          await wait(1000);
+          const st = await C(() => { const I = window.__ph.isles, F = I.fishing; if (!F) return { gone: true }; const c = F.c; return { phase: F.phase, region: I.regionOf(c), dock: !!F.spot?.dock, t: +F.t.toFixed(1), at: [+c.x.toFixed(2), +c.y.toFixed(2)], spot: [+F.spot.x.toFixed(2), +F.spot.y.toFixed(2)], route: c.route?.length || 0, tgt: c.target ? [+c.target.x.toFixed(2), +c.target.y.toFixed(2)] : null, busy: c.busyWith, brain: c.brain?.state, using: !!c.using, action: c.action?.type || !!c.action }; });
+          if (k % 30 === 29) log('walk ' + JSON.stringify(st));
+          if (st.gone) throw new Error('fishing trip ended without casting');
+          if (st.phase !== 'walk') { casts.push(st); seen = true; if (st.region !== 'pond') throw new Error('cast from off the pond: ' + JSON.stringify(st)); }
+        }
+        if (!seen) throw new Error('never reached the fishing spot');
+        await wait(1200); await shot(shore ? 'fish-shore' : 'fish-dock');
+        await page.waitForFunction(() => !window.__ph.isles.fishing, null, { timeout: 20000 });
+      }
+      log('casts: ' + casts.map((c) => `${c.dock ? 'dock' : 'shore'}@${c.region}`).join(', '));
+    },
+  },
 ];

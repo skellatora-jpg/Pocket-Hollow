@@ -486,3 +486,13 @@ edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
   - A WebGPU load that never finished on a phone also sets `smartNoGpu`.
   - `scripts/test-smart-race.mjs` covers all of this.
 - Smart Mode model cards (user request): each card has a 📱 Phone-safe / 📱 Best for phones or 💻 Computers only tag (`deviceTag` in models.js). On phones `fitFor` greys out and disables every non-CPU model, lists the 📱 ones first, and moves an older GPU choice to `smol-360m-cpu`. A "✨ What does Smart Mode do?" explainer for players sits at the top of the panel (open while Smart Mode is off).
+- Fishing fix (user report: friends fished "from other islands into the pond"). `updateFishing` used to cast after 20 s wherever she stood.
+  - Now she only casts once she is within 0.06 of her spot and `walkRegion` says 'pond'.
+  - While walking she re-routes every 4 s; after 75 s she gives up quietly (`endFishing`).
+  - `goFish` tags her `busyWith = 'fish'` (sweeper owner `fish` in main.js), so nothing pulls her away on the walk.
+  - `fishSpot(c)` picks the dock end half the time, otherwise a shore spot on the pond's own rim (avoids the dock and the waterfall side), with the bobber out in the water in front of her.
+- More friends at once (user request): `HOLLOW_MAX = 8` in friends.js (was 4), used by friends.js, main.js `onAdopt` and pocket-menu.js. Grass pushers in render.js went from 4 to 8.
+- Changing who lives here: `friends.sendHome(c)` waves, poofs, and stores her full data in `save.data.roster.away`. `arrive(id)` brings an away friend back as herself, with the same name, memories and bonds (`welcomeBack`).
+  - The 👭 Friends tab has a "🏡 Living here now (n/8)" list with a 👋 send home button on each friend. The friend book has a send-home button too, and a "Welcome X back" button.
+  - She can't leave mid-activity (`canLeave`), and the last friend always stays. busyWith 'leave' has a sweeper owner.
+  - e2e: `f2-friends-fish`.

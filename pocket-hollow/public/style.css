@@ -1365,3 +1365,8 @@ body.photo-mode .gw-layer { display: none; }
 .smart-why li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.9em; line-height: 1.4; }
 .smart-why-ico { flex: none; font-size: 1.15em; }
 .smart-why-note { opacity: 0.8; font-size: 0.85em !important; }
+/* friends living here now: send home for a while */
+.pm-resident { cursor: default; }
+.pm-resident:hover { transform: none; }
+.pm-sendhome { justify-self: start; font-size: 0.78em; padding: 2px 9px; min-height: 26px; }
+.fr-here { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }

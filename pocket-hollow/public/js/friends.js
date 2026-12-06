@@ -9,6 +9,8 @@ import { CharacterModel, defaultLook, FRIEND_SPECIES, FAMILIAR_SPECIES } from '.
 import { rand, pick } from './util.js';
 
 const chars = (g) => g.world?.characters || [];
+/** How many friends can live in the hollow at once (witches + familiars). */
+export const HOLLOW_MAX = 8;
 const st = (g) => g.save.data.stats || {};
 
 /** Every friend that can live in the hollow. `goal` is the free route, `cost` the shard route. */
@@ -60,6 +62,7 @@ export class Friends {
     const d = game.save.data;
     d.roster ||= { unlocked: { witch: true }, seen: {} };
     this.d = d.roster;
+    this.d.away ||= [];   // friends sent home for a while: their whole self (name, memories, bonds) waits here
     // old saves: anyone already living here stays unlocked
     for (const c of chars(game)) this.d.unlocked[c.look?.species] = true;
     this.checkT = 4; this.sel = null; this.wrap = null; this.view = null;
@@ -107,7 +110,9 @@ export class Friends {
   /** The friend appears in her own way, then the normal welcome runs. */
   arrive(id) {
     const g = this.g, r = ROSTER_BY[id];
-    if (chars(g).length >= 4) { g.ui.toast('The hollow is cozy and full right now 🌿'); return; }
+    if (chars(g).length >= HOLLOW_MAX) { g.ui.toast(`The hollow is cozy and full (${HOLLOW_MAX} friends) — send someone home for a while first 🌿`); return; }
+    const back = this.awayOf(id);
+    if (back) return this.welcomeBack(back);
     try {
       const p = g.particles, x = rand(-0.3, 0.3), y = rand(-0.2, 0.2);
       if (id === 'hedgewitch') for (let i = 0; i < 14; i++) p.spawn('sparkle', x + rand(-0.3, 0.3), y + rand(-0.2, 0.2), rand(0.8, 1.4), { vz: -0.25, vx: rand(-0.05, 0.05), vy: 0, life: 2.4, size: 0.03, color: pick(['#fff1dc', '#d7f0a8']) });
@@ -117,6 +122,61 @@ export class Friends {
     } catch { /* effects are optional */ }
     if (r) g.ui.toast(`${r.icon} ${r.name} ${r.arrive}…`, { icon: '✨', ms: 2200 });
     return this.adoptRaw?.(r ? id : 'familiar');
+  }
+
+  /** A friend who was sent home earlier (keeps her name, memories and bonds). */
+  awayOf(id) { return (this.d.away || []).find((d) => d.look?.species === id) || null; }
+
+  /** Is she free to say goodbye right now? (not mid-fishing, mid-game, mid-spell…) */
+  canLeave(c) {
+    const g = this.g;
+    if (!c || !chars(g).includes(c)) return false;
+    return !(c.busyWith || c.using || c.action || g.isles?.fishing?.c === c || g.games?.busy?.(c) || g.magic?.casting?.has?.(c.id) || g.home?.sitters?.has?.(c) || g.isles?.sliding?.has?.(c)
+      || (g.social?.convo && [g.social.convo.a, g.social.convo.b].includes(c)) || (g.battle?.B && !g.battle.B.ended) || g.arena?.duel);
+  }
+
+  /** Send a friend home for a while: she waves, poofs, and waits in the roster with everything she remembers. */
+  sendHome(c) {
+    const g = this.g;
+    if (!c || !chars(g).includes(c)) return false;
+    if (chars(g).length <= 1) { g.ui.toast('Someone has to stay and look after the hollow 🌿'); return false; }
+    if (!this.canLeave(c)) { g.ui.toast(`${c.name} is in the middle of something — try again in a moment 🌿`, { icon: '👋' }); return false; }
+    if (this.leaving?.has(c)) return false;
+    (this.leaving ||= new Set()).add(c);
+    if (c.anim.sleeping) c.brain?.wake?.();
+    c.busyWith = 'leave'; c.stop?.();
+    try { g.speech?.say?.(c, pick(['bye for now! i\'ll come back soon.', 'see you later! keep my spot warm.', 'off home for a little rest. bye-bye!', 'i\'ll miss you! call me back any time.']), 'happy', { hold: 2 }); } catch { /* fine */ }
+    c.cheer?.();
+    if (this.wrap) this.close();
+    g.after(1.6, () => {
+      this.leaving.delete(c);
+      if (!chars(g).includes(c)) return;
+      try { g.particles.burst('sparkle', c.x, c.y, 0.2, 18, { color: ROSTER_BY[c.look?.species]?.col || '#ffe39b' }); } catch { /* optional */ }
+      g.audio?.sfx?.('pop');
+      c.busyWith = null; c.isleStay = null;
+      const data = c.data; delete data.pos;
+      this.d.away = (this.d.away || []).filter((d) => d.id !== data.id); this.d.away.push(data);
+      g.world.removeCharacter(c.id);
+      if (g.focusId === c.id) g.focusId = chars(g)[0]?.id ?? null;
+      g.ui.toast(`👋 ${c.name} went home for a while. Welcome them back any time in 👭 Friends.`, { icon: '🏡', ms: 3600 });
+      g.save.write?.(true);
+      if (g.pocketMenu?.open === 'friends') g.pocketMenu.render();
+    });
+    return true;
+  }
+
+  /** She comes back exactly as she was. */
+  welcomeBack(data) {
+    const g = this.g;
+    this.d.away = (this.d.away || []).filter((d) => d !== data);
+    data.pos = { x: rand(-0.35, 0.35), y: rand(-0.25, 0.25) };
+    const c = g.world.addCharacter(data);
+    try { g.particles.burst('sparkle', c.x, c.y, 0.2, 18, { color: ROSTER_BY[data.look?.species]?.col || '#ffe39b' }); } catch { /* optional */ }
+    g.audio?.sfx?.('hatch'); c.jump?.(0.6); c.setEmotion?.('happy', 2);
+    g.ui.toast(`✨ ${c.name} came back home to the hollow!`, { icon: '🏡' });
+    g.after(1, () => { try { g.chat?.say?.(c, pick(['i\'m back! did you miss me?', 'home again ♪', 'hello again! i remembered the way.', 'i brought back so many stories!']), 'happy'); } catch { /* fine */ } });
+    g.save.write?.(true);
+    return c;
   }
 
   unlock(id, why = '') {
@@ -179,11 +239,15 @@ export class Friends {
       return el('button', { class: 'fr-card' + (x.id === this.sel ? ' on' : '') + (un ? '' : ' locked'), style: { '--fc': x.col }, 'aria-label': `${x.name}${un ? '' : ', locked'}${here ? ', living here' : ''}`, onclick: () => { this.sel = x.id; g.audio?.sfx?.('page'); this.render(); } },
         el('span', { class: 'fr-ico', 'aria-hidden': 'true' }, un ? x.icon : '❔'), el('b', {}, un ? x.name : '???'), el('small', {}, here ? '💗 here' : un ? 'can come' : x.kind === 'familiar' ? 'familiar' : 'witch'));
     };
-    const un = this.isUnlocked(r.id), here = this.here(r.id), full = chars(g).length >= 4;
+    const un = this.isUnlocked(r.id), here = this.here(r.id), full = chars(g).length >= HOLLOW_MAX, away = this.awayOf(r.id);
     const p = this.progress(r);
     let action;
-    if (here) action = el('p', { class: 'fr-note' }, r.he ? '💗 He lives in your hollow.' : '💗 She lives in your hollow.');
-    else if (un) action = el('button', { class: 'pill pill-mint fr-go', disabled: full, onclick: () => { this.close(); this.arrive(r.id); } }, full ? 'The hollow is full (4 friends)' : `✨ Welcome ${r.kind === 'familiar' ? r.name : r.he ? 'him' : 'her'}`);
+    const who = r.kind === 'familiar' ? r.name : r.he ? 'him' : 'her';
+    if (here) action = el('div', { class: 'fr-here' }, el('p', { class: 'fr-note' }, r.he ? '💗 He lives in your hollow.' : '💗 She lives in your hollow.'),
+      chars(g).length > 1 ? el('button', { class: 'pill pill-cream fr-home', onclick: () => { this.sendHome(chars(g).find((c) => c.look?.species === r.id)); } }, `👋 Send ${who} home for a while`) : null);
+    else if (un) action = el('div', { class: 'fr-here' },
+      away ? el('p', { class: 'fr-note' }, `🏡 ${away.name} is resting at home and will remember everything.`) : null,
+      el('button', { class: 'pill pill-mint fr-go', disabled: full, onclick: () => { this.close(); this.arrive(r.id); } }, full ? `The hollow is full (${HOLLOW_MAX}) — send someone home first` : away ? `✨ Welcome ${away.name} back` : `✨ Welcome ${who}`));
     else action = el('div', { class: 'fr-unlock' },
       r.goal ? el('div', { class: 'fr-goal' }, el('span', {}, `🌱 Free: ${r.goal.text}`), el('div', { class: 'fr-bar', role: 'progressbar', 'aria-valuenow': Math.round(p * 100), 'aria-valuemin': 0, 'aria-valuemax': 100 }, el('i', { style: { width: (p * 100).toFixed(0) + '%' } })), el('small', {}, `${Math.min(r.goal.need, Math.floor(p * r.goal.need))} / ${r.goal.need}`)) : null,
       r.cost ? el('button', { class: 'pill ' + (n >= r.cost ? 'pill-mint' : 'pill-cream') + ' fr-buy', onclick: () => this.buy(r.id) }, `…or invite now · ${r.cost} ✦ (you have ${n})`) : null);

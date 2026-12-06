@@ -34,7 +34,7 @@ import { Home } from './home.js';
 import { Depth } from './depth.js';
 import { Minigames } from './minigames.js';
 import { GameShelf } from './games/shelf.js';
-import { Friends } from './friends.js';
+import { Friends, HOLLOW_MAX } from './friends.js';
 import { Isles } from './isles/isles.js';
 import { Hobbies } from './hobbies/hobbies.js';
 import { IdleLife } from './life/idle.js';
@@ -495,7 +495,7 @@ class Game {
   /** /adopt [hedgewitch|alchemist|starseer|familiar|<critter>] — a new friend arrives in a sparkle. */
   onAdopt(arg = '') {
     if (this.scene !== 'game' || !this.world.characters.length) return;
-    if (this.world.characters.length >= 4) { this.ui.toast('The hollow is cozy and full right now 🌿'); return; }
+    if (this.world.characters.length >= HOLLOW_MAX) { this.ui.toast('The hollow is cozy and full right now 🌿'); return; }
     const a = arg.toLowerCase().replace(/[^a-z]/g, '');
     const aliases = { hedge: 'hedgewitch', herbalist: 'hedgewitch', flower: 'hedgewitch', potion: 'alchemist', alchemy: 'alchemist', star: 'starseer', stars: 'starseer', moon: 'starseer', seer: 'starseer', wizard: 'wizard', boy: 'wizard', mage: 'wizard' };
     const have = new Set(this.world.characters.map((c) => c.look.species));
@@ -515,7 +515,7 @@ class Game {
     // an old resident wanders over to say hello (waits politely if they're busy)
     const tryGreet = (n) => {
       if (!host || !this.world.characters.includes(c) || n > 12) return;
-      const ok = !this.social.convo && !host.anim.sleeping && !c.anim.sleeping && !this.speech.sayingFor(host) && !this.speech.sayingFor(c) && !['eat', 'flee', 'goto', 'stay'].includes(host.brain?.state);
+      const ok = !this.social.convo && !host.busyWith && !c.busyWith && !host.anim.sleeping && !c.anim.sleeping && !this.speech.sayingFor(host) && !this.speech.sayingFor(c) && !['eat', 'flee', 'goto', 'stay'].includes(host.brain?.state);
       if (ok) this.social.start(host, c, 'greet'); else this.after(1.5, () => tryGreet(n + 1));
     };
     this.after(4.2, () => tryGreet(0));
@@ -809,7 +809,7 @@ class Game {
       // never leave a friend stuck "busy": drop any tag whose owner isn't running it any more
       if ((this.busySweepT = (this.busySweepT || 0) - dt) <= 0) {
         this.busySweepT = 2;
-        const own = { errand: (c) => this.potions?.errand?.c === c, brew: (c) => this.potions?.brewing?.c === c, fourth: (c) => this.fourthWall?.cur?.c === c, tree: (c) => this.bigTree?.sitter?.c === c,
+        const own = { errand: (c) => this.potions?.errand?.c === c, brew: (c) => this.potions?.brewing?.c === c, fourth: (c) => this.fourthWall?.cur?.c === c, tree: (c) => this.bigTree?.sitter?.c === c, fish: (c) => this.isles?.fishing?.c === c, leave: (c) => !!this.friends?.leaving?.has(c),
           duel: (c) => !!this.arena?.duel, summon: (c) => !!this.summon?.S, battle: (c) => !!this.battle?.B && !this.battle.B.ended };
         for (const c of this.world.characters) if (c.busyWith && !(own[c.busyWith]?.(c))) c.busyWith = null;
       }

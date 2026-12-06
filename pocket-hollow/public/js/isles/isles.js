@@ -615,10 +615,37 @@ export class Isles {
     c ||= this.free().sort((a, b) => Math.hypot(a.x - o.dockEnd.x, a.y - o.dockEnd.y) - Math.hypot(b.x - o.dockEnd.x, b.y - o.dockEnd.y))[0];
     if (!c) { g.ui.toast('Everyone is busy right now 🌿', { icon: '🎣' }); return; }
     if (this.visiting !== 'pond' && this.g.home && !this.g.home.visiting) this.visit('pond');
+    const spot = this.fishSpot(c);
+    try { this.g.home?.heading?.delete?.(c); if (this.g.home?.sitters?.has?.(c)) this.g.home.release(c); } catch { /* fine */ }
     c.isleStay = { id: 'pond', until: Date.now() + 3 * 60 * 1000 };
+    c.busyWith = 'fish';                    // nothing else pulls her away while she heads to the water
     c.brain?.set?.('idle', 30);
-    c.moveTo(o.dockStart.x + (o.dockEnd.x - o.dockStart.x) * 0.8, o.dockStart.y + (o.dockEnd.y - o.dockStart.y) * 0.8, 0.26);
-    this.fishing = { c, t: 0, phase: 'walk', bite: rand(5, 11) };
+    c.moveTo(spot.x, spot.y, 0.26);
+    this.fishing = { c, t: 0, phase: 'walk', bite: rand(5, 11), spot, bob: spot.bob, dock: spot.dock, retry: 4 };
+  }
+  /** Where to fish: the dock end (most of the time) or a spot on the pond's own shore, always looking into the water. */
+  fishSpot(c) {
+    const o = this.objs.pond, I = ISLE_BY.pond, wc = { x: I.x + POND_OFF.x, y: I.y + POND_OFF.y }, WRw = I.r * POND_WATER;
+    const dockSpot = { x: o.dockStart.x + (o.dockEnd.x - o.dockStart.x) * 0.8, y: o.dockStart.y + (o.dockEnd.y - o.dockStart.y) * 0.8, dock: true,
+      bob: { x: o.dockEnd.x + (o.dockEnd.x - o.dockStart.x) * 0.9, y: o.dockEnd.y + (o.dockEnd.y - o.dockStart.y) * 0.9 } };
+    if (Math.random() < 0.5) return dockSpot;
+    const dockA = Math.atan2(o.dockStart.y - wc.y, o.dockStart.x - wc.x), cliffA = Math.atan2(I.dir.y, I.dir.x);
+    const angGap = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    const spots = [];
+    for (let k = 0; k < 16; k++) {
+      const a = k / 16 * TAU; if (angGap(a, dockA) < 0.6 || angGap(a, cliffA) < 0.7) continue;
+      const x = wc.x + Math.cos(a) * (WRw + 0.07), y = wc.y + Math.sin(a) * (WRw + 0.07);
+      if (walkRegion(x, y) !== 'pond' || Math.hypot(x - I.x, y - I.y) > I.r - 0.08) continue;   // solid ground, not the rim
+      spots.push({ x, y, dock: false, bob: { x: wc.x + Math.cos(a) * WRw * 0.55, y: wc.y + Math.sin(a) * WRw * 0.55 } });
+    }
+    if (!spots.length) return dockSpot;
+    spots.sort((p, q) => Math.hypot(p.x - c.x, p.y - c.y) - Math.hypot(q.x - c.x, q.y - c.y));
+    return spots[Math.floor(Math.random() * Math.min(3, spots.length))];
+  }
+  /** Stop a fishing trip without fuss (she couldn't reach the water, fell asleep, left…). */
+  endFishing(c, quiet = true) {
+    const o = this.objs.pond; this.fishing = null; if (o?.bobber) o.bobber.visible = false; this.rodOff(c);
+    if (c) { c.ground = 0; if (c.busyWith === 'fish') c.busyWith = null; if (c.isleStay?.id === 'pond' && quiet) c.isleStay = null; c.brain?.set?.('idle', 2); }
   }
   /** Sit on the dock edge with a rod; a thin line runs from the rod tip to the bobber. */
   rodOn(c) {
@@ -668,9 +695,22 @@ export class Isles {
   updateFishing(dt) {
     const g = this.g, F = this.fishing, o = this.objs.pond; if (!F || !o) return;
     const c = F.c;
-    if (!g.world.characters.includes(c) || c.anim.sleeping) { this.fishing = null; o.bobber.visible = false; this.rodOff(c); return; }
+    if (!g.world.characters.includes(c) || c.anim.sleeping) { this.endFishing(c); return; }
     F.t += dt;
-    if (F.phase === 'walk') { c.ground = 0.02; if (c.arrived(0.04) || F.t > 20) { F.phase = 'wait'; F.t = 0; o.bobber.visible = true; this.rodOn(c); const wc = { x: o.dockEnd.x + (o.dockEnd.x - o.dockStart.x) * 0.9, y: o.dockEnd.y + (o.dockEnd.y - o.dockStart.y) * 0.9 }; F.bob = wc; const [bx, bz] = this.rel(ISLE_BY.pond, wc.x, wc.y); o.bobber.position.set(bx, 0.08, bz); c.lookAt(wc.x, wc.y, 30); g.audio.sfx('pop', { pitch: 1.4 }); } return; }
+    if (F.phase === 'walk') {
+      const S = F.spot, d = Math.hypot(c.x - S.x, c.y - S.y);
+      c.ground = S.dock && d < 0.2 ? 0.02 : 0;
+      c.busyWith = 'fish';
+      // Only cast once she is really standing at the water: on the dock, or on the pond's shore. Never from another island.
+      if (d < 0.06 && !c.route?.length && walkRegion(c.x, c.y) === 'pond') {
+        F.phase = 'wait'; F.t = 0; o.bobber.visible = true; this.rodOn(c);
+        const [bx, bz] = this.rel(ISLE_BY.pond, F.bob.x, F.bob.y); o.bobber.position.set(bx, 0.08, bz); c.lookAt(F.bob.x, F.bob.y, 30); g.audio.sfx('pop', { pitch: 1.4 });
+        return;
+      }
+      if ((F.retry -= dt) <= 0) { F.retry = 4; if (!c.route?.length && (!c.target || Math.hypot(c.target.x - S.x, c.target.y - S.y) > 0.02 || c.arrived(0.04))) c.moveTo(S.x, S.y, 0.26); }
+      if (F.t > 75) { this.endFishing(c); }   // couldn't get there — give up gently, no fuss
+      return;
+    }
     if (F.phase !== 'walk') { c.anim.sitting = true; c.stop?.(); this.updateLine(c, o.bobber); }
     if (F.phase === 'wait') {
       c.lookAt(F.bob.x, F.bob.y, 1);
@@ -697,8 +737,7 @@ export class Isles {
     if (F.phase === 'catch' && F.t > 3.2) {
       this.say(c, 'pond_fish_release');
       g.particles.burst('ripple', F.bob.x, F.bob.y, 0.05, 6, { color: '#cdeef5' });
-      o.bobber.visible = false; c.ground = 0; this.fishing = null; this.rodOff(c);
-      c.brain?.set?.('idle', 2);
+      this.endFishing(c, false);
     }
   }
   paperBoat(c = null) {

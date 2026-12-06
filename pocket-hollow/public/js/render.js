@@ -314,16 +314,16 @@ export class Renderer {
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(norms, 3));
     geo.setIndex(idx);
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-    this.grassUniforms = { uTime: { value: 0 }, uWind: { value: 0.2 }, uChars: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] } };
+    this.grassUniforms = { uTime: { value: 0 }, uWind: { value: 0.2 }, uChars: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } };
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, this.grassUniforms);
-      sh.vertexShader = 'uniform float uTime; uniform float uWind; uniform vec4 uChars[4];\n' + sh.vertexShader.replace('#include <begin_vertex>', `
+      sh.vertexShader = 'uniform float uTime; uniform float uWind; uniform vec4 uChars[8];\n' + sh.vertexShader.replace('#include <begin_vertex>', `
         vec3 transformed = vec3(position);
         vec4 ip = instanceMatrix[3];
         float hh = position.y * position.y;
         float sway = sin(uTime * 1.7 + ip.x * 0.6 + ip.z * 0.45) * (0.1 + uWind * 0.25) + sin(uTime * 3.1 + ip.z) * 0.03;
         vec2 push = vec2(0.0);
-        for (int i = 0; i < 4; i++) { vec2 d = ip.xz - uChars[i].xy; float dl = length(d); float r = uChars[i].z; if (r > 0.0 && dl < r) push += (d / max(dl, 0.001)) * (r - dl) * 1.8; }
+        for (int i = 0; i < 8; i++) { vec2 d = ip.xz - uChars[i].xy; float dl = length(d); float r = uChars[i].z; if (r > 0.0 && dl < r) push += (d / max(dl, 0.001)) * (r - dl) * 1.8; }
         transformed.x += (sway + push.x) * hh;
         transformed.z += (sway * 0.4 + push.y) * hh;
         transformed.y -= length(push) * hh * 0.3;
@@ -556,7 +556,7 @@ export class Renderer {
 
   setPushers(list) {
     const u = this.grassUniforms.uChars.value;
-    for (let i = 0; i < 4; i++) { const c = list[i]; if (c) u[i].set(c.x * W, c.y * W, 0.9, 0); else u[i].set(0, 0, 0, 0); }
+    for (let i = 0; i < 8; i++) { const c = list[i]; if (c) u[i].set(c.x * W, c.y * W, 0.9, 0); else u[i].set(0, 0, 0, 0); }
   }
   render3D() {
     if (this.hold || this.lost) return;

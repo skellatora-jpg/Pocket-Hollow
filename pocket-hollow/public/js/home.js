@@ -888,7 +888,7 @@ export class Home {
     for (const [c, s] of [...this.heading]) {
       s.t += dt;
       const p = this.seatPos(s.m, s.seat);
-      if (!g.world.characters.includes(c) || s.t > 25 || c.using || (c.brain && !['idle', 'wander'].includes(c.brain.state))) { this.heading.delete(c); continue; }
+      if (!g.world.characters.includes(c) || s.t > 25 || c.using || c.busyWith || (c.brain && !['idle', 'wander'].includes(c.brain.state))) { this.heading.delete(c); continue; }
       if (!c.route?.length && Math.hypot(c.x - p.x, c.y - (p.y + 0.012)) < 0.03) this.sitDown(c, s.m, s.seat);
       else if (!c.target && !c.route?.length) c.moveTo(p.x, p.y + 0.012, 0.22);
     }
@@ -904,7 +904,7 @@ export class Home {
     const seats = this.decorMeshes.filter((m) => m.def.seats && this.freeSeat(m) >= 0); if (!seats.length) return;
     const night = nightness(g.dayT || 0);
     for (const c of g.world.characters) {
-      if (this.sitters.has(c) || this.heading.has(c) || c.using || c.action) continue;
+      if (this.sitters.has(c) || this.heading.has(c) || c.using || c.action || c.busyWith) continue;
       if (walkRegion(c.x, c.y) !== 'home' || (c.stayHomeUntil || 0) < Date.now()) continue;
       const st = c.brain?.state;
       const wantsBed = night > 0.55 || st === 'sleep' || (c.brain?.s?.energy ?? 60) < 30;
@@ -1037,7 +1037,7 @@ export class Home {
     if (on) {
       let first = true;
       for (const c of g.world.characters) {
-        if (c.anim.sleeping || c.using || this.sitters.has(c)) continue;
+        if (c.anim.sleeping || c.using || c.busyWith || this.sitters.has(c)) continue;
         c.stayHomeUntil = Date.now() + 4 * 60 * 1000;
         let x, y;
         if (chance(0.35)) { x = HOUSE.cx + rand(-0.22, 0.22); y = HOUSE.cy + rand(-0.12, 0.1); }
@@ -1047,7 +1047,7 @@ export class Home {
       }
     } else {
       this.stopPlacing();
-      for (const c of g.world.characters) { c.stayHomeUntil = 0; this.release(c); if (walkRegion(c.x, c.y) !== 'main' && !c.anim.sleeping) { const a = rand(TAU), r = Math.sqrt(Math.random()) * 0.5; c.brain?.set('idle', 10); c.moveTo(Math.cos(a) * r, Math.sin(a) * r, 0.27); } }
+      for (const c of g.world.characters) { c.stayHomeUntil = 0; this.release(c); if (walkRegion(c.x, c.y) !== 'main' && !c.anim.sleeping && !c.busyWith) { const a = rand(TAU), r = Math.sqrt(Math.random()) * 0.5; c.brain?.set('idle', 10); c.moveTo(Math.cos(a) * r, Math.sin(a) * r, 0.27); } }
     }
   }
   buildBridgeNow() {
