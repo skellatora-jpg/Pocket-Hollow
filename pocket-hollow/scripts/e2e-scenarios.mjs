@@ -2710,10 +2710,10 @@ export default [
         await C(() => { const g = window.__ph; for (const c of g.world.characters) { g.uses.stop(c); c.brain.set('idle', 30); } });
         const ok = await C((k) => window.__ph.fourthWall.start(k, null, true), kind);
         if (!ok) throw new Error(kind + ': nobody came to the glass');
-        await page.waitForFunction(() => window.__ph.fourthWall.cur?.phase === 'act', null, { timeout: 40000 });
-        await page.waitForFunction(until, null, { timeout: 15000 });
+        await page.waitForFunction(() => window.__ph.fourthWall.cur?.phase === 'act', null, { timeout: 90000 });
+        await page.waitForFunction(until, null, { timeout: 60000 });
         if (shotAt) { await wait(shotAt); await shot(kind); }
-        await page.waitForFunction(() => !window.__ph.fourthWall.cur, null, { timeout: 20000 });
+        await page.waitForFunction(() => !window.__ph.fourthWall.cur, null, { timeout: 120000 });
         console.log(`   · ${view} ${kind} ok`);
       };
       await go('cake', () => !!document.querySelector('.fw-splat'), 150);

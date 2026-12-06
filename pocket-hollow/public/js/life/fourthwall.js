@@ -99,6 +99,7 @@ export class FourthWall {
   scr(c, dz = 0) { const p = this.g.renderer.project(c.x, c.y, (c.z || 0) + c.headHeight + dz); return { x: p.x, y: p.y, s: p.s }; }
   begin(C) {
     const g = this.g, c = C.c;
+    c.brain?.set?.('social', 40);   // fresh time for the moment itself, however long the walk took
     this.d.n++; this.d.seen[C.kind] = (this.d.seen[C.kind] || 0) + 1; this.d.last = C.kind; g.save.markDirty?.();
     switch (C.kind) {
       case 'cake': this.setPose(c, 'raise'); this.say(c, 'fw_cake_hold'); break;
@@ -120,7 +121,7 @@ export class FourthWall {
           S.thrown = true; if (S.item && !S.item.dead) S.item.remove();
           g.audio.sfx('whoosh'); this.flyToScreen(this.scr(c, 0.02), '🍰', () => this.splat());
         }
-        if (t > 4.6 && !S.said) { S.said = true; this.setPose(c, 'listen'); this.say(c, 'fw_cake', { noExtras: true }); remember(c, { what: 'fourth:cake', clause: 'i threw cake at you because i liked it so much, then remembered you have no arms', kind: 'activity', valence: 0.6 }); }
+        if (t > 4.6 && !S.said) { S.said = true; this.setPose(c, 'listen'); if (this.d.seen.cake === 1) g.chat.say(c, 'i like it so much i tried throwing it to you… but i realise you have no arms. sorry.', 'shy'); else this.say(c, 'fw_cake'); remember(c, { what: 'fourth:cake', clause: 'i threw cake at you because i liked it so much, then remembered you have no arms', kind: 'activity', valence: 0.6 }); }
         if (t > 9) this.end();
         break;
       }
@@ -141,6 +142,7 @@ export class FourthWall {
         if (t > 0.6 && !S.fog) { S.fog = true; this.say(c, 'fw_fog'); const p = this.scr(c, -0.02); S.el = this.fog(p.x, p.y); g.audio.sfx('whoosh', { pitch: 0.6, vol: 0.4 }); }
         if (t > 2.2 && !S.draw) { S.draw = true; this.setPose(c, 'knock'); S.el?.classList.add('draw'); }
         if (t > 4.2 && !S.done) { S.done = true; this.setPose(c, 'listen'); this.say(c, 'fw_fog_after'); }
+        if (t > 6.2 && !S.fade) { S.fade = true; S.el?.classList.add('fade'); }
         if (t > 8) this.end();
         break;
       }
@@ -179,6 +181,7 @@ export class FourthWall {
   end() {
     const C = this.cur; this.cur = null; if (!C) return;
     const c = C.c;
+    if (C.st.el) { const e = C.st.el; e.classList.add('fade'); setTimeout(() => e.remove(), 2100); }
     if (c.poseBy === 'fourth') { c.pose = null; c.poseBy = null; }
     if (C.st.item && !C.st.item.dead) { C.st.item.carriedBy = null; C.st.item.carryT = 0; }
     if (c.brain?.state === 'social') c.brain.set('idle', 2);
@@ -202,13 +205,18 @@ export class FourthWall {
   splat(at = { x: innerWidth / 2, y: innerHeight * 0.4 }) {
     const g = this.g; g.audio.sfx('splat');
     const id = 'fw' + Math.floor(Math.random() * 1e6);
-    const blob = [];
-    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2, r = 80 + Math.sin(i * 2.7) * 22 + (i % 3) * 14; blob.push(`${(120 + Math.cos(a) * r).toFixed(1)},${(120 + Math.sin(a) * r * 0.86).toFixed(1)}`); }
-    const drips = [0, 1, 2, 3].map((k) => { const x = 70 + k * 34 + rand(-6, 6), l = rand(30, 70); return `<path d="M${x - 9},${170} Q${x - 9},${170 + l} ${x},${180 + l} Q${x + 9},${170 + l} ${x + 9},${170} Z" fill="#fff1e8"/>`; }).join('');
+    // a soft, lumpy blob: points round a circle, joined by curves through their midpoints
+    const pts = [];
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, r = 82 + Math.sin(i * 2.3 + 1) * 9 + (i % 2) * 8; pts.push([120 + Math.cos(a) * r, 118 + Math.sin(a) * r * 0.88]); }
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], f = (q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+    let d = `M${f(mid(pts[11], pts[0]))}`;
+    for (let i = 0; i < 12; i++) d += ` Q${f(pts[i])} ${f(mid(pts[i], pts[(i + 1) % 12]))}`;
+    d += ' Z';
+    const drips = [0, 1, 2, 3].map((k) => { const x = 72 + k * 32 + rand(-5, 5), y0 = 178 + Math.sin((x - 120) / 60) * -6 - Math.abs(x - 120) * 0.25, l = rand(24, 60); return `<path d="M${x - 10},${y0} Q${x - 10},${y0 + l} ${x},${y0 + 10 + l} Q${x + 10},${y0 + l} ${x + 10},${y0} Z" fill="#fff1e8"/>`; }).join('');
     const sprinkles = Array.from({ length: 16 }, () => { const x = rand(60, 180), y = rand(70, 170), r = rand(0, 180); return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="10" height="3.4" rx="1.7" fill="${pick(['#ff9fb5', '#9fe3c8', '#ffe39b', '#c9b0f0', '#8fcbff'])}" transform="rotate(${r.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }).join('');
     const crumbs = Array.from({ length: 9 }, () => `<circle cx="${rand(30, 210).toFixed(0)}" cy="${rand(30, 210).toFixed(0)}" r="${rand(3, 8).toFixed(1)}" fill="#e8b98a"/>`).join('');
     const svg = `<svg viewBox="0 0 240 260" width="100%" height="100%"><defs><radialGradient id="${id}" cx="45%" cy="40%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#fff1e8"/><stop offset="1" stop-color="#ffd6dc"/></radialGradient></defs>
-      ${crumbs}<polygon points="${blob.join(' ')}" fill="url(#${id})" stroke="#f3c6cf" stroke-width="4" stroke-linejoin="round"/>${drips}
+      ${crumbs}<path d="${d}" fill="url(#${id})" stroke="#f3c6cf" stroke-width="4" stroke-linejoin="round"/>${drips}
       <ellipse cx="120" cy="122" rx="46" ry="34" fill="#f7a8b8"/><ellipse cx="108" cy="112" rx="16" ry="9" fill="#ffd0da"/>
       <circle cx="122" cy="96" r="13" fill="#ff5e7e"/><circle cx="118" cy="92" r="4" fill="#ffc0cc"/>${sprinkles}</svg>`;
     const sz = Math.min(innerWidth, innerHeight) * 0.62;
@@ -234,7 +242,7 @@ export class FourthWall {
     const e = el('div', { class: 'fw-fog' });
     e.innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%"><path class="fw-heart" d="M50 78 C20 58 18 36 32 30 C42 26 48 33 50 38 C52 33 58 26 68 30 C82 36 80 58 50 78 Z" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     e.style.width = sz + 'px'; e.style.height = sz + 'px'; e.style.left = x - sz / 2 + 'px'; e.style.top = y - sz * 0.6 + 'px';
-    this.layer.append(e); setTimeout(() => e.classList.add('fade'), 6500); setTimeout(() => e.remove(), 8500);
+    this.layer.append(e);
     return e;
   }
   /** The paper plane unfolds into a note to you. */
