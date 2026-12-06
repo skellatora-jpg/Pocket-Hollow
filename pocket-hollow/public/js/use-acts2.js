@@ -41,6 +41,7 @@
 //   feeder   birdhouse / feeder: fill it with seeds and a bird comes to live there
 //   dance    skeletons: a spooky-silly dance together (rattle rattle)
 import { lineFor } from './dialogue.js';
+import { KINDS3 } from './use-acts3.js';
 import { remember } from './memory.js';
 import { resolveItem } from './catalogue.js';
 import { walkRegion, clampWalk } from './world.js';
@@ -578,8 +579,9 @@ export function tickAct2(U, st, dt) {
 // ---------------------------------------------------------------- stop
 export function stopAct2(U, st) {
   const { c, it, u } = st, g = U.g;
-  if (!KINDS2.has(u.kind)) return;
+  if (!KINDS2.has(u.kind) && !KINDS3.has(u.kind)) return;
   letGo(st);
+  if (KINDS3.has(u.kind)) { st.c.pose = null; return; }
   releaseGathered(U, st);
   if (it.tilt && !['pet'].includes(u.kind)) it.tilt = 0;
   if (u.kind === 'pet') {

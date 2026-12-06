@@ -18,6 +18,7 @@ import { W } from './render.js';
 import { walkRegion } from './world.js';
 import { rand, pick, chance, clamp, dist } from './util.js';
 import { KINDS2, beginAct2, tickAct2, stopAct2 } from './use-acts2.js';
+import { KINDS3, beginAct3, tickAct3 } from './use-acts3.js';
 
 const TAU = Math.PI * 2;
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];
@@ -98,6 +99,7 @@ function releaseWatchers(U, st, clap) {
 export function beginAct(U, st) {
   const { c, it, u } = st, g = U.g;
   if (KINDS2.has(u.kind)) return beginAct2(U, st);
+  if (KINDS3.has(u.kind)) return beginAct3(U, st);
   switch (u.kind) {
     case 'sleep': {
       // climb in, lie down, tuck in
@@ -160,6 +162,7 @@ export function beginAct(U, st) {
 export function tickAct(U, st, dt) {
   const { c, it, u } = st, g = U.g, P = g.particles;
   if (KINDS2.has(u.kind)) return tickAct2(U, st, dt);
+  if (KINDS3.has(u.kind)) return tickAct3(U, st, dt);
   st.beat -= dt;
   const every = (s) => { if (st.beat <= 0) { st.beat = s; return true; } return false; };
   switch (u.kind) {

@@ -10,10 +10,12 @@ const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, in
 r.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#5b4580');
 scene.add(new THREE.HemisphereLight('#fff1f0', '#6a4a8a', 1.6)); const d = new THREE.DirectionalLight('#fff', 1.6); d.position.set(3, 6, 5); scene.add(d);
-const q = new URLSearchParams(location.search); const page = +(q.get('page') || 0); const per = 60, cols = 12;
-const list = CATALOGUE.slice(page * per, page * per + per);
+const q = new URLSearchParams(location.search); const page = +(q.get('page') || 0); const per = 60; const cols = q.get('cols') ? +q.get('cols') : (q.get('only') || q.get('from')) ? 8 : 12;
+const only = q.get('only') ? q.get('only').split(',') : null, from = q.get('from');
+const list = only ? CATALOGUE.filter((e) => only.includes(e.name)) : from ? CATALOGUE.slice(CATALOGUE.findIndex((e) => e.name === from)).slice(0, +(q.get('n') || 24)) : CATALOGUE.slice(page * per, page * per + per);
+const zoom = only || from ? 0.55 : 1;
 const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 200);
-cam.position.set(0, 9, 26); cam.lookAt(0, -0.5, 0);
+cam.position.set(0, 9 * zoom, 26 * zoom); cam.lookAt(0, -0.5, 0);
 const labels = [];
 list.forEach((e, i) => {
   const m = buildItemModel({ ...e, key: e.name });

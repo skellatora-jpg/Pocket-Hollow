@@ -56,8 +56,8 @@ mochi|🍡|blob|#ffd1dc|T|ef|food|daifuku
 dumpling|🥟|blob|#fff1dc|T|ew|food|dumplings,gyoza
 sushi|🍣|sushi|#ff8a65|T|e|food
 onigiri|🍙|onigiri|#ffffff|S|e|food|rice ball
-noodles|🍜|bowl|#ffe0a0|S|ew|food|ramen,noodle soup,udon
-soup|🥣|bowl|#ffb26b|S|ew|food|stew,broth
+noodles|🍜|noodles|#ffe0a0|S|ew|food|ramen,noodle soup,udon
+soup|🥣|noodles|#ffb26b|S|ew|food|stew,broth
 salad|🥗|bowl|#8bc34a|S|e|food
 pizza|🍕|wedge|#ffc04d|S|ew|food|pizza slice
 burger|🍔|burger|#d9984e|S|ew|food|hamburger,cheeseburger
@@ -80,7 +80,7 @@ candy cane|🍬|candycane|#ff5b6b|S|e|food
 cotton candy|🍭|cloud|#ffb3d9|S|ef|food|candy floss,candyfloss,fairy floss
 cherry pie|🥧|pie|#e0394f|M|ew|food
 berry tart|🥧|pie|#c2185b|S|e|food
-rice|🍚|bowl|#ffffff|S|ew|food|bowl of rice
+rice|🍚|noodles|#ffffff|S|ew|food|bowl of rice
 cinnamon roll|🍥|spiral|#e0a35e|S|ew|food|cinnamon bun
 bagel|🥯|ring|#e0b27a|S|e|food
 peanut|🥜|blob|#d9b38c|T|e|food|peanuts,nut,nuts
@@ -247,12 +247,12 @@ storm cloud|⛈️|cloud|#7a7f96|M|sn|nature|thundercloud,thunder,storm
 volcano|🌋|cone|#8d6e63|L|sw|nature
 tornado|🌪️|cone|#b0b4c0|M|sn|nature|twister,whirlwind
 alarm|🚨|bell|#ff5252|S|ns|tool|siren
-drum|🥁|drum|#ff6b6b|S|tn|instrument|drums,tambourine
-guitar|🎸|guitar|#c98d4e|M|n|instrument|ukulele,uke,lute
+drum|🥁|drum|#ff6b6b|S|tn|instrument|drums,bongo,bongos
+guitar|🎸|guitar|#c98d4e|M|n|instrument|lute
 piano|🎹|piano|#ffffff|L|n|instrument|keyboard,keys
 trumpet|🎺|trumpet|#ffd54f|S|nh|instrument|horn,trombone,bugle
 flute|🪈|stick|#e6e8ff|S|n|instrument|recorder,whistle,pipe
-violin|🎻|guitar|#a1673d|M|n|instrument|fiddle,cello
+violin|🎻|guitar|#a1673d|M|n|instrument|fiddle
 harp|🪕|harp|#ffd54f|M|nh|instrument
 microphone|🎤|mic|#9e9aa8|S|n|instrument|mic
 headphones|🎧|ring|#ff8fae|S||tool|earphones
@@ -332,4 +332,76 @@ sponge|🧽|cube|#ffe066|T|fb|tool
 toothbrush|🪥|stick|#9fe3c8|T||tool
 towel|🧻|blanket|#9fd4f0|S|f|tool|bath towel
 bathtub|🛁|tub|#ffffff|L||furniture|bath,tub
+lettuce|🥬|lettuce|#9fdc7a|S|e|food|lettuces,salad leaves,lettuce head
+cabbage|🥬|lettuce|#b5dc8a|S|e|food|cabbages,kale,bok choy,brussels sprout,brussels sprouts
+spinach|🥬|lettuce|#4f9a4a|S|e|food|chard
+onion|🧅|bulb|#e8b86b|S|e|food|onions,red onion,shallot
+garlic|🧄|bulb|#f4ecd8|T|e|food|garlic bulb,clove of garlic
+cucumber|🥒|cuke|#6fbf5a|S|e|food|cucumbers,gherkin,pickle
+courgette|🥒|cuke|#4f9a3e|S|e|food|zucchini,marrow
+aubergine|🍆|cuke|#7a4ab0|S|e|food|eggplant,aubergines
+pepper|🫑|pepper|#ff5a4a|S|e|food|peppers,bell pepper,capsicum,chilli,chili,chilli pepper
+radish|🌱|root|#ff6b8a|T|e|food|radishes
+beetroot|🌱|root|#a8325a|S|e|food|beet,beets
+turnip|🌱|root|#efe0f5|S|e|food|turnips,swede
+parsnip|🥕|carrot|#f4e2b0|S|e|food|parsnips
+leek|🌱|stalks|#7cc77f|S|e|food|leeks,spring onion,spring onions,scallion
+celery|🌱|stalks|#a8dc7a|S|e|food|celery stick
+herbs|🌿|herbs|#6fbf73|T|e|food|herb,basil,rosemary,thyme,parsley,mint,mint leaf,sage,bunch of herbs
+peas|🫛|cuke|#8bd66b|T|e|food|pea pod,peapod,green beans,beans
+butter|🧈|butter|#ffe58a|S|e|food|butter dish
+sausage|🌭|sausage|#c9714a|S|ew|food|sausages,banger
+bacon|🥓|bacon|#e07a6a|S|ew|food|rashers
+pasta|🍝|noodles|#ffd87a|S|ew|food|spaghetti,macaroni,penne,mac and cheese
+curry|🍛|noodles|#e8a23a|S|ew|food|chilli con carne,risotto
+cereal|🥣|noodles|#ffe7b0|S|e|food|muesli,granola,cornflakes,bowl of cereal
+porridge|🥣|noodles|#f4ead8|S|ew|food|oatmeal,oats,yogurt,yoghurt
+brownie|🟫|bar|#7a4a2e|S|e|food|brownies,fudge,flapjack,traybake,blondie
+crackers|🍘|bar|#e8c070|S|e|food|cracker,crispbread,rice cake,rice cakes
+chewing gum|🍬|candy|#ff9ec7|T|e|food|gum,bubblegum,bubble gum
+dress|👗|dress|#ff9ec7|M|f|clothing|dresses,gown,ballgown,party dress,skirt,tutu
+shirt|👕|shirt|#9fd4f0|M|f|clothing|t-shirt,tshirt,blouse
+jumper|🧶|shirt|#c9b0f0|M|fw|clothing|sweater,cardigan,pullover,knitted jumper,hoodie
+coat|🧥|shirt|#c98d6b|M|fw|clothing|jacket,raincoat,anorak,overcoat
+apron|🧑‍🍳|shirt|#ffb3c7|M|f|clothing|pinafore
+pyjamas|🩳|shirt|#bfe3ff|M|fw|clothing|pajamas,onesie,nightie,nightgown
+shoe|👟|shoe|#ff8a65|S||clothing|shoes,trainers,sneakers,slippers,slipper,sandals,ballet shoes
+wardrobe|🚪|wardrobe|#c98d6b|L||furniture|closet,cupboard,armoire,dresser
+spade|🪏|spade|#ff8a65|M||tool|shovel,garden spade
+trowel|🪏|spade|#9fe3c8|S||tool|garden trowel
+rake|🧹|spade|#ffb347|M||tool|garden rake,hoe,leaf rake
+hammer|🔨|hammer|#ff6b6b|S||tool|mallet
+saw|🪚|saw|#ff8a65|S||tool|handsaw,hand saw
+wrench|🔧|wrench|#9e9aa8|S|h|tool|spanner,screwdriver,toolbox,tool box,pliers
+scissors|✂️|scissors|#ff9ec7|T|h|tool|pair of scissors
+thread|🧵|spool|#ff8fae|T|f|tool|spool,cotton reel,reel of thread,sewing kit
+mop|🧽|mop|#9fd4f0|M||tool|mop and bucket,vacuum,hoover
+feather duster|🪶|mop|#c98d6b|S|f|tool|duster
+easel|🎨|easel|#ff9ec7|L||furniture|art easel,painting easel
+scooter|🛴|scooter|#9fe3c8|M|t|toy|kick scooter
+xylophone|🎼|xylophone|#c98d4e|M|tn|instrument|marimba,glockenspiel
+maracas|🪇|maracas|#ffb347|S|tn|instrument|maraca,shaker,rattle
+triangle|🔺|triangle|#c9ccd8|S|nh|instrument|
+accordion|🪗|accordion|#ff6b6b|M|n|instrument|squeezebox,concertina
+banjo|🪕|guitar|#e8c07a|M|n|instrument|
+saxophone|🎷|bell|#ffd54f|S|nh|instrument|sax,clarinet,oboe
+cello|🎻|guitar|#8a4f2e|L|n|instrument|double bass,viola
+ukulele|🎸|guitar|#f0b070|S|n|instrument|uke
+tambourine|🥁|drum|#ffe39b|S|tn|instrument|
+bracelet|📿|ring|#ffd6e4|T|h|clothing|bangle,wristband,friendship bracelet,anklet
+purse|👛|bag|#ff9ec7|S||clothing|handbag,tote bag,clutch
+squirrel|🐿️|critter|#c98d4e|S|f|animal|squirrels,chipmunk
+aeroplane|✈️|plane|#bfe3ff|S|t|toy|plane,airplane,toy plane,jet
+bush|🌳|tree|#6fbf73|M||nature|shrub,hedge,bushes
+twilight truffle|🍄|truffle|#5a3e6b|T|e|nature|truffle
+nightbloom petal|🌸|petal|#c9b0f0|T|f|nature|petal,petals,rose petal
+dewdrop berry|🫐|berry|#8fd0ff|T|e|food|
+glowcap mushroom|🍄|mushroom|#9fe3c8|S|h|nature|glowcap
+moon moss|🌿|plant|#b5e8c8|T|f|nature|
+starlight fern|🌿|plant|#c9e8a8|S|h|nature|
+fairy puffball|🍄|mushroom|#fff1dc|T|f|nature|puffball
+silver acorn|🌰|acorn|#d8dde8|T|h|nature|
+frying pan|🍳|pan|#4a4458|S||tool|pan,skillet,wok
+flowerpot|🪴|vase|#d98a5a|S||furniture|plant pot,flower pot,pot plant
+hand puppet|🧦|sock|#ff8fae|S|tf|toy|puppet,glove puppet
 `;

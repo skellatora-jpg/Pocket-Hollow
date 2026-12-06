@@ -524,4 +524,208 @@ use_skeleton: { min: 6, lines: `
 |(happy)a spooky dance party!
 |(joy)clickety clack! clickety clack!
 `},
+use_dig: { min: 6, lines: `
+|(thinking)right. digging. how hard can it be?
+|(happy)dig, dig, dig, little hole!
+|(curious)i wonder what's under the hollow. more hollow?
+|(playful)if i dig far enough do i come out the bottom of the island?
+|(content)the soil smells like rain.
+|(thinking)every good treasure starts as a hole.
+|(happy)scoop and toss! scoop and toss!
+|(curious)there's something down here. i can feel it in my boots.
+`},
+use_dig_find: { min: 6, lines: `
+|(surprised)ooh! a {itemName}! the ground was keeping it for me.
+|(joy)i dug up a {itemName}! look look look!
+|(happy)a {itemName}. buried treasure, sort of.
+|(curious)how did a {itemName} get all the way down there?
+|(joy)found one! a muddy little {itemName}.
+|(playful)the hole gave me a {itemName}. fair trade.
+|(happy)hello, {itemName}. you can come out now.
+`},
+use_dig_shard: { min: 6, lines: `
+|(joy)a star shard was sleeping in the soil!
+|(surprised)something sparkly! it's a shard!
+|(happy)the island was hiding a little star. i found it.
+|(joy)shiny shiny! dug up a shard for you!
+|(content)see? digging is magic, really.
+|(playful)i'm a treasure witch now.
+`},
+use_dig_nothing: { min: 6, lines: `
+|(sleepy)just dirt. very nice dirt, though.
+|(thinking)hmm. a hole. a good hole. nothing in it.
+|(content)no treasure, but my arms feel strong.
+|(shy)i'll fill it back in so nobody trips.
+|(playful)i found... more ground.
+|(happy)a worm waved at me. that counts.
+`},
+use_rake: { min: 6, lines: `
+|(content)swish, swish. leaves into a heap.
+|(happy)a leaf pile! for jumping in later!
+|(thinking)every leaf to its proper place.
+|(joy)crunchy ones and soft ones, all together now.
+|(content)raking is like brushing the island's hair.
+|(playful)i'm making a leaf mountain.
+`},
+use_tinker: { min: 6, lines: `
+|(thinking)tap tap tap. making something!
+|(happy)measure twice, hammer once. or the other way.
+|(thinking)this bit goes... here. probably.
+|(content)i like the sound it makes. tink, tink.
+|(curious)what am i building? i'll know when it's done.
+|(playful)stand back. genius at work.
+|(thinking)nearly... nearly...
+|(happy)a little wood, a little hope.
+`},
+use_tinker_ouch: { min: 6, lines: `
+|(sad)ow! my thumb!
+|(surprised)eep! missed the nail, found my finger.
+|(shy)that didn't happen. nobody saw that.
+|(sad)owie. i'm okay. it's a small owie.
+|(playful)hammer one, me zero.
+|(thinking)ouch. back to work, though.
+`},
+use_tinker_made: { min: 6, lines: `
+|(joy)i made a {itemName}! with my own hands!
+|(proud)ta-da! one {itemName}, slightly wonky, very loved.
+|(happy)look! a {itemName}! it's even mostly straight.
+|(joy)it's finished! a {itemName} for the hollow!
+|(proud)i'm basically a carpenter now. a {itemName} carpenter.
+|(happy)made a {itemName}. you can use it, if you like.
+`},
+use_tinker_practice: { min: 6, lines: `
+|(thinking)hmm. not quite a thing yet. more practice.
+|(content)i didn't make anything, but i made it better.
+|(shy)it's... a lump. a practice lump.
+|(thinking)next time it'll be something real.
+|(happy)getting the hang of it!
+|(thinking)a few more goes and i'll build something proper.
+`},
+use_snip: { min: 6, lines: `
+|(content)snip, snip, snip.
+|(thinking)careful... careful... round the corner.
+|(happy)paper is so brave. it lets me cut it.
+|(curious)what if i fold it first? ooh.
+|(playful)snippity snip!
+|(thinking)a little cut here, a little one there.
+`},
+use_sew: { min: 6, lines: `
+|(content)in and out, in and out.
+|(thinking)tiny stitches. tiny, tiny stitches.
+|(happy)sewing is like drawing with thread.
+|(thinking)this colour, or that colour? both.
+|(shy)don't watch, i'm not very good yet.
+|(content)a quiet job for a quiet minute.
+`},
+use_craft_made: { min: 6, lines: `
+|(joy)i made a {itemName}!
+|(happy)look! a {itemName}, just for the hollow.
+|(proud)one handmade {itemName}, coming up.
+|(joy)it's a {itemName}! i didn't even know it would be.
+|(love)i made you a {itemName}. well, us. the hollow.
+|(happy)crafted with care. a {itemName}!
+`},
+use_mop: { min: 6, lines: `
+|(thinking)tidy time!
+|(content)swish and swoosh. clean floors make happy feet.
+|(happy)bubbles everywhere!
+|(thinking)where does all this dust come from? the sky?
+|(playful)i'm a mop witch. fear my sparkle.
+|(sleepy)tidying is nice. tidying is... a lot.
+|(content)everything in its place.
+`},
+use_mop_done: { min: 6, lines: `
+|(proud)all neat! i put the stray things in a pile.
+|(happy)sparkly clean. well, cleaner.
+|(content)there. now it looks like somebody loves it here.
+|(joy)tidy hollow, happy hollow!
+|(sleepy)done. i need a little sit down.
+|(proud)look how shiny!
+`},
+use_dressup: { min: 6, lines: `
+|(happy)how do i look?
+|(joy)ooh, it's my colour!
+|(playful)twirl test!
+|(shy)is it too much? it's a little bit much.
+|(curious)does it suit me? be honest.
+|(joy)i feel fancy!
+|(love)i'm keeping this forever. or for an afternoon.
+|(happy)a {itemName}! for me? for the moment, yes.
+`},
+use_dressup_friend: { min: 6, lines: `
+|(joy)you look lovely!
+|(happy)ooh, that's very you.
+|(playful)fancy! are we going somewhere?
+|(love)so pretty! spin again!
+|(curious)can i try it after?
+|(happy)it suits you better than the sky suits the moon.
+|(playful)very dashing. ten out of ten.
+`},
+potion_brew_start: { min: 6, lines: `
+|(happy)right! into the cauldron you go, little {itemName}.
+|(thinking)a pinch of this… a splash of that…
+|(playful)bubble bubble, no trouble. probably.
+|(curious)i wonder what this one does.
+|(happy)potion time!
+|(thinking)stir clockwise. or was it the other way?
+|(playful)stand back, i'm doing science. witch science.
+`},
+potion_brew_done: { min: 6, lines: `
+|(joy)it worked! {itemName}! into my bag it goes.
+|(proud)one bottle of {itemName}. perfect colour, too.
+|(playful)hehe. {itemName}. i know exactly who this is for.
+|(happy)done! {itemName}, still warm.
+|(proud)another potion for the collection!
+|(playful)ooh, this {itemName} is going to be fun.
+`},
+potion_brew_mystery: { min: 6, lines: `
+|(surprised)hm. it's a funny colour. i'll call it a mystery.
+|(curious)what did i just make?
+|(playful)nobody knows what this does. not even me. perfect.
+|(thinking)i think it's a potion. it's definitely wet.
+|(shy)it went a bit muddy. it's fine. it's probably fine.
+|(curious)a new recipe! or a soup. we'll see.
+`},
+potion_drink: { min: 6, lines: `
+|(playful)bottoms up!
+|(curious)let's see what this does…
+|(happy)gulp!
+|(thinking)tastes like… purple?
+|(playful)here goes nothing!
+|(joy)for science!
+`},
+potion_prank: { min: 6, lines: `
+|(playful)hey {otherCharacter}! catch!
+|(playful)sorry, {otherCharacter}! not sorry!
+|(playful)hehe. this one's for you, {otherCharacter}.
+|(joy)surprise, {otherCharacter}!
+|(playful){otherCharacter}, hold still a moment…
+|(playful)ready, {otherCharacter}? no? too late!
+|(playful)a little present, {otherCharacter}! splash!
+`},
+potion_victim: { min: 6, lines: `
+|(surprised){otherCharacter}! what did you do?!
+|(grumpy){otherCharacter}! oh, you're going to get it.
+|(surprised)whaaat? {otherCharacter}!!
+|(playful)okay, {otherCharacter}. that was a good one.
+|(shy)why does everyone always do this to me…
+|(joy)hahaha! again! do it again!
+|(surprised)i feel… different. {otherCharacter}?!
+`},
+potion_unfrog: { min: 6, lines: `
+|(surprised)ribb— oh! i'm me again!
+|(happy)back to normal. i kind of miss the hopping.
+|(playful)being a frog was fun, honestly.
+|(shy)nobody saw that. ribbit. i mean, hello.
+|(happy)phew. my hat came back.
+|(curious)do i still smell like pond?
+`},
+potion_forage: { min: 6, lines: `
+|(happy)ooh, ripe {itemName}! i'll take these.
+|(joy)the bush gave me some {itemName}!
+|(content)picked some {itemName} for the pantry.
+|(curious){itemName}… perfect for a potion.
+|(happy)a handful of {itemName}. thank you, little bush.
+|(playful){itemName}! someone's getting pranked later.
+`},
 }};

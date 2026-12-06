@@ -2747,7 +2747,7 @@ export default [
         ['puddle', 'stomp'], ['blocks', 'kneel'], ['puzzle', 'kneel'], ['toy train', 'kneel'], ['robot', null], ['dice', 'kneel'], ['slinky', 'hug'],
         ['game controller', 'gamepad'], ['computer', 'keys'], ['television', 'chair'], ['phone', 'phone'], ['teacup', 'sip'], ['table', 'chair'], ['bookshelf', 'reach'],
         ['door', 'knock'], ['window', 'chair'], ['clock', 'gaze'], ['sock', 'puppet'], ['bathtub', 'bath'], ['toothbrush', 'scrub'], ['towel', 'scrub'],
-        ['compass', 'hug'], ['trophy', 'raise'], ['flag', 'wave'], ['signpost', 'gaze'], ['mailbox', 'reach'], ['snowman', 'pat'], ['skeleton', null], ['mittens', null], ['hourglass', 'admire'],
+        ['compass', 'hug'], ['trophy', 'raise'], ['spade', 'dig'], ['rake', 'dig'], ['hammer', 'hammer'], ['saw', 'saw'], ['scissors', 'kneel'], ['thread', 'kneel'], ['mop', 'dig'], ['dress', 'twirl'], ['jumper', 'twirl'], ['wardrobe', null], ['frying pan', null], ['xylophone', null], ['flag', 'wave'], ['signpost', 'gaze'], ['mailbox', 'reach'], ['snowman', 'pat'], ['skeleton', null], ['mittens', null], ['hourglass', 'admire'],
       ];
       const kinds = {};
       for (const [name, poseKind] of CASES) {

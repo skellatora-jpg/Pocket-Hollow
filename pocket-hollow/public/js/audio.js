@@ -251,6 +251,11 @@ export class AudioEngine {
       case 'beep': this.tone({ f: 880 * p, dur: 0.07, vol: 0.05, type: 'square' }); this.tone({ f: 1320 * p, dur: 0.07, vol: 0.04, type: 'square', when: 0.09 }); break;
       case 'choo': this.tone({ f: 520, f2: 500, dur: 0.35, vol: 0.06, type: 'triangle' }); this.tone({ f: 660, f2: 640, dur: 0.35, vol: 0.05, type: 'triangle' }); this.noise({ dur: 0.3, vol: 0.04, freq: 1800, when: 0.4 }); break;
       case 'launch': this.noise({ dur: 0.9, vol: 0.08, freq: 900, f2: 3000 }); this.tone({ f: 200, f2: 900, dur: 0.8, vol: 0.05, type: 'triangle' }); break;
+      case 'thud': this.tone({ f: 140, f2: 50, dur: 0.22, vol: 0.2, type: 'sine' }); this.noise({ dur: 0.12, vol: 0.1, freq: 400, type: 'lowpass' }); break;
+      case 'dig': this.noise({ dur: 0.16, vol: 0.12 * (opt.vol ?? 1), freq: 700 * p, q: 0.6, type: 'lowpass' }); this.tone({ f: 110 * p, f2: 70, dur: 0.1, vol: 0.08, type: 'triangle' }); break;
+      case 'saw': this.noise({ dur: 0.18, vol: 0.08 * (opt.vol ?? 1), freq: 2400 * p, f2: 1500 * p, q: 3 }); break;
+      case 'clink': this.tone({ f: 1800 * p, f2: 1500 * p, dur: 0.06, vol: 0.07 * (opt.vol ?? 1), type: 'triangle' }); this.bell(2600 * p, 0, 0.03, 0.35); this.noise({ dur: 0.03, vol: 0.05, freq: 3000 }); break;
+      case 'snip': this.noise({ dur: 0.04, vol: 0.07 * (opt.vol ?? 1), freq: 5200 * p, q: 2 }); this.tone({ f: 2400 * p, f2: 1800 * p, dur: 0.03, vol: 0.03, type: 'square' }); break;
       case 'knock': for (let i = 0; i < 3; i++) this.tone({ f: 180, f2: 120, dur: 0.06, vol: 0.12, type: 'triangle', when: i * 0.16 }); break;
       case 'sip': this.noise({ dur: 0.25, vol: 0.04, freq: 1500, q: 3 }); break;
       case 'dice': for (let i = 0; i < 4; i++) this.tone({ f: rand(900, 1400), dur: 0.03, vol: 0.05, type: 'triangle', when: i * rand(0.05, 0.09) }); break;

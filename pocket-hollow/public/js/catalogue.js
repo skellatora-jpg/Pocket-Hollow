@@ -100,6 +100,25 @@ export function matchCatalogue(noun) {
 
 // ---------- offline heuristics ----------
 const KW = [
+  [/lettuce|cabbage|kale|spinach|chard|sprout|greens/, { edible: true, category: 'food', emoji: '🥬', shape: 'lettuce' }],
+  [/onion|garlic|shallot/, { edible: true, category: 'food', emoji: '🧅', shape: 'bulb' }],
+  [/cucumber|courgette|zucchini|aubergine|eggplant|marrow|gourd|pod/, { edible: true, category: 'food', emoji: '🥒', shape: 'cuke' }],
+  [/radish|beet|turnip|swede|yam|root/, { edible: true, category: 'food', emoji: '🌱', shape: 'root' }],
+  [/pepper|chilli|chili|capsicum/, { edible: true, category: 'food', emoji: '🫑', shape: 'pepper' }],
+  [/herb|basil|thyme|rosemary|parsley|sage|mint|dill|chive/, { edible: true, category: 'food', emoji: '🌿', shape: 'herbs' }],
+  [/pasta|spaghetti|noodle|ramen|curry|porridge|cereal|yogh?urt|risotto|stew|soup|broth/, { edible: true, category: 'food', emoji: '🍲', shape: 'noodles' }],
+  [/brownie|fudge|flapjack|cracker|bar\b/, { edible: true, category: 'food', emoji: '🍫', shape: 'bar' }],
+  [/dress|skirt|gown|tutu/, { soft: true, category: 'clothing', emoji: '👗', shape: 'dress' }],
+  [/shirt|jumper|sweater|cardigan|hoodie|coat|jacket|apron|pyjama|pajama|onesie|robe|vest|blouse|overalls/, { soft: true, category: 'clothing', emoji: '👕', shape: 'shirt' }],
+  [/shoe|slipper|sandal|trainer|sneaker/, { category: 'clothing', emoji: '👟', shape: 'shoe' }],
+  [/spade|shovel|trowel|rake|hoe\b/, { category: 'tool', emoji: '🪏', shape: 'spade' }],
+  [/hammer|mallet/, { category: 'tool', emoji: '🔨', shape: 'hammer' }],
+  [/\bsaw\b/, { category: 'tool', emoji: '🪚', shape: 'saw' }],
+  [/wrench|spanner|screwdriver|pliers|tool/, { category: 'tool', emoji: '🔧', shape: 'wrench' }],
+  [/scissor/, { category: 'tool', emoji: '✂️', shape: 'scissors' }],
+  [/thread|spool|yarn|wool|ribbon reel/, { soft: true, category: 'tool', emoji: '🧵', shape: 'spool' }],
+  [/mop|duster|vacuum|hoover/, { category: 'tool', emoji: '🧽', shape: 'mop' }],
+  [/wardrobe|closet|cupboard|cabinet|dresser/, { category: 'furniture', emoji: '🚪', shape: 'wardrobe' }],
   [/cake|pie|bread|cookie|biscuit|candy|sweet|soup|stew|fruit|berry|jam|snack|meal|sandwich|toast|treat|chocolate|cream|tea|juice|milk|sugar|honey|pastry|muffin|bun|roll|noodle|rice|salad|cheese|egg|nut|seed|fudge|toffee|caramel|crumble|scone|brownie|tart|pudding|sorbet|syrup|smoothie|bean|pea|veg/, { edible: true, category: 'food', emoji: '🍽️', shape: 'blob' }],
   [/toy|ball|game|plush|doll|puppet|kite|top|whistle|block|puzzle|rattle|balloon|bubble|yoyo|marble|car|train|boat|robot|figure/, { toy: true, category: 'toy', emoji: '🧸', shape: 'ball' }],
   [/ghost|monster|spider|skeleton|skull|zombie|vampire|witch's|creepy|spooky|scary|haunted|bat|snake|shark|wolf|goblin|troll|demon|beast|dark|shadow|storm|thunder|nightmare|mummy|werewolf/, { scary: true, category: 'spooky', emoji: '👻', shape: 'ghost' }],
@@ -128,7 +147,7 @@ export function heuristicTags(name) {
   for (const w of n.split(' ')) if (COLOURS[w]) { hex = COLOURS[w]; break; }
   if (/\b(big|large|huge|giant|tall)\b/.test(n)) tags.size = 'large';
   if (/\b(tiny|little|mini|small|wee)\b/.test(n)) tags.size = 'tiny';
-  return { name: n, emoji: emoji === '❓' ? '🎁' : emoji, shape: shape || 'emoji', hex: hex || pastelFor(n), tags, source: 'guess' };
+  return { name: n, emoji: emoji === '❓' ? '✨' : emoji, shape: shape || 'emoji', hex: hex || pastelFor(n), tags, source: 'guess' };
 }
 function pastelFor(s) {
   let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -138,10 +157,17 @@ function pastelFor(s) {
 
 // ---------- AI tagging cache ----------
 let cache = null;
-function getCache() { if (!cache) cache = kv.getJSON(CACHE_KEY, {}) || {}; return cache; }
+function getCache() {
+  if (!cache) {
+    cache = kv.getJSON(CACHE_KEY, {}) || {};
+    // v2: the catalogue and the guesser learned many more things, so forget old guesses (AI tags stay)
+    if (cache.__v !== 2) { for (const k of Object.keys(cache)) if (cache[k]?.source === 'guess' || cache[k]?.source === 'partial') delete cache[k]; cache.__v = 2; try { kv.setJSON(CACHE_KEY, cache); } catch { /* */ } }
+  }
+  return cache;
+}
 function putCache(key, spec) {
   const c = getCache(); c[key] = spec;
-  const keys = Object.keys(c); if (keys.length > 400) delete c[keys[0]];   // keep it small
+  const keys = Object.keys(c).filter((k) => k !== '__v'); if (keys.length > 400) delete c[keys[0]];   // keep it small
   kv.setJSON(CACHE_KEY, c);
 }
 const SHAPE_FOR_CATEGORY = { food: 'blob', toy: 'ball', animal: 'critter', plant: 'plant', nature: 'rock', magic: 'crystal', treasure: 'crystal', furniture: 'cube', clothing: 'cushion', instrument: 'bell', building: 'house', spooky: 'ghost' };

@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { toon, outline, canvasTex } from './render.js';
 import { lighten, darken, TAU } from './util.js';
+import { MORE, MORE_ALIAS } from './spawn-art2.js';
 
 const OL = 0.03;
 const geoCache = new Map();
@@ -274,6 +275,7 @@ const ALIAS = {
   lighthouse: 'castle', windmill: 'house', mailbox: 'box', sign: 'frame', flag: 'kite', well: 'bucket', fountain: 'bowl', nest: 'basket', log: 'stick',
   trophy: 'cup', mushroom: 'mushroom', icecream: 'icecream', boot: 'sock', gingerbread: 'gingerbread',
 };
+Object.assign(B, MORE); Object.assign(ALIAS, MORE_ALIAS);
 export const BASE_SHAPES = Object.keys(B).filter((k) => B[k]);
 
 const spriteCache = new Map();

@@ -332,6 +332,38 @@ export function applyPose(M, c, dt) {
       head(-0.45, 0.1, null);
       break;
     }
+    case 'dig': {
+      // spade / shovel: push in with a lean, lever back, toss over the shoulder
+      const ph = (t * 1.3) % 1, push = ph < 0.45 ? ph / 0.45 : 1 - (ph - 0.45) / 0.55;
+      L(M.body.rotation, 'x', 0.12 + push * 0.22); legs(-0.15 - push * 0.2, 0.3 + push * 0.4); M.body.position.y -= push * 0.05 * s * K;
+      arm(1, 0.12, -0.7 - push * 0.35, -0.6); arm(0, 0.18, -0.5 - push * 0.3, -0.9);
+      head(0.25, null, null);
+      break;
+    }
+    case 'hammer': {
+      // kneeling, tap-tap with the right hand, the left steadies the work
+      const w = Math.pow(Math.max(0, Math.sin(t * 7)), 0.6);
+      legs(-0.35, 2.1); L(M.body.rotation, 'x', 0.15); M.body.position.y -= 0.3 * s * K;
+      arm(1, 0.15, -0.4 - w * 1.1, -0.6 - w * 0.5); arm(0, 0.2, -0.9, -0.4);
+      head(0.28, null, null);
+      break;
+    }
+    case 'saw': {
+      // one hand pushes the saw back and forth, the other holds the log
+      const w = Math.sin(t * 9);
+      legs(-0.35, 2.1); L(M.body.rotation, 'x', 0.15 + w * 0.04); M.body.position.y -= 0.3 * s * K;
+      arm(1, 0.1, -1.0 + w * 0.3, -0.5 - w * 0.4); arm(0, 0.35, -0.7, -0.5);
+      head(0.3, null, w * 0.03);
+      break;
+    }
+    case 'twirl': {
+      // holding an outfit against herself, swaying side to side, then a little twirl
+      const w = Math.sin(t * 3);
+      arm(0, 0.35, -0.9, -1.4); arm(1, 0.35, -0.9, -1.4);
+      L(M.body.rotation, 'z', w * 0.08); head(0.1, w * 0.2, -w * 0.12);
+      L(M.body.rotation, 'y', Math.max(0, Math.sin(t * 0.9) - 0.8) * 9);
+      break;
+    }
     case 'scrub': {
       const at = p.at || 'body', w = Math.sin(t * 11);
       if (at === 'head') { arm(0, 2.3 + w * 0.15, -0.6, -1.6); arm(1, 2.3 - w * 0.15, -0.6, -1.6); head(0.2, null, w * 0.08); }
