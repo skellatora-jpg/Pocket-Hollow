@@ -252,7 +252,7 @@ export class Hobbies {
   // ---------- objects ----------
   placed(ids) { return (this.g.home?.decorMeshes || []).filter((m) => ids.includes(m.rec.id)); }
   reachable(m) { const r = walkRegion(m.rec.x, m.rec.y); return r === 'main' || r === 'home' || this.g.isles?.isWalkable?.(r); }
-  free() { const g = this.g; return g.world.characters.filter((c) => !c.anim.sleeping && !c.using && !c.action && !this.busy.has(c) && !g.home?.sitters?.has(c) && !g.magic?.casting?.has(c.id) && !(g.games?.busy?.(c)) && !g.isles?.sliding?.has(c) && g.isles?.fishing?.c !== c); }
+  free() { const g = this.g; return g.world.characters.filter((c) => !c.anim.sleeping && !c.busyWith && !c.using && !c.action && !this.busy.has(c) && !g.home?.sitters?.has(c) && !g.magic?.casting?.has(c.id) && !(g.games?.busy?.(c)) && !g.isles?.sliding?.has(c) && g.isles?.fishing?.c !== c); }
   windy() { const w = this.g.weather; if (w === 'leaves' || w === 'petals') return true; if (w === 'rain' || w === 'snow') return false; const day = new Date().toISOString().slice(0, 10); return hashStr(day) % 10 < 4; }
   say(c, pool, extra = {}) { const g = this.g; if (!c || c.anim.sleeping || g.speech.sayingFor(c)) return; try { const l = lineFor(c, pool, { ...g.chat.env(c), noExtras: true, ...extra }); if (l?.text) g.chat.say(c, l.text, l.emotion); } catch (e) { console.warn('hobby line', e); } }
 

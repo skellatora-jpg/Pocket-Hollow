@@ -768,6 +768,13 @@ class Game {
       try { this.potions?.update(dt); } catch (e) { console.warn('potions', e); }
       try { this.bigTree?.update(dt); } catch (e) { console.warn('tree', e); }
       try { this.fourthWall?.update(dt); } catch (e) { console.warn('fourth wall', e); }
+      // never leave a friend stuck "busy": drop any tag whose owner isn't running it any more
+      if ((this.busySweepT = (this.busySweepT || 0) - dt) <= 0) {
+        this.busySweepT = 2;
+        const own = { errand: (c) => this.potions?.errand?.c === c, brew: (c) => this.potions?.brewing?.c === c, fourth: (c) => this.fourthWall?.cur?.c === c, tree: (c) => this.bigTree?.sitter?.c === c,
+          duel: (c) => !!this.arena?.duel, summon: (c) => !!this.summon?.S, battle: (c) => !!this.battle?.B && !this.battle.B.ended };
+        for (const c of this.world.characters) if (c.busyWith && !(own[c.busyWith]?.(c))) c.busyWith = null;
+      }
       try { this.battle?.update(dt); } catch (e) { console.warn('battle', e); }
       try { this.market?.update(dt); } catch (e) { console.warn('market', e); }
       try { this.growth?.update(dt); } catch (e) { console.warn('growth', e); }

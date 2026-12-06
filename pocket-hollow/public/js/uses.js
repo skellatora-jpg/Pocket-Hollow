@@ -392,7 +392,7 @@ export class Uses {
     this.checkT -= dt;
     if (this.checkT > 0) return;
     this.checkT = rand(4, 8);
-    const free = g.world.characters.filter((c) => !c.using && !c.anim.sleeping && !c.action && ['idle', 'wander'].includes(c.brain?.state) && (c.data.lastUse || 0) < Date.now() - 15000);
+    const free = g.world.characters.filter((c) => !c.using && !c.busyWith && !c.anim.sleeping && !c.action && ['idle', 'wander'].includes(c.brain?.state) && (c.data.lastUse || 0) < Date.now() - 15000);
     const c = pick(free); if (!c) return;
     const it = this.nearestUsable(c, 0.55);
     if (!it) return;

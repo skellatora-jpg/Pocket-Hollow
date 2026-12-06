@@ -78,11 +78,11 @@ export class BigTree {
     if (c) g.after(0.6, () => { c.lookAt?.(BIG_TREE.x, BIG_TREE.y, 3); this.say(c, 'tree_shake'); });
     return true;
   }
-  free() { const g = this.g; return g.world.characters.filter((c) => c.model?.humanoid && !c.anim.sleeping && !c.using && !c.action && !c.pose && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !(g.home?.sitters?.has(c)) && c.brain?.state !== 'social' && Math.hypot(c.x, c.y) < 1.2); }
+  free() { const g = this.g; return g.world.characters.filter((c) => c.model?.humanoid && !c.busyWith && !c.anim.sleeping && !c.using && !c.action && !c.pose && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !(g.home?.sitters?.has(c)) && c.brain?.state !== 'social' && Math.hypot(c.x, c.y) < 1.2); }
   /** A friend wanders over and sits in the shade a while: daydreaming, or reading if she has a book. */
   sitUnder(c) {
     const g = this.g, sp = shade(Math.floor(rand(0, 3)));
-    this.sitter = { c, t: 0, dur: rand(18, 32), at: false, sp };
+    this.sitter = { c, t: 0, dur: rand(18, 32), at: false, sp }; c.busyWith = 'tree';
     c.brain?.set?.('social', 60); c.moveTo(sp.x, sp.y, 0.14);
   }
   update(dt) {
@@ -114,7 +114,7 @@ export class BigTree {
   }
   endSit() {
     const S = this.sitter; this.sitter = null; if (!S) return;
-    const c = S.c; if (c.poseBy === 'tree') { c.pose = null; c.poseBy = null; } c.anim.sitting = false;
+    const c = S.c; if (c.busyWith === 'tree') c.busyWith = null; if (c.poseBy === 'tree') { c.pose = null; c.poseBy = null; } c.anim.sitting = false;
     if (c.brain?.state === 'social') c.brain.set('idle', 2);
   }
 }

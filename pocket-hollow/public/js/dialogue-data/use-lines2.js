@@ -856,6 +856,29 @@ fw_bonk: { min: 5, lines: `
 |(thinking)note to self: the world has an edge. and it's hard.
 |(surprised)ouchie. why is the air so solid here.
 `},
+errand_forage: { min: 5, lines: `
+|(happy)i'm off to the grove. the bushes should be ripe by now.
+|(curious)i wonder what's grown back in the grove…
+|(playful)forage time! back soon with pockets full.
+|(content)a little walk to the mushroom grove, i think.
+|(excited)berries! i can feel it. the grove is calling.
+|(thinking)we're low on ingredients. i'll go and look.
+`},
+errand_store: { min: 5, lines: `
+|(content){itemName} goes in the chest. safe and sound.
+|(happy)tidied the {itemName} away for later.
+|(proud)pantry's getting nice and full.
+|(thinking)can't leave {itemName} lying about. in you go.
+|(content)there. a place for everything.
+|(playful)the chest says thank you for the {itemName}.
+`},
+errand_snack: { min: 5, lines: `
+|(happy)my tummy says it's pantry time.
+|(happy)i saved some {itemName} for exactly this moment.
+|(playful)just a little snack. a small one. a medium one.
+|(content)time for a bite of {itemName}.
+|(sleepy)snack first, then a nap. that's the plan.
+`},
 potion_forage: { min: 6, lines: `
 |(happy)ooh, ripe {itemName}! i'll take these.
 |(joy)the bush gave me some {itemName}!

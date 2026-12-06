@@ -22,7 +22,7 @@ export class FourthWall {
   constructor(game) {
     this.g = game; game.fourthWall = this;
     const D = game.save.data; D.fourth ||= { n: 0, seen: {} }; this.d = D.fourth;
-    this.t = 0; this.nextT = rand(200, 320); this.cur = null;
+    this.t = 0; this.nextT = this.d.n ? rand(900, 1500) : rand(720, 1080); this.cur = null;   // rare: the first one after 12+ minutes, then every 20-40 minutes
     this.layer = el('div', { class: 'fw-layer', 'aria-hidden': 'true' }); document.body.append(this.layer);
     const prev = game.onCommand;
     game.onCommand = (cmd, arg = '') => {
@@ -39,7 +39,7 @@ export class FourthWall {
   say(c, pool, extra = {}) { const g = this.g; if (!c) return null; try { const l = lineFor(c, pool, { ...g.chat.env(c), noExtras: true, ...extra }); if (l?.text) { g.chat.say(c, l.text, l.emotion); return l; } } catch (e) { console.warn('fourth wall line', e); } return null; }
   free() {
     const g = this.g;
-    return g.world.characters.filter((c) => c.model?.humanoid && !c.anim.sleeping && !c.using && !c.action && !c.pose && !c.carrying && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !(g.home?.sitters?.has(c)) && !inHouse(c.x, c.y) && c.brain?.state !== 'social' && !g.potions?.frogs?.has?.(c.id));
+    return g.world.characters.filter((c) => c.model?.humanoid && !c.busyWith && !c.anim.sleeping && !c.using && !c.action && !c.pose && !c.carrying && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !(g.home?.sitters?.has(c)) && !inHouse(c.x, c.y) && c.brain?.state !== 'social' && !g.potions?.frogs?.has?.(c.id));
   }
   canRun() {
     const g = this.g;
@@ -68,7 +68,7 @@ export class FourthWall {
     try { g.uses?.stop?.(c); } catch { /* */ }
     c.brain?.set?.('social', 40);
     c.moveTo(spot.x, spot.y, 0.18);
-    this.cur = { kind, c, spot, phase: 'walk', t: 0, st: {} };
+    this.cur = { kind, c, spot, phase: 'walk', t: 0, st: {} }; c.busyWith = 'fourth';
     if (kind === 'cake') {
       resolveItem('cake').then((r) => { if (r?.status === 'ok' && this.cur?.kind === 'cake') { const [it] = g.items.spawn(r.spec, 1, { x: c.x + 0.03, y: c.y }); if (it) { it.carry(c, 60); this.cur.st.item = it; } } }).catch(() => {});
     }
@@ -80,7 +80,7 @@ export class FourthWall {
     if (!C) {
       if (!this.on || g.scene !== 'game') return;
       if ((this.nextT -= dt) > 0) return;
-      this.nextT = (g.settings?.calm ? rand(520, 900) : rand(300, 560));
+      this.nextT = (g.settings?.calm ? rand(2100, 3600) : rand(1200, 2400));
       if (this.canRun() && g.world.characters.length) this.start();
       return;
     }
@@ -180,7 +180,7 @@ export class FourthWall {
   }
   end() {
     const C = this.cur; this.cur = null; if (!C) return;
-    const c = C.c;
+    const c = C.c; if (c.busyWith === 'fourth') c.busyWith = null;
     if (C.st.el) { const e = C.st.el; e.classList.add('fade'); setTimeout(() => e.remove(), 2100); }
     if (c.poseBy === 'fourth') { c.pose = null; c.poseBy = null; }
     if (C.st.item && !C.st.item.dead) { C.st.item.carriedBy = null; C.st.item.carryT = 0; }

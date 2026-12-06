@@ -526,7 +526,7 @@ export class Isles {
     try { const l = lineFor(c, pool, { ...g.chat.env(c), noExtras: true, ...extra }); if (l?.text) { g.chat.say(c, l.text, l.emotion); return l; } } catch (e) { console.warn('isle line', e); }
     return null;
   }
-  free() { return this.g.world.characters.filter((c) => !c.anim.sleeping && !c.using && !c.action && !this.g.games?.busy?.(c) && !this.g.magic?.casting?.has(c.id) && !(this.g.home?.sitters?.has(c))); }
+  free() { return this.g.world.characters.filter((c) => !c.anim.sleeping && !c.busyWith && !c.using && !c.action && !this.g.games?.busy?.(c) && !this.g.magic?.casting?.has(c.id) && !(this.g.home?.sitters?.has(c))); }
 
   // ---------- taps ----------
   onTap(sx, sy) {

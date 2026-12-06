@@ -190,6 +190,8 @@ export class Brain {
   follow(seconds = 8) { if (this.c.anim.sleeping) this.wake(); this.followT = seconds; this.set('follow', seconds); }
 
   set(state, dur = 3, target = null) {
+    // busy with an errand / brew / moment at the glass: little impulses wait their turn (sleep, fleeing and being called still win)
+    if (this.c.busyWith && ['investigate', 'play', 'eat', 'wander', 'chase', 'ff'].includes(state)) return;
     const prev = this.state;
     this.state = state; this.t = 0; this.dur = dur; this.target = target;
     this.sniffing = 0; this.playStarted = false; this.eating = 0; this.ff = null;

@@ -66,7 +66,7 @@ export class IdleLife {
     if (st) game.depth.startTraveller = (...a) => { const r = st(...a); game.after(90, () => this.postcard()); return r; };
   }
 
-  free() { const g = this.g; return g.world.characters.filter((c) => !c.anim.sleeping && !c.using && !c.action && !g.hobbies?.busy?.has(c) && !g.home?.sitters?.has(c) && !g.magic?.casting?.has(c.id) && !g.games?.busy?.() && !g.isles?.sliding?.has(c) && g.isles?.fishing?.c !== c && !this.inGroup(c)); }
+  free() { const g = this.g; return g.world.characters.filter((c) => !c.anim.sleeping && !c.using && !c.action && !c.busyWith && !g.hobbies?.busy?.has(c) && !g.home?.sitters?.has(c) && !g.magic?.casting?.has(c.id) && !g.games?.busy?.() && !g.isles?.sliding?.has(c) && g.isles?.fishing?.c !== c && !this.inGroup(c)); }
   inGroup(c) { return !!this.group?.who?.includes(c); }
   say(c, pool, extra = {}) { const g = this.g; if (!c || c.anim.sleeping || g.speech.sayingFor(c)) return; try { const l = lineFor(c, pool, { ...g.chat.env(c), noExtras: true, ...extra }); if (l?.text) g.chat.say(c, l.text, l.emotion); } catch (e) { console.warn('life line', e); } }
   traits(c) { return c.data.traits || {}; }

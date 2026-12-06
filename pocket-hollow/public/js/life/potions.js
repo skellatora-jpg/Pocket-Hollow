@@ -114,7 +114,7 @@ export class Potions {
     this.g = game; game.potions = this; game.pantry = this;
     const D = game.save.data; D.pantry ||= { v: 1, stock: {}, bushes: {}, known: {}, brews: 0, pranks: 0 };
     this.d = D.pantry; this.d.stock ||= {}; this.d.bushes ||= {}; this.d.known ||= {};
-    this.t = 0; this.brewing = null; this.prankT = rand(50, 90); this.brewT = rand(80, 140); this.bushObjs = null; this.frogs = new Map();
+    this.t = 0; this.brewing = null; this.prankT = rand(50, 90); this.brewT = rand(80, 140); this.errandT = rand(70, 130); this.errand = null; this.bushObjs = null; this.frogs = new Map();
     // chat words: "/pantry", "/potions", "/brew"
     const prev = game.onCommand;
     game.onCommand = (cmd, arg = '') => {
@@ -128,6 +128,7 @@ export class Potions {
   total() { return Object.values(this.d.stock).reduce((a, b) => a + b, 0); }
   owns(id) { return (this.g.home?.d?.owned?.[id] || 0) > 0 || (this.g.home?.decorMeshes || []).some((m) => m.rec.id === id); }
   bench() { return (this.g.home?.decorMeshes || []).find((m) => m.rec.id === 'potionbench'); }
+  chest() { return (this.g.home?.decorMeshes || []).find((m) => m.rec.id === 'pantry'); }
   reachable(m) { const r = walkRegion(m.rec.x, m.rec.y); return r === 'main' || r === 'home' || this.g.isles?.isWalkable?.(r); }
 
   /** Put something in the pantry. opts.from = a character (for the little fly-to-pantry moment). */
@@ -223,7 +224,7 @@ export class Potions {
     if (a === b ? this.count(a) < 2 : (this.count(a) < 1 || this.count(b) < 1)) return no('Not enough of those in the pantry. Forage in the 🍄 grove!');
     this.take(a); this.take(b);
     c.brain?.set?.('idle', 40);
-    this.brewing = { c, a, b, m, t: 0, phase: 'walk', id: this.recipeFor(a, b) };
+    this.brewing = { c, a, b, m, t: 0, phase: 'walk', id: this.recipeFor(a, b) }; c.busyWith = 'brew';
     c.moveTo(m.rec.x + 0.06, m.rec.y + 0.08, 0.22);
     this.say(c, 'potion_brew_start', { itemName: a });
     return true;
@@ -231,7 +232,7 @@ export class Potions {
   tickBrew(dt) {
     const B = this.brewing; if (!B) return;
     const g = this.g, c = B.c, m = B.m; B.t += dt;
-    if (!g.world.characters.includes(c) || B.t > 45) { this.add(B.a, 1, { quiet: true }); this.add(B.b, 1, { quiet: true }); this.brewing = null; c.pose = null; return; }
+    if (!g.world.characters.includes(c) || B.t > 45) { this.add(B.a, 1, { quiet: true }); this.add(B.b, 1, { quiet: true }); this.brewing = null; c.pose = null; if (c.busyWith === 'brew') c.busyWith = null; return; }
     if (B.phase === 'walk') { if (c.arrived?.(0.05) || dist(c.x, c.y, m.rec.x + 0.06, m.rec.y + 0.08) < 0.06 || B.t > 20) { B.phase = 'stir'; B.t2 = 0; c.stop?.(); c.lookAt(m.rec.x - 0.02, m.rec.y, 12); c.pose = { kind: 'dig' }; c.poseBy = 'use'; g.audio.sfx('splash', { vol: 0.3 }); } return; }
     B.t2 += dt;
     const u = m.u || m.obj.userData.u || {}; if (u.spoon) u.spoon.rotation.y = B.t2 * 4;
@@ -240,7 +241,7 @@ export class Potions {
     if (chance(dt * 6)) g.particles.spawn('bubble', bx + rand(-0.02, 0.02), by, 0.12, { vz: 0.12, life: 1, size: 0.016, color: POT[B.id]?.col || '#9fe3a8' });
     if (chance(dt * 1.5)) g.audio.sfx('pop', { pitch: rand(1.3, 1.8), vol: 0.3 });
     if (B.t2 > 6 && !B.done) {
-      B.done = true; c.pose = null; this.brewing = null;
+      B.done = true; c.pose = null; this.brewing = null; if (c.busyWith === 'brew') c.busyWith = null;
       const P = POT[B.id], inv = (c.data.potions ||= {});
       inv[B.id] = (inv[B.id] || 0) + 1;
       const known = !!this.d.known[B.id]; this.d.known[B.id] = (this.d.known[B.id] || 0) + 1; this.d.brews++;
@@ -255,9 +256,18 @@ export class Potions {
   autoBrew() {
     const g = this.g, m = this.bench(); if (!m || this.brewing || !this.reachable(m)) return;
     const options = POTIONS.filter((p) => this.d.known[p.id] && (p.a === p.b ? this.count(p.a) >= 2 : this.count(p.a) && this.count(p.b)));
-    if (!options.length) return;
-    const c = g.world.characters.filter((x) => x.model?.humanoid && this.canBrew(x) && ['idle', 'wander'].includes(x.brain?.state) && !g.speech.sayingFor(x)).sort(() => Math.random() - 0.5)[0];
-    if (c) { const p = pick(options); this.brew(c, p.a, p.b, { quiet: true }); }
+    const c = g.world.characters.filter((x) => x.model?.humanoid && this.canBrew(x) && ['idle', 'wander'].includes(x.brain?.state) && !g.speech.sayingFor(x) && !this.errand).sort(() => Math.random() - 0.5)[0];
+    if (!c) return;
+    // curious witches experiment with whatever's in the pantry (that's how new recipes get found)
+    const have = INGREDIENTS.filter((i) => this.count(i.name) > 0).map((i) => i.name);
+    const curious = (c.data.traits?.playfulness ?? 0) + (c.brain?.s?.curiosity ?? 50) / 100;
+    if (have.length >= 2 && (!options.length || chance(clamp(0.2 + curious * 0.2, 0.1, 0.5)))) {
+      const unknown = [];
+      for (let i = 0; i < have.length; i++) for (let j = i + 1; j < have.length; j++) { const id = this.recipeFor(have[i], have[j]); if (id !== 'mystery' && !this.d.known[id]) unknown.push([have[i], have[j]]); }
+      const pair = unknown.length && chance(0.6) ? pick(unknown) : (() => { const a = pick(have); return [a, pick(have.filter((x) => x !== a))]; })();
+      this.brew(c, pair[0], pair[1], { quiet: true }); return;
+    }
+    if (options.length) { const p = pick(options); this.brew(c, p.a, p.b, { quiet: true }); }
   }
 
   // ---------------------------------------------------------------- using potions
@@ -350,6 +360,87 @@ export class Potions {
     try { const l = lineFor(c, pool, { ...g.chat.env(c), noExtras: true, ...extra }); if (l?.text) { g.speech.say(c, l.text, l.emotion || 'happy', { hold: 2.2 }); g.chat.pushLog?.(c.name, l.text); } } catch (e) { console.warn('potion say', e); }
   }
 
+  // ---------------------------------------------------------------- errands: friends forage, tidy into the chest and grab snacks on their own
+  errandFree() {
+    const g = this.g;
+    return g.world.characters.filter((c) => c.model?.humanoid && !c.busyWith && !c.anim.sleeping && !c.using && !c.action && !c.pose && !g.games?.busy?.(c) && !g.magic?.casting?.has(c.id) && !(g.home?.sitters?.has(c)) && ['idle', 'wander'].includes(c.brain?.state) && this.brewing?.c !== c && !this.frogs.has(c.id) && g.fourthWall?.cur?.c !== c && g.bigTree?.sitter?.c !== c);
+  }
+  startErrand(kind = null, who = null) {
+    const g = this.g; if (this.errand) return false;
+    const free = who ? [who] : this.errandFree(); if (!free.length) return false;
+    const chest = this.chest(), chestOk = chest && this.reachable(chest);
+    const ripe = (this.bushObjs || []).filter((B) => this.ripe(B));
+    const groveOk = ripe.length && g.isles?.isWalkable?.('grove');
+    const snacks = chestOk ? Object.keys(this.d.stock).filter((n) => !ING[n] && (CATALOGUE.find((e) => e.name === n)?.tags?.edible ?? /apple|berry|cake|bread|cookie|pie|carrot|pear|plum|peach|honey|muffin|bun|lettuce|tomato|pepper|cuke|cucumber|melon|grape|banana|orange|biscuit|sandwich|soup/.test(n))) : [];
+    const strays = chestOk ? g.items.live().filter((it) => !it.carriedBy && !it.held && !it.treasured && !it.wornBy && it.tags?.category !== 'animal' && (it.precious || ING[it.name] || it.tags?.edible) && (g.time - (it.born || 0)) > 90 && walkRegion(it.x, it.y) === walkRegion(chest.rec.x, chest.rec.y)) : [];
+    const opts = [];
+    if (groveOk) opts.push('forage');
+    if (strays.length) opts.push('store');
+    const hungry = free.filter((c) => (c.brain?.s?.hunger ?? 0) > 55);
+    if (snacks.length && hungry.length) opts.push('snack');
+    if (kind && !opts.includes(kind)) return false;
+    kind ||= pick(opts); if (!kind) return false;
+    let c = kind === 'snack' ? (who || pick(hungry)) : pick(free);
+    const go = (x, y, sp = 0.22) => { c.busyWith = 'errand'; c.brain?.set?.('social', 60); c.moveTo(x, y, sp); };
+    if (kind === 'forage') {
+      // tidy, curious and playful friends love a forage walk
+      c = who || free.sort((a, b) => ((b.data.traits?.playfulness ?? 0) - (a.data.traits?.playfulness ?? 0)))[Math.random() < 0.6 ? 0 : Math.floor(Math.random() * free.length)];
+      const B = ripe.sort((a, b) => dist(a.x, a.y, c.x, c.y) - dist(b.x, b.y, c.x, c.y))[0];
+      this.errand = { kind, c, t: 0, B, n: 0 }; go(B.x + 0.05, B.y + 0.04);
+      this.say(c, 'errand_forage');
+    } else if (kind === 'store') {
+      const it = strays.sort((a, b) => dist(a.x, a.y, c.x, c.y) - dist(b.x, b.y, c.x, c.y))[0];
+      this.errand = { kind, c, t: 0, it, chest, phase: 'fetch' }; go(it.x, it.y);
+    } else if (kind === 'snack') {
+      const n = pick(snacks); this.errand = { kind, c, t: 0, name: n, chest }; go(chest.rec.x + 0.05, chest.rec.y + 0.06);
+      this.say(c, 'errand_snack', { itemName: n });
+    }
+    return true;
+  }
+  tickErrand(dt) {
+    const E = this.errand; if (!E) return;
+    const g = this.g, c = E.c; E.t += dt;
+    const done = () => { this.errand = null; if (c.busyWith === 'errand') c.busyWith = null; if (c.brain?.state === 'social') c.brain.set('idle', 2); };
+    // someone borrowed her (a lesson, a hug, a game…): wait, then pick the errand back up where she left off
+    if (c.brain?.state !== 'social' && !c.anim.sleeping && g.world.characters.includes(c)) {
+      E.lost = (E.lost || 0) + dt; E.t -= dt;
+      const freeAgain = ['idle', 'wander'].includes(c.brain?.state) && !c.using && !c.action && !g.magic?.casting?.has(c.id) && !c.pose;
+      if (freeAgain && E.lost > 1.5) { E.lost = 0; c.brain.set('social', 60); c.busyWith = 'errand'; const T = E.kind === 'forage' ? E.B : E.kind === 'store' && E.phase === 'fetch' ? E.it : E.chest?.rec, off = E.kind === 'forage' || !(E.kind === 'store' && E.phase === 'fetch') ? 1 : 0; if (T) c.moveTo(T.x + off * 0.05, T.y + off * (E.kind === 'forage' ? 0.04 : 0.06), 0.22); return; }
+      if (E.lost < 40) return;
+    }
+    if (!g.world.characters.includes(c) || c.anim.sleeping || c.brain?.state !== 'social' || E.t > 120) {
+      if (c.busyWith === 'errand') c.busyWith = null;
+      this.lastEnd = `${E.kind}: ${c.anim.sleeping ? 'asleep' : c.brain?.state !== 'social' ? 'brain ' + c.brain?.state : 'timeout'}`; if (E.it && E.it.carriedBy === c) { E.it.carriedBy = null; E.it.carryT = 0; } done(); return; }
+    // there yet? (by distance; if her walk got interrupted, set off again)
+    const at = (x, y, r = 0.07) => { if (dist(c.x, c.y, x, y) < r) return true; if (!c.target && !c.route?.length) c.moveTo(x, y, 0.22); return false; };
+    if (E.kind === 'forage') {
+      if (!at(E.B.x, E.B.y, 0.1)) return;
+      c.stop?.(); c.lookAt(E.B.x, E.B.y, 2); c.kick?.(0.9);
+      if (this.pick(E.B, c)) { E.n++; this.say(c, 'potion_forage', { itemName: E.B.ingr.name }); }
+      const next = E.n < 3 && (this.bushObjs || []).filter((B) => this.ripe(B)).sort((a, b) => dist(a.x, a.y, c.x, c.y) - dist(b.x, b.y, c.x, c.y))[0];
+      if (next) { E.B = next; c.brain?.set?.('social', 60); c.moveTo(next.x + 0.05, next.y + 0.04, 0.22); E.t = Math.min(E.t, 30); c.brain?.set?.('social', 60); }
+      else done();
+    } else if (E.kind === 'store') {
+      const it = E.it, m = E.chest;
+      if (!it || it.dead || (it.carriedBy && it.carriedBy !== c)) { this.lastEnd = 'store: item gone ' + (it?.dead ? 'dead' : 'carried by ' + it?.carriedBy?.name); done(); return; }
+      if (E.phase === 'fetch') {
+        // things get nudged as she walks up, so follow it and scoop it up once she's close
+        if (dist(c.x, c.y, it.x, it.y) > 0.11) { if ((E.rt = (E.rt || 0) - dt) <= 0 || !c.target) { E.rt = 1; c.moveTo(it.x, it.y, 0.22); } return; }
+        it.carry(c, 40); E.phase = 'carry'; c.moveTo(m.rec.x + 0.05, m.rec.y + 0.06, 0.2); return;
+      }
+      if (!at(m.rec.x + 0.05, m.rec.y + 0.06, 0.09)) return;
+      c.stop?.(); c.lookAt(m.rec.x, m.rec.y, 2);
+      this.add(it.name, 1, { emoji: it.emoji, quiet: true }); g.particles.burst('sparkle', m.rec.x, m.rec.y, 0.08, 8, { color: '#ffe39b' }); g.audio.sfx('pop', { pitch: 1.1 });
+      it.remove?.();
+      this.say(c, 'errand_store', { itemName: it.name });
+      done();
+    } else if (E.kind === 'snack') {
+      const m = E.chest; if (!at(m.rec.x + 0.05, m.rec.y + 0.06, 0.09)) return;
+      c.stop?.(); c.lookAt(m.rec.x, m.rec.y, 2); done();
+      this.takeOut(E.name, { feed: c });
+    }
+  }
+
   // ---------------------------------------------------------------- update
   update(dt) {
     const g = this.g; this.t += dt;
@@ -365,6 +456,8 @@ export class Potions {
     this.tickBrew(dt);
     for (const F of this.frogs.values()) { F.frog.position.y = Math.max(0, Math.sin(this.t * 6)) * 0.06 * (F.c.model?.root.userData.height || 2); }
     if (g.scene !== 'game' || g.battle?.active || g.games?.busy?.()) return;
+    this.tickErrand(dt);
+    if ((this.errandT -= dt) <= 0) { this.errandT = rand(100, 200) * (g.settings?.calm ? 1.5 : 1); try { this.startErrand(); } catch (e) { console.warn('errand', e); } }
     if ((this.brewT -= dt) <= 0) { this.brewT = rand(90, 160); try { this.autoBrew(); } catch (e) { console.warn(e); } }
     if ((this.prankT -= dt) <= 0) { this.prankT = rand(60, 120) * (g.settings?.calm ? 2 : 1); try { this.autoPrank(); } catch (e) { console.warn(e); } }
   }

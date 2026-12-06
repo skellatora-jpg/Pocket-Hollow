@@ -22,7 +22,7 @@ import { SCHOOLS, SCHOOL_IDS } from '../magic/spells.js';
 import { ATTACKS, pickAttack } from '../magic/attacks.js';
 import { HOME } from '../home.js';
 import { resolveItem } from '../catalogue.js';
-import { rand, pick, chance, clamp, TAU } from '../util.js';
+import { rand, pick, chance, clamp, TAU, markBusy } from '../util.js';
 
 // ---------------------------------------------------------------- creatures
 export const TIERS = [
@@ -360,6 +360,7 @@ export class Summoning {
   }
 
   update(dt) {
+    try { const S = this.S; markBusy(this.g.world.characters, new Set(S ? [S.c, ...S.fans.map((f) => f.c)] : []), 'summon'); } catch { /* */ }
     const g = this.g; this.t += dt;
     if (this.open && !this.prof && this.objs()) this.spawnProf();
     if (this.prof) this.updProf(dt);
@@ -694,7 +695,7 @@ export class Summoning {
   }
   stop() {
     const S = this.S; if (!S) return;
-    for (const f of [{ c: S.c }, ...S.fans]) { if (!f.c) continue; f.c.anim.sitting = false; if (f.c.isleStay) f.c.isleStay.until = Date.now() + rand(20, 60) * 1000; if (!f.c.anim.sleeping) f.c.brain?.set?.('wander', 4); }
+    for (const f of [{ c: S.c }, ...S.fans]) { if (!f.c) continue; f.c.busyWith = null; f.c.anim.sitting = false; if (f.c.isleStay) f.c.isleStay.until = Date.now() + rand(20, 60) * 1000; if (!f.c.anim.sleeping) f.c.brain?.set?.('wander', 4); }
     if (S.cr?.grp && !S.cr.fading) { S.cr.grp.parent?.remove(S.cr.grp); this.dispose(S.cr.grp); }
     const o = this.objs(); if (o?.halo) { o.halo.position.y = 5.2; o.halo2.position.y = 5.3; }
     this.S = null;

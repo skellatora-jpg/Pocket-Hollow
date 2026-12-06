@@ -2822,6 +2822,20 @@ export default [
       await shot('lifted');
       await page.waitForFunction(() => { const w = window.__ph.world.characters.filter((x) => x.model?.humanoid); return w[1].z < 0.02 && !window.__ph.magic.fx.has(w[1], 'liftdrop'); }, null, { timeout: 15000 });
       log('big head + up-and-oops');
+      // errands: a friend forages in the grove on her own, tidies a stray into the chest, grabs a pantry snack
+      await C(() => { const g = window.__ph, H = g.home, def = window.__phDECOR.find((d) => d.id === 'pantry'); for (let i = 0; i < 80; i++) { const x = (Math.random() - 0.5) * 0.8, y = (Math.random() - 0.5) * 0.5 + 0.1; if (!H.canPlace(x, y, def)) { H.place('pantry', x, y); H.stopPlacing?.(); return; } } });
+      await C(() => { const g = window.__ph; g.potions.d.bushes = {}; for (const c of g.world.characters) { g.uses.stop(c); g.magic.fx.char.set(c.id, []); c.brain.set('idle', 3); } });
+      const fo = await C(() => window.__ph.potions.startErrand('forage'));
+      if (!fo) throw new Error('forage errand refused');
+      await page.waitForFunction(() => !window.__ph.potions.errand, null, { timeout: 150000 });
+      log('forage errand: ' + JSON.stringify(await C(() => window.__ph.potions.d.stock)));
+      await C(() => { const g = window.__ph; g.chat.command('/spawn apple'); });
+      await wait(1200);
+      const st = await C(() => { const g = window.__ph, it = g.items.live().find((i) => i.name === 'apple'); it.born = -999; for (const c of g.world.characters) { g.uses.stop(c); c.brain.s.hunger = 0; c.brain.set('idle', 3); } return g.potions.startErrand('store'); });
+      if (!st) throw new Error('store errand refused');
+      await page.waitForFunction(() => !window.__ph.potions.errand, null, { timeout: 200000 });
+      if (!(await C(() => window.__ph.potions.count('apple') >= 1))) throw new Error('apple not stored: ' + await C(() => window.__ph.potions.lastEnd));
+      log('store errand ok');
       // the panels
       await C(() => window.__ph.potions.openPantry()); await wait(600); await shot('pantry');
       await C(() => window.__ph.ui.closeTopModal()); await C(() => { const g = window.__ph; g.potions.ui = { tab: 'book' }; g.potions.openBench(); }); await wait(600); await shot('recipes');

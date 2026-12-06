@@ -12,7 +12,7 @@ import { lineFor } from '../dialogue.js';
 import { remember } from '../memory.js';
 import { isHumanoid } from '../character-art.js';
 import { walkRegion, inHouse } from '../world.js';
-import { MAIN_S } from '../util.js';
+import { MAIN_S, markBusy } from '../util.js';
 import { rand, pick, chance, clamp, dist, TAU, uid } from '../util.js';
 import { SCHOOLS, SCHOOL_IDS } from '../magic/spells.js';
 import { ATTACKS, pickAttack } from '../magic/attacks.js';
@@ -718,6 +718,7 @@ export class Battle {
 
   // ================================================================= update
   update(dt) {
+    try { const B = this.B; markBusy(this.g.world.characters, new Set(B && !B.ended ? this.g.world.characters.filter((c) => B.ws.has(c.id) || B.ws.has(c)) : []), 'battle'); } catch { /* */ }
     this.t += dt;
     const B = this.B, g = this.g; if (!B) { this.surpriseTick(dt); return; }
     if (g.scene !== 'game') { this.end('closed'); return; }

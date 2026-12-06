@@ -10,7 +10,7 @@ import { lineFor } from '../dialogue.js';
 import { remember } from '../memory.js';
 import { SCHOOLS, SCHOOL_IDS, incantation } from '../magic/spells.js';
 import { ATTACKS, pickAttack } from '../magic/attacks.js';
-import { rand, pick, chance, clamp, TAU } from '../util.js';
+import { rand, pick, chance, clamp, TAU, markBusy } from '../util.js';
 
 const MAX = 100;
 const DUEL_RE = /\b(duel|duels|dueling|duelling|spar|sparring|magic (battle|fight|contest|duel)|spell (battle|duel|fight)|wizard (battle|duel)|witch (battle|duel)|battle each other|arena)\b/i;
@@ -104,6 +104,7 @@ export class Arena {
 
   // ---------- the duel ----------
   update(dt) {
+    try { const D = this.duel; markBusy(this.g.world.characters, new Set(D ? [D.A.c, D.B.c, ...D.fans.map((f) => f.c)] : []), 'duel'); } catch { /* */ }
     const g = this.g; this.t += dt;
     if (!this._talk && g.chat) { this._talk = 1; this.wrapTalk(); }
     this.animateSet(dt);
@@ -302,7 +303,7 @@ export class Arena {
   }
   stop(why = 'done') {
     const g = this.g, D = this.duel; if (!D) return;
-    for (const f of [D.A, D.B, ...D.fans]) { if (!f.c) continue; f.c.anim.sitting = false; if (f.c.isleStay) f.c.isleStay.until = Date.now() + rand(20, 60) * 1000; f.c.brain?.set?.('wander', 4); }
+    for (const f of [D.A, D.B, ...D.fans]) { if (!f.c) continue; f.c.busyWith = null; f.c.anim.sitting = false; if (f.c.isleStay) f.c.isleStay.until = Date.now() + rand(20, 60) * 1000; f.c.brain?.set?.('wander', 4); }
     this.duel = null;
     if (why === 'gone') g.ui.toast('The duel ended early. Everybody is fine! 🌿', { icon: '🏟️' });
   }

@@ -113,4 +113,7 @@ export function timeAgoText(ms) {
 export function safe(fn, fallback) {
   try { return fn(); } catch (e) { console.warn('[safe]', e); return fallback; }
 }
+/** Keep `c.busyWith = tag` on exactly the characters in `who` (others with that tag are released). Stops
+ *  chores, chats, curiosity and errands from pulling a witch out of a fight or a moment. */
+export function markBusy(chars, who, tag) { for (const c of chars) { if (who.has(c)) c.busyWith = tag; else if (c.busyWith === tag) c.busyWith = null; } }
 export const MAIN_S = 1.12;   // the main island's size multiplier (its rim radius is W * MAIN_S in the scene)
