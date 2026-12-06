@@ -12,10 +12,12 @@
 // Models: Qwen2.5 Instruct 1.5B / 0.5B (Apache-2.0) and SmolLM2 360M Instruct (Apache-2.0). Llama 3.2 was left out
 // because its licence isn't permissive; Qwen3 was left out because its "thinking" output is slow for chat.
 
+// Paths are resolved from this file, so the game also works from a sub-folder (itch.io, GitHub Pages project sites).
+const here = (p) => new URL(p, import.meta.url).href;
 export const LIBS = {
-  webllm: { version: '0.2.89', local: '/vendor/ai/web-llm/index.js', cdn: 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js' },
-  wllama: { version: '4.0.0', local: '/vendor/ai/wllama/index.js', cdn: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js',
-    wasmLocal: '/vendor/ai/wllama/wasm/wllama.wasm', wasmCdn: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm' },
+  webllm: { version: '0.2.89', local: here('../../vendor/ai/web-llm/index.js'), cdn: 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js' },
+  wllama: { version: '4.0.0', local: here('../../vendor/ai/wllama/index.js'), cdn: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js',
+    wasmLocal: here('../../vendor/ai/wllama/wasm/wllama.wasm'), wasmCdn: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm' },
 };
 
 export const MODELS = [

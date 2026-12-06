@@ -1,5 +1,14 @@
 Pocket Hollow
 
+## Put Pocket Hollow on itch.io (or any game website)
+
+Use **PocketHollow-web.zip** (in this folder on GitHub: click it, then the download button). Don't use GitHub's green "Code → Download ZIP": that zip also has an unfinished project's `index.html` at the top, which is why the site showed a blank screen.
+
+On itch.io: Create new project → Kind of project: **HTML** → Upload `PocketHollow-web.zip` → tick **"This file will be played in the browser"** → Viewport 1280 × 800 (tick "Mobile friendly" and "Fullscreen button") → Save. Other sites that take an HTML5 game zip work the same way.
+
+Saves live in each player's own browser. To rebuild the zip after changes: `cd pocket-hollow` then `npm run web-zip`.
+
+
 You run it on your own computer. You need Node.js 18 or newer installed (from nodejs.org) and GitBASH
 
 

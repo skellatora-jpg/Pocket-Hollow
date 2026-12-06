@@ -496,3 +496,8 @@ edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
   - The 👭 Friends tab has a "🏡 Living here now (n/8)" list with a 👋 send home button on each friend. The friend book has a send-home button too, and a "Welcome X back" button.
   - She can't leave mid-activity (`canLeave`), and the last friend always stays. busyWith 'leave' has a sweeper owner.
   - e2e: `f2-friends-fish`.
+- Web zip for itch.io and other HTML game sites (user report: the repo's "Download ZIP" showed a blank screen there).
+  - Cause: the repository root `index.html` is the unrelated, unbuilt Aetherfall Vite stub (`/src/main.ts`).
+  - Fix: `npm run web-zip` (scripts/make-web-zip.mjs, no dependencies) writes `PocketHollow-web.zip` at the repo root. It holds public/ with index.html at the root and `<meta name="ph-static">` added. The zip is committed; rebuild it after changes.
+  - Smart Mode vendor library paths in ai/models.js are now resolved from `import.meta.url`, so they work from a sub-folder.
+  - Checked: served from /html/12345/ inside an iframe with a plain static server, with zero console errors and zero failed requests on desktop and phone.

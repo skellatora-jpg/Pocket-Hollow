@@ -22,7 +22,8 @@
     "build-dialogue": "node scripts/build-dialogue.mjs",
     "sim-repetition": "node scripts/sim-repetition.mjs",
     "test-smart": "node scripts/test-smart.mjs",
-    "vendor-ai": "node scripts/vendor-ai.mjs"
+    "vendor-ai": "node scripts/vendor-ai.mjs",
+    "web-zip": "node scripts/make-web-zip.mjs"
   },
   "engines": {
     "node": ">=18"
