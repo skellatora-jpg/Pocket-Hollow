@@ -1,6 +1,7 @@
 // WebAudio engine: live music-box generator, ambience (rain, crickets, birds, wind) and SFX.
 // Nothing here may throw into the game loop; every public method is guarded.
 import { clamp, rand, pick, chance } from './util.js';
+import { playInstrument, instrumentKind } from './audio-instruments.js';
 
 const PENTA = [0, 2, 4, 7, 9];           // major pentatonic
 const MIDI = (n) => 440 * Math.pow(2, (n - 69) / 12);
@@ -187,6 +188,8 @@ export class AudioEngine {
     } catch { /* ignore */ }
   }
 
+  /** Play a note on a real-sounding instrument: name is an item name ('violin', 'drum') or a voice kind. */
+  instrument(name, note = 67, opt = {}) { playInstrument(this, instrumentKind(name), note, opt); }
   sfx(name, opt = {}) {
     if (!this.ready || this.muted) return;
     const p = opt.pitch || 1;

@@ -223,8 +223,7 @@ function tickMusic(U, st, dt, every) {
     const miss = chance((1 - st.skill) * 0.22);
     const i = st.phrase[st.n++ % 8], nt = 64 + PENTA[i] + (/flute|recorder|keys|violin/.test(style) ? 12 : 0) + (miss ? 1 : 0);
     if (st.n % 8 === 0 && chance(0.5)) st.phrase[Math.floor(rand(8))] = clamp(st.phrase[Math.floor(rand(8))] + pick([-1, 1]), 0, 7);   // vary the tune
-    if (drum) g.audio.sfx('drum', { pitch: rand(0.85, 1.2) * (miss ? 1.4 : 1) });
-    else g.audio.sfx('note', { note: nt, vol: miss ? 0.8 : 1 });
+    g.audio.instrument(it.name || style, nt, { vol: miss ? 0.8 : 1, miss, step: st.n });
     const mouth = ['flute', 'recorder', 'trumpet', 'sing'].includes(style);
     const ox = mouth ? c.x + Math.sin(st.t) * 0.02 : it.x + rand(-0.04, 0.04), oz = mouth ? c.z + c.headHeight * 0.72 : it.z + it.h;
     P.spawn('note', ox, mouth ? c.y + 0.02 : it.y, oz, { text: miss ? '?' : pick(['♪', '♫', '♬']), vz: 0.15, color: miss ? '#cfe4ff' : pick(['#ffe39b', '#ffb3c7', '#9fe3c8', '#c9b8ff']), life: 1.3, size: 0.05 });

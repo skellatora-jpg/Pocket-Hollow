@@ -235,7 +235,7 @@ export class Uses {
         if (it.carriedBy !== c && dist(c.x, c.y, it.x, it.y) > 0.12) c.moveTo(it.x + 0.06, it.y + 0.03, 0.2);
         c.armTarget = 1; c.anim.leanExtra = Math.sin(st.t * 7) * 0.12;
         if (every(/drum|tambourine|maracas/.test(it.name) ? 0.32 : 0.42)) {
-          if (/drum|tambourine|maracas/.test(it.name)) g.audio.sfx('drum', { pitch: rand(0.85, 1.2) }); else g.audio.sfx('note', { note: 67 + pick(PENTA) + (/flute|harp|music box|bell|triangle/.test(it.name) ? 12 : 0) });
+          g.audio.instrument(it.name, 67 + pick(PENTA) + (/flute|harp|music box|bell|triangle/.test(it.name) ? 12 : 0), { step: (st.bn = (st.bn || 0) + 1) });
           P.spawn('note', it.x + rand(-0.04, 0.04), it.y, it.z + it.h, { text: pick(['♪', '♫', '♬']), vz: 0.15, color: pick(['#ffe39b', '#ffb3c7', '#9fe3c8', '#c9b8ff']), life: 1.3, size: 0.05 });
           it.squash = 0.2;
         }

@@ -381,7 +381,9 @@ export class Hobbies {
     const scale = [0, 2, 4, 7, 9, 12, 14], base = 392 * (c.look.voice || 1);
     const wrong = chance(0.35 - lvl * 0.03);
     const step = pick(scale) + (wrong ? 1 : 0);
-    try { g.audio.bell(base * Math.pow(2, step / 12), 0, 0.06 + lvl * 0.005, 0.9); } catch { /* */ }
+    job.inst ||= pick(job.m.rec.id === 'piano' ? ['piano'] : ['guitar', 'xylophone', 'drums', 'violin', 'flute']);
+    job.beat = (job.beat || 0) + 1;
+    try { g.audio.instrument(job.inst, 67 + step + Math.round(12 * Math.log2(c.look.voice || 1)), { vol: 0.8 + lvl * 0.04, miss: wrong, step: job.beat }); } catch { /* */ }
     g.particles.spawn('note', job.m.rec.x + rand(-0.03, 0.03), job.m.rec.y, 0.15, { vz: 0.2, vx: rand(-0.02, 0.02), vy: 0, life: 1.2, size: 0.04, color: wrong ? '#d8cfe6' : pick(['#ffb3c7', '#ffe39b', '#9fe3c8']) });
     job.nt = wrong ? rand(0.5, 0.9) : 0.55 - lvl * 0.025 + (chance(0.3) ? 0.28 : 0);
     if (wrong && chance(0.3)) c.emote?.('!');
@@ -410,7 +412,7 @@ export class Hobbies {
       if (C.nt <= 0) {
         const melody = [0, 4, 7, 9, 7, 4, 2, 4, 0, 2, 4, 7, 12, 9, 7, 4];
         const i = Math.floor((C.t - 5) / 0.45) % melody.length;
-        C.players.forEach((c, k) => { try { g.audio.bell(330 * Math.pow(2, (melody[(i + k * 2) % melody.length] + (k ? -12 : 0)) / 12), 0, 0.07, 1); } catch { /* */ } g.particles.spawn('note', c.x, c.y, c.headHeight + 0.05, { vz: 0.18, vx: rand(-0.02, 0.02), vy: 0, life: 1.1, size: 0.04, color: pick(['#ffb3c7', '#ffe39b', '#9fe3c8']) }); });
+        C.players.forEach((c, k) => { try { const inst = ['violin', 'guitar', 'drums'][k] || 'flute'; g.audio.instrument(inst, 64 + melody[(i + k * 2) % melody.length] + (k === 1 ? -12 : 0), { vol: 0.9, step: i }); } catch { /* */ } g.particles.spawn('note', c.x, c.y, c.headHeight + 0.05, { vz: 0.18, vx: rand(-0.02, 0.02), vy: 0, life: 1.1, size: 0.04, color: pick(['#ffb3c7', '#ffe39b', '#9fe3c8']) }); });
         C.nt = 0.45;
       }
       for (const c of g.world.characters) if (!C.players.includes(c) && chance(dt * 0.4)) c.jump?.(0.25);
