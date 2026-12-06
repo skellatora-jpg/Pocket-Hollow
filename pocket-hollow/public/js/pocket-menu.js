@@ -203,7 +203,8 @@ export class PocketMenu {
       el('div', { class: 'pm-row mix' }, a, el('span', { class: 'pm-plus', 'aria-hidden': 'true' }, '+'), b, el('button', { class: 'pill pill-peach pm-go', onclick: mix }, '🧪 Mix!'), dl),
       live.length ? el('div', { class: 'pm-sec' }, el('h3', {}, 'In the hollow now'), el('div', { class: 'pm-chips' }, ...live.slice(0, 16).map((n) => this.btn(n, () => { if (!this.mixA || (this.mixA && this.mixB)) { this.mixA = n; this.mixB = ''; } else this.mixB = n; this.render(); })))) : null,
       ideas.length ? el('div', { class: 'pm-sec' }, el('h3', {}, 'Ideas to try'), el('div', { class: 'pm-chips' }, ...ideas.map((k) => { const [x, y] = k.split('+'); return this.btn(`${x} + ${y} = ?`, () => { this.mixA = x; this.mixB = y; this.render(); }); }))) : null,
-      el('div', { class: 'pm-row' }, this.btn(`📜 recipe book (${done.size})`, () => this.cmd('/recipes')), this.btn('🪺 the nest', () => this.cmd('/nest'))));
+      el('div', { class: 'pm-row' }, this.btn(`📜 recipe book (${done.size})`, () => this.cmd('/recipes')), this.btn('🪺 the nest', () => this.cmd('/nest'))),
+      this.g.potions ? el('div', { class: 'pm-sec' }, el('h3', {}, 'Potions'), el('p', { class: 'pm-hint' }, 'Forage ingredients in the 🍄 grove; friends brew them into silly potions at a ⚗️ Potion bench.'), el('div', { class: 'pm-row' }, this.btn(`🧺 Pantry (${this.g.potions.total()})`, () => this.g.potions.openPantry(), 'mint'), this.btn('⚗️ Potion bench', () => this.g.potions.openBench(), 'peach'))) : null);
   }
 
   // ---------- 📖 book ----------

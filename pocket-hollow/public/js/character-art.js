@@ -770,6 +770,8 @@ export class CharacterModel {
       if (mp.flip) this.root.position.y += mp.flip * this.height * W * 1.05;
       if (mp.spin) this.root.rotation.y += mp.spin;
     } else if (this.root.scale.x !== 1 || this.root.rotation.z) { this.root.scale.setScalar(1); this.root.rotation.z = 0; }
+    // potion poses: a big head (and back), the frog disguise is handled by life/potions.js
+    if (P.head) { const s0 = (P.head.userData.s0 ??= P.head.scale.x), hs = s0 * (mp?.head || 1); if (Math.abs(P.head.scale.x - hs) > 1e-4) P.head.scale.setScalar(hs); }
     if (this.fxInner?.userData.spin) this.fxInner.userData.spin.rotation.z += dt * 1.5;
     if (this.fxInner?.userData.wiggle) this.fxInner.rotation.z = Math.sin(this.t * 6) * 0.12;
     if (this.wandG) this.wandG.userData.tip.rotation.y += dt * 3;

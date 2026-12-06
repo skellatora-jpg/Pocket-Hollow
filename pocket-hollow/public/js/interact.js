@@ -2,6 +2,7 @@
 // /combine recipes (built-in table → cached → AI → a cozy procedural mash-up), gifts both ways and a nest for treasures,
 // teaching tricks and words (practised and performed unprompted), questions and item requests from the characters,
 // jealousy and pride, favourite spots and little routines.
+import { isIngredient } from './life/potions.js';
 import * as THREE from 'three';
 import { W, toon, outline } from './render.js';
 import { lineFor } from './dialogue.js';
@@ -216,6 +217,7 @@ export class Interact {
     if (g.scene !== 'game') return;
     const pair = this.parseCombine(arg || '');
     if (!pair) { g.ui.toast('Try /combine snowball + carrot 🧪'); return; }
+    if (g.potions && pair.some((p) => isIngredient(p))) { g.ui.toast('Ingredients get brewed into potions at the ⚗️ Potion bench (🧪 Mix → Potions) 🌿', { icon: '⚗️', ms: 4000 }); return; }
     if (this.combining) return; this.combining = true;
     try {
       const [ra, rb] = await Promise.all(pair.map((p) => resolveItem(p, { ai: g.aiAvailable && g.settings.ai !== false })));

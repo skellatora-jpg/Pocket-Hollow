@@ -164,7 +164,7 @@ export const STORIES = {
       lines: ['i made a little loft with a round window in the roof, beside the cottage. so i can see my star every night.', 'you can come and look any time. it\'s our star now.'] },
   ] },
 };
-const ROOM_SPOT = { greenhouse: { x: HOUSE.cx - 0.73, y: HOUSE.cy + 0.02, r: 0.17 }, lab: { x: HOUSE.cx + 0.73, y: HOUSE.cy + 0.02, r: 0.16 }, starloft: { x: HOME.x - 0.45, y: HOME.y + 0.55, r: 0.15 } };
+const ROOM_SPOT = { greenhouse: { x: HOUSE.cx - HOUSE.hx - 0.29, y: HOUSE.cy + 0.02, r: 0.17 }, lab: { x: HOUSE.cx + HOUSE.hx + 0.29, y: HOUSE.cy + 0.02, r: 0.16 }, starloft: { x: HOME.x - 0.45, y: HOME.y + 0.55, r: 0.15 } };
 
 // ---------- hidden awards ----------
 const L = (g) => g.save.data.life || {};

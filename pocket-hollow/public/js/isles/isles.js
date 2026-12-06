@@ -556,7 +556,8 @@ export class Isles {
       if (!c.arrived(0.05)) { g.after(0.6, check); return; }
       c.lookAt(cap.x, cap.y, 2); cap.k = 1.5;
       g.particles.burst('sparkle', cap.x, cap.y, 0.1, 10, { color: cap.col });
-      resolveItem(name).then((r) => { if (r?.status === 'ok' && r.spec && g.world.characters.includes(c)) g.items?.spawn(r.spec, 1, { x: c.x + 0.05, y: c.y + 0.03 }); }).catch(() => {});
+      if (g.pantry) g.pantry.add(name, 1, { from: c });
+      else resolveItem(name).then((r) => { if (r?.status === 'ok' && r.spec && g.world.characters.includes(c)) g.items?.spawn(r.spec, 1, { x: c.x + 0.05, y: c.y + 0.03 }); }).catch(() => {});
       this.d.foraged = (this.d.foraged || 0) + 1;
       this.say(c, 'grove_forage', { itemName: name });
       remember(c, { what: 'forage:' + name, clause: `i found a ${name} in the grove at night`, kind: 'activity', valence: 0.6, activity: 'foraging' });

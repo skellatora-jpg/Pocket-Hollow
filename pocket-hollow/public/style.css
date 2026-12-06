@@ -1264,3 +1264,19 @@ body.photo-mode .gw-layer { display: none; }
 .sm-step.next { box-shadow: 0 0 0 3px #ffcf4a; }
 .sm-shelf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .sm-prize { background: rgba(255, 227, 155, .18); color: var(--cream); border-radius: 10px; padding: 3px 9px; font-size: .9em; }
+
+/* ---------- pantry + potion bench ---------- */
+.pot-wrap { display: grid; gap: 10px; max-height: min(70vh, 640px); overflow-y: auto; padding-right: 4px; }
+.pot-wrap h3 { margin: 6px 0 0; font-size: 1em; color: var(--butter); }
+.pot-row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; background: rgba(255,255,255,.08); border-radius: 14px; padding: 8px 12px; }
+.pot-row.locked { opacity: .6; }
+.pot-ico { font-size: 1.6em; width: 1.6em; text-align: center; }
+.pot-name { display: grid; min-width: 0; }
+.pot-name small { opacity: .8; }
+.pot-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pot-btns .pill { padding: 6px 12px; font-size: .9em; }
+.pot-empty { opacity: .8; font-style: italic; }
+.pot-preview { background: rgba(201,176,240,.18); border-radius: 14px; padding: 10px 14px; text-align: center; }
+.pot-bag { display: grid; gap: 6px; background: rgba(255,255,255,.06); border-radius: 14px; padding: 8px 12px; }
+.pot-chip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: rgba(255,255,255,.08); border-radius: 12px; padding: 4px 8px; }
+@media (max-width: 520px) { .pot-row { grid-template-columns: auto 1fr; } .pot-btns { grid-column: 1 / -1; justify-content: flex-start; } }

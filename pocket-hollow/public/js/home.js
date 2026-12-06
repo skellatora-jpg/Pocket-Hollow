@@ -12,12 +12,13 @@ import { remember } from './memory.js';
 import { rand, pick, chance, TAU, clamp } from './util.js';
 import { resolveItem } from './catalogue.js';
 
-export const HOME = { x: -1.25, y: -2.3, r: 1.0 };
+export const HOME = { x: -1.25, y: -2.3, r: 1.18 };
 const OLD_HOME = { x: -0.95, y: -1.75 };                  // where the island sat in the first version (save migration)
 const LEN = Math.hypot(HOME.x, HOME.y), DIR = { x: HOME.x / LEN, y: HOME.y / LEN };
 const BRIDGE = { a: { x: DIR.x * 0.78, y: DIR.y * 0.78 }, b: { x: HOME.x - DIR.x * (HOME.r - 0.07), y: HOME.y - DIR.y * (HOME.r - 0.07) }, w: 0.065 };
 // the cottage: an axis-aligned room, door in the middle of the front wall (the side facing the hollow's camera)
-export const HOUSE = { cx: HOME.x, cy: HOME.y - 0.3, hx: 0.44, hy: 0.32, H: 3.9, doorW: 0.14, doorH: 3.2, t: 0.18 };
+export const HOUSE = { cx: HOME.x, cy: HOME.y - 0.34, hx: 0.52, hy: 0.38, H: 4.3, doorW: 0.16, doorH: 3.4, t: 0.18 };
+const OLD_HOUSE = { cx: HOME.x, cy: HOME.y - 0.3, hx: 0.44, hy: 0.32 };   // the cottage before it grew (save v2 → v3)
 const RECT = { x0: HOUSE.cx - HOUSE.hx, x1: HOUSE.cx + HOUSE.hx, y0: HOUSE.cy - HOUSE.hy, y1: HOUSE.cy + HOUSE.hy };
 export const BRIDGE_COST = 30;
 const GROW_MS = 4 * 60 * 1000;                            // a garden stage every 4 minutes
@@ -451,6 +452,7 @@ export class Home {
 
   /** Saves from the first (small) island: spread things out onto the big one, and keep them out of the new cottage. */
   migrate() {
+    if ((this.d.v || 1) === 2) { this.migrateBigger(); return; }
     if ((this.d.v || 1) >= 2) return;
     for (const r of this.d.placed) {
       let x = HOME.x + (r.x - OLD_HOME.x) * 1.5, y = HOME.y + (r.y - OLD_HOME.y) * 1.5 + 0.12;
@@ -459,7 +461,26 @@ export class Home {
       }
       r.x = +x.toFixed(3); r.y = +y.toFixed(3);
     }
-    this.d.v = 2;
+    this.d.v = 3;
+  }
+  /** v2 → v3: the island and the cottage grew. Furniture stretches with the walls; garden things step out of the new walls. */
+  migrateBigger() {
+    const sx = HOUSE.hx / OLD_HOUSE.hx, sy = HOUSE.hy / OLD_HOUSE.hy;
+    for (const r of this.d.placed) {
+      if (Math.hypot(r.x - HOME.x, r.y - HOME.y) > HOME.r + 0.05) continue;   // things in the hollow or on other islands
+      const dx = r.x - OLD_HOUSE.cx, dy = r.y - OLD_HOUSE.cy;
+      if (Math.abs(dx) <= OLD_HOUSE.hx + 0.001 && Math.abs(dy) <= OLD_HOUSE.hy + 0.001) { r.x = HOUSE.cx + dx * sx; r.y = HOUSE.cy + dy * sy; }
+      else {
+        const def = defOf(r.id), pad = (def?.r || 0.08) * 0.85 + 0.04;
+        if (nearRect(r.x, r.y, pad)) {
+          const ex = Math.abs(r.x - HOUSE.cx) / HOUSE.hx, ey = Math.abs(r.y - HOUSE.cy) / HOUSE.hy;
+          if (ex > ey) r.x = HOUSE.cx + Math.sign(r.x - HOUSE.cx || 1) * (HOUSE.hx + pad + 0.01);
+          else r.y = HOUSE.cy + Math.sign(r.y - HOUSE.cy || 1) * (HOUSE.hy + pad + 0.01);
+        }
+      }
+      r.x = +r.x.toFixed(3); r.y = +r.y.toFixed(3);
+    }
+    this.d.v = 3;
   }
 
   // ---------- island, bridge, house ----------
@@ -788,6 +809,7 @@ export class Home {
       return true;
     }
     const m = this.decorAt(sx, sy);
+    if (m?.def.onTap) { try { m.def.onTap(g, m); } catch (e) { console.warn(e); } return true; }   // benches, chests…
     if (!this.visiting) {
       // decor living in the hollow still works: seats and harvests
       if (m && walkRegion(m.rec.x, m.rec.y) === 'main' && m.rec.id === 'plot' && this.stage(m.rec) >= 3) { this.harvest(m); return true; }
@@ -990,9 +1012,10 @@ export class Home {
       g.speech?.say?.(c, pick(['ooh, something shiny in the soil!', 'a star shard was hiding under a leaf!', 'look what the garden grew!']), 'joy', { hold: 2.2 });
     } else if (roll < 0.5) {
       const name = pick(GARDEN_FINDS);
-      resolveItem(name).then((r) => { if (r?.status === 'ok' && r.spec && g.world.characters.includes(c)) g.items?.spawn(r.spec, 1, { x: c.x + 0.05, y: c.y + 0.04 }); }).catch(() => {});
+      if (g.pantry) g.pantry.add(name, 1, { from: c, quiet: true });
+      else resolveItem(name).then((r) => { if (r?.status === 'ok' && r.spec && g.world.characters.includes(c)) g.items?.spawn(r.spec, 1, { x: c.x + 0.05, y: c.y + 0.04 }); }).catch(() => {});
       g.speech?.say?.(c, pick([`i found a ${name} between the rows!`, `a ${name}! that could go in a potion.`, `ooh, a ${name}. for mixing!`]), 'happy', { hold: 2.2 });
-      g.ui.toast(`${c.name} found a ${name} in the garden (try it in 🧪 Mix)`, { icon: '🌱', ms: 3200 });
+      g.ui.toast(`${c.name} found a ${name} in the garden (it's in the 🧺 pantry)`, { icon: '🌱', ms: 3200 });
     } else g.speech?.say?.(c, pick(['there. drink up, little sprouts.', 'all weeded!', 'grow grow grow ♪', 'they\'re getting so big.', 'i think they said thank you.']), 'happy', { hold: 2 });
     g.save.data.flags.tended = (g.save.data.flags.tended || 0) + 1;
     try { remember(c, { what: 'garden', clause: 'i watered the garden on the home island', kind: 'activity', valence: 0.5, activity: 'gardening' }); } catch { /* fine */ }
@@ -1031,7 +1054,7 @@ export class Home {
     const g = this.g;
     if (this.d.bridge) return true;
     if (!g.shards?.spend(BRIDGE_COST)) { this.needMore(BRIDGE_COST); return false; }
-    this.d.bridge = true; this.d.v = 2; g.save.markDirty?.();
+    this.d.bridge = true; this.d.v = 3; g.save.markDirty?.();
     this.open();
     this.homeBtn.classList.remove('hidden');
     g.particles.burst('confetti', BRIDGE.a.x, BRIDGE.a.y, 0.2, 30);

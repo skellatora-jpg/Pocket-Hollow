@@ -1,5 +1,6 @@
 // Glue between spawned items and everything else: /spawn /remove /clear, the reaction lines,
 // memories and opinions, treasured "can i keep this one?" items, and the collection book.
+import { isIngredient } from './life/potions.js';
 import { ItemSystem } from './items.js';
 import { resolveItem, itemMatches, norm } from './catalogue.js';
 import { lineFor } from './dialogue.js';
@@ -59,6 +60,7 @@ export function installItems(g) {
     catch (e) { console.warn(e); res = { status: 'empty' }; }
     finally { busy.spawning = false; }
     if (res.status === 'empty') { g.ui.toast('Spawn what? Try /spawn apple 🍎'); return; }
+    if (res.status === 'ok' && g.potions && isIngredient(res.spec.name)) { g.ui.toast(`${res.spec.emoji || '🌿'} ${res.spec.name} can't be conjured: it only grows in the 🍄 grove. Forage for it!`, { icon: '🌿', ms: 4200 }); return; }
     const c = nearestAwake(0, 0) || g.world.characters[0];
     if (res.status === 'refuse') {
       g.audio.sfx('sad');
@@ -268,6 +270,7 @@ export function installItems(g) {
     const title = document.createElement('div'); title.className = 'item-actions-name'; title.textContent = `${it.emoji || ''} ${it.name}${it.treasured ? ' ♡' : ''}`; box.appendChild(title);
     const btn = (label, fn, cls = '') => { const b = document.createElement('button'); b.className = 'item-act ' + cls; b.textContent = label; b.onclick = (e) => { e.stopPropagation(); fn(); hideActions(); }; box.appendChild(b); };
     if (it.tags?.edible) { const c = eaterFor(it); if (c) btn(`🍎 Feed ${c.name}`, () => feedWith(c, it), 'mint'); }
+    if (g.pantry) btn('📦 Store in pantry', () => g.pantry.store(it), 'peach');
     btn(it.treasured ? '🗑 Put away (a treasure!)' : '🗑 Put away', () => putAway(it));
     const p = g.renderer.project(it.x, it.y, (it.z || 0) + (it.h || 0.05));
     box.style.left = Math.max(80, Math.min(innerWidth - 80, p.x)) + 'px'; box.style.top = Math.max(70, p.y - 12) + 'px';

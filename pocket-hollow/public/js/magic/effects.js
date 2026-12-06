@@ -132,6 +132,9 @@ export class SpellFx {
     if (f.kind === 'squeak') { if (c.data.magicRestore?.voice) { c.look.voice = c.data.magicRestore.voice; delete c.data.magicRestore.voice; } }
     if (f.kind === 'colorswap') this.restoreLook(c);
     if (f.kind === 'float' || f.kind === 'scale' || f.kind === 'wobble' || f.kind === 'tickle') { c.magicPose = null; if (f.kind === 'float') { c.vz = -0.2; } }
+    if (f.kind === 'bighead') { c.magicPose = null; this.P.burst('pop', c.x, c.y, c.headHeight, 3, { color: '#ffe39b' }); g.audio.sfx('pop'); }
+    if (f.kind === 'liftdrop') { c.magicPose = null; g.after(0.35, () => { if (!g.world.characters.includes(c)) return; g.audio.sfx('thud'); c.kick?.(1.35); this.P.burst('dust', c.x, c.y, 0.01, 8, { speed: 0.12 }); for (let i = 0; i < 4; i++) g.after(i * 0.4, () => this.P.burst('star', c.x, c.y, c.headHeight + 0.04, 2, { color: '#ffe39b', speed: 0.06, lift: 0.05 })); c.setEmotion?.('surprised', 2.5); }); }
+    if (f.kind === 'frog') g.potions?.unfrog(c);
     if (f.kind === 'backfire') { c.model?.setFx(null); this.P.burst('pop', c.x, c.y, c.headHeight + 0.05, 3, { color: '#ffe39b' }); g.audio.sfx('poof'); }
   }
   restoreLook(c) {
@@ -176,6 +179,15 @@ export class SpellFx {
         case 'bounce': f.beat -= dt; if (f.beat <= 0 && c.z <= (c.ground || 0) + 0.001) { f.beat = f.wind ? 0.32 : 0.55; c.jump?.(f.wind ? 0.25 : f.power); this.A.sfx('boing', { pitch: rand(1, 1.3) }); } if (f.wind) pose = { ...pose, wob: Math.sin(f.t * 16) * 0.08 }; break;
         case 'cloud': if (Math.random() < dt * 10) P.spawn(f.giggly ? 'confetti' : 'sweat', c.x + rand(-0.04, 0.04), c.y, c.headHeight + 0.14, { vz: -0.25, vx: 0, vy: 0, gravity: 0.6, life: 0.7, color: f.giggly ? pick(RAINBOW) : '#cfe9ff', size: 0.018 }); if (f.giggly && Math.random() < dt * 0.8) c.emote?.('hee', '#ffd6e8'); break;
         case 'scale': { const s = 1 + (f.to - 1) * fin; pose = { ...pose, scale: s }; break; }
+        case 'bighead': { pose = { ...pose, head: 1 + (f.to - 1) * fin, wob: Math.sin(f.t * 3) * 0.06 * fin }; if (Math.random() < dt * 0.5) c.emote?.(pick(['!', '?', '…']), '#ffe39b'); break; }
+        case 'liftdrop': {
+          // up, up, up… (legs kicking), a wobble at the top, then down she comes
+          c.stop?.(); const up = ease(clamp(f.t / 1.6)), top = 0.38;
+          if (f.t < f.dur - 0.25) { c.z = Math.max(c.z, (c.ground || 0) + top * up + Math.sin(f.t * 3) * 0.02 * up); c.vz = 0; pose = { ...pose, wob: Math.sin(f.t * 8) * 0.12 * up }; if (Math.random() < dt * 5) P.spawn('sparkle', c.x + rand(-0.05, 0.05), c.y, c.z, { vz: -0.05, vx: 0, vy: 0, life: 0.8, color: '#c9b0f0', size: 0.016 }); if (!f.yelp && f.t > 1.2) { f.yelp = 1; c.emote?.('!?', '#ffe39b'); c.setEmotion?.('surprised', 2); } }
+          else c.vz = -1.4;
+          break;
+        }
+        case 'frog': { if (Math.random() < dt * 0.4) { this.A.sfx('ribbit', { pitch: rand(0.7, 0.85) }); c.emote?.('ribbit', '#9fe3c8'); } break; }
         case 'squeak': case 'colorswap': case 'hat': case 'backfire': break;
       }
     }

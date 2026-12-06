@@ -2695,6 +2695,70 @@ export default [
     },
   },
   {
+    // pantry, grove forage bushes, the potion bench and prank potions
+    name: 'q1-potions',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      const log = (m) => console.log(`   · ${view} ${m}`);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.potions.prankT = 9999; g.potions.brewT = 9999; if (g.guide) g.guide.lastEnd = 1e9; });
+      await C(() => window.__ph.chat.command('/adopt hedgewitch')); await wait(2500);
+      await C(() => window.__ph.ui.closeTopModal()); await wait(400);
+      // the grove opens and its forage bushes grow
+      await C(() => { const g = window.__ph; g.isles.d.open.grove = true; g.isles.openIsle('grove'); });
+      await page.waitForFunction(() => window.__ph.potions.bushObjs?.length === 5, null, { timeout: 20000 });
+      await C(() => { const g = window.__ph, B = g.potions.bushObjs[0]; g.renderer.setView(B.x, B.y, true, 0.5); }); await wait(1800); await shot('bushes');
+      const picked = await C(() => { const g = window.__ph; for (const B of g.potions.bushObjs) g.potions.pick(B, null); return { ...g.potions.d.stock }; });
+      if (!(picked.frogberry >= 1 && picked.giggleweed >= 1)) throw new Error('bushes should fill the pantry: ' + JSON.stringify(picked));
+      const again = await C(() => { const g = window.__ph; return g.potions.pick(g.potions.bushObjs[0], null); });
+      if (again) throw new Error('a picked bush should need time to grow back');
+      log('picked: ' + JSON.stringify(picked));
+      // ingredients can't be conjured
+      const before = await C(() => window.__ph.items.live().length);
+      await C(() => window.__ph.chat.command('/spawn frogberry')); await wait(1500);
+      if ((await C(() => window.__ph.items.live().length)) !== before) throw new Error('frogberry should not spawn');
+      log('/spawn frogberry refused');
+      // store something from the hollow
+      await C(() => window.__ph.chat.command('/spawn lettuce')); await wait(1500);
+      const stored = await C(() => { const g = window.__ph, it = g.items.live().find((i) => i.name === 'lettuce'); if (!it) return 'no lettuce'; g.pantry.store(it); return g.pantry.count('lettuce'); });
+      if (stored !== 1) throw new Error('lettuce should be stored: ' + stored);
+      // a potion bench on the main island
+      await C(() => { const g = window.__ph, H = g.home, def = window.__phDECOR.find((d) => d.id === 'potionbench'); for (let i = 0; i < 80; i++) { const x = (Math.random() - 0.5) * 0.9, y = (Math.random() - 0.5) * 0.6 + 0.1; if (!H.canPlace(x, y, def)) { H.place('potionbench', x, y); H.stopPlacing?.(); return; } } });
+      if (!(await C(() => !!window.__ph.potions.bench()))) throw new Error('bench not placed');
+      await C(() => { const g = window.__ph; g.potions.add('dewdrop berry', 3, { quiet: true }); g.potions.add('featherleaf', 2, { quiet: true }); g.potions.add('bubble bloom', 2, { quiet: true }); g.potions.add('puffcap spore', 2, { quiet: true }); g.potions.add('giggleweed', 2, { quiet: true }); });
+      const brewer = await C(() => { const g = window.__ph, c = g.world.characters.find((x) => x.model?.humanoid); g.uses.stop(c); c.brain.set('idle', 5); return g.potions.brew(c, 'frogberry', 'dewdrop berry') ? c.name : null; });
+      if (!brewer) throw new Error('brew refused');
+      await page.waitForFunction(() => window.__ph.potions.brewing?.phase === 'stir', null, { timeout: 40000 });
+      await C(() => { const g = window.__ph, m = g.potions.bench(); g.renderer.setView(m.rec.x, m.rec.y, true, 0.5); }); await wait(2500); await shot('brewing');
+      await page.waitForFunction(() => !window.__ph.potions.brewing && window.__ph.world.characters.some((c) => c.data.potions?.frog), null, { timeout: 40000 });
+      log(`${brewer} brewed Frogify Fizz`);
+      // pranks: frog, big head, up-and-oops
+      await C(() => { const g = window.__ph, w = g.world.characters.filter((x) => x.model?.humanoid); for (const c of w) { g.uses.stop(c); c.brain.set('idle', 30); } w[1].x = w[0].x + 0.18; w[1].y = w[0].y; });
+      await C(() => { const g = window.__ph, w = g.world.characters.filter((x) => x.model?.humanoid), c = w.find((x) => x.data.potions?.frog), t = w.find((x) => x !== c); g.potions.use(c, 'frog', t); g.renderer.setView(t.x, t.y, true, 0.45); });
+      await page.waitForFunction(() => window.__ph.potions.frogs.size === 1, null, { timeout: 10000 });
+      await wait(1200); await shot('frog');
+      log('frog prank landed');
+      await C(() => { const g = window.__ph, w = g.world.characters.filter((x) => x.model?.humanoid); for (const f of [...g.potions.frogs.values()]) g.potions.unfrog(f.c); for (const c of w) g.magic.fx.char.set(c.id, []); const c = w[0]; c.data.potions = { bighead: 1, liftdrop: 1 }; g.potions.use(c, 'bighead', w[1]); });
+      await page.waitForFunction(() => { const w = window.__ph.world.characters.filter((x) => x.model?.humanoid); return (w[1].magicPose?.head || 1) > 1.5; }, null, { timeout: 12000 });
+      await wait(400); await shot('bighead');
+      await C(() => { const g = window.__ph, w = g.world.characters.filter((x) => x.model?.humanoid); g.potions.use(w[0], 'liftdrop', w[1]); });
+      await page.waitForFunction(() => { const w = window.__ph.world.characters.filter((x) => x.model?.humanoid); return w[1].z > 0.25; }, null, { timeout: 12000 });
+      await shot('lifted');
+      await page.waitForFunction(() => { const w = window.__ph.world.characters.filter((x) => x.model?.humanoid); return w[1].z < 0.02 && !window.__ph.magic.fx.has(w[1], 'liftdrop'); }, null, { timeout: 15000 });
+      log('big head + up-and-oops');
+      // the panels
+      await C(() => window.__ph.potions.openPantry()); await wait(600); await shot('pantry');
+      await C(() => window.__ph.ui.closeTopModal()); await C(() => { const g = window.__ph; g.potions.ui = { tab: 'book' }; g.potions.openBench(); }); await wait(600); await shot('recipes');
+      await C(() => window.__ph.ui.closeTopModal()); await C(() => { const g = window.__ph; g.potions.ui = { tab: 'bags' }; g.potions.openBench(); }); await wait(600); await shot('bags');
+      await C(() => window.__ph.ui.closeTopModal());
+    },
+  },
+  {
     // object behaviour pass 2: living animals, and a purpose-built use for every other kind of spawnable thing
     name: 'o2-everything',
     url: '/?t=0.45&weather=clear&nointro',
