@@ -388,7 +388,7 @@ export class GameShelf {
   // ================= invites (a bored friend asks you to play) =================
   maybeInvite() {
     const g = this.g;
-    if (this.busy() || g.ui.modalOpen || g.pocketMenu?.open || g.home?.visiting || g.styleSys?.photo || this.invite) return;
+    if (this.busy() || g.journey?.has('invites') === false || g.ui.modalOpen || g.pocketMenu?.open || g.home?.visiting || g.styleSys?.photo || this.invite) return;
     if (Date.now() - (this.lastGameAt || 0) < 6 * 60 * 1000) return;
     const c = pick(this.chars().filter((x) => g.social?.free?.(x) && (x.brain?.s.energy ?? 60) > 35));
     if (!c || !chance(0.45 + (c.data.traits?.playfulness || 0) * 0.2)) return;
@@ -502,7 +502,7 @@ export class GameShelf {
     if (this.nightT <= 0) {
       this.nightT = rand(50, 90);
       const nd = g.save.data.gameNight;
-      if (nightness() > 0.45 && Date.now() - nd.last > 20 * 3600 * 1000 && this.awake().length >= 2 && !this.busy() && !g.depth?.trav && chance(this.calm ? 0.15 : 0.3)) this.startNight();
+      if (nightness() > 0.45 && Date.now() - nd.last > 20 * 3600 * 1000 && this.awake().length >= 2 && !this.busy() && !g.depth?.trav && g.journey?.has('invites') !== false && chance(this.calm ? 0.15 : 0.3)) this.startNight();
     }
   }
 }

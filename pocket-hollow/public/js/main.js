@@ -43,6 +43,7 @@ import { Visitors } from './life/visitors.js';
 import { Potions } from './life/potions.js';
 import { BigTree } from './life/bigtree.js';
 import { FourthWall } from './life/fourthwall.js';
+import { Journey } from './life/journey.js';
 import { Arena } from './isles/arena.js';
 import { Summoning } from './isles/summon.js';
 import { Battle } from './battle/battle.js';
@@ -118,6 +119,7 @@ class Game {
     try { new Market(this); } catch (e) { console.error('market', e); }
     try { new Growth(this); } catch (e) { console.error('growth', e); }
     try { new PocketMenu(this); } catch (e) { console.error('pocket menu', e); }
+    try { new Journey(this); } catch (e) { console.error('journey', e); }
     this.applySettings();
     this.bindInput();
     this.fps = { acc: 0, frames: 0, low: 0 };
@@ -768,6 +770,7 @@ class Game {
       try { this.potions?.update(dt); } catch (e) { console.warn('potions', e); }
       try { this.bigTree?.update(dt); } catch (e) { console.warn('tree', e); }
       try { this.fourthWall?.update(dt); } catch (e) { console.warn('fourth wall', e); }
+      try { this.journey?.update(dt); } catch (e) { console.warn('journey', e); }
       // never leave a friend stuck "busy": drop any tag whose owner isn't running it any more
       if ((this.busySweepT = (this.busySweepT || 0) - dt) <= 0) {
         this.busySweepT = 2;

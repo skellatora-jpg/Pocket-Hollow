@@ -88,10 +88,10 @@ export const BEATS = [
     lines: [{ t: 'See that little glowing tummy? Somebody\'s peckish. Tap it for a snack. Nobody ever gets hurt here, but hungry is sad.', ex: 'concerned', po: 'point', at: 'tummy' }] },
   { id: 'shards', kind: 'unlock', pri: 40, when: (g) => (g.shards?.n || 0) >= 15, wait: 6,
     lines: [{ t: '✦ Star shards! You get them just for playing. They fall from the sky too, if you look up. Shiny, aren\'t they?', ex: 'excited', po: 'point', at: 'shards' }] },
-  { id: 'friend2', kind: 'unlock', pri: 45, when: (g, G) => g.world.characters.length === 1 && (g.shards?.n || 0) >= 40 && G.playT > 360, wait: 10,
+  { id: 'friend2', kind: 'unlock', pri: 45, when: (g, G) => (g.journey?.has?.('tab:friends') ?? true) && g.world.characters.length === 1 && (g.shards?.n || 0) >= 40 && G.playT > 360, wait: 10,
     lines: [{ t: 'The hollow has room for more friends, you know. Have a peek in 👭 Friends. No rush! Friends are patient.', ex: 'encouraging', po: 'point', at: 'tab:friends' }] },
   // the sky dock: easy to miss, so she mentions it once the bridge is up and there are shards for it (old saves too: noPrime)
-  { id: 'sky-dock', kind: 'unlock', pri: 44, noPrime: true, when: (g, G) => !!g.home?.d?.bridge && !g.visitors?.d?.built?.dock && (g.shards?.n || 0) >= 60 && G.playT > 120, wait: 8,
+  { id: 'sky-dock', kind: 'unlock', pri: 44, noPrime: true, when: (g, G) => (g.journey?.has?.('tab:friends') ?? true) && !!g.home?.d?.bridge && !g.visitors?.d?.built?.dock && (g.shards?.n || 0) >= 60 && G.playT > 120, wait: 8,
     lines: [
       { t: 'Psst. The front edge of the hollow is just begging for a sky dock. Airships float right past without one! Such a shame.', ex: 'curious', po: 'point', at: 'dock' },
       { t: 'Have a look in 👭 Friends, under Visitors. Then wait and watch the sky… travellers bring the oddest things.', ex: 'excited', po: 'point', at: 'tab:friends' },
@@ -104,7 +104,7 @@ export const BEATS = [
     lines: [{ t: 'A new island! Your friends will wander over by themselves. Or tap one and send her, if she\'s being shy.', ex: 'celebrating', po: 'celebrate', at: 'isle:any', ent: 'island' }] },
   { id: 'magic', kind: 'unlock', pri: 48, when: (g) => (g.save.data.magic?.casts || 0) >= 1, wait: 4,
     lines: [{ t: 'Was that a spell?! Ooh. The 🪄 Magic tab has a whole spellbook. Some pages are still blank. Spooky! Nice spooky.', ex: 'excited', po: 'cast', at: 'tab:magic', ent: 'book' }] },
-  { id: 'games', kind: 'unlock', pri: 46, when: (g, G) => G.playT > 600 && !(S(g).gamesPlayed > 0), wait: 10,
+  { id: 'games', kind: 'unlock', pri: 46, when: (g, G) => (g.journey?.has?.('tab:games') ?? true) && G.playT > 600 && !(S(g).gamesPlayed > 0) && !(g.save.data.games?.played > 0), wait: 10,
     lines: [{ t: 'Your friends love games. The 🎮 shelf has lots. I\'m very good at hide and seek. Nobody can see me, so.', ex: 'mischievous', po: 'point', at: 'tab:games' }] },
   { id: 'dock', kind: 'unlock', pri: 50, when: (g) => !!g.visitors?.d?.built?.dock, wait: 4,
     lines: [{ t: 'A sky dock! Airships might stop by now. Some travellers only come by air, you know. Fancy ones.', ex: 'excited', po: 'point', at: 'dock' }] },

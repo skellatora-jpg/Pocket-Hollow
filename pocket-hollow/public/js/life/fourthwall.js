@@ -43,7 +43,7 @@ export class FourthWall {
   }
   canRun() {
     const g = this.g;
-    return g.scene === 'game' && !g.ui.modalOpen && !g.battle?.active && !g.arena?.duel && !g.summon?.S && !g.styleSys?.photo && !g.guide?.on && !g.games?.busy?.() && !g.home?.visiting && !g.isles?.visiting;
+    return g.scene === 'game' && g.journey?.has('fourth') !== false && !g.ui.modalOpen && !g.battle?.active && !g.arena?.duel && !g.summon?.S && !g.styleSys?.photo && !g.guide?.on && !g.games?.busy?.() && !g.home?.visiting && !g.isles?.visiting;
   }
   /** The spot just in front of the camera on the ground, where a witch stands to be "at the glass". */
   glassSpot() {

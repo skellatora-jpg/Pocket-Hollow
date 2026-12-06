@@ -462,3 +462,18 @@ edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
 - Pantry + potions ✅ `life/potions.js`: pantry chest (10 ✦) stores forage, harvests and stored items (eat or take out later); five grove forage bushes regrow after 4 min; ingredients can't be /spawned; potion bench (90 ✦) where a witch brews two ingredients into one of 15 prank potions (frog, big head, up-and-oops, tiny, giant, giggles, hiccups, squeak, swap, boing, duck, sneeze, float, sleepy, glow) or a Mystery Muddle; potions go into her own bag (`c.data.potions`), she drinks or throws them on her own; victims react, pay back, friends laugh. Mix panel links to both. e2e `q1-potions`.
 - Bigger islands ✅ home island r 1.18 and a bigger cottage (save migration home v3); main island ×1.12 (`MAIN_S` in util.js, `ARENA_LIMIT` follows; bridges, dock, portal ring, traveller entry scaled). The old tree (`life/bigtree.js`) at the back-left rim: tap to shake (petals, rustle, sometimes an apple), friends sit in its shade, rainy nap piles gather under it. e2e `q2-island`.
 - Fourth-wall moments ✅ `life/fourthwall.js`: every 5–9 min (rarer in calm mode, never during battles/games/panels) a friend walks up to the glass: throws cake that splats on your screen and slides down (tap to wipe; first time: "i like it so much i tried throwing it to you… but i realise you have no arms. sorry."), taps the glass, waves, fogs it up and draws a heart, sends a paper-plane note (kept in the mailbox), presses a flower into the corner of your screen, or bonks into the screen. Setting "Friends notice you", `/fourthwall [kind|on|off]`. e2e `q3-fourthwall`.
+
+## User request: quieter fourth wall, self-driven witches, and a game that "expands and unlocks progressively"
+- Fourth-wall moments are rarer (first one 12–18 min in, then 20–40 min apart; calm mode slower). Witches now run their own errands: foraging, brewing (experimenting with unknown pairs), pantry snacks and stashing finds in the item chest (life/potions.js `startErrand`).
+- `c.busyWith` (errand, brew, fourth, tree, duel, summon, battle) stops other systems from pulling a witch away mid-task. Brain.set refuses wander/play/chase/etc while it's set, every `free()` filter skips her, and a sweeper in main.js clears stale tags. This also stops witches running out of duels, summoning fights and portal battles.
+- **The Journey (life/journey.js, `g.journey`)**: seven chapters that each open a few tabs or features. `g.journey.has(feature)` gates them.
+  - First hellos: Spawn, Do
+  - Looking after her: Book, photo, mail
+  - Play time: Games, Style, fourth wall, game invites
+  - Make it home: Shop, Mix, cosiness
+  - Company: Friends, visitors
+  - Magic and islands: Magic, island map
+  - The Meridian: Portal and the rift, then free play
+- Each chapter has 2–3 goals the player would do anyway, a shard reward, and a Guide Witch announcement pointing at the new tab (a toast if she's turned off).
+- Locked tabs are hidden, not shown greyed out with 🔒. Newly opened tabs get a NEW tag until first opened. The 🧭 pill (top right) shows progress and opens a journal with how-to hints and "Show me" buttons. In free play it lists ideas instead.
+- Old saves that already show progress get everything at once. e2e runs have everything open unless the URL has `&journey` (scenario j1-journey).

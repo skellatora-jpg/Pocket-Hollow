@@ -52,6 +52,7 @@ export class PocketMenu {
   unlocked(id) { return !!this.g.panels?.[id]; }   // later phases register live panels here
   show(id, opts = {}) {
     this.open = id; Object.assign(this, opts);
+    try { this.g.journey?.opened(id); } catch { /* */ }
     for (const b of this.bar.children) b.classList.toggle('on', b.dataset.tab === id);
     this.sheet.classList.remove('hidden'); this.g.chat.wrap.classList.add('pm-open');
     this.render();

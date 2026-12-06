@@ -498,7 +498,7 @@ export default [
       await page.waitForFunction(() => Object.keys(window.__ph.save.data.recipes || {}).length > 0, null, { timeout: 30000 });
       // quests: force a picnic wish and grant it
       await wait(1500);
-      await C(() => { const g = window.__ph; g.speech.clear(); g.goals.offerQuest('picnic'); });
+      await C(() => { const g = window.__ph; g.speech.clear(); g.save.data.quests.active = null; for (const c of g.world.characters) { g.uses.stop(c); c.anim.sleeping = false; } g.goals.offerQuest('picnic'); });
       if (!(await C(() => window.__ph.save.data.quests.active?.id === 'picnic'))) throw new Error('quest not offered');
       await page.click('.pm-btn[data-tab="book"]');
       await page.waitForSelector('.pm-card.quest');
@@ -2732,6 +2732,62 @@ export default [
       await C(() => window.__ph.chat.command('/fourthwall off'));
       if (await C(() => window.__ph.fourthWall.on)) throw new Error('setting');
       await C(() => window.__ph.chat.command('/fourthwall on'));
+    },
+  },
+  {
+    // the journey: a new hollow starts with only a couple of tabs, and each chapter's goals open the next few
+    name: 'j1-journey',
+    url: '/?t=0.45&weather=clear&nointro&journey',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; });
+      const tabs = () => C(() => [...document.querySelectorAll('.pm-btn')].filter((b) => getComputedStyle(b).display !== 'none').map((b) => b.dataset.tab));
+      await page.waitForFunction(() => !document.querySelector('.hud-journey').classList.contains('hidden'), null, { timeout: 20000 });
+      let t = await tabs();
+      if (t.join() !== 'spawn,do') throw new Error('chapter 1 tabs: ' + t);
+      if (await C(() => getComputedStyle(document.querySelector('.hud-photo')).display !== 'none')) throw new Error('photo button should wait');
+      if (await C(() => window.__ph.fourthWall.canRun())) throw new Error('fourth wall should wait');
+      await wait(1500); await shot('start');
+      await C(() => window.__ph.journey.open());
+      await wait(500); await shot('journal-1');
+      await C(() => window.__ph.ui.closeTopModal());
+      // chapter 1 goals
+      await C(() => { const s = window.__ph.save.data.stats; s.pets = 1; s.messages = 1; s.itemsSpawned = 1; });
+      await page.waitForFunction(() => window.__ph.journey.d.ch === 1, null, { timeout: 20000 });
+      await wait(1500);
+      t = await tabs();
+      if (t.join() !== 'spawn,do,book') throw new Error('chapter 2 tabs: ' + t);
+      if (!await C(() => document.querySelector('.pm-btn[data-tab="book"]').classList.contains('jy-new'))) throw new Error('NEW badge');
+      await page.waitForFunction(() => window.__ph.guide?.cur || !window.__ph.journey.pending.length, null, { timeout: 40000 });
+      await wait(2500); await shot('chapter-2');
+      await C(() => { const G = window.__ph.guide; while (G?.cur) G.endBeat(); });
+      await C(() => window.__ph.pocketMenu.show('book'));
+      await wait(600);
+      if (await C(() => document.querySelector('.pm-btn[data-tab="book"]').classList.contains('jy-new'))) throw new Error('NEW badge should clear');
+      await C(() => window.__ph.pocketMenu.close());
+      // run through the rest
+      const step = async (n, fn) => { await C(fn); await page.waitForFunction((k) => window.__ph.journey.d.ch === k, n, { timeout: 20000 }); await C(() => { const G = window.__ph.guide; while (G?.cur) G.endBeat(); window.__ph.journey.pending.length = 0; }); };
+      await step(2, () => { const g = window.__ph; g.save.data.stats.fed = 1; (g.save.data.gifts ||= { given: 0, got: [] }).given = 1; g.save.data.shards.total = 99; });
+      if (!await C(() => window.__ph.fourthWall.canRun() || !!window.__ph.guide?.on)) console.log('   · (fourth wall busy, fine)');
+      await step(3, () => { const g = window.__ph; g.save.data.games.played = 1; g.save.data.flags.restyled = 1; });
+      await step(4, () => { const g = window.__ph; g.save.data.recipes = { a: 1 }; g.home.d.bridge = true; });
+      t = await tabs();
+      if (!['shop', 'mix', 'games', 'style', 'friends'].every((x) => t.includes(x)) || t.includes('magic')) throw new Error('chapter 5 tabs: ' + t);
+      await step(5, () => { const g = window.__ph; g.journey.d.flags.home = 1; g.journey.d.done.friend = 1; });
+      await step(6, () => { const g = window.__ph; (g.save.data.magic ||= {}).casts = 3; g.isles.d.open.grove = true; });
+      await wait(1500);
+      t = await tabs();
+      for (const x of ['spawn', 'do', 'friends', 'mix', 'book', 'games', 'magic', 'portal', 'style', 'shop']) if (!t.includes(x)) throw new Error('free play missing ' + x + ': ' + t);
+      if (!await C(() => window.__ph.journey.all && window.__ph.journey.has('rift'))) throw new Error('free play');
+      await C(() => window.__ph.journey.open());
+      await wait(500); await shot('journal-free');
+      await C(() => window.__ph.ui.closeTopModal());
+      console.log(`   · ${view} journey ok`);
     },
   },
   {

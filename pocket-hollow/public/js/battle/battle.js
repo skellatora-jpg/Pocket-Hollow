@@ -209,7 +209,7 @@ export class Battle {
     if (g.scene === 'game' && !document.hidden) d.playS += dt;
     if (this.preview) { this.previewTick(dt); return; }
     if ((this.rT = (this.rT || 0) + dt) < 2) return; this.rT = 0;
-    if (d.riftAt || !this.riftReady()) return;
+    if (d.riftAt || !this.riftReady() || g.journey?.has('rift') === false) return;
     if (g.ui.modalOpen || g.games?.busy?.() || g.home?.visiting || g.isles?.visiting || g.arena?.duel || g.summon?.S || g.minigames?.active) return;
     const G = g.guide;
     if (G?.enabled && !G.cur && !G.on && G.done && !G.silent()) { G.riftBeat?.(); return; }   // she tells it herself

@@ -361,7 +361,7 @@ export class Visitors {
   eligible(V) { try { return !!V.when(this); } catch { return false; } }
   schedule() {
     const g = this.g;
-    if (this.cur || g.scene !== 'game' || g.ui.modalOpen || g.games?.busy?.() || g.home?.visiting || g.isles?.at) return;
+    if (this.cur || g.journey?.has('visitors') === false || g.scene !== 'game' || g.ui.modalOpen || g.games?.busy?.() || g.home?.visiting || g.isles?.at) return;
     const gap = (g.calm ? 9 : 6) * 60 * 1000;
     if (Date.now() - this.d.last < gap) return;
     const pool = VISITORS.filter((v) => v.id !== this.d.lastId && this.eligible(v));
