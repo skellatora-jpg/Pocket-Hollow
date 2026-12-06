@@ -485,3 +485,4 @@ edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
   - A WebGL context loss (`ph-gpu` event from render.js) pauses drawing and saves. If a GPU model was involved, it unloads, sets `settings.smartNoGpu` and switches to the CPU model. If the graphics don't come back, it offers a reload.
   - A WebGPU load that never finished on a phone also sets `smartNoGpu`.
   - `scripts/test-smart-race.mjs` covers all of this.
+- Smart Mode model cards (user request): each card has a 📱 Phone-safe / 📱 Best for phones or 💻 Computers only tag (`deviceTag` in models.js). On phones `fitFor` greys out and disables every non-CPU model, lists the 📱 ones first, and moves an older GPU choice to `smol-360m-cpu`. A "✨ What does Smart Mode do?" explainer for players sits at the top of the panel (open while Smart Mode is off).

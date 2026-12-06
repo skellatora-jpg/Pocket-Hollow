@@ -1353,3 +1353,15 @@ body.photo-mode .gw-layer { display: none; }
 .gpu-rest { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(circle at 50% 40%, rgba(74,46,102,.92), rgba(24,12,38,.96)); color: #fff6ea; font-size: 17px; }
 .gpu-rest p { max-width: 340px; margin: 0; line-height: 1.45; }
 .gpu-rest .gpu-moon { font-size: 54px; animation: jy-sway 3.2s ease-in-out infinite; }
+.smart-key { grid-column: 1 / -1; margin: 0 0 2px; font-size: 0.85em; opacity: 0.85; line-height: 1.35; }
+.smart-tag { align-self: flex-start; padding: 2px 8px; border-radius: 10px; font-size: 0.74em; font-weight: 700; background: rgba(255,241,220,0.1); }
+.smart-tag.phone { background: rgba(168,230,207,0.22); color: #c9f5e2; }
+.smart-tag.pc { background: rgba(201,176,240,0.18); color: #e2d6fa; }
+.smart-tag.pc.warn { background: rgba(255,179,199,0.2); color: #ffd0dc; }
+.smart-why { margin: 6px 0 10px; padding: 10px 14px; border-radius: 16px; background: rgba(255,241,220,0.07); border: 1.5px solid rgba(255,241,220,0.12); }
+.smart-why summary { cursor: pointer; font-weight: 700; color: var(--butter, #ffe39b); }
+.smart-why p { margin: 8px 0; line-height: 1.45; font-size: 0.92em; }
+.smart-why ul { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.smart-why li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.9em; line-height: 1.4; }
+.smart-why-ico { flex: none; font-size: 1.15em; }
+.smart-why-note { opacity: 0.8; font-size: 0.85em !important; }

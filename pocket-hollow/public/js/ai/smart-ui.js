@@ -1,6 +1,6 @@
 // Smart Mode settings panel (used in Settings and from the main menu's Smart Mode button).
 import { el } from '../ui.js';
-import { BLENDS, fmtSize } from './models.js';
+import { BLENDS, fmtSize, deviceTag } from './models.js';
 
 const STATUS_TEXT = {
   off: 'Off. Your friends use the big scripted library (it’s lovely too).',
@@ -18,6 +18,16 @@ export function smartPanel(g) {
   const sw = el('button', { class: 'toggle' + (s.smart ? ' on' : ''), role: 'switch', 'aria-checked': String(!!s.smart), 'aria-label': 'Smart Mode',
     onclick: () => { sm.setEnabled(!g.settings.smart); g.audio?.sfx('tap'); render(); } }, el('span', { class: 'knob' }));
   const head = el('div', { class: 'row' }, el('span', {}, '🧠 Smart Mode', el('small', {}, 'A small AI that runs right here on your device. Off by default, and optional.')), sw);
+  const li = (ico, b, t) => el('li', {}, el('span', { class: 'smart-why-ico', 'aria-hidden': 'true' }, ico), el('span', {}, el('b', {}, b), ' ', t));
+  const explain = el('details', { class: 'smart-why', open: s.smart ? null : '' },
+    el('summary', {}, '✨ What does Smart Mode do?'),
+    el('p', {}, 'Without it, your friends talk using a big library of hand-written lines. It’s lovely, but it can only answer things it was written for. Smart Mode gives them a small AI brain, so conversations feel more like talking to a real little friend.'),
+    el('ul', {},
+      li('💬', 'They answer anything.', 'Ask odd questions, tell them about your day, ramble: they reply to what you actually said, in their own voice and mood.'),
+      li('🧠', 'They remember you.', 'They bring up things you’ve done together and facts you’ve shared, woven into new sentences instead of set phrases.'),
+      li('🌱', 'They grow.', 'They write diary entries, invent nicknames and catchphrases, and keep the lines you loved (a pat or a laugh tells them) to reuse later.'),
+      li('⚡', 'It never slows the game.', 'Quick moments (greetings, games, battles) stay instant and scripted. If the brain is slow or unsure, they use a scripted line instead.')),
+    el('p', { class: 'smart-why-note' }, '🔒 Everything runs on this device; nothing you type is sent anywhere. It’s a one-time download (a few hundred MB), uses some battery while chatting, and replies are a little slower on phones.'));
   const devLine = el('p', { class: 'smart-dev muted' });
   const models = el('div', { class: 'smart-models', role: 'radiogroup', 'aria-label': 'Model' });
   const bar = el('div', { class: 'smart-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100' }, el('div', { class: 'smart-fill' }, el('span', { class: 'smart-head', 'aria-hidden': 'true' }, '🌱')));
@@ -35,7 +45,7 @@ export function smartPanel(g) {
     el('p', { class: 'muted small' }, 'Run ', el('code', {}, 'ollama pull qwen2.5:1.5b'), ' once, then ', el('code', {}, 'ollama serve'), '.'));
   const privacy = el('p', { class: 'smart-privacy' }, '🔒 Smart Mode runs on this device. What you type is not sent anywhere. (Only the optional Claude server key, if you set one up, talks to the internet.)');
   const details = el('div', { class: 'smart-details' }, devLine, models, bar, status, btns, blend, filler, ollama);
-  root.append(head, details, privacy);
+  root.append(head, explain, details, privacy);
 
   const button = (label, cls, fn) => el('button', { class: 'pill small ' + cls, onclick: async (e) => { e.currentTarget.disabled = true; try { await fn(); } finally { render(); } } }, label);
   function render() {
@@ -47,10 +57,15 @@ export function smartPanel(g) {
     const d = sm.dev;
     devLine.textContent = !d ? 'Checking your device…' : [d.webgpu ? `WebGPU: yes${d.adapter ? ' (' + d.adapter + ')' : ''}${d.f16 ? '' : ', 32-bit'}` : 'WebGPU: not available', d.memoryGB ? `memory: about ${d.memoryGB} GB` : null, `${d.cores} cores`].filter(Boolean).join(' · ');
     // model cards
-    models.replaceChildren(...sm.models().map((m) => {
-      const info = sm.describe(m), sel = m.id === sm.model.id;
+    const phone = !!d?.mobile;
+    const list = sm.models().slice().sort((a, b) => phone ? (deviceTag(a).kind === 'phone' ? 0 : 1) - (deviceTag(b).kind === 'phone' ? 0 : 1) : 0);
+    models.replaceChildren(
+      el('p', { class: 'smart-key' }, phone ? '📱 You\'re on a phone, so only the 📱 models can be picked. The 💻 ones use the graphics chip the game draws with and can freeze phones.' : '📱 Phone-safe models run on the processor and won\'t freeze phones. 💻 models are faster but are meant for computers.'),
+      ...list.map((m) => {
+      const info = sm.describe(m), sel = m.id === sm.model.id, tag = deviceTag(m);
       return el('button', { class: 'smart-model' + (sel ? ' on' : '') + (info.fit.ok ? '' : ' nope'), role: 'radio', 'aria-checked': String(sel), disabled: !info.fit.ok && !sel ? '' : null,
         onclick: () => { sm.chooseModel(m.id); render(); } },
+        el('span', { class: 'smart-tag ' + tag.kind + (phone && tag.kind === 'pc' ? ' warn' : '') }, tag.text),
         el('b', {}, m.name), el('span', { class: 'smart-meta' }, `${info.size} · ${info.speed || ''} · ${m.licence}`), el('small', {}, info.fit.ok ? `${m.blurb} ${info.fit.why}` : info.fit.why));
     }));
     // progress + status

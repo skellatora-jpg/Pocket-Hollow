@@ -84,6 +84,8 @@ export class SmartMode {
     this.dev = await detectDevice();
     this.dev.noGpu = !!this.s.smartNoGpu;
     if (!this.s.smartModel) this.g.setSetting('smartModel', recommend(this.dev));
+    // a phone left on a computers-only model (an older choice) moves to the phone-safe one
+    if (this.dev.mobile && this.model.engine !== 'wllama') this.g.setSetting('smartModel', recommend(this.dev));
     const fit = fitFor(this.model, this.dev);
     if (!fit.ok && this.model.engine !== 'ollama') this.set({ status: 'unsupported', error: fit.why });
     else if (this.state.status === 'checking') this.set({ status: 'idle' });

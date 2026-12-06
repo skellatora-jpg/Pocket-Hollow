@@ -21,6 +21,8 @@ export async function detectDevice() {
 
 /** Can this model run here? { ok, why } — `why` is a kind sentence for the settings panel. */
 export function fitFor(model, dev) {
+  // phones: only the processor (CPU) models. The others share the graphics chip with the game and can freeze it.
+  if (dev.mobile && model.engine !== 'wllama') return { ok: false, why: '💻 Computers only. On a phone this one can freeze the game, so pick a 📱 model.' };
   if (model.engine === 'ollama') return { ok: true, why: 'Needs Ollama running on this computer.' };
   if (model.engine === 'wllama') {
     if (dev.memoryGB && dev.memoryGB < 2) return { ok: false, why: 'This device is a bit short on memory for the CPU model.' };
@@ -32,7 +34,6 @@ export function fitFor(model, dev) {
   // phones share one small pool of memory between the game's graphics and the model: the big one can freeze them
   if (dev.mobile && model.vramMB > 1200) return { ok: false, why: 'Too big for a phone: it can freeze the game. The 0.5B or 360M models fit.' };
   if (dev.maxBufferMB && dev.maxBufferMB < 256 && model.vramMB > 600) return { ok: false, why: 'The graphics chip is too small for this one.' };
-  if (dev.mobile) return { ok: true, why: 'Shares the graphics chip with the game, which can freeze some phones. The CPU versions are safer.' };
   return { ok: true, why: dev.f16 ? 'Fits nicely.' : 'Fits (using the 32-bit build for this graphics chip).' };
 }
 

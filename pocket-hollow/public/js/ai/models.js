@@ -25,13 +25,21 @@ export const MODELS = [
     licence: 'Apache-2.0', sizeMB: 290, vramMB: 945, wps: [25, 60], blurb: 'Light and quick. Good on tablets and older laptops.' },
   { id: 'smol-360m', engine: 'webllm', name: 'SmolLM2 360M Instruct', mlc: 'SmolLM2-360M-Instruct-q4f16_1-MLC', mlc32: 'SmolLM2-360M-Instruct-q4f32_1-MLC',
     licence: 'Apache-2.0', sizeMB: 210, vramMB: 380, wps: [35, 80], blurb: 'Tiny and very fast, a little simpler in what it says.' },
-  { id: 'qwen-0.5b-cpu', engine: 'wllama', name: 'Qwen2.5 0.5B Instruct (CPU)', hf: { repo: 'Qwen/Qwen2.5-0.5B-Instruct-GGUF', file: 'qwen2.5-0.5b-instruct-q4_k_m.gguf' },
-    licence: 'Apache-2.0', sizeMB: 400, ramMB: 900, wps: [3, 10], blurb: 'Works without WebGPU, on the processor. Slower, but anywhere.' },
   { id: 'smol-360m-cpu', engine: 'wllama', name: 'SmolLM2 360M Instruct (CPU)', hf: { repo: 'HuggingFaceTB/SmolLM2-360M-Instruct-GGUF', file: 'smollm2-360m-instruct-q8_0.gguf' },
     licence: 'Apache-2.0', sizeMB: 390, ramMB: 600, wps: [5, 14], blurb: 'The safest pick for phones: runs on the processor, so it never touches the game\'s graphics.' },
+  { id: 'qwen-0.5b-cpu', engine: 'wllama', name: 'Qwen2.5 0.5B Instruct (CPU)', hf: { repo: 'Qwen/Qwen2.5-0.5B-Instruct-GGUF', file: 'qwen2.5-0.5b-instruct-q4_k_m.gguf' },
+    licence: 'Apache-2.0', sizeMB: 400, ramMB: 900, wps: [3, 10], blurb: 'Works without WebGPU, on the processor. Slower, but anywhere.' },
   { id: 'ollama', engine: 'ollama', name: 'Ollama on this computer', model: 'qwen2.5:1.5b', url: 'http://localhost:11434',
     licence: 'depends on the model', sizeMB: 0, wps: [15, 60], blurb: 'Uses an Ollama you already run. Nothing to download in the game.' },
 ];
+/** Which devices a model suits, shown as a tag on its card. Phone-safe = runs on the processor, never on the graphics
+ *  chip the game is drawing with, so it can't freeze a phone. */
+export function deviceTag(m) {
+  if (m.id === 'smol-360m-cpu') return { kind: 'phone', text: '📱 Best for phones · works on computers too' };
+  if (m.engine === 'wllama') return { kind: 'phone', text: '📱 Phone-safe · works on computers too' };
+  if (m.engine === 'ollama') return { kind: 'pc', text: '💻 Computers only · needs Ollama installed' };
+  return { kind: 'pc', text: '💻 Computers only' };
+}
 export const modelById = (id) => MODELS.find((m) => m.id === id) || null;
 export const DEFAULT_MODEL = 'qwen-1.5b';
 
