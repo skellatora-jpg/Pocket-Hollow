@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { clamp, lerp, damp, ease, TAU, mulberry32, gradientAt, rgba, mixHex, noise1 } from './util.js';
 import { buildRimDecor, updateRimDecor } from './rim-decor.js';
+import { MAIN_S } from './util.js';
 
 export const W = 10; // three.js units per world unit
 export const PALETTE = {
@@ -245,7 +246,7 @@ export class Renderer {
     // rim: stone clusters, little trees, bushes, a fence, signpost, lanterns and a spring that spills off as a waterfall.
     // Kept clear where bridges leave (toward each island) and around the market stall and the dock.
     const rng = mulberry32(5);
-    const avoidAt = [[-1.25, -2.3], [2.2, -1.45], [-2.35, 0.15], [0.8, -3.05], [2.5, 1.05], [-0.6, 0.24], [0.455, 0.856], [0.56, 0.79], [0.34, 0.9], [0.8, -0.08]].map(([x, y]) => Math.atan2(y, x));
+    const avoidAt = [[-1.25, -2.3], [2.2, -1.45], [-2.35, 0.15], [0.8, -3.05], [2.5, 1.05], [-0.6, 0.24], [0.455, 0.856], [0.56, 0.79], [0.34, 0.9], [0.8, -0.08], [Math.cos(-2.62), Math.sin(-2.62)], [Math.cos(-2.4), Math.sin(-2.4)], [Math.cos(-2.84), Math.sin(-2.84)]].map(([x, y]) => Math.atan2(y, x));   // last three: the old tree
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), Sc = new THREE.Vector3(), C = new THREE.Color();
     try { buildRimDecor(g, W + 0.2, { seed: 5, avoid: avoidAt, waterfall: true, waterfallAt: 0.55, lanterns: 3, trees: 7, cliffDrop: 9, scale: 1.25 }); } catch (e) { console.warn('rim decor', e); }
     // flowers + mushrooms
@@ -286,6 +287,7 @@ export class Renderer {
       drip.setMatrixAt(i, M);
     }
     g.add(drip);
+    g.scale.setScalar(MAIN_S);
     this.scene.add(g);
   }
 
@@ -331,9 +333,9 @@ export class Renderer {
     const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), Sc = new THREE.Vector3(), C = new THREE.Color();
     let k = 0;
     for (let t = 0; t < tufts; t++) {
-      const a = rng() * TAU, r = Math.sqrt(rng()) * (W - 0.4);
+      const a = rng() * TAU, r = Math.sqrt(rng()) * (W * MAIN_S - 0.4);
       let cx = Math.cos(a) * r, cz = Math.sin(a) * r;
-      if (Math.hypot(cx - 4.55, cz - 8.56) < 1.8) { cx *= 0.6; cz *= 0.6; }   // keep the sky dock's landing clear
+      if (Math.hypot(cx - 4.55 * MAIN_S, cz - 8.56 * MAIN_S) < 1.8) { cx *= 0.6; cz *= 0.6; }   // keep the sky dock's landing clear
       for (let b = 0; b < per; b++) {
         P.set(cx + (rng() - 0.5) * 0.35, 0, cz + (rng() - 0.5) * 0.35);
         Sc.set(1, 0.35 + rng() * 0.45, 1);

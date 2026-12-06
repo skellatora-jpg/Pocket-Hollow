@@ -22,8 +22,9 @@ import { resolveItem } from '../catalogue.js';
 import { SPELLS, SPELL } from '../magic/spells.js';
 import { COSMETICS } from '../goals.js';
 import { rand, pick, chance, TAU, clamp, hashStr } from '../util.js';
+import { MAIN_S } from '../util.js';
 
-export const DOCK = { x: 0.455, y: 0.856, cost: 60, name: 'Sky dock', icon: '🛩️' };
+export const DOCK = { x: 0.455 * MAIN_S, y: 0.856 * MAIN_S, cost: 60, name: 'Sky dock', icon: '🛩️' };
 export const PORTAL = { x: 0.8, y: -0.08, cost: 80, name: 'Star portal', icon: '🌀' };
 const STAND = { x: -0.05, y: 0.42 };   // where visitors like to stand and chat
 const day = () => new Date().toISOString().slice(0, 10);

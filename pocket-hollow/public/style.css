@@ -1280,3 +1280,36 @@ body.photo-mode .gw-layer { display: none; }
 .pot-bag { display: grid; gap: 6px; background: rgba(255,255,255,.06); border-radius: 14px; padding: 8px 12px; }
 .pot-chip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: rgba(255,255,255,.08); border-radius: 12px; padding: 4px 8px; }
 @media (max-width: 520px) { .pot-row { grid-template-columns: auto 1fr; } .pot-btns { grid-column: 1 / -1; justify-content: flex-start; } }
+
+/* ---------- fourth-wall moments (life/fourthwall.js) ---------- */
+.fw-layer { position: fixed; inset: 0; pointer-events: none; z-index: 35; overflow: hidden; }
+.fw-fly { position: absolute; left: 0; top: 0; font-size: 44px; line-height: 1; will-change: transform; filter: drop-shadow(0 4px 6px rgba(40, 20, 50, 0.35)); }
+.fw-splat { position: absolute; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 8px 14px rgba(40, 20, 50, 0.35)); animation: fwSplat 0.42s cubic-bezier(.2, 1.6, .4, 1) both; touch-action: none; }
+.fw-splat.slide { animation: fwSlide 2.6s ease-in forwards; }
+.fw-splat.wiped { animation: fwWipe 0.55s ease-in forwards; }
+@keyframes fwSplat { 0% { transform: scale(0.2) rotate(-8deg); opacity: 0.6; } 60% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@keyframes fwSlide { 0% { transform: translateY(0) scaleY(1); opacity: 1; } 70% { opacity: 0.85; } 100% { transform: translateY(22vh) scaleY(1.25); opacity: 0; } }
+@keyframes fwWipe { 0% { transform: translateX(0) skewX(0); opacity: 1; clip-path: inset(0 0 0 0); } 100% { transform: translateX(40%) skewX(-12deg); opacity: 0; clip-path: inset(0 0 0 100%); } }
+.fw-ripple { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); animation: fwRipple 0.85s ease-out forwards; }
+@keyframes fwRipple { from { transform: scale(0.3); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+.fw-fog { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(240, 236, 255, 0.4) 45%, rgba(255, 255, 255, 0) 72%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: fwFogIn 1.2s ease-out both; transition: opacity 2s ease; }
+.fw-fog.fade { opacity: 0; }
+.fw-fog .fw-heart { stroke-dasharray: 220; stroke-dashoffset: 220; }
+.fw-fog.draw .fw-heart { animation: fwDraw 1.8s ease-in-out forwards; }
+@keyframes fwFogIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes fwDraw { to { stroke-dashoffset: 0; } }
+.fw-note { position: absolute; left: 50%; top: 38%; width: min(320px, 80vw); padding: 18px 20px 16px; transform: translate(-50%, -50%) rotate(-2deg); pointer-events: auto; cursor: pointer;
+  background: repeating-linear-gradient(#fffaf0 0 26px, #f1e4ff 26px 27px); color: #4a2e5c; border-radius: 6px; box-shadow: 0 14px 30px rgba(30, 10, 40, 0.45);
+  font-family: inherit; animation: fwUnfold 0.5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.fw-note.fold { animation: fwFold 0.45s ease-in forwards; }
+.fw-note-to { font-size: 0.8em; opacity: 0.7; margin-bottom: 6px; }
+.fw-note-body { font-size: 1.05em; line-height: 27px; }
+.fw-note-from { text-align: right; margin-top: 8px; font-weight: 700; }
+@keyframes fwUnfold { 0% { transform: translate(-50%, -50%) rotate(-2deg) scale(0.2, 0.05); opacity: 0; } 60% { transform: translate(-50%, -50%) rotate(-2deg) scale(1.04, 0.9); opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(-2deg) scale(1); } }
+@keyframes fwFold { to { transform: translate(-50%, -50%) rotate(10deg) scale(0.2); opacity: 0; } }
+.fw-pressed { position: absolute; right: 14px; top: 76px; font-size: 30px; transform: rotate(-14deg); opacity: 0.92; filter: drop-shadow(0 2px 3px rgba(30, 10, 40, 0.4)) saturate(0.85); animation: fwPress 0.6s cubic-bezier(.2, 1.6, .4, 1) both; transition: opacity 2s ease; }
+.fw-pressed.fade { opacity: 0; }
+@keyframes fwPress { from { transform: rotate(-14deg) scale(2.4); opacity: 0; } to { transform: rotate(-14deg) scale(1); opacity: 0.92; } }
+.fw-thunk { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; animation: fwThunk 0.65s ease-out forwards; }
+@keyframes fwThunk { 0% { transform: scale(0.3) rotate(-10deg); opacity: 1; } 40% { transform: scale(1.1) rotate(4deg); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fw-splat, .fw-note, .fw-pressed, .fw-thunk, .fw-fog { animation-duration: 0.01s; } }

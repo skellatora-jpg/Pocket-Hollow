@@ -405,6 +405,7 @@ export function applyPose(M, c, dt) {
 export function poseYaw(c, camA) {
   const p = c.pose; if (!p) return undefined;
   if (p.yaw != null) return p.yaw;
+  if (p.faceCam === true) return camA;
   if (p.kind === 'lie') return camA + (p.side ? -1 : 1) * PI / 2;
   if (['chair', 'swing', 'rock', 'bath', 'gamepad', 'phone', 'puppet', 'raise', 'sip', 'wave', 'hug', 'admire', 'ear', 'shiver'].includes(p.kind) && p.faceCam !== false) return camA;
   return undefined;

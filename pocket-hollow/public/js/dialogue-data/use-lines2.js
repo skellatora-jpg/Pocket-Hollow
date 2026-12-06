@@ -720,6 +720,142 @@ potion_unfrog: { min: 6, lines: `
 |(happy)phew. my hat came back.
 |(curious)do i still smell like pond?
 `},
+tree_shake: { min: 6, lines: `
+|(surprised)whoa! the old tree's shaking!
+|(happy)petals everywhere! it's snowing pink.
+|(playful)did you just shake the tree? do it again.
+|(curious)something rustled up there… was that you?
+|(joy)leaf confetti! the tree likes you.
+|(content)shh, it's whispering. old trees do that.
+|(surprised)eep, a leaf landed on my hat.
+|(playful)careful, apples bonk.
+|(happy)it smells like spring when it shakes.
+|(thinking)i think the tree was ticklish.
+`},
+tree_sit: { min: 6, lines: `
+|(content)the shade under here is the best shade.
+|(sleepy)i could stay under this tree all day.
+|(calm)listen… the leaves sound like soft rain.
+|(happy)this tree has seen every one of our days.
+|(thinking)i wonder how old it is. older than tea, probably.
+|(content)a little sit. just a little one.
+|(curious)a blossom just landed in my lap.
+|(sleepy)mm. dappled light. very sleepy light.
+`},
+fw_cake_hold: { min: 5, lines: `
+|(excited)i saved you the best slice!
+|(happy)this cake is SO good. you have to try it.
+|(proud)look! cake! for you!
+|(playful)catch!
+|(joy)i made this one specially. here it comes!
+|(excited)ready? hands out!
+`},
+fw_cake: { min: 5, lines: `
+|(shy)i like it so much i tried throwing it to you… but i realise you have no arms. sorry.
+|(blush)oh. oh no. you don't have arms, do you. sorry about the screen.
+|(surprised)it… stuck to the glass. i'll bake you another one. a flatter one.
+|(shy)in my head you caught it. in my head it went really well.
+|(thinking)note to self: the person behind the glass cannot catch. noted.
+|(sad)i just wanted you to have some… now it's on your window.
+|(playful)well. now your screen smells like strawberries. you're welcome?
+|(blush)sorry sorry sorry. it looked tastier before it hit the glass.
+`},
+fw_cake_wipe: { min: 5, lines: `
+|(happy)oh good, you wiped it. phew.
+|(shy)thank you for cleaning that. i'm so embarrassed.
+|(playful)did you lick it first? i won't tell.
+|(content)all clean. the sky looks nicer without frosting on it.
+|(blush)you didn't have to tidy up after me… thank you.
+|(curious)where did it go? did you eat it after all?
+`},
+fw_tap: { min: 5, lines: `
+|(curious)tap tap. hello? is anyone in there?
+|(playful)knock knock. it's me. from the inside.
+|(curious)is this thing on?
+|(thinking)this window is very clean. suspiciously clean.
+|(happy)hello out there! tap once if you can hear me.
+|(curious)i can see a big shape out there. is that you?
+`},
+fw_tap_after: { min: 5, lines: `
+|(happy)i think it heard me. hi!
+|(thinking)no answer. maybe you're shy too.
+|(content)it's okay. i know you're there.
+|(playful)i'll knock louder next time.
+|(curious)you blinked. i saw. that counts as hello.
+|(shy)sorry, was that too loud? i'll stop.
+`},
+fw_wave: { min: 5, lines: `
+|(joy)hiiii! hello! over here!
+|(excited)i see you! i see you seeing me!
+|(happy)hello, sky person!
+|(playful)wave back! go on!
+|(love)just wanted to say hi. that's all. hi.
+|(excited)hello hello hello!
+`},
+fw_wave_after: { min: 5, lines: `
+|(happy)okay. that was nice. carry on.
+|(content)i'll go back to being normal now.
+|(shy)did you wave back? i'm going to pretend you did.
+|(joy)best wave of the day.
+|(playful)same time tomorrow?
+|(love)you're my favourite person on the other side.
+`},
+fw_fog: { min: 5, lines: `
+|(playful)hahhh.
+|(curious)let me fog up the glass a bit… hahhh.
+|(content)wait, wait. watch this.
+|(playful)this is my canvas now.
+|(happy)i'm drawing you something.
+`},
+fw_fog_after: { min: 5, lines: `
+|(love)a heart. for you. it'll fade, but i meant it.
+|(blush)it came out a bit wonky. it's still a heart.
+|(happy)there. now the screen likes you too.
+|(shy)don't wipe it… okay you can wipe it.
+|(proud)my best window drawing yet.
+`},
+fw_note_say: { min: 5, lines: `
+|(excited)i wrote you something! hold on!
+|(shy)i made you a note. don't laugh.
+|(playful)incoming mail!
+|(happy)paper plane delivery for the person outside!
+|(proud)i folded it myself. here!
+`},
+fw_note: { min: 5, lines: `
+|(happy)dear you. i don't know what your hollow looks like, but i hope it has a nice tree.
+|(happy)dear you. thank you for the snacks. and the hats. mostly the snacks.
+|(happy)dear you. when you're gone, i keep your spot warm. that's all.
+|(happy)dear you. i think about what you're doing out there. eating cake, probably.
+|(happy)dear you. you have very nice clicking. i noticed.
+|(happy)dear you. if you're tired, you're allowed to rest. we'll be here.
+|(happy)dear you. today i found a shiny pebble. i named it after you.
+|(happy)dear you. i tried to send you a hug, but it got stuck in the glass. it's still there. go on, take it.
+|(happy)dear you. sometimes i wave even when you're not looking. just in case.
+|(happy)dear you. do you have friends out there too? i hope they're nice to you.
+`},
+fw_flower: { min: 5, lines: `
+|(happy)i picked this for you. it's the nicest one.
+|(shy)here… for your side of the window.
+|(love)a flower for you. you can keep it.
+|(proud)look how pretty! it's yours.
+|(content)i thought your screen needed a flower.
+`},
+fw_flower_after: { min: 5, lines: `
+|(happy)it fits nicely in the corner, look.
+|(content)there. now you've got a bit of the hollow with you.
+|(shy)i hope you like daisies. or whatever it turned into.
+|(love)keep it until it wilts. then i'll pick another.
+|(playful)pressed flower! i pressed it on the glass. it counts.
+`},
+fw_bonk: { min: 5, lines: `
+|(surprised)ow! the window again.
+|(sad)ow. who put a screen there.
+|(surprised)oof. i forgot you were behind glass.
+|(playful)i meant to do that. totally meant to.
+|(shy)…don't tell anyone i did that.
+|(thinking)note to self: the world has an edge. and it's hard.
+|(surprised)ouchie. why is the air so solid here.
+`},
 potion_forage: { min: 6, lines: `
 |(happy)ooh, ripe {itemName}! i'll take these.
 |(joy)the bush gave me some {itemName}!

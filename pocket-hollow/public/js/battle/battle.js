@@ -12,6 +12,7 @@ import { lineFor } from '../dialogue.js';
 import { remember } from '../memory.js';
 import { isHumanoid } from '../character-art.js';
 import { walkRegion, inHouse } from '../world.js';
+import { MAIN_S } from '../util.js';
 import { rand, pick, chance, clamp, dist, TAU, uid } from '../util.js';
 import { SCHOOLS, SCHOOL_IDS } from '../magic/spells.js';
 import { ATTACKS, pickAttack } from '../magic/attacks.js';
@@ -218,7 +219,7 @@ export class Battle {
   riftOpen(edge = 'back') {
     const g = this.g; if (this.preview || this.B) return;
     this.d.riftAt = Date.now(); this.d.riftEdge = edge; g.save.markDirty?.();
-    const ang = EDGES[edge], at = { x: Math.cos(ang) * 0.72, y: Math.sin(ang) * 0.72 };
+    const ang = EDGES[edge], at = { x: Math.cos(ang) * 0.72 * MAIN_S, y: Math.sin(ang) * 0.72 * MAIN_S };
     const pm = buildPortalRing(g.market?.theme?.() || {}); pm.position.set(at.x * W, 0, at.y * W); pm.rotation.y = Math.atan2(-at.x, -at.y); pm.scale.setScalar(0.01);
     g.renderer.scene.add(pm);
     const peek = ['wisp', 'burr', 'mouse', 'owlet'].map((id, i) => { const { g: m, u } = buildFoe(FOE[id]); const a = ang + Math.PI + (i - 1.5) * 0.35; m.position.set((at.x + Math.cos(a) * 0.05) * W, 0, (at.y + Math.sin(a) * 0.05) * W); m.scale.setScalar(0.001); m.rotation.y = Math.atan2(-at.x, -at.y); g.renderer.scene.add(m); return { m, u, r: FOE[id].r, d: 1.2 + i * 0.5, ph: i }; });
@@ -293,7 +294,7 @@ export class Battle {
   /** A portal has been chosen to appear: a gentle, themed heads-up first, with a choice. */
   warn(edge = pick(Object.keys(EDGES))) {
     const g = this.g; if (this.warning || this.B) return;
-    const ang = EDGES[edge]; const at = { x: Math.cos(ang) * 0.72, y: Math.sin(ang) * 0.72 };
+    const ang = EDGES[edge]; const at = { x: Math.cos(ang) * 0.72 * MAIN_S, y: Math.sin(ang) * 0.72 * MAIN_S };
     const t = el('div', { class: 'portal-warn-time', 'aria-hidden': 'true' });
     const box = el('div', { class: 'portal-warn', role: 'alertdialog', 'aria-label': 'A star portal is stirring' },
       el('div', { class: 'portal-warn-sigil', 'aria-hidden': 'true' }, el('span', {}, '✦')),
@@ -420,7 +421,7 @@ export class Battle {
     const effDiff = this.calm ? { ...diff, spd: diff.spd * 0.85, dmg: diff.dmg * 0.8 } : diff;
     g.pocketMenu?.close?.(); while (g.ui.closeTopModal()) { /* close all */ }
     const ang = EDGES[opts.edge || P.edge] ?? EDGES.back;
-    const portal = { x: Math.cos(ang) * 0.72, y: Math.sin(ang) * 0.72, ang };
+    const portal = { x: Math.cos(ang) * 0.72 * MAIN_S, y: Math.sin(ang) * 0.72 * MAIN_S, ang };
     const B = this.B = {
       mode, trial, diff: effDiff, family: (g.market?.familyOpen?.(opts.family || P.family) ?? true) ? (opts.family || P.family) : 'mixed', sizeN: (SIZES.find((s) => s.id === (opts.size || P.size)) || SIZES[0]).n,
       portal, wave: 0, foes: [], proj: [], floats: [], zones: [], traps: [], turrets: [], tele: [], queue: [], spawnT: 0,
@@ -471,7 +472,7 @@ export class Battle {
   /** A home spot for each witch: front-liners closer to the portal, helpers further back. */
   slot(role, i, n) {
     const P = this.B.portal, dist0 = { front: 0.05, trick: -0.12, tinker: -0.2, support: -0.32 }[role] ?? -0.1;
-    const fx = -P.x / 0.72, fy = -P.y / 0.72;              // unit vector from portal towards the middle
+    const fx = -P.x / (0.72 * MAIN_S), fy = -P.y / (0.72 * MAIN_S);              // unit vector from portal towards the middle
     const side = (i - (n - 1) / 2) * 0.17;
     const x = -fx * dist0 * 1 + -fy * side, y = -fy * dist0 + fx * side;
     const k = Math.hypot(x, y) > 0.6 ? 0.6 / Math.hypot(x, y) : 1;

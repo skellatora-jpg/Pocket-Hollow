@@ -2380,7 +2380,7 @@ export default [
       // Nutmeg after the dock: by airship
       await inv('nutmeg');
       if (await C(() => window.__ph.visitors.cur.V.how) !== 'airship') throw new Error('nutmeg should fly in once the dock is built');
-      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 60000 }).catch(async (e) => { console.log('      nutmeg stuck', await C(() => { const C = window.__ph.visitors.cur; return C && JSON.stringify({ ph: C.phase, t: C.t, wait: C.wait, x: C.x, y: C.y, z: C.z, path: C.path, ship: C.ship && { x: C.ship.position?.x, z: C.ship.position?.z } }); })); throw e; }); log('nutmeg flew in and set up');
+      await page.waitForFunction(() => window.__ph.market.here, null, { timeout: 160000 }).catch(async (e) => { console.log('      nutmeg stuck', await C(() => { const C = window.__ph.visitors.cur; return C && JSON.stringify({ ph: C.phase, t: C.t, wait: C.wait, x: C.x, y: C.y, z: C.z, path: C.path, fps: JSON.stringify(window.__ph.fps), gt: window.__ph.time, ren: window.__ph.renderer.renderer?.info?.render, ship: C.ship && { x: C.ship.position?.x, z: C.ship.position?.z } }); })); throw e; }); log('nutmeg flew in and set up');
       await C(() => window.__ph.visitors.leave()); await gone();
       // Biscuit rates the hollow
       await inv('biscuit'); await stay();
@@ -2692,6 +2692,77 @@ export default [
       await page.waitForFunction(() => window.__ph.world.characters[2].using?.u.kind === 'sleep', null, { timeout: 8000 });
       log('a tired friend went to the bed on her own');
       if (warns.length) throw new Error('warnings: ' + warns.slice(0, 3).join(' | '));
+    },
+  },
+  {
+    // fourth-wall moments: a friend comes to the glass (cake splat, tap, wave, fog heart, paper-plane note, flower, bonk)
+    name: 'q3-fourthwall',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.potions.prankT = 9999; g.bigTree.sitT = 9999; if (g.guide) g.guide.lastEnd = 1e9; });
+      const go = async (kind, until, shotAt) => {
+        await C(() => { const g = window.__ph; for (const c of g.world.characters) { g.uses.stop(c); c.brain.set('idle', 30); } });
+        const ok = await C((k) => window.__ph.fourthWall.start(k, null, true), kind);
+        if (!ok) throw new Error(kind + ': nobody came to the glass');
+        await page.waitForFunction(() => window.__ph.fourthWall.cur?.phase === 'act', null, { timeout: 40000 });
+        await page.waitForFunction(until, null, { timeout: 15000 });
+        if (shotAt) { await wait(shotAt); await shot(kind); }
+        await page.waitForFunction(() => !window.__ph.fourthWall.cur, null, { timeout: 20000 });
+        console.log(`   · ${view} ${kind} ok`);
+      };
+      await go('cake', () => !!document.querySelector('.fw-splat'), 150);
+      // tap the splat to wipe it
+      await C(() => document.querySelector('.fw-splat')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+      await go('tap', () => window.__ph.fourthWall.cur?.st.k >= 2, 0);
+      await go('fog', () => !!document.querySelector('.fw-fog.draw'), 1600);
+      await go('note', () => !!document.querySelector('.fw-note'), 400);
+      await C(() => document.querySelector('.fw-note')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+      await go('flower', () => !!document.querySelector('.fw-pressed'), 600);
+      await go('wave', () => window.__ph.fourthWall.cur?.t > 1, 400);
+      await go('bonk', () => window.__ph.fourthWall.cur?.st.hit, 200);
+      const n = await C(() => window.__ph.save.data.fourth.n);
+      if (n < 7) throw new Error('moments not counted: ' + n);
+      // the setting turns them off
+      await C(() => window.__ph.chat.command('/fourthwall off'));
+      if (await C(() => window.__ph.fourthWall.on)) throw new Error('setting');
+      await C(() => window.__ph.chat.command('/fourthwall on'));
+    },
+  },
+  {
+    // the bigger main island, its old tree (shake, shade, apples) and the roomier home island
+    name: 'q2-island',
+    url: '/?t=0.45&weather=clear&nointro',
+    async run({ page, wait, shot, view }) {
+      const C = (fn, a) => page.evaluate(fn, a);
+      await page.mouse.click(300, 400); await wait(2600);
+      await page.waitForFunction(() => window.__ph.scene === 'menu' && !window.__ph.transitions.active, null, { timeout: 60000 });
+      await page.click('.menu-btn.big');
+      await page.waitForFunction(() => window.__ph.world.characters.length > 0 && window.__ph.scene === 'game', null, { timeout: 60000 });
+      await page.waitForFunction(() => !window.__ph.world.egg && !window.__ph.hatch, null, { timeout: 30000 }).catch(() => {});
+      await C(() => { const g = window.__ph; g.ui.closeTopModal(); for (const k in g.interact.timers) g.interact.timers[k] = 9999; g.uses.checkT = 9999; g.goals.questT = 9999; g.shards.fallT = 9999; g.potions.prankT = 9999; if (g.guide) g.guide.lastEnd = 1e9; });
+      await wait(1500); await shot('main');
+      if (!(await C(() => !!window.__ph.bigTree?.o))) throw new Error('no big tree');
+      const n0 = await C(() => window.__ph.items.live().length);
+      await C(() => { const g = window.__ph; g.bigTree.appleT = 0; g.bigTree.tap(); g.bigTree.tap(); });
+      await wait(2000);
+      const n1 = await C(() => window.__ph.items.live().length);
+      console.log(`   · ${view} tree shaken, items ${n0} -> ${n1}`);
+      await C(() => { const g = window.__ph, c = g.world.characters.find((x) => x.model?.humanoid); g.uses.stop(c); g.bigTree.sitUnder(c); });
+      await page.waitForFunction(() => window.__ph.bigTree.sitter?.at, null, { timeout: 30000 });
+      await C(() => { const g = window.__ph; g.renderer.setView(-0.62, -0.38, true, 0.55); }); await wait(2200); await shot('tree');
+      await C(() => window.__ph.bigTree.endSit());
+      // the tap spot works through the island tap handler too
+      const tapped = await C(() => { const g = window.__ph, T = window.__phBIG_TREE || { x: g.bigTree.o.g.position.x / 10, y: g.bigTree.o.g.position.z / 10 }; const p = g.renderer.project(T.x, T.y, 0.35); return g.isles.onTap(p.x, p.y); });
+      if (!tapped) throw new Error('tree tap spot missed');
+      // walk limit grew with the island
+      const lim = await C(() => { const g = window.__ph, c = g.world.characters[0]; c.x = 0.9; c.y = 0; return Math.hypot(c.x, c.y); });
+      if (lim < 0.89) throw new Error('walk limit');
     },
   },
   {

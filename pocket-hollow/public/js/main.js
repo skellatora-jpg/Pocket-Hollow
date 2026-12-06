@@ -41,6 +41,8 @@ import { IdleLife } from './life/idle.js';
 import { Progress } from './life/progress.js';
 import { Visitors } from './life/visitors.js';
 import { Potions } from './life/potions.js';
+import { BigTree } from './life/bigtree.js';
+import { FourthWall } from './life/fourthwall.js';
 import { Arena } from './isles/arena.js';
 import { Summoning } from './isles/summon.js';
 import { Battle } from './battle/battle.js';
@@ -110,6 +112,8 @@ class Game {
     try { new Progress(this); } catch (e) { console.error('progress', e); }
     try { new Visitors(this); } catch (e) { console.error('visitors', e); }
     try { new Potions(this); } catch (e) { console.error('potions', e); }
+    try { new BigTree(this); } catch (e) { console.error('big tree', e); }
+    try { new FourthWall(this); } catch (e) { console.error('fourth wall', e); }
     try { new Battle(this); } catch (e) { console.error('battle', e); }
     try { new Market(this); } catch (e) { console.error('market', e); }
     try { new Growth(this); } catch (e) { console.error('growth', e); }
@@ -762,6 +766,8 @@ class Game {
       try { this.progress?.update(dt); } catch (e) { console.warn('progress', e); }
       try { this.visitors?.update(dt); } catch (e) { console.warn('visitors', e); }
       try { this.potions?.update(dt); } catch (e) { console.warn('potions', e); }
+      try { this.bigTree?.update(dt); } catch (e) { console.warn('tree', e); }
+      try { this.fourthWall?.update(dt); } catch (e) { console.warn('fourth wall', e); }
       try { this.battle?.update(dt); } catch (e) { console.warn('battle', e); }
       try { this.market?.update(dt); } catch (e) { console.warn('market', e); }
       try { this.growth?.update(dt); } catch (e) { console.warn('growth', e); }

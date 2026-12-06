@@ -4,7 +4,7 @@
 //  - Rare events: a travelling witch who visits with stories and a gift, meteor showers at night,
 //    and a mystery egg that hatches after a few real days.
 //  - Calm mode refinements: no squabbles, fewer challenges, gentler events, slower walking.
-import { Character, makeCharacterData } from './world.js';
+import { Character, makeCharacterData, ARENA_LIMIT } from './world.js';
 import { CharacterModel, EggModel, FRIEND_SPECIES, ACCESSORIES } from './character-art.js';
 import { relation, friendLabel } from './social.js';
 import { lineFor } from './dialogue.js';
@@ -258,7 +258,7 @@ export class Depth {
     const species = pick(FRIEND_SPECIES);
     const data = makeCharacterData({ species, name: pick(TRAVELLER_NAMES) });
     Object.assign(data.look, { hat: pick(['#4f7c86', '#8a5f4e', '#3f3a6e', '#5fae90']), cloak: pick(['#e8946c', '#c9b0f0', '#9fe3c8', '#ffc3a0']), acc: pick(ACCESSORIES) });
-    const a = rand(0.35, 0.65) * Math.PI, R = 0.84;
+    const a = rand(0.35, 0.65) * Math.PI, R = ARENA_LIMIT;
     data.pos = { x: Math.cos(a) * R * (Math.random() < 0.5 ? 1 : -1), y: Math.sin(a) * R };
     const c = new Character(data, g.world);
     c.model = new CharacterModel(data.look, g.renderer.world3d);

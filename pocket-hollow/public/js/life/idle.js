@@ -10,6 +10,7 @@
 //     buttons, shells) into a scrapbook you can look at.
 //  🧺 Group activities that start by themselves: picnics, a campfire with marshmallows, a conga line, and a
 //     nap pile under the big tree when it rains.
+import { TREE_SHADE } from './bigtree.js';
 import * as THREE from 'three';
 import { el } from '../ui.js';
 import { W, toon, outline, nightness } from '../render.js';
@@ -307,7 +308,7 @@ export class IdleLife {
       this.say(who[0], 'group_conga');
       try { g.audio.sfx('giggle'); } catch { /* */ }
     } else if (kind === 'napile') {
-      const spot = g.isles?.isWalkable?.('grove') && chance(0.5) ? { x: 2.32, y: -1.6 } : { x: rand(-0.2, 0.2), y: rand(-0.35, -0.15) };
+      const spot = g.isles?.isWalkable?.('grove') && chance(0.4) ? { x: 2.32, y: -1.6 } : g.bigTree ? { ...TREE_SHADE } : { x: rand(-0.2, 0.2), y: rand(-0.35, -0.15) };
       this.group = { kind, who, t: 0, dur: 50, spot }; this.d.stats.naps++;
       who.forEach((c, i) => this.walkThen(c, spot.x + (i - 1.5) * 0.05, spot.y + (i % 2) * 0.04, () => { if (i === 0) this.say(c, 'group_napile'); g.after(2, () => { try { c.brain?.set?.('sleep', 50); } catch { /* */ } }); }, 0.16));
     }

@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import { buildRimDecor, buildPondShore } from '../rim-decor.js';
 import { el } from '../ui.js';
 import { W, toon, outline, nightness } from '../render.js';
-import { WALK, walkRegion } from '../world.js';
+import { WALK, walkRegion, ARENA_LIMIT } from '../world.js';
 import { lineFor } from '../dialogue.js';
 import { remember } from '../memory.js';
 import { rand, pick, chance, TAU, clamp, damp } from '../util.js';
@@ -53,11 +53,11 @@ export const ISLES = [
     blurb: 'Somewhere behind the old tree in the grove…', needText: 'Find the tiny door in the grove and answer its riddle' },
 ];
 export const ISLE_BY = Object.fromEntries(ISLES.map((i) => [i.id, i]));
-const MAIN = { x: 0, y: 0, r: 0.84 };
+const MAIN = { x: 0, y: 0, r: ARENA_LIMIT };
 for (const I of ISLES) {
   const P = I.parent === 'main' ? MAIN : ISLE_BY[I.parent];
   const dx = I.x - P.x, dy = I.y - P.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-  const pr = P === MAIN ? 0.78 : P.r - 0.07;
+  const pr = P === MAIN ? ARENA_LIMIT - 0.06 : P.r - 0.07;
   I.a = { x: P.x + ux * pr, y: P.y + uy * pr }; I.b = { x: I.x - ux * (I.r - 0.07), y: I.y - uy * (I.r - 0.07) }; I.w = 0.065; I.dir = { x: ux, y: uy };
 }
 const POND_WATER = 0.46;    // fraction of the pond island that is water (pushed a little to the far side)
@@ -532,8 +532,8 @@ export class Isles {
   onTap(sx, sy) {
     const g = this.g;
     for (const h of this.hot) {
-      if (!this.roots[h.id]?.root.visible || !this.isOpen(h.id) || (h.id === 'cloud' && !this.isWalkable('cloud'))) continue;
-      const p = g.renderer.project(h.x, h.y, h.z + (ISLE_BY[h.id].h || 0));
+      if (h.id !== 'main' && (!this.roots[h.id]?.root.visible || !this.isOpen(h.id) || (h.id === 'cloud' && !this.isWalkable('cloud')))) continue;
+      const p = g.renderer.project(h.x, h.y, h.z + (ISLE_BY[h.id]?.h || 0));
       if (Math.hypot(p.x - sx, p.y - sy) < 42) { try { h.fn(); } catch (e) { console.warn('isle tap', e); } return true; }
     }
     // tapping an island you're looking at: the nearest friend trots over

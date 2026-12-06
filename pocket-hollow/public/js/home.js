@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { buildRimDecor } from './rim-decor.js';
 import { el } from './ui.js';
 import { W, toon, outline, canvasTex, nightness } from './render.js';
-import { WALK, walkRegion, inHouse } from './world.js';
+import { WALK, walkRegion, inHouse, ARENA_LIMIT } from './world.js';
 import { lineFor } from './dialogue.js';
 import { remember } from './memory.js';
 import { rand, pick, chance, TAU, clamp } from './util.js';
@@ -15,7 +15,7 @@ import { resolveItem } from './catalogue.js';
 export const HOME = { x: -1.25, y: -2.3, r: 1.18 };
 const OLD_HOME = { x: -0.95, y: -1.75 };                  // where the island sat in the first version (save migration)
 const LEN = Math.hypot(HOME.x, HOME.y), DIR = { x: HOME.x / LEN, y: HOME.y / LEN };
-const BRIDGE = { a: { x: DIR.x * 0.78, y: DIR.y * 0.78 }, b: { x: HOME.x - DIR.x * (HOME.r - 0.07), y: HOME.y - DIR.y * (HOME.r - 0.07) }, w: 0.065 };
+const BRIDGE = { a: { x: DIR.x * (ARENA_LIMIT - 0.06), y: DIR.y * (ARENA_LIMIT - 0.06) }, b: { x: HOME.x - DIR.x * (HOME.r - 0.07), y: HOME.y - DIR.y * (HOME.r - 0.07) }, w: 0.065 };
 // the cottage: an axis-aligned room, door in the middle of the front wall (the side facing the hollow's camera)
 export const HOUSE = { cx: HOME.x, cy: HOME.y - 0.34, hx: 0.52, hy: 0.38, H: 4.3, doorW: 0.16, doorH: 3.4, t: 0.18 };
 const OLD_HOUSE = { cx: HOME.x, cy: HOME.y - 0.3, hx: 0.44, hy: 0.32 };   // the cottage before it grew (save v2 → v3)
@@ -664,7 +664,7 @@ export class Home {
     return { x: o.x, y: o.y, rot: o.rot };
   }
   canPlace(x, y, def, ignore = null) {
-    if (walkRegion(x, y) === 'main' && Math.hypot(x, y / 0.9) < 0.8) {
+    if (walkRegion(x, y) === 'main' && Math.hypot(x, y / 0.9) < ARENA_LIMIT - 0.04) {
       // garden things can live in the hollow too
       if (!fitsOut(def)) return 'indoor';
       if (!def.flat) for (const m of this.decorMeshes) if (m.rec !== ignore && !m.def.flat && !m.indoor && Math.hypot(m.rec.x - x, m.rec.y - y) < (m.def.r + def.r) * 0.85) return 'crowded';

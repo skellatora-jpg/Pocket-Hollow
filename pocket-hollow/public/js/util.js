@@ -113,3 +113,4 @@ export function timeAgoText(ms) {
 export function safe(fn, fallback) {
   try { return fn(); } catch (e) { console.warn('[safe]', e); return fallback; }
 }
+export const MAIN_S = 1.12;   // the main island's size multiplier (its rim radius is W * MAIN_S in the scene)

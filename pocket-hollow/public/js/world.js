@@ -2,7 +2,9 @@
 import { clamp, lerp, damp, rand, chance, TAU, dist, uid, pick, angleLerp } from './util.js';
 import { CharacterModel, EggModel, FAMILIAR_SPECIES, BODY_COLORS, defaultLook, isHumanoid } from './character-art.js';
 
-export const ARENA_LIMIT = 0.84;
+import { MAIN_S } from './util.js';
+export { MAIN_S };
+export const ARENA_LIMIT = 0.84 * MAIN_S;
 // Walkable ground: the main island, plus (once the bridge is built) a bridge and the home island.
 export const WALK = { home: null, house: null, pace: 1, isles: [] };   // isles: [{ id, x, y, r, a, b, w, parent }] — more islands, each joined by a bridge (a on the parent, b on the island)   // house: { x0, x1, y0, y1, door: { x, w } } (door on the front edge y1); pace: calm mode slows walking
 export const inHouse = (x, y) => { const h = WALK.house; return !!h && x > h.x0 && x < h.x1 && y > h.y0 && y < h.y1; };
