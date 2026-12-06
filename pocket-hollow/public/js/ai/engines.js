@@ -30,30 +30,64 @@ async function hasLocal(url) {
 const abortable = (p, signal) => (signal ? Promise.race([p, new Promise((_, rej) => { if (signal.aborted) rej(new DOMException('aborted', 'AbortError')); signal.addEventListener('abort', () => rej(new DOMException('aborted', 'AbortError')), { once: true }); })]) : p);
 
 // ---------------------------------------------------------------- WebLLM (WebGPU)
+// The library lives only inside webllm-worker.js: the page never imports it (parsing 6.8 MB used to stall phones).
+/** Library URLs for the worker: the vendored copy if it's there, then the pinned CDN build. */
+async function webllmLibs() { const L = LIBS.webllm, local = localUrl(L.local); return (await hasLocal(local)) ? [local, L.cdn] : [L.cdn]; }
+async function makeWorker() { return new Worker(new URL('./webllm-worker.js?libs=' + encodeURIComponent(JSON.stringify(await webllmLibs())), import.meta.url), { type: 'module' }); }
+/** One request/answer with a short-lived worker (cache checks, deleting). */
+async function workerAsk(msg, ms = 15000) {
+  const w = await makeWorker();
+  try {
+    return await new Promise((res, rej) => {
+      const t = setTimeout(() => rej(new Error('timed out')), ms);
+      w.onmessage = ({ data }) => { if (data?.rid !== 1) return; clearTimeout(t); if (data.op === 'error') rej(new Error(data.msg)); else res(data.value); };
+      w.onerror = (e) => { clearTimeout(t); rej(new Error(e?.message || 'worker failed')); };
+      w.postMessage({ ...msg, rid: 1 });
+    });
+  } finally { w.terminate(); }
+}
 export class WebLLMEngine {
-  constructor(model, dev) { this.model = model; this.dev = dev; this.id = dev?.f16 ? model.mlc : model.mlc32; this.engine = null; this.worker = null; }
+  constructor(model, dev) { this.model = model; this.dev = dev; this.id = dev?.f16 ? model.mlc : model.mlc32; this.worker = null; this.rid = 0; this.wait = new Map(); this.gpu = true; }
   async load(onProgress, signal) {
-    const lib = await abortable(importLib('webllm'), signal);
-    const libs = lib.__from === LIBS.webllm.cdn ? [LIBS.webllm.cdn] : [lib.__from, LIBS.webllm.cdn];
-    this.worker = new Worker(new URL('./webllm-worker.js?libs=' + encodeURIComponent(JSON.stringify(libs)), import.meta.url), { type: 'module' });
-    const failed = new Promise((_, rej) => this.worker.addEventListener('message', (e) => { if (e.data?.kind === 'ph-lib-failed') rej(new Error('the model library could not load in the worker')); }));
-    try {
-      this.engine = await abortable(Promise.race([lib.CreateWebWorkerMLCEngine(this.worker, this.id, { initProgressCallback: (r) => onProgress?.(r.progress ?? 0, r.text || '') }), failed]), signal);
-    } catch (e) { this.unload(); throw e; }
+    const w = this.worker = await abortable(makeWorker(), signal);
+    const loaded = new Promise((res, rej) => {
+      w.onmessage = ({ data: d }) => {
+        if (!d) return;
+        if (d.rid != null) { const h = this.wait.get(d.rid); h?.(d); return; }
+        if (d.op === 'progress') onProgress?.(d.p, d.text);
+        else if (d.op === 'loaded') res();
+        else if (d.op === 'error') rej(new Error(d.msg));
+      };
+      w.onerror = (e) => rej(new Error(e?.message || 'the model worker stopped'));
+    });
+    w.postMessage({ op: 'load', id: this.id });
+    try { await abortable(loaded, signal); } catch (e) { this.unload(); throw e; }
   }
   async generate(messages, { maxTokens = 60, temperature = 0.8, onText, signal } = {}) {
-    const stream = await this.engine.chat.completions.create({ messages, max_tokens: maxTokens, temperature, top_p: 0.9, frequency_penalty: 0.4, presence_penalty: 0.2, stream: true });
-    let out = '';
-    for await (const ch of stream) {
-      if (signal?.aborted) { try { await this.engine.interruptGenerate(); } catch { /* ignore */ } break; }
-      out += ch.choices?.[0]?.delta?.content || '';
-      onText?.(out);
-    }
-    return out;
+    const w = this.worker; if (!w) throw new Error('no model loaded');
+    const rid = ++this.rid;
+    try {
+      return await new Promise((res, rej) => {
+        const stop = () => { try { w.postMessage({ op: 'stop' }); } catch { /* */ } };
+        signal?.addEventListener('abort', stop, { once: true });
+        let out = '';
+        this.wait.set(rid, (d) => {
+          if (d.op === 'chunk') { out = d.text; onText?.(out); }
+          else if (d.op === 'done') { signal?.removeEventListener('abort', stop); res(d.text); }
+          else if (d.op === 'error') { signal?.removeEventListener('abort', stop); if (signal?.aborted) res(out); else rej(new Error(d.msg)); }
+        });
+        w.postMessage({ op: 'gen', rid, messages, opts: { maxTokens, temperature } });
+      });
+    } finally { this.wait.delete(rid); }
   }
-  async isCached() { try { const lib = await importLib('webllm'); return await lib.hasModelInCache(this.id); } catch { return false; } }
-  async remove() { const lib = await importLib('webllm'); for (const id of [this.model.mlc, this.model.mlc32]) { try { await lib.deleteModelAllInfoInCache(id); } catch { /* not there */ } } }
-  unload() { try { this.engine?.unload?.(); } catch { /* ignore */ } try { this.worker?.terminate(); } catch { /* ignore */ } this.engine = null; this.worker = null; }
+  async isCached() { try { return !!(await workerAsk({ op: 'cached', id: this.id }, 8000)); } catch { return false; } }
+  async remove() { try { await workerAsk({ op: 'remove', ids: [this.model.mlc, this.model.mlc32] }); } catch { /* not there */ } }
+  unload() {
+    const w = this.worker; this.worker = null; if (!w) return;
+    try { w.postMessage({ op: 'unload' }); } catch { /* ignore */ }
+    setTimeout(() => { try { w.terminate(); } catch { /* ignore */ } }, 600);   // let it free the graphics memory first
+    for (const [, h] of this.wait) h({ op: 'error', msg: 'unloaded' }); this.wait.clear();
+  }
 }
 
 // ---------------------------------------------------------------- wllama (llama.cpp → WASM, CPU; runs in its own worker)

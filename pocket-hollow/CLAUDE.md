@@ -478,3 +478,10 @@ edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
 - Locked tabs are hidden, not shown greyed out with 🔒. Newly opened tabs get a NEW tag until first opened. The 🧭 pill (top right) shows progress and opens a journal with how-to hints and "Show me" buttons. In free play it lists ideas instead.
 - Old saves that already show progress get everything at once. e2e runs have everything open unless the URL has `&journey` (scenario j1-journey).
 - Smart Mode phone freeze fix: `start()` is single-flight with a generation counter, so switching models mid-load throws away the old engine instead of leaving several models in graphics memory. The 1.5B model is refused on phones, and phones default to SmolLM2 360M (or Qwen 0.5B with 6 GB+). On phones the automatic wake-up waits until the game has settled. A `ph-smart-waking` flag skips the automatic wake-up after a load that never finished, and `?nosmart` skips it too. The CPU model uses fewer threads and a smaller context on phones. Test: `node scripts/test-smart-race.mjs`.
+- Smart Mode phone freeze, part 2: even one small WebGPU model froze Android Chrome. On phones the model and the game's WebGL share one graphics chip.
+  - The WebLLM library now lives only in `ai/webllm-worker.js`, which uses its own message protocol, so the page never parses its 6.8 MB.
+  - Phones default to a new CPU model, `smol-360m-cpu` (SmolLM2 360M GGUF via wllama), which never touches the graphics chip.
+  - While a WebGPU model loads on a phone, the 3D view pauses (`g.holdRender`) behind a progress note with a cancel button.
+  - A WebGL context loss (`ph-gpu` event from render.js) pauses drawing and saves. If a GPU model was involved, it unloads, sets `settings.smartNoGpu` and switches to the CPU model. If the graphics don't come back, it offers a reload.
+  - A WebGPU load that never finished on a phone also sets `smartNoGpu`.
+  - `scripts/test-smart-race.mjs` covers all of this.

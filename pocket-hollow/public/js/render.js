@@ -93,6 +93,9 @@ export class Renderer {
       throw new Error('WebGL is not available in this browser, so the 3D hollow cannot grow. (' + (e.message || e) + ')');
     }
     this.gl.outputColorSpace = THREE.SRGBColorSpace;
+    // the browser can reset the graphics (e.g. when a phone's GPU is overwhelmed): pause drawing and tell the game
+    this.canvas3d.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; window.dispatchEvent(new CustomEvent('ph-gpu', { detail: 'lost' })); });
+    this.canvas3d.addEventListener('webglcontextrestored', () => { this.lost = false; window.dispatchEvent(new CustomEvent('ph-gpu', { detail: 'restored' })); });
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.1, 900);
     this.raycaster = new THREE.Raycaster();
@@ -556,6 +559,7 @@ export class Renderer {
     for (let i = 0; i < 4; i++) { const c = list[i]; if (c) u[i].set(c.x * W, c.y * W, 0.9, 0); else u[i].set(0, 0, 0, 0); }
   }
   render3D() {
+    if (this.hold || this.lost) return;
     this.grassUniforms.uTime.value = this.time;
     this.gl.render(this.scene, this.camera);
   }

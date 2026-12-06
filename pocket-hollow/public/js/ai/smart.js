@@ -50,7 +50,9 @@ export class SmartMode {
     if (this.state.status === 'unsupported') return;
     if (auto && wakeFlag.get()) {
       // last time the model was waking up, the game froze or closed: don't try again unprompted
+      const stuck = modelById(wakeFlag.get().split('@')[0]);
       wakeFlag.clear();
+      if (stuck?.engine === 'webllm' && this.dev?.mobile) this.markNoGpu();
       this.set({ status: 'idle', error: 'The model didn’t finish waking up last time (the game may have frozen), so it’s resting. Tap Download to try again, or pick a lighter model.' });
       return;
     }
@@ -80,6 +82,7 @@ export class SmartMode {
     if (this.dev) return this.dev;
     this.set({ status: this.state.status === 'off' ? 'checking' : this.state.status });
     this.dev = await detectDevice();
+    this.dev.noGpu = !!this.s.smartNoGpu;
     if (!this.s.smartModel) this.g.setSetting('smartModel', recommend(this.dev));
     const fit = fitFor(this.model, this.dev);
     if (!fit.ok && this.model.engine !== 'ollama') this.set({ status: 'unsupported', error: fit.why });
@@ -123,8 +126,11 @@ export class SmartMode {
     const eng = (this.engineFactory || makeEngine)(m, this.dev, this.engineOpts());
     this.set({ status: quiet ? 'loading' : 'downloading', progress: 0, text: '', error: '' });
     if (m.engine !== 'ollama') wakeFlag.set(m.id + '@' + Date.now());
+    const hold = m.engine === 'webllm' && this.dev?.mobile;   // a phone's graphics chip can't comfortably do both at once
+    const holdText = (p) => this.g.holdRender?.(true, `The hollow is holding still while ${m.name} wakes up… ${Math.round((p || 0) * 100)}%`, { cancel: () => this.pause() });
+    if (hold) holdText(0);
     try {
-      await eng.load((p, text) => { if (my === this.gen) this.set({ progress: Math.max(this.state.progress, p || 0), text: cleanProgress(text) }); }, ctrl.signal);
+      await eng.load((p, text) => { if (my !== this.gen) return; this.set({ progress: Math.max(this.state.progress, p || 0), text: cleanProgress(text) }); if (hold) holdText(this.state.progress); }, ctrl.signal);
       if (my !== this.gen || ctrl.signal.aborted) { try { eng.unload(); } catch { /* */ } return; }   // the player moved on meanwhile
       this.engine = eng;
       this.set({ status: 'ready', progress: 1, text: '' });
@@ -135,7 +141,22 @@ export class SmartMode {
       if (e?.name === 'AbortError' || ctrl.signal.aborted) { this.set({ status: this.on ? 'paused' : 'off' }); return; }
       console.info('Smart Mode could not start; using the scripted library', e?.message || e);
       this.set({ status: 'error', error: friendlyError(e, m) });
-    } finally { wakeFlag.clear(); if (this.ctrl === ctrl) this.ctrl = null; }
+    } finally { wakeFlag.clear(); if (hold) this.g.holdRender?.(false); if (this.ctrl === ctrl) this.ctrl = null; }
+  }
+  /** Remember that graphics-chip models aren't safe on this device, and move to the CPU version. */
+  markNoGpu() {
+    this.g.setSetting('smartNoGpu', true);
+    if (this.dev) this.dev.noGpu = true;
+    if (this.model.engine === 'webllm') this.g.setSetting('smartModel', 'smol-360m-cpu');
+  }
+  /** The browser reset the graphics (WebGL context lost). If a graphics-chip model is involved, it's the likely cause. */
+  onGpuLost() {
+    const gpuModel = this.model.engine === 'webllm' && (this.engine || this.startP);
+    if (!gpuModel) return false;
+    this.pause(true); this.unload(); wakeFlag.clear();
+    this.markNoGpu();
+    this.set({ status: 'idle', progress: 0, text: '', error: 'The graphics chip got overwhelmed, so Smart Mode switched to the CPU version of SmolLM2, which leaves the graphics alone. Tap Download to use it.' });
+    return true;
   }
   pause(silent = false) { if (this.ctrl) { this.ctrl.abort(); if (!silent) this.set({ status: 'paused' }); } }
   unload() { this.gen++; this.startP = null; try { this.engine?.unload(); } catch { /* ignore */ } this.engine = null; if (this.state.status === 'ready') this.set({ status: 'idle' }); }

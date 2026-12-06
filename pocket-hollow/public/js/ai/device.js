@@ -26,19 +26,20 @@ export function fitFor(model, dev) {
     if (dev.memoryGB && dev.memoryGB < 2) return { ok: false, why: 'This device is a bit short on memory for the CPU model.' };
     return { ok: true, why: dev.cores >= 4 ? '' : 'It will be slow on this device.' };
   }
-  if (!dev.webgpu) return { ok: false, why: 'Needs WebGPU, which this browser doesn’t have (the CPU model still works).' };
+  if (!dev.webgpu) return { ok: false, why: 'Needs WebGPU, which this browser doesn’t have (the CPU models still work).' };
+  if (dev.noGpu) return { ok: false, why: 'A graphics-chip model froze the game on this device before. The CPU models are safe here.' };
   if (dev.memoryGB && dev.memoryGB < 4 && model.vramMB > 1200) return { ok: false, why: 'Probably too big for this device’s memory. Try a lighter one.' };
   // phones share one small pool of memory between the game's graphics and the model: the big one can freeze them
   if (dev.mobile && model.vramMB > 1200) return { ok: false, why: 'Too big for a phone: it can freeze the game. The 0.5B or 360M models fit.' };
   if (dev.maxBufferMB && dev.maxBufferMB < 256 && model.vramMB > 600) return { ok: false, why: 'The graphics chip is too small for this one.' };
-  if (dev.mobile && model.vramMB > 600) return { ok: true, why: 'Fits, but SmolLM2 360M is the gentlest on a phone.' };
+  if (dev.mobile) return { ok: true, why: 'Shares the graphics chip with the game, which can freeze some phones. The CPU versions are safer.' };
   return { ok: true, why: dev.f16 ? 'Fits nicely.' : 'Fits (using the 32-bit build for this graphics chip).' };
 }
 
 /** Best default for this device. */
 export function recommend(dev) {
-  if (dev.webgpu) {
-    if (dev.mobile) return dev.memoryGB && dev.memoryGB >= 6 ? 'qwen-0.5b' : 'smol-360m';
+  if (dev.mobile) return 'smol-360m-cpu';   // phones: never share the graphics chip with the game by default
+  if (dev.webgpu && !dev.noGpu) {
     if (dev.memoryGB && dev.memoryGB < 6) return 'qwen-0.5b';
     return 'qwen-1.5b';
   }

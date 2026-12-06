@@ -1348,3 +1348,8 @@ body.photo-mode .gw-layer { display: none; }
 .jy-past { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .jy-past small { opacity: .7; margin-right: 4px; }
 .jy-chip { padding: 3px 9px; border-radius: 12px; background: rgba(159,227,200,.16); font-size: 13px; }
+
+/* ---------- graphics resting (model waking up on a phone, or a browser graphics reset) ---------- */
+.gpu-rest { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(circle at 50% 40%, rgba(74,46,102,.92), rgba(24,12,38,.96)); color: #fff6ea; font-size: 17px; }
+.gpu-rest p { max-width: 340px; margin: 0; line-height: 1.45; }
+.gpu-rest .gpu-moon { font-size: 54px; animation: jy-sway 3.2s ease-in-out infinite; }

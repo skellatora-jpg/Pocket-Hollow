@@ -86,6 +86,7 @@ class Game {
     this.buildChrome();
     this.chat = new ChatSystem(this);
     this.smart = new SmartMode(this);
+    window.addEventListener('ph-gpu', (e) => { try { this.onGpu(e.detail); } catch (err) { console.warn('gpu', err); } });
     try { installItems(this); } catch (e) { console.error('items', e); }
     this.social = new Social(this);
     this.friendLabel = friendLabel; this.relation = relation;
@@ -387,6 +388,40 @@ class Game {
       this.greetedThisSession = true;
     });
     this.save.data.stats.sessions++;
+  }
+  /** Pause the 3D drawing for a moment (e.g. while a phone's graphics chip loads a model), with a calm note on screen. */
+  holdRender(on, text = '', { cancel = null } = {}) {
+    this.renderer.hold = !!on;
+    let n = document.querySelector('.gpu-rest');
+    if (!on) { if (n && !this.renderer.lost) n.remove(); return; }
+    if (!n) { n = el('div', { class: 'gpu-rest', role: 'status' }); document.body.append(n); }
+    if (n.dataset.text === text && !!n.querySelector('button') === !!cancel) return;
+    n.dataset.text = text;
+    n.replaceChildren(...[el('div', { class: 'gpu-moon', 'aria-hidden': 'true' }, '🌙'), el('p', {}, text),
+      cancel && el('button', { class: 'pill pill-butter', onclick: cancel }, '⏸️ Not now, keep playing')].filter(Boolean));
+  }
+  /** The browser reset the graphics. Wait for them to come back; offer a reload if they don't. Nothing is lost: the save is written first. */
+  onGpu(kind) {
+    if (kind === 'lost') {
+      try { this.save.write(true); } catch { /* */ }
+      const blamed = this.smart?.onGpuLost?.();
+      this.holdRender(true, blamed ? 'The graphics got a bit overwhelmed by the Smart Mode model, so the model is taking a nap. One moment…' : 'The graphics are taking a tiny nap. One moment…');
+      clearTimeout(this.gpuT);
+      this.gpuT = setTimeout(() => {
+        if (!this.renderer.lost) return;
+        try { this.renderer.gl.forceContextRestore?.(); } catch { /* */ }
+        setTimeout(() => {
+          if (!this.renderer.lost) return;
+          const n = document.querySelector('.gpu-rest');
+          n?.append(el('button', { class: 'pill pill-mint', onclick: () => { try { this.save.write(true); } catch { /* */ } location.reload(); } }, '🔄 Wake the hollow up again'));
+        }, 3000);
+      }, 3000);
+    } else if (kind === 'restored') {
+      clearTimeout(this.gpuT);
+      this.renderer.hold = false;
+      document.querySelector('.gpu-rest')?.remove();
+      this.ui?.toast('The hollow is back 🌙', { icon: '✨' });
+    }
   }
   waitArrive(c, fn, max = 4) {
     let t = 0;
