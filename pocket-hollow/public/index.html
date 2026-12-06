@@ -53,7 +53,7 @@
         if (!window.__phBooted) show(e && e.reason);
         else if (window.__phOnRuntimeError) window.__phOnRuntimeError(e && e.reason);
       });
-      setTimeout(function () { if (!window.__phBooted) show('The game took too long to start (is the page served by `npm start`?).'); }, 12000);
+      setTimeout(function () { if (!window.__phBooted) show('The game took too long to start. Its files may be blocked or still loading. On a game website, upload PocketHollow-web.zip (the single-file build); on your computer, start it with `npm start`.'); }, 20000);
       document.addEventListener('click', function (e) {
         if (e.target && e.target.id === 'err-reload') location.reload();
         if (e.target && e.target.id === 'err-export') {
@@ -68,6 +68,6 @@
     })();
   </script>
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" onerror="window.__phShowError && window.__phShowError('Could not load the game files (js/main.js). On a game website, upload PocketHollow-web.zip; on your computer, start it with npm start.')"></script>
 </body>
 </html>

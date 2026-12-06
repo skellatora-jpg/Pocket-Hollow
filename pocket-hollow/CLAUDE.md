@@ -501,3 +501,10 @@ edge. Full design bible: docs/GUIDE_WITCH.md. Code: public/js/guide/.
   - Fix: `npm run web-zip` (scripts/make-web-zip.mjs, no dependencies) writes `PocketHollow-web.zip` at the repo root. It holds public/ with index.html at the root and `<meta name="ph-static">` added. The zip is committed; rebuild it after changes.
   - Smart Mode vendor library paths in ai/models.js are now resolved from `import.meta.url`, so they work from a sub-folder.
   - Checked: served from /html/12345/ inside an iframe with a plain static server, with zero console errors and zero failed requests on desktop and phone.
+- Single-file web build (user report: claudegaming.com showed "The game took too long to start").
+  - Cause: the host runs uploads in a sandboxed iframe with an opaque ("null") origin. There, module scripts and fetch() of the game's own files fail CORS. Reproduced locally with `<iframe sandbox="allow-scripts">`.
+  - Fix: `npm run web-zip` now transpiles every public/js module, plus three.js, to CommonJS with the TypeScript compiler (local or global `typescript`). It wraps them in a tiny loader to make one classic script, game.js. The dialogue packs are inlined into packs.js (`window.__PH_PACKS`, read first by dialogue-packs.js). index.html loads those two scripts.
+  - `import.meta.url` becomes the module's original URL. A computed `import(u)` (the optional AI engines) stays a native import.
+  - Verified in a sandboxed iframe (desktop and phone) and a normal one: a new game starts, the witch hatches, all 28 packs load, spawn and chat work.
+  - In such sandboxes the browser may block localStorage. save.js then falls back to memory, so progress lasts only for that visit.
+  - index.html now shows the real reason when js/main.js fails to load (onerror), instead of only the timeout. The timeout went from 12 s to 20 s with a clearer message.

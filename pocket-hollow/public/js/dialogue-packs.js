@@ -4,13 +4,16 @@ import { addPack, PACKS } from './dialogue.js';
 
 const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 60)));
 export async function loadPacks(base = 'dialogue-packs/') {
+  // the single-file web build (game websites that sandbox their games) ships the packs inside packs.js instead of as files
+  const inl = typeof window !== 'undefined' && window.__PH_PACKS;
+  const getJSON = async (f, opt) => { if (inl && inl[f]) return inl[f]; const r = await fetch(base + f, opt); if (!r.ok) throw new Error(r.status); return r.json(); };
   let manifest;
-  try { const r = await fetch(base + 'manifest.json', { cache: 'no-cache' }); if (!r.ok) return 0; manifest = await r.json(); } catch { return 0; }
+  try { manifest = await getJSON('manifest.json', { cache: 'no-cache' }); } catch { return 0; }
   let n = 0;
   for (const p of manifest.packs || []) {
     if (PACKS[p.id]) continue;
     await idle();
-    try { const r = await fetch(base + p.file); if (r.ok) n += addPack(await r.json()); } catch (e) { console.warn('dialogue pack', p.id, e); }
+    try { n += addPack(await getJSON(p.file)); } catch (e) { console.warn('dialogue pack', p.id, e); }
   }
   return n;
 }
