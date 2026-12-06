@@ -69,7 +69,8 @@ export class WllamaEngine {
   async load(onProgress, signal) {
     this.w = await abortable(this.make(), signal);
     try {
-      const params = { progressCallback: ({ loaded, total }) => onProgress?.(total ? loaded / total : 0, ''), signal, n_ctx: 4096, n_gpu_layers: 0 };
+      const phone = !!this.dev?.mobile;
+      const params = { progressCallback: ({ loaded, total }) => onProgress?.(total ? loaded / total : 0, ''), signal, n_ctx: phone ? 2048 : 4096, n_gpu_layers: 0, ...(phone ? { n_threads: Math.max(1, Math.min(2, (this.dev.cores || 2) - 2)) } : {}) };
       // a model can be a Hugging Face file ({hf: {repo, file}}) or any GGUF URL ({url}) — e.g. one you host yourself
       await abortable(this.model.url ? this.w.loadModelFromUrl(this.model.url, params) : this.w.loadModelFromHF({ repo: this.model.hf.repo, file: this.model.hf.file }, params), signal);
     } catch (e) { this.unload(); throw e; }

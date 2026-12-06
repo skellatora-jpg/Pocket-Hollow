@@ -9,6 +9,11 @@ import { buildMessages, taskMessages } from './prompt.js';
 import { parseReply, validateReply, playerTextUnsafe, partialBad, overlap } from './validate.js';
 
 const TIMEOUT_MS = 6000;
+// Set while a model is being woken up and cleared once it's ready or has failed. If it's still set on the next launch,
+// the page froze or was killed mid-load (usually a phone running out of graphics memory), so we don't try again by ourselves.
+const WAKE_KEY = 'ph-smart-waking';
+const store = () => { try { return window.localStorage; } catch { return null; } };
+const wakeFlag = { get: () => { try { return store()?.getItem(WAKE_KEY) || ''; } catch { return ''; } }, set: (v) => { try { store()?.setItem(WAKE_KEY, v); } catch { /* */ } }, clear: () => { try { store()?.removeItem(WAKE_KEY); } catch { /* */ } } };
 const FIRST_TOKEN_FILLER_MS = 1400;
 // intents the scripted library answers best (fast, reliable, often trigger actions)
 const FAST = new Set(['greeting', 'goodbye', 'goodnight', 'goodmorning', 'thanks', 'joke', 'riddle', 'story', 'dance', 'sing', 'sleep', 'come', 'follow', 'command',
@@ -28,6 +33,7 @@ export class SmartMode {
     this.dev = null; this.engine = null; this.ctrl = null; this.listeners = new Set();
     this.stats = { calls: 0, local: 0, claude: 0, scripted: 0, retries: 0, reasons: {}, ms: [], fpsDuring: [] };
     this.slow = 0; this.degraded = false; this.busy = false; this.lastAi = null; this.bgAt = 0; this.log = [];
+    this.gen = 0; this.startP = null;   // one load at a time; a newer choice makes older loads throw their engine away
   }
   get s() { return this.g.settings; }
   get model() { return modelById(this.s.smartModel) || modelById(DEFAULT_MODEL); }
@@ -37,15 +43,36 @@ export class SmartMode {
   set(patch) { Object.assign(this.state, patch); for (const fn of this.listeners) { try { fn(this.state); } catch { /* ignore */ } } this.g.menu?.refreshSmartChip?.(); }
 
   /** Called once at startup: if Smart Mode was left on and the model is already cached, wake it quietly. */
-  async init() {
+  async init({ auto = false } = {}) {
     if (!this.on) return;
+    if (auto && /[?&]nosmart\b/.test(location.search)) return;   // escape hatch: ?nosmart skips the automatic wake-up
     await this.detect();
     if (this.state.status === 'unsupported') return;
+    if (auto && wakeFlag.get()) {
+      // last time the model was waking up, the game froze or closed: don't try again unprompted
+      wakeFlag.clear();
+      this.set({ status: 'idle', error: 'The model didn’t finish waking up last time (the game may have frozen), so it’s resting. Tap Download to try again, or pick a lighter model.' });
+      return;
+    }
     try {
-      const eng = makeEngine(this.model, this.dev, this.engineOpts());
-      if (this.model.engine === 'ollama' || await withTimeout(eng.isCached(), 4000, false)) this.start({ quiet: true });
-      else this.set({ status: 'idle' });
+      const eng = (this.engineFactory || makeEngine)(this.model, this.dev, this.engineOpts());
+      if (this.model.engine === 'ollama' || await withTimeout(eng.isCached(), 4000, false)) {
+        if (auto && this.dev?.mobile) this.wakeLater(); else this.start({ quiet: true });
+      } else this.set({ status: 'idle' });
     } catch { this.set({ status: 'idle' }); }
+  }
+  /** On a phone, waking a model shares the graphics chip with the game, so wait until the game has settled in. */
+  wakeLater() {
+    const g = this.g; let calm = 0;
+    this.set({ status: 'idle', text: 'Waiting for the game to settle before waking the model…' });
+    const tick = () => {
+      if (!this.on || this.ready || this.startP) return;
+      const settled = g.scene === 'game' && !g.hatch && !g.world?.egg && !g.ui?.modalOpen && !document.hidden && (g.lastFps || 0) >= 24;
+      calm = settled ? calm + 2 : 0;
+      if (calm >= 20) { this.start({ quiet: true }); return; }
+      setTimeout(tick, 2000);
+    };
+    setTimeout(tick, 2000);
   }
   engineOpts() { return { url: this.s.ollamaUrl || undefined, name: this.s.ollamaModel || undefined }; }
 
@@ -81,27 +108,37 @@ export class SmartMode {
   }
 
   /** Download (or resume) and load the chosen model. Pieces already downloaded are kept, so a paused download resumes. */
-  async start({ quiet = false } = {}) {
-    if (this.state.status === 'downloading' || this.state.status === 'loading' || this.ready) return;
+  start(opts = {}) {
+    if (this.ready) return Promise.resolve();
+    if (!this.startP) this.startP = this.load(opts).finally(() => { this.startP = null; });   // never two loads at once
+    return this.startP;
+  }
+  async load({ quiet = false } = {}) {
+    const my = ++this.gen;
     await this.detect();
+    if (my !== this.gen) return;
     const m = this.model, fit = fitFor(m, this.dev);
     if (!fit.ok && m.engine !== 'ollama') { this.set({ status: 'unsupported', error: fit.why }); return; }
-    this.ctrl = new AbortController();
-    const eng = makeEngine(m, this.dev, this.engineOpts());
+    const ctrl = this.ctrl = new AbortController();
+    const eng = (this.engineFactory || makeEngine)(m, this.dev, this.engineOpts());
     this.set({ status: quiet ? 'loading' : 'downloading', progress: 0, text: '', error: '' });
+    if (m.engine !== 'ollama') wakeFlag.set(m.id + '@' + Date.now());
     try {
-      await eng.load((p, text) => this.set({ progress: Math.max(this.state.progress, p || 0), text: cleanProgress(text) }), this.ctrl.signal);
+      await eng.load((p, text) => { if (my === this.gen) this.set({ progress: Math.max(this.state.progress, p || 0), text: cleanProgress(text) }); }, ctrl.signal);
+      if (my !== this.gen || ctrl.signal.aborted) { try { eng.unload(); } catch { /* */ } return; }   // the player moved on meanwhile
       this.engine = eng;
       this.set({ status: 'ready', progress: 1, text: '' });
       if (!quiet) this.g.ui?.toast(`${m.name} is ready. Your friends feel extra chatty 🧠`, { icon: '✨', ms: 3800 });
     } catch (e) {
-      if (e?.name === 'AbortError' || this.ctrl?.signal.aborted) { this.set({ status: this.on ? 'paused' : 'off' }); return; }
+      try { eng.unload(); } catch { /* */ }
+      if (my !== this.gen) return;
+      if (e?.name === 'AbortError' || ctrl.signal.aborted) { this.set({ status: this.on ? 'paused' : 'off' }); return; }
       console.info('Smart Mode could not start; using the scripted library', e?.message || e);
       this.set({ status: 'error', error: friendlyError(e, m) });
-    } finally { this.ctrl = null; }
+    } finally { wakeFlag.clear(); if (this.ctrl === ctrl) this.ctrl = null; }
   }
   pause(silent = false) { if (this.ctrl) { this.ctrl.abort(); if (!silent) this.set({ status: 'paused' }); } }
-  unload() { try { this.engine?.unload(); } catch { /* ignore */ } this.engine = null; if (this.state.status === 'ready') this.set({ status: 'idle' }); }
+  unload() { this.gen++; this.startP = null; try { this.engine?.unload(); } catch { /* ignore */ } this.engine = null; if (this.state.status === 'ready') this.set({ status: 'idle' }); }
   async deleteModel() {
     this.pause(true); const m = this.model;
     try { await makeEngine(m, this.dev || {}, this.engineOpts()).remove(); } catch (e) { console.info('delete model:', e?.message || e); }

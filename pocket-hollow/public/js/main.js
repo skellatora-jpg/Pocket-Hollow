@@ -128,7 +128,7 @@ class Game {
     // the big dialogue library arrives a pack at a time once the hollow is up (never blocks anything)
     setTimeout(() => loadPacks().then((n) => { this.packLines = n; }).catch((e) => console.warn('packs', e)), 1200);
     // Smart Mode (opt-in): if it was left on and the model is cached, wake it once the game has settled
-    setTimeout(() => { this.smart.init().catch((e) => console.info('smart mode', e?.message || e)); }, 2500);
+    setTimeout(() => { this.smart.init({ auto: true }).catch((e) => console.info('smart mode', e?.message || e)); }, 2500);
     // the hosted web version is static (no AI proxy): skip the check so nothing 404s; saves stay in this browser
     this.staticHost = !!document.querySelector('meta[name="ph-static"]');
     if (!this.staticHost) fetch('/api/status').then((r) => r.json()).then((j) => { this.aiAvailable = !!j.ai; }).catch(() => {});

@@ -61,6 +61,7 @@ export function smartPanel(g) {
     const m = sm.model;
     let txt = STATUS_TEXT[st.status] ?? '';
     if (st.status === 'unsupported' || st.status === 'error') txt = st.error + ' Your friends will keep using the scripted library.';
+    if (st.status === 'idle' && st.error) txt = st.error;
     if (st.status === 'downloading' || st.status === 'loading') txt = `${st.status === 'loading' ? 'Waking up' : 'Downloading'} ${m.name}… ${pct}%${m.sizeMB ? ` of ${fmtSize(m.sizeMB)}` : ''}${st.text ? ' · ' + st.text : ''}`;
     status.textContent = txt;
     status.classList.toggle('warn', st.status === 'unsupported' || st.status === 'error');
